@@ -1,11 +1,10 @@
 branch=review/overnight-17-93-C
-sha=82f34a00b7eb3fd056a26e14dd8dd4e464fe2341
-date_utc=2026-11-28T15:16:51Z
-content_sha=7c9beba7f10be4c0ec50e7851b0283be2f87ea87
-note=sha= equals pushed tip (orphan_sha.txt). In-commit orphan_sha.txt records content_sha=7c9beba7f10be4c0ec50e7851b0283be2f87ea87 (meta parent); tip commit adds S9d meta.
+sha=8af9d4549662a061f47e72733f51a9ac89ba311d
+date_utc=2026-11-28T15:17:20Z
+content_sha=dc6e33cddf654049c2ab495117999e645f632bae
+note=sha= equals pushed tip (orphan_sha.txt). In-commit orphan_sha.txt may lag by amend; authoritative=ls-remote.
 === git ls-remote origin count-1793-c ===
 (empty = deleted)
-=== paths in tip ===
 artifacts/aa098a8_ported/ancestors.txt
 artifacts/aa098a8_ported/callcount_env.txt
 artifacts/aa098a8_ported/callcount_lines.txt
@@ -103,8 +102,8 @@ c-perday-tip_noenv.txt
 c-probe-diff.txt
 failed-runs.txt
 lane.txt
+ls-tree.txt
 orphan_push.log
 orphan_sha.txt
 report.md
 verify-branch-deleted.txt
-=== git ls-remote origin review/overnight-17-93-C ===
