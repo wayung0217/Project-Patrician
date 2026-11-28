@@ -1,0 +1,538 @@
+q1-speed.txt
+# PACK=17-93 LANE=Q Q1 speed tiers
+# commit=25a398492fa568a223fb4802adbb4f15bc40bcbb
+# ASOF_HKT=2026-11-28 22:43:43 Asia/Hong_Kong
+# B9=v6.99.293 docs/spec tree=cb4e2c04da3db42696644474f6c0d27c6b862c22
+
+## Q1(a) sites that advance game day or tick
+Scope dirs: ui/ autoload/ sim/ tools/ tests/
+Speed source legend: PRM | constant | literal | UI
+
+### Inventory (git grep call sites at pin)
+```
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/clock.gd:5:## D-14d: public advance_one_tick() + read-only tick; advance_one_day = TPD ticks.
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/clock.gd:132:func advance_one_tick() -> void:
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/clock.gd:143:func advance_one_day() -> void:
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/clock.gd:151:	# D-14d: advance_one_day = TICKS_PER_DAY successive advance_one_tick() calls.
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/clock.gd:153:		advance_one_tick()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/sim_loop.gd:233:func tick_day() -> Array:
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/sim_loop.gd:236:	## D-08j: public name tick_day()（當日錯誤清單）.
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/sim_loop.gd:250:		Clock.advance_one_tick()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:sim/sim_engine.gd:261:		var day_errors: Array = SimLoop.tick_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/ui/test_wp61_debug_ui.gd:47:		SimLoop.tick_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/ui/test_wp61_debug_ui.gd:84:	var errs: Array = SimLoop.tick_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/ui/test_wp61_debug_ui.gd:113:			SimLoop.tick_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/ui/test_wp62_m0_apis.gd:49:		SimLoop.tick_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/ui/test_wp62_m0_apis.gd:70:		SimLoop.tick_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_building_economy_wp19.gd:520:		Clock.advance_one_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_building_economy_wp19.gd:579:	var day_errs: Array = SimLoop.tick_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_clock.gd:24:	Clock.advance_one_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_clock.gd:34:		Clock.advance_one_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_clock.gd:38:	Clock.advance_one_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_clock.gd:58:	Clock.advance_one_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_clock.gd:73:	Clock.advance_one_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_clock.gd:82:	# D-07 / WP-02: advance_one_day() advances exactly TPD ticks (from Params).
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_clock.gd:86:	Clock.advance_one_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_clock.gd:89:	Clock.advance_one_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_clock.gd:100:		Clock.advance_one_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_clock.gd:143:	# 13-03／TST-SYS13-16: advance_one_day() ≡ TPD × advance_one_tick()（日結前時鐘狀態相同）.
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_clock.gd:145:	Clock.advance_one_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_clock.gd:155:		Clock.advance_one_tick()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_clock.gd:165:	Clock.advance_one_tick()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_clock.gd:168:	Clock.advance_one_tick()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_clock.gd:177:		Clock.advance_one_tick()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_clock.gd:180:	Clock.advance_one_tick()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_clock.gd:184:		Clock.advance_one_tick()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_clock.gd:190:	# 13-03 ③／GP-01: 暫停時 advance_one_tick() push_error 不推進；不發信號.
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_clock.gd:198:	Clock.advance_one_tick()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_d123_opening_board_1766.gd:198:			Clock.advance_one_tick()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_opening_wp24.gd:171:		var day_errs: Array = SimLoop.tick_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_ship_registry_wp30.gd:206:		Clock.advance_one_tick()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_ship_registry_wp30.gd:320:			Clock.advance_one_tick()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_ship_registry_wp30.gd:359:		Clock.advance_one_tick()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_sim_loop.gd:307:	SimLoop.tick_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_sim_loop.gd:366:	var day_errors: Array = SimLoop.tick_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_sim_loop.gd:377:	SimLoop.tick_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_sim_loop.gd:396:	SimLoop.tick_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_sim_loop.gd:424:	SimLoop.tick_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_sim_loop.gd:435:	SimLoop.tick_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_sim_loop.gd:455:		SimLoop.tick_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_sim_loop.gd:471:	var day_errors: Array = SimLoop.tick_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_sim_loop.gd:501:	SimLoop.tick_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_sim_loop.gd:519:func test_TST_SYS13_16_tick_day_clock_matches_advance_one_day() -> void:
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_sim_loop.gd:527:	SimLoop.tick_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_sim_loop.gd:537:	Clock.advance_one_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_sim_loop.gd:545:		Clock.advance_one_tick()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tools/golden_harness.gd:69:		var day_errs: Array = sim_loop.call("tick_day")
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tools/n2_rich_flow.gd:66:		sim_loop.call("tick_day")
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tools/wp65_newbuild_360_probe.gd:39:		sim_loop.call("tick_day")
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tools/wp65_queue_advance.gd:45:		sim_loop.call("tick_day")
+25a398492fa568a223fb4802adbb4f15bc40bcbb:ui/debug_main.gd:263:	var errs: Array = SimLoop.tick_day()
+25a398492fa568a223fb4802adbb4f15bc40bcbb:ui/screenshot_wp61.gd:102:		sim.call("tick_day")
+25a398492fa568a223fb4802adbb4f15bc40bcbb:ui/screenshot_wp61.gd:120:		sim.call("tick_day")
+25a398492fa568a223fb4802adbb4f15bc40bcbb:ui/screenshot_wp62_m0.gd:140:		sim.call("tick_day")
+25a398492fa568a223fb4802adbb4f15bc40bcbb:ui/screenshot_wp62_m0.gd:159:		sim.call("tick_day")
+25a398492fa568a223fb4802adbb4f15bc40bcbb:ui/screenshot_wp62_m0.gd:181:		sim.call("tick_day")
+```
+
+### Mutators — full functions
+
+#### autoload/clock.gd advance_one_tick / advance_one_day
+file SHA blob=359196a4491e45929949c722add6e2d467ed19e8
+speed source: PRM-SYS00-TICKS_PER_DAY (via _ticks_per_day loaded in load_and_validate); no UI speed; no Timer/_process in Clock.
+```
+autoload/clock.gd:132-153 blob=359196a4491e45929949c722add6e2d467ed19e8
+132|func advance_one_tick() -> void:
+133|	# D-14d / GP-01: paused → push_error, do not advance. D-05: mutate only; no emit.
+134|	if _is_paused:
+135|		push_error("Clock.advance_one_tick called while is_paused=true (GP-01)")
+136|		return
+137|	if not _loaded:
+138|		push_error("Clock.advance_one_tick called before load_and_validate")
+139|		return
+140|	_tick += 1
+141|
+142|
+143|func advance_one_day() -> void:
+144|	# GP-01 / §3.1: paused → push_error once, do not advance (existing contract).
+145|	if _is_paused:
+146|		push_error("Clock.advance_one_day called while is_paused=true (GP-01)")
+147|		return
+148|	if not _loaded:
+149|		push_error("Clock.advance_one_day called before load_and_validate")
+150|		return
+151|	# D-14d: advance_one_day = TICKS_PER_DAY successive advance_one_tick() calls.
+152|	for _i in range(_ticks_per_day):
+153|		advance_one_tick()
+```
+Related load of TPD/D:
+```
+autoload/clock.gd:10-11 blob=359196a4491e45929949c722add6e2d467ed19e8
+10|const PRM_DAYS_PER_SEASON := &"PRM-SYS00-DAYS_PER_SEASON"
+11|const PRM_TICKS_PER_DAY := &"PRM-SYS00-TICKS_PER_DAY"
+autoload/clock.gd:95-106 blob=359196a4491e45929949c722add6e2d467ed19e8
+95|	# PRM-SYS00-DAYS_PER_SEASON
+96|	_days_per_season = Params.get_int(PRM_DAYS_PER_SEASON)
+97|	if _days_per_season < 1:
+98|		errors.append({
+99|			"code": "INVALID_D",
+100|			"file": "res://autoload/clock.gd",
+101|			"field": String(PRM_DAYS_PER_SEASON),
+102|			"value": _days_per_season,
+103|			"message": "DAYS_PER_SEASON must be >= 1",
+104|		})
+105|	# D-07: TICKS_PER_DAY from Params as int; Clock must not hardcode the value.
+106|	_ticks_per_day = Params.get_int(PRM_TICKS_PER_DAY)
+```
+
+#### autoload/sim_loop.gd tick_day + _run_tick_steps
+file SHA blob=8655fada4f7d49aa747697d2b071bb730b009b27
+speed source: PRM-SYS00-TICKS_PER_DAY (loop count); PRM-SYS00-DAYS_PER_SEASON (cutoff); calls Clock.advance_one_tick per tick.
+```
+autoload/sim_loop.gd:233-336 blob=8655fada4f7d49aa747697d2b071bb730b009b27
+233|func tick_day() -> Array:
+234|	## 每日 tick：步驟順序與 TechSpec 第 2.3 節逐字一致。
+235|	## D-04／C-06: 回傳當日錯誤清單（CONSUME 不足等 ErrorInfo）。
+236|	## D-08j: public name tick_day()（當日錯誤清單）.
+237|	var day_errors: Array = []
+238|	if not _booted:
+239|		push_error("SimLoop.tick_day called before successful boot (2.2-02)")
+240|		return day_errors
+241|	if Clock.is_paused:
+242|		push_error("SimLoop.tick_day called while Clock.is_paused=true (GP-01)")
+243|		return day_errors
+244|
+245|	# 2.3-01 步驟 1: 逐 tick 推進一日份（D-14d／13-02）；信號於步驟 6。
+246|	# D-05(b)／D-07: boot day=0 → first day advance → day=1；workshop PRODUCE via BuildingEconomy.daily_step (D-86).
+247|	# 每個 tick 後執行「tick 步驟清單」（本 WP 為空；WP-30 加 ShipRegistry.tick_step）。
+248|	var tpd: int = Params.get_int(PRM_TICKS_PER_DAY)
+249|	for _i in range(tpd):
+250|		Clock.advance_one_tick()
+251|		_run_tick_steps(Clock.tick)
+252|	GoodsLedger.set_day(Clock.day)
+253|	CashLedger.set_day(Clock.day)
+254|
+255|	var days_d: int = Params.get_int(PRM_DAYS_PER_SEASON)
+256|	# 2.3-01: day_in_season = ((day−1) mod D) + 1（公式在 SimLoop；Clock 公開面無此 getter）
+257|	var day_in_season: int = ((Clock.day - 1) % days_d) + 1
+258|
+259|	# D-12h／D-12d／8.6 F: BuildingEconomy.daily_step = ① build + ② workshop PRODUCE + ④ wages.
+260|	# Role-cell PRODUCE path removed (WP-20／D-86); SYS-03 produce coverage is BuildingEconomy workshop path.
+261|	day_errors.append_array(BuildingEconomy.daily_step(Clock.day))
+262|
+263|	# 14-03: PopulationModel after workshop produce (WP-21).
+264|	if PopulationModel.is_loaded():
+265|		day_errors.append_array(PopulationModel.daily_step(Clock.day))
+266|
+267|	# D-19f (b)／13-07: ShipRegistry crew wage accrual after BE + PopulationModel.
+268|	if ShipRegistry.is_loaded():
+269|		day_errors.append_array(ShipRegistry.daily_step(Clock.day))
+270|
+271|	# 25.1 F／D-34d: IntelLedger.daily_step after ShipRegistry, before TraderRegistry.
+272|	if IntelLedger.is_loaded():
+273|		day_errors.append_array(IntelLedger.daily_step(Clock.day))
+274|
+275|	# 17.1 F／WP-36: TraderRegistry.daily_step after IntelLedger.
+276|	if TraderRegistry.is_enabled() and TraderRegistry.is_loaded():
+277|		day_errors.append_array(TraderRegistry.daily_step(Clock.day))
+278|
+279|	# 2.3-03 步驟 3: 注入的 ConsumptionProvider 執行 CONSUME，依 (port_id, good_id) 升序
+280|	day_errors.append_array(_run_daily_consume(Clock.day))
+281|
+282|	# 2.3-04 步驟 4: 守恆檢查（是否每日執行依 PRM-SYS03-CONSERVATION_CHECK_EVERY_TICK）
+283|	GoodsLedger.maybe_check_conservation_on_tick()
+284|
+285|	# 2.3-05 步驟 5（僅 day_in_season = D 當日）: 商季 cutoff
+286|	var at_cutoff: bool = day_in_season == days_d
+287|	if at_cutoff:
+288|		# (a) PortRegistry 套用排隊中的角色變更
+289|		PortRegistry.apply_queued_role_changes()
+290|		# 14-05: BuildingEconomy season six-step before close_season.
+291|		if BuildingEconomy.is_loaded():
+292|			day_errors.append_array(BuildingEconomy.season_step())
+293|		# D-19f (c)／13-07: ShipRegistry (1) wage (2) repair before close_season.
+294|		if ShipRegistry.is_loaded():
+295|			day_errors.append_array(ShipRegistry.cutoff_step(Clock.season_index))
+296|		# (b) CashLedger.close_season()
+297|		CashLedger.close_season()
+298|		# (c) 守恆檢查（release 亦必檢）
+299|		GoodsLedger.check_conservation()
+300|
+301|	# 15-07／15.1 F: after conservation, before signals — roll offtake snapshot (C-04 explicit call).
+302|	GoodsLedger.roll_offtake_snapshot(Clock.day)
+303|
+304|	# 2.3-06 步驟 6: 全部寫入完成後才發出信號（D-05(a)）
+305|	# D-12h／14-03 ⑧: flush BuildingEconomy + PopulationModel signals before clock signals.
+306|	# WP-22／D-05: DemandModel.flush_signals once after all same-day writes.
+307|	# WP-33／D-28d: TradeDesk observer day-errors + trade_executed flush (order unchanged).
+308|	day_errors.append_array(TradeDesk.take_day_errors())
+309|	BuildingEconomy.flush_signals()
+310|	if DemandModel.is_loaded():
+311|		DemandModel.flush_signals()
+312|	if PopulationModel.is_loaded():
+313|		PopulationModel.flush_signals()
+314|	if ShipRegistry.is_loaded():
+315|		ShipRegistry.flush_signals()
+316|	TradeDesk.flush_signals()
+317|	if IntelLedger.is_loaded():
+318|		IntelLedger.flush_signals()
+319|	if TraderRegistry.is_enabled() and TraderRegistry.is_loaded():
+320|		TraderRegistry.flush_signals()
+321|	Clock.day_ticked.emit(Clock.day)
+322|	if at_cutoff:
+323|		# D-05(c): season_index = floori((day−1)/D)；首季 0
+324|		Clock.season_cutoff.emit(Clock.season_index)
+325|
+326|	return day_errors
+327|
+328|
+329|func _run_tick_steps(current_tick: int) -> void:
+330|	# 13-02／C-04: explicit tick-step list in SimLoop (no signal / call_deferred).
+331|	# WP-30: ShipRegistry.tick_step(tick).
+332|	if ShipRegistry.is_loaded():
+333|		ShipRegistry.tick_step(current_tick)
+334|	# 15-02／FRM-SYS03-10: debug pending invariant each tick.
+335|	if OS.is_debug_build() and GoodsLedger.is_loaded():
+336|		GoodsLedger.debug_check_offtake_invariants()
+```
+
+#### ui/debug_main.gd continuous / step / _advance_day
+file SHA blob=1cca190b3c8f8cb47cd4f0df6bbf1e7178f8d6c1
+speed source: UI buttons + constant DebugConfig.SECONDS_PER_GAME_DAY; advances via SimLoop.tick_day().
+```
+ui/debug_main.gd:70-78 blob=1cca190b3c8f8cb47cd4f0df6bbf1e7178f8d6c1
+70|func _process(delta: float) -> void:
+71|	if not _booted or not _continuous:
+72|		return
+73|	if Clock.is_paused:
+74|		return
+75|	_accum_sec += delta
+76|	while _accum_sec >= DebugConfig.SECONDS_PER_GAME_DAY:
+77|		_accum_sec -= DebugConfig.SECONDS_PER_GAME_DAY
+78|		_advance_day()
+ui/debug_main.gd:230-267 blob=1cca190b3c8f8cb47cd4f0df6bbf1e7178f8d6c1
+230|func _on_pause() -> void:
+231|	if not _booted:
+232|		return
+233|	Clock.set_paused(true)
+234|	_continuous = false
+235|	_append_msg("時間：暫停")
+236|	_refresh_all()
+237|
+238|
+239|func _on_step_day() -> void:
+240|	if not _booted:
+241|		return
+242|	if Clock.is_paused:
+243|		Clock.set_paused(false)
+244|	_advance_day()
+245|
+246|
+247|func _on_continuous() -> void:
+248|	if not _booted:
+249|		return
+250|	Clock.set_paused(false)
+251|	_continuous = true
+252|	_accum_sec = 0.0
+253|	_append_msg("時間：連續（每 %.2f 現實秒＝1 日）" % DebugConfig.SECONDS_PER_GAME_DAY)
+254|
+255|
+256|func _on_stop_continuous() -> void:
+257|	_continuous = false
+258|	_append_msg("時間：停止連續")
+259|
+260|
+261|func _advance_day() -> void:
+262|	var before: int = Clock.day
+263|	var errs: Array = SimLoop.tick_day()
+264|	for e in errs:
+265|		_append_msg("日推進錯誤: %s" % str(e))
+266|	_append_msg("日推進 day %s → %s（錯誤 %s 條）" % [str(before), str(Clock.day), str(errs.size())])
+267|	_refresh_all()
+```
+
+#### ui/debug_config.gd SECONDS_PER_GAME_DAY
+file SHA blob=1a53e9c1f1967ce8f4bb1eb54201fdb6faea2254
+speed source: constant/literal float 1.0
+```
+ui/debug_config.gd:1-8 blob=1a53e9c1f1967ce8f4bb1eb54201fdb6faea2254
+1|class_name DebugConfig
+2|extends RefCounted
+3|## WP-61／D-90(g)(h): UI-only debug layout／timing constants (not game economy values).
+4|## Named constants in ui/ are allowed for pixels, font sizes, and debug clock speed.
+5|
+6|
+7|## Real-world seconds per simulated game day while continuous play is on.
+8|const SECONDS_PER_GAME_DAY: float = 1.0
+```
+
+#### sim/sim_engine.gd _run_one_job day loop (calls SimLoop.tick_day)
+file SHA blob=72ae877d7eca53b77ffc0e7d4523c0477bfefa2a
+speed source: scenario years×SEASONS_PER_YEAR×DAYS_PER_SEASON or days_override (no wall-clock speed tier).
+```
+sim/sim_engine.gd:233-261 blob=72ae877d7eca53b77ffc0e7d4523c0477bfefa2a
+233|	var years: int = SimScenarioValidator.as_int(scenario[SimScenarioValidator.KEY_YEARS])
+234|	var days_per_season: int = Params.get_int(PRM_DAYS_PER_SEASON)
+235|	var seasons_y: int = Params.get_int(PRM_SEASONS_PER_YEAR)
+236|	var total_days: int = years * seasons_y * days_per_season
+237|	## 17-59 SmokeDays / --days: optional absolute day cap (metrics still use years).
+238|	if scenario.has("days_override"):
+239|		var d_ov: int = SimJsonInt.as_int(scenario["days_override"], "days_override")
+240|		if d_ov >= 1:
+241|			total_days = d_ov
+242|	var ppm_scale: int = Params.get_int(PRM_PPM_SCALE)
+243|	_progress_t0_msec = Time.get_ticks_msec()
+244|
+245|	## R9-65 B1／C-04／2.3-06: no Clock.day_ticked lambda for relocate.
+246|	## Daily step after SimLoop.tick_day (signals already flushed／emitted inside tick_day).
+247|	var run_state := {"aborted": false, "abort_reason": ""}
+248|	## FRM-SYS23-06: sample after season_cutoff is emitted (SimLoop step 6).
+249|	var on_cutoff := func(season_index: int) -> void:
+250|		sampler.sample_season(run_id, seed, season_index)
+251|		if print_season_progress:
+252|			_emit_season_progress(season_index, total_days, days_per_season, seasons_y, sampler)
+253|	if not Clock.season_cutoff.is_connected(on_cutoff):
+254|		Clock.season_cutoff.connect(on_cutoff)
+255|
+256|	for day_i in range(total_days):
+257|		var day_num: int = day_i + 1 ## first advance yields day=1
+258|		if _before_day.is_valid():
+259|			_before_day.call(combo_index, day_num)
+260|		## A31／H8／ERR-SYS23-07: collect tick_day errors; do not discard.
+261|		var day_errors: Array = SimLoop.tick_day()
+```
+
+#### tools callers (tick_day loops)
+tools/golden_harness.gd blob=3d1c1b7ab50b0b6d43e8941e67365a0ea08140aa — DEFAULT_DAYS literal / --days CLI; no wall-clock speed
+```
+tools/golden_harness.gd:68-69 blob=3d1c1b7ab50b0b6d43e8941e67365a0ea08140aa
+68|	for d in range(1, days + 1):
+69|		var day_errs: Array = sim_loop.call("tick_day")
+```
+tools/n2_rich_flow.gd blob=452320a043c2ee7ac8ea5a61ca63e7d6476fd537 — probe loop
+```
+tools/n2_rich_flow.gd:60-70 blob=452320a043c2ee7ac8ea5a61ca63e7d6476fd537
+60|		prev_rich[String(pid_v)] = int(pop.call("population", StringName(String(pid_v)), &"RICH"))
+61|		prev_cit[String(pid_v)] = int(pop.call("population", StringName(String(pid_v)), &"CITIZEN"))
+62|
+63|	var day := 0
+64|	var season_index := 0
+65|	while day < total_days:
+66|		sim_loop.call("tick_day")
+67|		day += 1
+68|		for pid_v2 in ports:
+69|			var pid: String = String(pid_v2)
+70|			var st: int = int(pop.call("get_upgrade_streak", pid, &"UP2"))
+```
+tools/wp65_newbuild_360_probe.gd blob=7c25cdb37e31a90ab972e6ed7ddb693eb0dd0afa — probe loop
+```
+tools/wp65_newbuild_360_probe.gd:35-42 blob=7c25cdb37e31a90ab972e6ed7ddb693eb0dd0afa
+35|			seen_ids[String(b_v.get("building_id"))] = true
+36|	print("WP65_NEWBUILD_PROBE days=%d" % days)
+37|	var listed := 0
+38|	for d in range(1, days + 1):
+39|		sim_loop.call("tick_day")
+40|		var day_n: int = int(clock.get("day")) if clock != null else d
+41|		for pid_v2 in ports:
+42|			var pid2: String = String(pid_v2)
+```
+tools/wp65_queue_advance.gd blob=1884249dcc920b8149205268e3e93f0b534f0881 — probe loop
+```
+tools/wp65_queue_advance.gd:40-48 blob=1884249dcc920b8149205268e3e93f0b534f0881
+40|		var steps: int = (queue_by.get(pid, []) as Array).size()
+41|		var pos: int = int(queue_pos.get(pid, 0))
+42|		print("port=%s steps=%d pos=%d" % [pid, steps, pos])
+43|
+44|	for _d in range(total_days):
+45|		sim_loop.call("tick_day")
+46|
+47|	queue_by = be.get("_queue_by_port")
+48|	queue_pos = be.get("_queue_pos")
+```
+
+#### ui/screenshot_* (call tick_day)
+ui/screenshot_wp61.gd blob=4fb7563e47098d4f0def6a9135db27e341a69b9a — speed source: literal/scripted step counts (screenshot harness)
+```
+ui/screenshot_wp61.gd:95-120 blob=4fb7563e47098d4f0def6a9135db27e341a69b9a
+95|
+96|func _warmup(n: int) -> void:
+97|	var clock: Node = get_root().get_node("Clock")
+98|	var sim: Node = get_root().get_node("SimLoop")
+99|	if bool(clock.get("is_paused")):
+100|		clock.call("set_paused", false)
+101|	for _i in range(n):
+102|		sim.call("tick_day")
+103|
+104|
+105|func _ensure_at(port: StringName) -> void:
+106|	var reg: Node = get_root().get_node("ShipRegistry")
+107|	var sim: Node = get_root().get_node("SimLoop")
+108|	var ids: Array = reg.call("ship_ids", ACTOR)
+109|	_ship = ids[0]
+110|	var info: Dictionary = reg.call("ship_info", _ship)
+111|	if StringName(info.get("port_id", "")) == port and StringName(info.get("state", "")) == &"DOCKED":
+112|		return
+113|	if StringName(info.get("state", "")) == &"DOCKED":
+114|		reg.call("sail", ACTOR, _ship, port)
+115|	var guard: int = 0
+116|	while guard < 500:
+117|		var pos: Dictionary = reg.call("position", _ship)
+118|		if StringName(pos.get("state", "")) == &"DOCKED" and StringName(pos.get("port_id", "")) == port:
+119|			return
+120|		sim.call("tick_day")
+```
+ui/screenshot_wp62_m0.gd blob=a0c2f7ddb21dea3a8e8ca36cd672edf8c552ed05 — speed source: literal/scripted step counts (screenshot harness)
+```
+ui/screenshot_wp62_m0.gd:133-181 blob=a0c2f7ddb21dea3a8e8ca36cd672edf8c552ed05
+133|
+134|func _warmup(n: int) -> void:
+135|	var clock: Node = get_root().get_node("Clock")
+136|	var sim: Node = get_root().get_node("SimLoop")
+137|	if bool(clock.get("is_paused")):
+138|		clock.call("set_paused", false)
+139|	for _i in range(n):
+140|		sim.call("tick_day")
+141|
+142|
+143|func _ensure_at(port: StringName) -> void:
+144|	var reg: Node = get_root().get_node("ShipRegistry")
+145|	var sim: Node = get_root().get_node("SimLoop")
+146|	var ids: Array = reg.call("ship_ids", ACTOR)
+147|	assert(ids.size() > 0)
+148|	_ship = ids[0]
+149|	var info: Dictionary = reg.call("ship_info", _ship)
+150|	if StringName(info.get("port_id", "")) == port and StringName(info.get("state", "")) == &"DOCKED":
+151|		return
+152|	if StringName(info.get("state", "")) == &"DOCKED":
+153|		reg.call("sail", ACTOR, _ship, port)
+154|	var guard: int = 0
+155|	while guard < 500:
+156|		var pos: Dictionary = reg.call("position", _ship)
+157|		if StringName(pos.get("state", "")) == &"DOCKED" and StringName(pos.get("port_id", "")) == port:
+158|			return
+159|		sim.call("tick_day")
+160|		guard += 1
+161|
+162|
+163|func _start_sail(dest: StringName) -> void:
+164|	var reg: Node = get_root().get_node("ShipRegistry")
+165|	var info: Dictionary = reg.call("ship_info", _ship)
+166|	if StringName(info.get("state", "")) == &"DOCKED":
+167|		var arrival: int = int(reg.call("sail", ACTOR, _ship, dest))
+168|		_log("SAIL dest=%s arrival_tick=%s err=%s" % [
+169|			String(dest), str(arrival), str(reg.call("last_error"))
+170|		])
+171|
+172|
+173|func _finish_sail(dest: StringName) -> void:
+174|	var reg: Node = get_root().get_node("ShipRegistry")
+175|	var sim: Node = get_root().get_node("SimLoop")
+176|	var guard: int = 0
+177|	while guard < 500:
+178|		var pos: Dictionary = reg.call("position", _ship)
+179|		if StringName(pos.get("state", "")) == &"DOCKED" and StringName(pos.get("port_id", "")) == dest:
+180|			return
+181|		sim.call("tick_day")
+```
+
+### tests/ — call-site list (functions invoke Clock.advance_* or SimLoop.tick_day; see inventory above)
+Primary clock advancement tests file: tests/unit/test_clock.gd blob=66cce76df73570e2743377f2ebf2dbc7c0ef00bd
+Primary sim_loop advancement tests file: tests/unit/test_sim_loop.gd blob=76b81d60cff862827a4025b18da346e19988c37e
+No separate sim-speed tier enum found in tests; advancement is direct method calls.
+
+## Q1(b) data/params/params.json — time／speed／tick keys
+file SHA blob=b74f9c581ed487ce7f1018f5c0ffe515ea3c7195
+TOTAL_KEYS=26
+Matched keys (name contains time|speed|tick|day|season|year|week|clock|pause|warmup):
+```
+PRM-SYS00-DAYS_PER_SEASON	90
+PRM-SYS00-SEASONS_PER_YEAR	4
+PRM-SYS00-TICKS_PER_DAY	24
+PRM-SYS03-CONSERVATION_CHECK_EVERY_TICK	{"debug": true, "release": false}
+PRM-SYS04-DAYS_PER_WEEK	7
+PRM-SYS08-OPENING_STOCK_DEMAND_WEEKS	4
+PRM-SYS08-OPENING_STOCK_OUTPUT_WEEKS	2
+```
+Note: params.json has no key with substring "speed". PRM-SYS00-WARMUP_DAYS appears in 03_Systems.csv L1992 but is absent from this params.json.
+
+## Q1(c) docs/spec/03_Systems.csv rows containing 「速度」 or 「PRM-SYS00」
+file SHA blob=ece4a83f38d1ba97a1add2feb77bae5ae99ed36d B9=v6.99.293
+CSV physical line numbers from `rg -n` on file at pin:
+```
+15:LCR-02,三層時鐘：日／商季（90 日）／年（4 商季）｜★ D-07（2026-11-18）：最小刻度改為 tick，1 日 = PRM-SYS00-TICKS_PER_DAY 個 tick；經濟只在日界結算，子日僅供 SYS-13 航行與日內成交排序（Phase 0 不實作）,01_Concept 1.8.1,B Locked,全部,年列已升 Locked（CF-14 8a）,,,,,,,,,,,,,,,
+95:UNIT-SEASON,商季,PRM-SYS00-DAYS_PER_SEASON 日,整數,Locked,只是帳本 cutoff,LCR-03,,,,,,,,,,,,,,
+96:UNIT-YEAR,年,PRM-SYS00-SEASONS_PER_YEAR 商季,整數,Locked,—,LCR-02；CF-14 8a,,,,,,,,,,,,,,
+109:參數,PRM-SYSnn-NAME,PRM-SYS00-DAYS_PER_SEASON,大寫底線；每個參數需完整 14 欄登記,,,,,,,,,,,,,,,,,
+299:E 公式,FRM-SYS03-03,每日產出 out(k) = FLOOR(Q·(k+1)/D) − FLOOR(Q·k/D)，k = 0..D−1；Q = base_output_per_season，D = PRM-SYS00-DAYS_PER_SEASON,int；Σ out = Q 恰好,Draft,整數無漂移；示範見 3.1,★ 2026-11-21（D-86）：港×貨角色格產出路徑已退役（WP-20 起不再由 SimLoop 呼叫）；現行產出來源為 SYS-08 工坊（BuildingEconomy.daily_step），本列 FRM 的「Σ out = Q、單日差 ≤ 1」改以工坊產出驗收。,,,,,,,,,,,,,,
+310:PRM-SYS00-DAYS_PER_SEASON,每商季日數,SYS-00,int,UNIT-DAY,90,90,90,常數（Locked）,01_Concept 1.8.1,Locked,全部週期,TST-SYS03-04,,,,,,,,
+311:PRM-SYS00-SEASONS_PER_YEAR,每年商季數,SYS-00,int,UNIT-SEASON,4,4,4,常數（Locked）,01_Concept 1.8.1；CF-14,Locked,年度結算,—,,,,,,,,
+322:PRM-SYS17-TRADER_CAPACITY_PER_SEASON,散商總運力,SYS-17,int,UNIT-CARGO／商季,[待審],—,—,可調參數,OQ-09 9e-A,[待審],平衡速度,Phase 3.2,Phase 3.2 定值,,,,,,,
+324:PRM-SYS00-TICKS_PER_DAY,每遊戲日的最小刻度數（子日 tick）,SYS-00,int,tick,24,24,24,可調參數（Owner 2026-11-18 定值）,D-07（05_TechSpec D293）；Phase 0 只讀取與驗證，不得用於推進,Owner 2026-11-18,,,,,,,,,,
+328:D 每商季日數,90,引用附錄 A PRM-SYS00-DAYS_PER_SEASON,,,,,,,,,,,,,,,,,,
+366:TST-SYS03-04,Q=1000、D=PRM-SYS00-DAYS_PER_SEASON,跑完一商季,Σ PRODUCE = 1000；單日差 ≤ 1（見 3.1）,,,,,,,,,,,,,,,,,
+437:PRM-SYS04-CURVE_W5,斷點 5 庫存週數（地板起點）,SYS-04,float,週,10,0,104,調參,M-09 t3,[待審],崩跌速度,TST-SYS04-03,[假設] 10 週,,,,,,,
+574:E 公式,FRM-SYS05-05,按日比例扣費 = CEIL(fee_per_season × days_held ÷ D)，D = PRM-SYS00-DAYS_PER_SEASON；days_held = 本季內持有日數（含起日、不含止日）；全季持有恰等於 fee,int64,Draft,11d-B；付款向上取整，與 FRM-SYS04-05 方向一致,,,,,,,,,,,,,,,
+608:PRM-SYS00-DAYS_PER_SEASON（引用 r307）,每商季日數（FRM-SYS05-05 分母）,SYS-00,int,UNIT-DAY,90,—,—,,,,,,,,,,,,,
+634:按日分攤費（厘）,3000,FRM-SYS05-05；分母 PRM-SYS00-DAYS_PER_SEASON,,,,,,,,,,,,,,,,,,
+1665:TGT-01,節奏校準目標（D-93，Owner 暫定）,單程航行 5 至 10 日；環線 30 至 40 日；情報延遲 20 至 30 日；一季 2 至 3 趟；一局 20 至 40 遊戲年、30 至 50 小時（正常速度約每遊戲日 12 至 15 秒）；商籍升一階 2 至 4 年。船速、航點耗時等參數依此校準；航程類目標待船隊與散商層上線後實測。,校準目標，非判準,—,,,,,,,,,,,,,,,,
+1764:OQ-16n,★ 航道模型（Owner 提出）,城市之間設固定航道，航道由航點組成，船每次前進一個航點；同一海域的航點共享海域參數（例海盜出現率）。與大航海家式全圖自由航行比較,A 固定航道＋航點＋海域（Owner 構想）｜B 座標距離公式（OQ-16a 原 A）｜C 全圖自由航行,待 Owner 看完比較後裁決,"★ 已裁決（Owner 2026-11-18）：A＋調整：固定航道＋航點＋海域；航點約等距，速度以「每航點 tick 數」依船型；航道圖由 AI 先畫、Owner 審（04_Content 第 8 節）
+1827:（引用）PRM-SYS00-TICKS_PER_DAY,每日 tick 數,int,tick,見 05_TechSpec C184,D-07,—,—,—,,,,,,,,,,,,
+1992:PRM-SYS00-WARMUP_DAYS,開局空跑日數,int,日,試驗值（D-100）：0（開局市場庫存 D-97(c) 取代空跑）,15-G11,[待審] 無值,≥ 0,,,,,,,,,,,,,
+2652:B 輸入,—,MarketPricer.mid_price()、indicator_band()、stock_weeks()（新增，見 K）；GoodCatalog.all_ids()、GoodDef.base_price_li；Clock.day、tick；ShipRegistry（ship_ids、ship_info；ShipEventObserver 回呼）；BuildingEconomy.buildings_for_port；PRM-SYS06-PPM_SCALE；PRM-SYS00-TICKS_PER_DAY；本節附錄 A 的參數。,—,Draft,10.5 H；15.1；20.1,,,,,,,,,,,,,,,
+2687:PRM-SYS00-TICKS_PER_DAY（重用）,每日 tick 數,int,—,已登錄,—,,,,,,,,,,,,,,,
+3028:B 輸入,—,PortRegistry（港清單）；SYS-00 Rng 派生（purpose ＝ EVENT_DRAW，FRM-SYS23-10）；TaxLedger（rate、set_rate、tax_bounds）；DemandModel（新增事件倍率入口，見 K ①）；SYS-15 的「在場」判定（有船停靠，或持有任何狀態的建築）；GoodCatalog；PRM-SYS06-PPM_SCALE、PRM-SYS00-SEASONS_PER_YEAR；資料表 event_defs 與 event_script（附錄 A）。,—,Draft,24.1；25.1 FRM-SYS15-06；21.1,,,,,,,,,,,,,,,
+3059:PRM-SYS00-SEASONS_PER_YEAR（重用）,每年商季數,int,商季,4（已登錄，第 4 節）,—,,,,,,,,,,,,,,,
+3190:B 輸入,—,"CashLedger（balance、arrears、新增信號 post_committed 與 charge_assessed、新增 accrued_for 與 known_reasons，見 K ①）；GoodsLedger（get_qty、goods_transferred）；TradeDesk 觀察者通知 on_trade(actor, port, good, side, qty, total_li, mid_before)（22.1）；BuildingEconomy 與 ShipRegistry（新增 asset_changed 信號與 accrued_for）；TaxLedger（accrued_for）；MarketPricer.mid_price 與 BuildingEconomy.land_price（只供市價參考欄）；CashLedger.is_frozen（28.1，清算中判定）；PRM-SYS24-DAYS_PER_MONTH、PRM-SYS00-DAYS_PER_SEASON、PRM-SYS04-DAYS_PER_WEEK、PRM-SYS06-PPM_SCALE；資料表 acct_reason_map。",—,Draft,5；20.1；22.1；24.1,,,,,,,,,,,,,,,
+3225:PRM-SYS00-DAYS_PER_SEASON（重用）,每商季日數,int,日,90（已登錄）,—,,,,,,,,,,,,,,,
+```
+
+## Q1(d) debug continuous mode — game days per real second
+Source:
+- ui/debug_config.gd L8: const SECONDS_PER_GAME_DAY: float = 1.0
+- ui/debug_main.gd L70-78: _accum_sec += delta; while _accum_sec >= SECONDS_PER_GAME_DAY: _accum_sec -= SECONDS_PER_GAME_DAY; _advance_day()
+- ui/debug_main.gd L261-263: _advance_day → SimLoop.tick_day()
+Formula (from source; no execution required):
+  game_days_per_real_second = 1.0 / DebugConfig.SECONDS_PER_GAME_DAY
+  with SECONDS_PER_GAME_DAY = 1.0 → 1.0 game day per real second
+UI message L253: 「每 %.2f 現實秒＝1 日」 % SECONDS_PER_GAME_DAY
+Speed source: constant (ui), not PRM.

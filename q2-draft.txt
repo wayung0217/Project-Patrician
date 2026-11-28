@@ -1,0 +1,422 @@
+q2-draft.txt
+# PACK=17-93 LANE=Q Q2 draft encoding
+# commit=25a398492fa568a223fb4802adbb4f15bc40bcbb
+# ASOF_HKT=2026-11-28 22:45:21 Asia/Hong_Kong
+# B9=v6.99.293 docs/spec tree=cb4e2c04da3db42696644474f6c0d27c6b862c22
+
+## Q2(a) data storing draft values
+
+### docs/spec/ports.csv
+blob=8598b28ad0a6ae915494017aa5d03a3208ecfb2c field=draft_limit_class value set={1,2,3}
+```
+﻿port_id,name_zh,is_free_port,draft_limit_class,regime_id
+PT-01,月港,false,2,明
+PT-02,安海,true,2,明（鄭氏實控）
+PT-03,福州,false,3,明
+PT-04,寧波,true,2,明
+PT-05,松江,true,1,明
+PT-06,澎湖,true,2,明（巡檢司）
+PT-07,大員,true,2,無主
+PT-08,雞籠,false,3,西班牙
+PT-09,淡水,false,2,西班牙
+PT-10,魍港,true,1,無主（漢人聚落）
+PT-11,那霸,true,2,琉球王府
+PT-12,長崎,false,3,日本幕府
+PT-13,平戶,true,2,松浦氏
+PT-14,博多,true,2,日本（黑田氏）
+PT-15,鹿兒島,false,3,島津氏（薩摩）
+PT-16,釜山倭館,false,2,朝鮮（對馬宗氏管）
+```
+
+### data/ports/*.tres (16 ports)
+field=draft_limit_class; counts at pin:
+```
+      2 draft_limit_class = 1
+     10 draft_limit_class = 2
+      4 draft_limit_class = 3
+```
+Per-port:
+25a398492fa568a223fb4802adbb4f15bc40bcbb:data/ports/PT-01.tres:157:draft_limit_class = 2
+25a398492fa568a223fb4802adbb4f15bc40bcbb:data/ports/PT-02.tres:155:draft_limit_class = 2
+25a398492fa568a223fb4802adbb4f15bc40bcbb:data/ports/PT-03.tres:157:draft_limit_class = 3
+25a398492fa568a223fb4802adbb4f15bc40bcbb:data/ports/PT-04.tres:158:draft_limit_class = 2
+25a398492fa568a223fb4802adbb4f15bc40bcbb:data/ports/PT-05.tres:158:draft_limit_class = 1
+25a398492fa568a223fb4802adbb4f15bc40bcbb:data/ports/PT-06.tres:155:draft_limit_class = 2
+25a398492fa568a223fb4802adbb4f15bc40bcbb:data/ports/PT-07.tres:158:draft_limit_class = 2
+25a398492fa568a223fb4802adbb4f15bc40bcbb:data/ports/PT-08.tres:153:draft_limit_class = 3
+25a398492fa568a223fb4802adbb4f15bc40bcbb:data/ports/PT-09.tres:152:draft_limit_class = 2
+25a398492fa568a223fb4802adbb4f15bc40bcbb:data/ports/PT-10.tres:155:draft_limit_class = 1
+25a398492fa568a223fb4802adbb4f15bc40bcbb:data/ports/PT-11.tres:156:draft_limit_class = 2
+25a398492fa568a223fb4802adbb4f15bc40bcbb:data/ports/PT-12.tres:157:draft_limit_class = 3
+25a398492fa568a223fb4802adbb4f15bc40bcbb:data/ports/PT-13.tres:157:draft_limit_class = 2
+25a398492fa568a223fb4802adbb4f15bc40bcbb:data/ports/PT-14.tres:158:draft_limit_class = 2
+25a398492fa568a223fb4802adbb4f15bc40bcbb:data/ports/PT-15.tres:156:draft_limit_class = 3
+25a398492fa568a223fb4802adbb4f15bc40bcbb:data/ports/PT-16.tres:155:draft_limit_class = 2
+
+### Ship type drafts (code constant table)
+autoload/ship_registry.gd blob=73e90c6cbcaf1b2061864465e535def1ec6a974c
+value set ship ints: {0,1,2}; SH-01=0, SH-02=1, SH-03=1, SH-04=2
+```
+autoload/ship_registry.gd:71-81 blob=73e90c6cbcaf1b2061864465e535def1ec6a974c
+71|## UNIT-DRAFT ints (fixtures use 0=淺; TST-SYS13-14 ladder).
+72|const DRAFT_SHALLOW := 0
+73|const DRAFT_MEDIUM := 1
+74|const DRAFT_DEEP := 2
+75|
+76|const SHIP_DRAFT := {
+77|	"SH-01": DRAFT_SHALLOW,
+78|	"SH-02": DRAFT_MEDIUM,
+79|	"SH-03": DRAFT_MEDIUM,
+80|	"SH-04": DRAFT_DEEP,
+81|}
+```
+TraderRegistry.SHIP_TYPE = &"SH-03" (autoload/trader_registry.gd:42) → SHIP_DRAFT value 1
+
+### core/types/port_def.gd
+blob=d4f8d0434f1c7ecfa4b0658f3fba621156a7f221
+```
+core/types/port_def.gd:9-13 blob=d4f8d0434f1c7ecfa4b0658f3fba621156a7f221
+9|@export var port_id: String = ""
+10|@export var name_zh: String = ""
+11|@export var is_free_port: bool = false
+12|## UNIT-DRAFT [待審] — store only (B3); no validation in SYS-02.
+13|@export var draft_limit_class: int = 0
+```
+
+### 03_Systems ship type table (qualitative)
+```
+1807:type,名稱,吃水,船廠最低等級,載重（擔）,每航點 tick,船員（人）,船價（造船費，厘）,建材（木材／繩索／鐵器，擔）,工期（日）,,,,,,,,,,,
+1808:SH-01,沙船,淺（SHALLOW）,1,無值,無值,無值,無值,無值,無值,,,,,,,,,,,
+1809:SH-02,鳥船,中（MEDIUM）,2,無值,無值,無值,無值,無值,無值,,,,,,,,,,,
+1810:SH-03,老閘船,中（MEDIUM）,2,無值,無值,無值,無值,無值,無值,,,,,,,,,,,
+1811:SH-04,福船,深（DEEP）,3,無值,無值,無值,無值,無值,無值,,,,,,,,,,,
+```
+
+### tests/fixtures ports.csv draft_limit_class value sets
+| file | value set | n_rows |
+|------|-----------|--------|
+| docs/spec/ports.csv | {1, 2, 3} | 16 |
+| tests/fixtures/d08i_import_bad_goods/ports.csv | {1} | 1 |
+| tests/fixtures/d08i_import_ok/ports.csv | {1} | 1 |
+| tests/fixtures/port_def_valid.csv | {1} | 1 |
+| tests/fixtures/sim_loop_opening/ports.csv | {0} | 16 |
+| tests/fixtures/wp17_bad_all_or_nothing/ports.csv | {1} | 1 |
+| tests/fixtures/wp17_bad_build_class/ports.csv | {1} | 1 |
+| tests/fixtures/wp17_bad_cb_id/ports.csv | {1} | 1 |
+| tests/fixtures/wp17_bad_fk/ports.csv | {1} | 1 |
+| tests/fixtures/wp17_bad_int_negative/ports.csv | {1} | 1 |
+| tests/fixtures/wp17_bad_open_at_start/ports.csv | {1} | 1 |
+| tests/fixtures/wp17_bad_unique/ports.csv | {1} | 1 |
+| tests/fixtures/wp17_import_ok/ports.csv | {1} | 1 |
+| tests/fixtures/wp18_bad_public_slots/ports.csv | {1} | 1 |
+| tests/fixtures/wp18_import_ok/ports.csv | {1} | 1 |
+| tests/fixtures/wp21_bad_qty_neg/ports.csv | {1} | 1 |
+| tests/fixtures/wp21_d18a_recipe/ports.csv | {1} | 1 |
+| tests/fixtures/wp24_pop_ok/ports.csv | {0, 1} | 2 |
+
+### Import mapping (tools/csv_import.gd)
+blob=442bdfac0554b345a2b079e7524d7fc19762b26e
+```
+tools/csv_import.gd:179-186 blob=442bdfac0554b345a2b079e7524d7fc19762b26e
+179|## draft_limit_class: enum UNIT-DRAFT stored as int cell pending SYS-13 (TechSpec D83).
+180|## role_cells are supplied by role_cells.csv (D-08i), not ports.csv columns.
+181|const PORT_DEF_FIELDS: Array[Dictionary] = [
+182|	{"name": "port_id", "type": COL_TYPE_STRING},
+183|	{"name": "name_zh", "type": COL_TYPE_STRING},
+184|	{"name": "is_free_port", "type": COL_TYPE_BOOL},
+185|	{"name": "draft_limit_class", "type": COL_TYPE_INT},
+186|	{"name": "regime_id", "type": COL_TYPE_STRING},
+tools/csv_import.gd:2275-2282 blob=442bdfac0554b345a2b079e7524d7fc19762b26e
+2275|	for row_variant in port_rows:
+2276|		var row: Dictionary = row_variant
+2277|		var def := PortDef.new()
+2278|		def.port_id = String(row["port_id"])
+2279|		def.name_zh = String(row["name_zh"])
+2280|		def.is_free_port = bool(row["is_free_port"])
+2281|		def.draft_limit_class = int(row["draft_limit_class"])
+2282|		def.regime_id = String(row["regime_id"])
+```
+
+## Q2(b) code that compares draft (incl. _draft_ok)
+Operators: `>` in sail/reroute; `<=` in _draft_ok; `mini`/`maxi`/`+` in port_draft.
+
+### Inventory (git grep)
+```
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/ship_registry.gd:72:const DRAFT_SHALLOW := 0
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/ship_registry.gd:73:const DRAFT_MEDIUM := 1
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/ship_registry.gd:74:const DRAFT_DEEP := 2
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/ship_registry.gd:76:const SHIP_DRAFT := {
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/ship_registry.gd:77:	"SH-01": DRAFT_SHALLOW,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/ship_registry.gd:78:	"SH-02": DRAFT_MEDIUM,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/ship_registry.gd:79:	"SH-03": DRAFT_MEDIUM,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/ship_registry.gd:80:	"SH-04": DRAFT_DEEP,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/ship_registry.gd:298:	var ship_draft: int = int(SHIP_DRAFT.get(String(s.type), DRAFT_DEEP))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/ship_registry.gd:299:	var dest_draft: int = port_draft(dest_port)
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/ship_registry.gd:300:	if ship_draft > dest_draft:
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/ship_registry.gd:301:		_record(ERR_SYS14_02, "draft", ship_draft, "ship draft exceeds dest port_draft")
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/ship_registry.gd:349:	var ship_draft: int = int(SHIP_DRAFT.get(String(s.type), DRAFT_DEEP))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/ship_registry.gd:350:	if ship_draft > port_draft(dest_port):
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/ship_registry.gd:351:		_record(ERR_SYS14_02, "draft", ship_draft, "ship draft exceeds dest port_draft")
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/ship_registry.gd:465:func port_draft(port_id: StringName) -> int:
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/ship_registry.gd:467:	assert(_loaded, "ShipRegistry.port_draft before load")
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/ship_registry.gd:477:	return mini(DRAFT_DEEP, boosted)
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:771:		if not _draft_ok(sid, dest):
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:1033:func _draft_ok(ship_id: StringName, dest: StringName) -> bool:
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:1039:	if not ShipRegistry.SHIP_DRAFT.has(type_s):
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:1041:			_err(ERR_SYS17_04, "ship_type", type_s, "SHIP_DRAFT missing type (C-06; no default)")
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:1043:		push_error("TraderRegistry: SHIP_DRAFT missing type %s (C-06)" % type_s)
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:1045:	var ship_draft: int = int(ShipRegistry.SHIP_DRAFT[type_s])
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:1046:	return ship_draft <= ShipRegistry.port_draft(dest)
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_lane_f_wp36_1758.gd:173:	## F4②／C-06: type missing from SHIP_DRAFT → error, no silent default 2.
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_lane_f_wp36_1758.gd:181:	assert_false(ShipRegistry.SHIP_DRAFT.has("SH-NOPE"))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_lane_f_wp36_1758.gd:182:	assert_false(TraderRegistry._draft_ok(sid, StringName(PORT_B)))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_lane_f_wp36_1758.gd:184:	assert_push_error("SHIP_DRAFT missing type")
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_ship_registry_wp30.gd:287:	assert_eq(ShipRegistry.port_draft(StringName(PT_SONG)), ShipRegistry.DRAFT_SHALLOW)
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_ship_registry_wp30.gd:289:	assert_eq(ShipRegistry.port_draft(StringName(PT_SONG)), ShipRegistry.DRAFT_SHALLOW)
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_ship_registry_wp30.gd:291:	assert_eq(ShipRegistry.port_draft(StringName(PT_SONG)), ShipRegistry.DRAFT_MEDIUM)
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_ship_registry_wp30.gd:293:	assert_eq(ShipRegistry.port_draft(StringName(PT_SONG)), ShipRegistry.DRAFT_DEEP)
+```
+
+### ShipRegistry.sail — operator `>`
+```
+autoload/ship_registry.gd:298-302 blob=73e90c6cbcaf1b2061864465e535def1ec6a974c
+298|	var ship_draft: int = int(SHIP_DRAFT.get(String(s.type), DRAFT_DEEP))
+299|	var dest_draft: int = port_draft(dest_port)
+300|	if ship_draft > dest_draft:
+301|		_record(ERR_SYS14_02, "draft", ship_draft, "ship draft exceeds dest port_draft")
+302|		return 0
+```
+### ShipRegistry.reroute — operator `>`
+```
+autoload/ship_registry.gd:349-352 blob=73e90c6cbcaf1b2061864465e535def1ec6a974c
+349|	var ship_draft: int = int(SHIP_DRAFT.get(String(s.type), DRAFT_DEEP))
+350|	if ship_draft > port_draft(dest_port):
+351|		_record(ERR_SYS14_02, "draft", ship_draft, "ship draft exceeds dest port_draft")
+352|		return 0
+```
+### ShipRegistry.port_draft
+```
+autoload/ship_registry.gd:64-64 blob=73e90c6cbcaf1b2061864465e535def1ec6a974c
+64|const CB_DOCK := &"CB-06"
+autoload/ship_registry.gd:465-477 blob=73e90c6cbcaf1b2061864465e535def1ec6a974c
+465|func port_draft(port_id: StringName) -> int:
+466|	## FRM-SYS13-11.
+467|	assert(_loaded, "ShipRegistry.port_draft before load")
+468|	var port: PortDef = PortRegistry.get_port(String(port_id))
+469|	if port == null:
+470|		_record(ERR_SYS13_01, "port_id", port_id, "unknown port")
+471|		return HOLD_CHECK_FAILURE
+472|	var base: int = int(port.draft_limit_class)
+473|	var dock_lv: int = 0
+474|	if BuildingEconomy.is_loaded():
+475|		dock_lv = BuildingEconomy.public_level(port_id, CB_DOCK)
+476|	var boosted: int = base + maxi(0, dock_lv - 1)
+477|	return mini(DRAFT_DEEP, boosted)
+```
+### TraderRegistry._draft_ok — operator `<=`
+```
+autoload/trader_registry.gd:1033-1046 blob=bdb1601f212a2f286033596cddc2d0fbd5a1819c
+1033|func _draft_ok(ship_id: StringName, dest: StringName) -> bool:
+1034|	var info: Dictionary = ShipRegistry.ship_info(ship_id)
+1035|	if info.is_empty():
+1036|		return false
+1037|	var type_s: String = String(info.get("type", ""))
+1038|	## F4②／C-06: unknown ship type → error, no silent default draft.
+1039|	if not ShipRegistry.SHIP_DRAFT.has(type_s):
+1040|		_day_errors.append(
+1041|			_err(ERR_SYS17_04, "ship_type", type_s, "SHIP_DRAFT missing type (C-06; no default)")
+1042|		)
+1043|		push_error("TraderRegistry: SHIP_DRAFT missing type %s (C-06)" % type_s)
+1044|		return false
+1045|	var ship_draft: int = int(ShipRegistry.SHIP_DRAFT[type_s])
+1046|	return ship_draft <= ShipRegistry.port_draft(dest)
+```
+Caller:
+```
+autoload/trader_registry.gd:771-771 blob=bdb1601f212a2f286033596cddc2d0fbd5a1819c
+771|		if not _draft_ok(sid, dest):
+```
+
+## Q2(c) pier CB-06 upgrade vs draft — docs/spec building-related CSV verbatim
+B9=v6.99.293
+
+### docs/spec/buildings.csv
+blob=c7384268835d2a3dbaa540baf0d9cc0bfda18650
+```
+1:﻿type,tier,max_workers,base_output_per_worker,output_good_id,input1_good_id,input1_qty,input2_good_id,input2_qty,build_class
+37:CB-06,0,0,0,,,0,,0,PUBLIC
+```
+buildings.csv CB-06 row has no draft column.
+
+### docs/spec/opening_public.csv
+blob=dda8db77909edb26a613cdaf44d51f2975a8af78
+```
+1:﻿port_id,cb_id,level
+24:PT-03,CB-06,1
+83:PT-12,CB-06,1
+```
+
+### docs/spec/03_Systems.csv (CB-06 / draft FRM / UNIT-DRAFT / PortDef D)
+blob=ece4a83f38d1ba97a1add2feb77bae5ae99ed36d
+```
+105:UNIT-DRAFT,吃水,船隻吃水與港口水深比較單位（整數級距）,整數,[待審],僅作港口可入港判定,SYS-02 PortDef、SYS-13（OQ-04）,,,,,,,,,,,,,,
+261:D 欄位 PortDef,draft_limit_class,港口可容吃水等級,enum UNIT-DRAFT,[待審],供 SYS-13 吃水比對（OQ-04）,,,,,,,,,,,,,,,
+1724:U-56,吃水限制進港,船吃水級距 > 港口可容級距即不得進港；港口三級 淺／中／深（04_Content G 欄）；碼頭 CB-06 每升一級改寫吃水,F-3；OQ-04 4b；04A CB-06；UNIT-DRAFT,進港判定 FRM,已定（動態規則見 OQ-16g）,,,,,,,,,,,,,,,
+1744:CF-67,港口吃水是靜態還是動態,PortDef.draft_limit_class 載入後唯讀（SYS-02）,碼頭升級會改寫吃水（CB-06）,OQ-16g,已裁決（OQ-16）,,,,,,,,,,,,,,,
+1757:OQ-16g,港口吃水（CF-67）,碼頭升級後吃水怎麼變,A 港口現行吃水級距＝PortDef 基準級距＋碼頭等級提升（由 BuildingEconomy.public_level 讀，上限為深）；PortDef 不改｜B 吃水固定,A,★ 已裁決（Owner 2026-11-18）：A：港口現行吃水＝基本吃水＋碼頭等級提升（上限深），由 BuildingEconomy.public_level 讀取；PortDef 不改,,,,,,,,,,,,,,,
+1789:B 輸入,—,"航道圖 nodes／regions／lanes.csv（04_Content 第 8 節，Owner 2026-11-18 審定）｜船型表（10.6）與 PRM（10.7）｜港口基本吃水 PortDef.draft_limit_class｜碼頭與船廠等級 BuildingEconomy.public_level(port, CB-06／CB-08)｜乞丐（待聘）經注入的 SailorPoolProvider（D-14b：beggars／hire_sailors／release_sailors，PopulationModel 於 WP-21 實作）｜現金 SYS-05｜船艙庫存 SYS-03｜當前 tick SYS-00",—,Draft,OQ-16g、16n,,,,,,,,,,,,,,,
+1841:FRM-SYS13-11,SYS-13,"港口現行吃水：port_draft ＝ MIN(DEEP, PortDef.draft_limit_class ＋ MAX(0, 碼頭等級 − 1))；無碼頭以 0 級計（OQ-16g；04A CB-06「松江由淺升深要連升兩級」）；進港條件：船吃水 ≤ port_draft",PortDef、CB-06 等級,級距,查詢,Draft,,,,,,,,,,,,,,
+1864:ERR-SYS14-02,目的港吃水不足（船吃水 > port_draft）,拒絕出航／改道,U-56,,,,,,,,,,,,,,,,,
+1893:TST-SYS13-14,松江無碼頭 → 碼頭一、二、三級,port_draft,淺 → 淺 → 中 → 深,,,,,,,,,,,,,,,,,
+```
+
+### All docs/spec/*.csv lines containing CB-06
+```
+25a398492fa568a223fb4802adbb4f15bc40bcbb:docs/spec/03_Systems.csv:1724:U-56,吃水限制進港,船吃水級距 > 港口可容級距即不得進港；港口三級 淺／中／深（04_Content G 欄）；碼頭 CB-06 每升一級改寫吃水,F-3；OQ-04 4b；04A CB-06；UNIT-DRAFT,進港判定 FRM,已定（動態規則見 OQ-16g）,,,,,,,,,,,,,,,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:docs/spec/03_Systems.csv:1744:CF-67,港口吃水是靜態還是動態,PortDef.draft_limit_class 載入後唯讀（SYS-02）,碼頭升級會改寫吃水（CB-06）,OQ-16g,已裁決（OQ-16）,,,,,,,,,,,,,,,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:docs/spec/03_Systems.csv:1789:B 輸入,—,"航道圖 nodes／regions／lanes.csv（04_Content 第 8 節，Owner 2026-11-18 審定）｜船型表（10.6）與 PRM（10.7）｜港口基本吃水 PortDef.draft_limit_class｜碼頭與船廠等級 BuildingEconomy.public_level(port, CB-06／CB-08)｜乞丐（待聘）經注入的 SailorPoolProvider（D-14b：beggars／hire_sailors／release_sailors，PopulationModel 於 WP-21 實作）｜現金 SYS-05｜船艙庫存 SYS-03｜當前 tick SYS-00",—,Draft,OQ-16g、16n,,,,,,,,,,,,,,,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:docs/spec/03_Systems.csv:1841:FRM-SYS13-11,SYS-13,"港口現行吃水：port_draft ＝ MIN(DEEP, PortDef.draft_limit_class ＋ MAX(0, 碼頭等級 − 1))；無碼頭以 0 級計（OQ-16g；04A CB-06「松江由淺升深要連升兩級」）；進港條件：船吃水 ≤ port_draft",PortDef、CB-06 等級,級距,查詢,Draft,,,,,,,,,,,,,,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:docs/spec/buildings.csv:37:CB-06,0,0,0,,,0,,0,PUBLIC
+25a398492fa568a223fb4802adbb4f15bc40bcbb:docs/spec/opening_public.csv:24:PT-03,CB-06,1
+25a398492fa568a223fb4802adbb4f15bc40bcbb:docs/spec/opening_public.csv:83:PT-12,CB-06,1
+```
+No 04A_Buildings.csv in docs/spec/ at this commit.
+
+## Q2(d) draft values in tests
+### git grep draft_limit_class in tests/**/*.gd
+```
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/helpers/fixture_builders.gd:57:	draft_limit_class: int = 0
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/helpers/fixture_builders.gd:72:		def.draft_limit_class = draft_limit_class
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/property/test_PROP_determinism.gd:240:		def.draft_limit_class = 0
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/property/test_PROP_goods_conservation.gd:176:		def.draft_limit_class = 0
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/property/test_PROP_market_quote_bounds.gd:171:		def.draft_limit_class = 0
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/property/test_PROP_transfer_all_or_nothing.gd:185:		def.draft_limit_class = 0
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_building_economy_wp18.gd:469:		def.draft_limit_class = 0
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_building_economy_wp19.gd:836:		def.draft_limit_class = 0
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_building_economy_wp23.gd:1128:		def.draft_limit_class = 0
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_building_economy_wp63.gd:552:		def.draft_limit_class = 0
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_goods_ledger.gd:802:		def.draft_limit_class = 0
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_market_pricer.gd:685:		def.draft_limit_class = 0
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_offtake_wp32.gd:548:		def.draft_limit_class = 0
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_opening_wp24.gd:777:		def.draft_limit_class = 0
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_perf_afford_1787.gd:291:		def.draft_limit_class = 0
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_perf_afford_1788.gd:350:		def.draft_limit_class = 0
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_population_model_wp21.gd:806:		def.draft_limit_class = 0
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_population_model_wp51.gd:435:		def.draft_limit_class = 0
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_population_model_wp55.gd:359:		def.draft_limit_class = 0
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_port_registry.gd:337:	# draft_limit_class stored, unused (B3).
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_port_registry.gd:338:	assert_true(port.get("draft_limit_class") != null)
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_r972_cash_stock_cap_1769.gd:266:		def.draft_limit_class = 0
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_ship_registry_wp30.gd:182:	# PT-10 draft_limit_class=0 (淺); SH-04 draft=DEEP=2.
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_ship_registry_wp30.gd:283:	assert_eq(int(port.draft_limit_class), 0)
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_ship_registry_wp30.gd:603:			def.draft_limit_class = 0
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_ship_registry_wp30.gd:605:			def.draft_limit_class = 2
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_ship_registry_wp30.gd:607:			def.draft_limit_class = 1
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_sim_loop.gd:897:		def.draft_limit_class = 0
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_sys23_wp26_a.gd:551:		def.draft_limit_class = 0
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_sys23_wp26_b.gd:692:		def.draft_limit_class = 0
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_trade_desk_wp33.gd:773:		def.draft_limit_class = 0
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_wp56_cash_market_trade.gd:374:		def.draft_limit_class = 0
+```
+
+### Draft-focused test functions (full)
+#### TST-SYS13-14 lines 278-297
+```
+tests/unit/test_ship_registry_wp30.gd:278-297 blob=e9ad804e2cac441afa9b222960740aa6afe074eb
+278|func test_TST_SYS13_14_songjiang_dock_draft_ladder() -> void:
+279|	_boot_ship_registry()
+280|	# Ensure Songjiang base draft = 淺 (0).
+281|	var port: PortDef = PortRegistry.get_port(PT_SONG)
+282|	assert_true(port != null)
+283|	assert_eq(int(port.draft_limit_class), 0)
+284|	# Force BuildingEconomy loaded flag so public_level is consulted.
+285|	BuildingEconomy._loaded = true
+286|	BuildingEconomy._buildings_by_port[PT_SONG] = []
+287|	assert_eq(ShipRegistry.port_draft(StringName(PT_SONG)), ShipRegistry.DRAFT_SHALLOW)
+288|	_set_dock_level(PT_SONG, 1)
+289|	assert_eq(ShipRegistry.port_draft(StringName(PT_SONG)), ShipRegistry.DRAFT_SHALLOW)
+290|	_set_dock_level(PT_SONG, 2)
+291|	assert_eq(ShipRegistry.port_draft(StringName(PT_SONG)), ShipRegistry.DRAFT_MEDIUM)
+292|	_set_dock_level(PT_SONG, 3)
+293|	assert_eq(ShipRegistry.port_draft(StringName(PT_SONG)), ShipRegistry.DRAFT_DEEP)
+294|	BuildingEconomy._loaded = false
+295|	BuildingEconomy._buildings_by_port = {}
+296|
+297|
+```
+#### TST-SYS14-07 lines 180-193
+```
+tests/unit/test_ship_registry_wp30.gd:180-193 blob=e9ad804e2cac441afa9b222960740aa6afe074eb
+180|func test_TST_SYS14_07_deep_ship_shallow_port_err02() -> void:
+181|	_boot_ship_registry()
+182|	# PT-10 draft_limit_class=0 (淺); SH-04 draft=DEEP=2.
+183|	var cap: int = int(Params.get_value(StringName(PRM_CREW))["SH-04"])
+184|	var sid: StringName = ShipRegistry.spawn_docked_ship(&"SH-04", ACTOR, StringName(PT_FUZHOU), cap)
+185|	var before: Dictionary = ShipRegistry.ship_info(sid)
+186|	assert_eq(ShipRegistry.sail(ACTOR, sid, StringName(PT_WANG)), 0)
+187|	assert_eq(StringName(ShipRegistry.last_error().get(ErrorInfoUtil.KEY_CODE, &"")), ShipRegistry.ERR_SYS14_02)
+188|	var after: Dictionary = ShipRegistry.ship_info(sid)
+189|	assert_eq(String(after["state"]), String(before["state"]))
+190|	assert_eq(String(after["port_id"]), String(before["port_id"]))
+191|	assert_push_error_count(1)
+192|
+193|
+```
+#### test_lane_f_wp36_1758.gd _draft_ok missing type
+```
+tests/unit/test_lane_f_wp36_1758.gd:170-185 blob=29e849bd209c145445384ed826a7123c4c79a7f8
+170|
+171|
+172|func test_F4_draft_unknown_type_errors_no_default() -> void:
+173|	## F4②／C-06: type missing from SHIP_DRAFT → error, no silent default 2.
+174|	_boot_intel_mini()
+175|	var sid: StringName = ShipRegistry.spawn_docked_ship(
+176|		&"SH-03", ACTOR, StringName(PORT_A), 8
+177|	)
+178|	assert_ne(String(sid), "")
+179|	var ship: Ship = ShipRegistry._ships[String(sid)] as Ship
+180|	ship.type = &"SH-NOPE"
+181|	assert_false(ShipRegistry.SHIP_DRAFT.has("SH-NOPE"))
+182|	assert_false(TraderRegistry._draft_ok(sid, StringName(PORT_B)))
+183|	## Each push_error may be asserted once — prefer text match over count.
+184|	assert_push_error("SHIP_DRAFT missing type")
+185|
+```
+#### fixture_builders.gd default draft_limit_class
+```
+tests/helpers/fixture_builders.gd:49-65 blob=dac2f2f36e53d9f99e08e3798534f09ef5b8b20b
+49|		free_count += 1
+50|	return 0
+51|
+52|
+53|static func build_valid_ports(
+54|	port_count: int,
+55|	dir: String,
+56|	free_count: int = -1,
+57|	draft_limit_class: int = 0
+58|) -> String:
+59|	## Minimal valid PortRegistry fixture: PT-01 PRODUCER, others TERMINAL.
+60|	wipe_dir(dir)
+61|	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
+62|	if free_count < 0:
+63|		free_count = valid_free_count(port_count)
+64|	var good_ids: PackedStringArray = GoodCatalog.all_ids()
+65|	for i in range(port_count):
+```
+
+## Table: location | value set | operator
+| location | value set | operator |
+|----------|-----------|----------|
+| docs/spec/ports.csv draft_limit_class | {1,2,3} | (store) |
+| data/ports/*.tres draft_limit_class | {1,2,3} | (store) |
+| ShipRegistry.SHIP_DRAFT / DRAFT_* | {0,1,2} | lookup |
+| ShipRegistry.sail / reroute | ship vs port_draft | `>` reject |
+| TraderRegistry._draft_ok | ship vs port_draft | `<=` ok |
+| ShipRegistry.port_draft | base+maxi(0,dock_lv-1); mini(2,·) | `+` `maxi` `mini` |
+| tests/fixtures/sim_loop_opening/ports.csv | {0} | (store) |
+| tests/fixtures most wp*/d08i ports.csv | {1} | (store) |
+| tests/fixtures/wp24_pop_ok/ports.csv | {0,1} | (store) |
+| tests inline PortDef.draft_limit_class assignments | mostly {0}; wp30 also {1,2} | (store) |
+| TST-SYS13-14 asserts | 0→DRAFT_SHALLOW; dock2→MEDIUM; dock3→DEEP | `==` |
+| buildings.csv CB-06 | no draft field | — |
+| opening_public.csv CB-06 | levels {1} at PT-03, PT-12 | dock level input |
