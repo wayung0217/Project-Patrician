@@ -1,0 +1,238 @@
+q1-source-a-1.txt
+# commit=25a398492fa568a223fb4802adbb4f15bc40bcbb
+# part=1/1
+# file=autoload/intel_ledger.gd
+# source_body_total_lines=217
+# Q1(a) seed_opening_board / on_arrivals / daily_step / board_for / _sample_visible / _visible_samples
+
+## autoload/intel_ledger.gd:189-271  commit=25a398492fa568a223fb4802adbb4f15bc40bcbb  func=seed_opening_board  total_lines_this_func=83
+189|func seed_opening_board() -> Array:
+190|	## FRM-SYS15-11／D-123(a): one OPENING report per (P, O≠P) from O's opening mid/band.
+191|	## Call once after opening MARKET stock, before day-1 tick. No own_snap／ship_snap／contact.
+192|	assert(_loaded, "IntelLedger.seed_opening_board before load")
+193|	var errors: Array = []
+194|	if not PortRegistry.is_loaded() or not GoodCatalog.is_loaded() or not MarketPricer.is_loaded():
+195|		errors.append(
+196|			_err(ERR_SYS15_05, "seed_opening_board", null, "PortRegistry/GoodCatalog/MarketPricer required")
+197|		)
+198|		_emit_errors(errors)
+199|		return errors
+200|	var ports: Array = []
+201|	for p in PortRegistry.all_ids():
+202|		ports.append(p)
+203|	ports.sort_custom(func(a, b): return String(a) < String(b))
+204|	var goods: Array = []
+205|	for g in GoodCatalog.all_ids():
+206|		goods.append(g)
+207|	goods.sort_custom(func(a, b): return String(a) < String(b))
+208|	var weeks_scale: int = Params.get_int(StringName(PRM_WEEKS_SCALE))
+209|	## Two-pass: price every (O,g); write only if no ERR-SYS15-05 (C-06 collect-all).
+210|	var snaps_by_origin: Dictionary = {} ## origin:String → goods Dictionary
+211|	for o_v in ports:
+212|		var o: StringName = o_v
+213|		var goods_snap: Dictionary = {}
+214|		for g_v in goods:
+215|			var good_id: StringName = g_v
+216|			var mid: float = MarketPricer.mid_price(o, good_id)
+217|			var mp_err: Dictionary = MarketPricer.last_error()
+218|			if not mp_err.is_empty() or mid <= 0.0:
+219|				errors.append(
+220|					_err(ERR_SYS15_05, String(good_id), o, "opening mid_price failed")
+221|				)
+222|				continue
+223|			var mid_li: int = floori(mid)
+224|			if mid_li < 1:
+225|				errors.append(
+226|					_err(ERR_SYS15_05, String(good_id), o, "opening mid_li < 1")
+227|				)
+228|				continue
+229|			var good: GoodDef = GoodCatalog.get_good(String(good_id))
+230|			var base_li: int = good.base_price_li if good != null else 0
+231|			var ratio: float = mid / float(base_li) if base_li > 0 else 0.0
+232|			var band: int = MarketPricer.indicator_band(ratio)
+233|			var w: Variant = MarketPricer.stock_weeks(o, good_id)
+234|			var weeks_x: Variant = null
+235|			if w != null:
+236|				weeks_x = floori(float(w) * float(weeks_scale))
+237|			goods_snap[String(good_id)] = {
+238|				KEY_MID_LI: mid_li,
+239|				KEY_BAND: band,
+240|				KEY_WEEKS_X: weeks_x,
+241|			}
+242|		snaps_by_origin[String(o)] = goods_snap
+243|	if not errors.is_empty():
+244|		_emit_errors(errors)
+245|		return errors
+246|	for p_v in ports:
+247|		var p: StringName = p_v
+248|		var port_s: String = String(p)
+249|		if not _rec.has(port_s):
+250|			_rec[port_s] = {}
+251|		for o_v2 in ports:
+252|			var o2: StringName = o_v2
+253|			if String(o2) == port_s:
+254|				continue
+255|			var snap: Dictionary = {
+256|				KEY_SHIP_ID: OPENING_SHIP_ID,
+257|				KEY_OWNER_ID: &"",
+258|				KEY_ORIGIN_PORT: o2,
+259|				KEY_TICK_TAKEN: 0,
+260|				KEY_DAY_TAKEN: 0,
+261|				KEY_GOODS: (snaps_by_origin[String(o2)] as Dictionary).duplicate(true),
+262|				KEY_PUBLISHED: true,
+263|			}
+264|			var pair: String = _pair_key(OPENING_SHIP_ID, o2)
+265|			(_rec[port_s] as Dictionary)[pair] = {
+266|				KEY_SNAPSHOT: snap,
+267|				KEY_TICK_ARRIVED: 0,
+268|			}
+269|	return errors
+270|
+271|
+
+## autoload/intel_ledger.gd:321-359  commit=25a398492fa568a223fb4802adbb4f15bc40bcbb  func=on_arrivals  total_lines_this_func=39
+321|func on_arrivals(tick: int, arrivals: Array) -> void:
+322|	## FRM-SYS15-02: batch write; query must not see partial batch.
+323|	assert(_loaded, "IntelLedger.on_arrivals before load")
+324|	var ports_touched: Dictionary = {}
+325|	for item_variant in arrivals:
+326|		if typeof(item_variant) != TYPE_DICTIONARY:
+327|			continue
+328|		var item: Dictionary = item_variant
+329|		var sid: StringName = item.get(KEY_SHIP_ID, &"")
+330|		var owner_id: StringName = item.get(KEY_OWNER_ID, &"")
+331|		var port_id: StringName = item.get(KEY_PORT_ID, &"")
+332|		var from_port: StringName = item.get(KEY_FROM_PORT_ID, &"")
+333|		_bump_contact(owner_id, port_id)
+334|		var snap: Variant = _ship_snap.get(String(sid), null)
+335|		if typeof(snap) != TYPE_DICTIONARY:
+336|			continue
+337|		var snap_d: Dictionary = snap
+338|		if bool(snap_d.get(KEY_PUBLISHED, false)):
+339|			continue
+340|		var origin: StringName = snap_d.get(KEY_ORIGIN_PORT, &"")
+341|		if String(origin) == String(port_id):
+342|			continue
+343|		var port_s: String = String(port_id)
+344|		if not _rec.has(port_s):
+345|			_rec[port_s] = {}
+346|		var pair: String = _pair_key(sid, origin)
+347|		(_rec[port_s] as Dictionary)[pair] = {
+348|			KEY_SNAPSHOT: snap_d.duplicate(true),
+349|			KEY_TICK_ARRIVED: tick,
+350|		}
+351|		snap_d[KEY_PUBLISHED] = true
+352|		_ship_snap[String(sid)] = snap_d
+353|		ports_touched[port_s] = true
+354|	var port_keys: Array = ports_touched.keys()
+355|	port_keys.sort()
+356|	for p in port_keys:
+357|		_pending_board_signals.append({"port_id": StringName(p), "tick": tick})
+358|
+359|
+
+## autoload/intel_ledger.gd:360-388  commit=25a398492fa568a223fb4802adbb4f15bc40bcbb  func=daily_step  total_lines_this_func=29
+360|func daily_step(_day: int) -> Array:
+361|	## FRM-SYS15-08: trim ST-BOARD by age；return pending snapshot errors.
+362|	assert(_loaded, "IntelLedger.daily_step before load")
+363|	var window_d: int = Params.get_int(StringName(PRM_WINDOW_DAYS))
+364|	var today: int = Clock.day
+365|	var port_keys: Array = _rec.keys()
+366|	port_keys.sort()
+367|	for port_s_variant in port_keys:
+368|		var port_s: String = String(port_s_variant)
+369|		var board: Dictionary = _rec[port_s]
+370|		var pair_keys: Array = board.keys()
+371|		pair_keys.sort()
+372|		for pair_variant in pair_keys:
+373|			var pair: String = String(pair_variant)
+374|			var entry: Dictionary = board[pair]
+375|			var snap: Dictionary = entry.get(KEY_SNAPSHOT, {})
+376|			var day_taken: int = _dict_int(snap, KEY_DAY_TAKEN, 0)
+377|			var age: int = today - day_taken
+378|			if age >= window_d:
+379|				board.erase(pair)
+380|		if board.is_empty():
+381|			_rec.erase(port_s)
+382|		else:
+383|			_rec[port_s] = board
+384|	var out: Array = _pending_errors.duplicate()
+385|	_pending_errors.clear()
+386|	return out
+387|
+388|
+
+## autoload/intel_ledger.gd:413-428  commit=25a398492fa568a223fb4802adbb4f15bc40bcbb  func=board_for  total_lines_this_func=16
+413|func board_for(
+414|	actor_id: StringName, port_id: StringName, origin_port: StringName, good_id: StringName
+415|) -> Dictionary:
+416|	## FRM-SYS15-06 + D-37c visibility.
+417|	assert(_loaded, "IntelLedger.board_for before load")
+418|	_clear_last()
+419|	if not _ids_ok(port_id, origin_port, good_id):
+420|		_record(ERR_SYS15_04, KEY_PORT_ID, port_id, "unknown port/origin/good")
+421|		return {}
+422|	if not _actor_present(actor_id, port_id):
+423|		_record(ERR_SYS15_04, KEY_OWNER_ID, actor_id, "actor not present at port")
+424|		return {}
+425|	var samples: Array = _visible_samples(actor_id, port_id, origin_port, good_id)
+426|	return _summarize_board(samples, good_id)
+427|
+428|
+
+## autoload/intel_ledger.gd:583-592  commit=25a398492fa568a223fb4802adbb4f15bc40bcbb  func=_sample_visible  total_lines_this_func=10
+583|func _sample_visible(actor_id: StringName, port_id: StringName, tick_arrived: int) -> bool:
+584|	## FRM-SYS16-04: visible if tick ≥ arrived+delay, or broker-qualified.
+585|	var delay: int = Params.get_int(StringName(PRM_PUBLIC_DELAY))
+586|	if Clock.tick >= tick_arrived + delay:
+587|		return true
+588|	if delay == 0:
+589|		return true
+590|	return _is_broker_qualified(actor_id, port_id)
+591|
+592|
+
+## autoload/intel_ledger.gd:593-632  commit=25a398492fa568a223fb4802adbb4f15bc40bcbb  func=_visible_samples  total_lines_this_func=40
+593|func _visible_samples(
+594|	actor_id: StringName, port_id: StringName, origin_port: StringName, good_id: StringName
+595|) -> Array:
+596|	var window_d: int = Params.get_int(StringName(PRM_WINDOW_DAYS))
+597|	var today: int = Clock.day
+598|	var board: Dictionary = _rec.get(String(port_id), {})
+599|	var out: Array = []
+600|	var pair_keys: Array = board.keys()
+601|	pair_keys.sort()
+602|	for pair_variant in pair_keys:
+603|		var entry: Dictionary = board[pair_variant]
+604|		var snap: Dictionary = entry.get(KEY_SNAPSHOT, {})
+605|		if String(snap.get(KEY_ORIGIN_PORT, "")) != String(origin_port):
+606|			continue
+607|		var tick_arrived: int = _dict_int(entry, KEY_TICK_ARRIVED, 0)
+608|		if not _sample_visible(actor_id, port_id, tick_arrived):
+609|			continue
+610|		var day_taken: int = _dict_int(snap, KEY_DAY_TAKEN, 0)
+611|		var age: int = today - day_taken
+612|		if age < 0 or age >= window_d:
+613|			continue
+614|		var goods: Dictionary = snap.get(KEY_GOODS, {})
+615|		if not goods.has(String(good_id)):
+616|			continue
+617|		var g: Dictionary = goods[String(good_id)]
+618|		out.append({
+619|			KEY_SHIP_ID: snap.get(KEY_SHIP_ID, &""),
+620|			KEY_OWNER_ID: snap.get(KEY_OWNER_ID, &""),
+621|			KEY_ORIGIN_PORT: origin_port,
+622|			KEY_TICK_TAKEN: _dict_int(snap, KEY_TICK_TAKEN, 0),
+623|			KEY_DAY_TAKEN: day_taken,
+624|			KEY_MID_LI: _dict_int(g, KEY_MID_LI, 0),
+625|			KEY_BAND: _dict_int(g, KEY_BAND, 0),
+626|			KEY_WEEKS_X: g.get(KEY_WEEKS_X, null),
+627|			KEY_TICK_ARRIVED: tick_arrived,
+628|			KEY_AGE_DAYS: age,
+629|		})
+630|	return out
+631|
+632|
+# FILE_TOTAL_LINES=236
+# part_content_lines=234
+# FILE_TOTAL_LINES=238

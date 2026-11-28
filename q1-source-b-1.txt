@@ -1,0 +1,97 @@
+q1-source-b-1.txt
+# commit=25a398492fa568a223fb4802adbb4f15bc40bcbb
+# part=1/1
+# file=autoload/trader_registry.gd
+# source_body_total_lines=52
+# Q1(b) _dest_intel / _build_board_cache_day / _estimate_sell_revenue + all weeks/age lines
+
+## autoload/trader_registry.gd:638-642  commit=25a398492fa568a223fb4802adbb4f15bc40bcbb  func=_build_board_cache_day  total_lines_this_func=5
+638|func _build_board_cache_day() -> void:
+639|	## D-104(c)⑤ shared mid cache reserved; per-candidate board_for is authoritative (F2).
+640|	pass
+641|
+642|
+
+## autoload/trader_registry.gd:969-987  commit=25a398492fa568a223fb4802adbb4f15bc40bcbb  func=_estimate_sell_revenue  total_lines_this_func=19
+969|func _estimate_sell_revenue(
+970|	dest: StringName, good: StringName, qty: int, mid_li: int, weeks_v: Variant, weekly: int
+971|) -> int:
+972|	## D-110(g)／F4③: MarketPricer.batch_area is the single trapezoid site (N-04).
+973|	if weekly < 1 or not MarketPricer.is_loaded():
+974|		return mid_li * qty
+975|	var anchor: int = 0
+976|	if GoodCatalog.is_loaded():
+977|		var gd: GoodDef = GoodCatalog.get_good(good)
+978|		if gd != null:
+979|			anchor = gd.base_price_li
+980|	if anchor <= 0:
+981|		return mid_li * qty
+982|	var w0: float = 0.0
+983|	if weeks_v != null and typeof(weeks_v) in [TYPE_FLOAT, TYPE_INT]:
+984|		w0 = float(weeks_v)
+985|	return TradeEvaluator.estimate_sell_revenue_li(anchor, float(weekly), w0, qty)
+986|
+987|
+
+## autoload/trader_registry.gd:988-1015  commit=25a398492fa568a223fb4802adbb4f15bc40bcbb  func=_dest_intel  total_lines_this_func=28
+988|func _dest_intel(
+989|	actor: StringName, present_port: StringName, dest: StringName, good: StringName
+990|) -> Dictionary:
+991|	## F2／FRM-SYS15-06 (2026-11-24): board_for(actor, 本港 P, 目的港 O, g).
+992|	var key := "%s|%s" % [String(dest), String(good)]
+993|	if _intel_override.has(key):
+994|		return (_intel_override[key] as Dictionary).duplicate(true)
+995|	if IntelLedger.is_loaded():
+996|		var board: Dictionary = IntelLedger.board_for(actor, present_port, dest, good)
+997|		if board.is_empty():
+998|			return {}
+999|		if int(board.get(IntelLedger.KEY_N, 0)) == 0:
+1000|			return {}
+1001|		if board.get(IntelLedger.KEY_CONSENSUS_MID, null) == null:
+1002|			return {}
+1003|		var weeks_x = board.get(IntelLedger.KEY_CONSENSUS_WEEKS, null)
+1004|		var weeks_f: Variant = null
+1005|		if weeks_x != null and typeof(weeks_x) == TYPE_INT and Params.has_prm("PRM-SYS15-WEEKS_SCALE"):
+1006|			var scale: int = Params.get_int("PRM-SYS15-WEEKS_SCALE")
+1007|			if scale > 0:
+1008|				weeks_f = float(int(weeks_x)) / float(scale)
+1009|		return {
+1010|			"mid_li": int(board[IntelLedger.KEY_CONSENSUS_MID]),
+1011|			"weeks": weeks_f if weeks_f != null else 0.0,
+1012|		}
+1013|	return {}
+1014|
+1015|
+
+## ALL lines referencing weeks or 日齡/age in autoload/trader_registry.gd  commit=25a398492fa568a223fb4802adbb4f15bc40bcbb
+# weeks_or_age_line_count=28
+58|var _voyage_days: Dictionary = {} ## "from|to" → int days
+59|var _curve_weeks: PackedFloat64Array = PackedFloat64Array()
+66|## Key "port|good" → {mid_li:int, weeks:float}；null mid → no candidate.
+179|func set_intel_override(port_id: StringName, good_id: StringName, mid_li: Variant, weeks: Variant = null) -> void:
+185|	_intel_override[key] = {"mid_li": int(mid_li), "weeks": weeks}
+593|	_voyage_days.clear()
+620|			_voyage_days["%s|%s" % [a, b]] = days
+773|		var days: int = int(_voyage_days.get("%s|%s" % [String(from_port), String(dest)], 0))
+789|			var weeks_v: Variant = 0.0
+811|				weeks_v = 0.0
+815|				weeks_v = intel.get("weeks", 0.0)
+841|				"voyage_days": days,
+843|				"weeks": weeks_v,
+866|		var days2: int = int(c["voyage_days"])
+875|			dest2, good2, q2, int(c["mid_li"]), c.get("weeks", 0.0), int(c["weekly"])
+882|			"voyage_days": days2,
+970|	dest: StringName, good: StringName, qty: int, mid_li: int, weeks_v: Variant, weekly: int
+983|	if weeks_v != null and typeof(weeks_v) in [TYPE_FLOAT, TYPE_INT]:
+984|		w0 = float(weeks_v)
+1003|		var weeks_x = board.get(IntelLedger.KEY_CONSENSUS_WEEKS, null)
+1004|		var weeks_f: Variant = null
+1005|		if weeks_x != null and typeof(weeks_x) == TYPE_INT and Params.has_prm("PRM-SYS15-WEEKS_SCALE"):
+1006|			var scale: int = Params.get_int("PRM-SYS15-WEEKS_SCALE")
+1008|				weeks_f = float(int(weeks_x)) / float(scale)
+1011|			"weeks": weeks_f if weeks_f != null else 0.0,
+1100|		_curve_weeks = c.weeks
+1112|	_voyage_days.clear()
+1113|	_curve_weeks = PackedFloat64Array()
+# part_content_lines=94
+# FILE_TOTAL_LINES=97

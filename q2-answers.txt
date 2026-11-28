@@ -1,0 +1,652 @@
+q2-answers.txt
+# PACK=17-92 LANE=Q QA-READONLY-6
+# commit=25a398492fa568a223fb4802adbb4f15bc40bcbb
+# ASOF_HKT=2026-11-28 22:27:18 Asia/Hong_Kong
+# Format: 答案＋原文；不下判斷。
+
+## Q2(a) 開局船報（OPENING）在哪幾處因日齡被修剪或被視為不可見
+
+答案：
+本 commit 對 OPENING 無例外分支；OPENING 與其他船報同走下列兩處日齡條件（seed 時 KEY_DAY_TAKEN＝0，故 age＝Clock.day − 0）：
+1. daily_step（修剪）：age >= window_d → board.erase(pair)。window_d＝Params.get_int(PRM-SYS15-WINDOW_DAYS)。
+2. _visible_samples（不可見）：age < 0 或 age >= window_d → continue（不進入可見樣本）。board_for 經此函式，故同條件使 OPENING 不可見。
+未發現其他以 ship_id＝OPENING 為名的日齡修剪／不可見專用分支（OPENING 字樣僅 const、seed_opening_board 寫入）。
+
+原文：
+```
+autoload/intel_ledger.gd:255-268
+255|			var snap: Dictionary = {
+256|				KEY_SHIP_ID: OPENING_SHIP_ID,
+257|				KEY_OWNER_ID: &"",
+258|				KEY_ORIGIN_PORT: o2,
+259|				KEY_TICK_TAKEN: 0,
+260|				KEY_DAY_TAKEN: 0,
+261|				KEY_GOODS: (snaps_by_origin[String(o2)] as Dictionary).duplicate(true),
+262|				KEY_PUBLISHED: true,
+263|			}
+264|			var pair: String = _pair_key(OPENING_SHIP_ID, o2)
+265|			(_rec[port_s] as Dictionary)[pair] = {
+266|				KEY_SNAPSHOT: snap,
+267|				KEY_TICK_ARRIVED: 0,
+268|			}
+```
+```
+autoload/intel_ledger.gd:360-386
+360|func daily_step(_day: int) -> Array:
+361|	## FRM-SYS15-08: trim ST-BOARD by age；return pending snapshot errors.
+362|	assert(_loaded, "IntelLedger.daily_step before load")
+363|	var window_d: int = Params.get_int(StringName(PRM_WINDOW_DAYS))
+364|	var today: int = Clock.day
+365|	var port_keys: Array = _rec.keys()
+366|	port_keys.sort()
+367|	for port_s_variant in port_keys:
+368|		var port_s: String = String(port_s_variant)
+369|		var board: Dictionary = _rec[port_s]
+370|		var pair_keys: Array = board.keys()
+371|		pair_keys.sort()
+372|		for pair_variant in pair_keys:
+373|			var pair: String = String(pair_variant)
+374|			var entry: Dictionary = board[pair]
+375|			var snap: Dictionary = entry.get(KEY_SNAPSHOT, {})
+376|			var day_taken: int = _dict_int(snap, KEY_DAY_TAKEN, 0)
+377|			var age: int = today - day_taken
+378|			if age >= window_d:
+379|				board.erase(pair)
+380|		if board.is_empty():
+381|			_rec.erase(port_s)
+382|		else:
+383|			_rec[port_s] = board
+384|	var out: Array = _pending_errors.duplicate()
+385|	_pending_errors.clear()
+386|	return out
+```
+```
+autoload/intel_ledger.gd:593-630
+593|func _visible_samples(
+594|	actor_id: StringName, port_id: StringName, origin_port: StringName, good_id: StringName
+595|) -> Array:
+596|	var window_d: int = Params.get_int(StringName(PRM_WINDOW_DAYS))
+597|	var today: int = Clock.day
+598|	var board: Dictionary = _rec.get(String(port_id), {})
+599|	var out: Array = []
+600|	var pair_keys: Array = board.keys()
+601|	pair_keys.sort()
+602|	for pair_variant in pair_keys:
+603|		var entry: Dictionary = board[pair_variant]
+604|		var snap: Dictionary = entry.get(KEY_SNAPSHOT, {})
+605|		if String(snap.get(KEY_ORIGIN_PORT, "")) != String(origin_port):
+606|			continue
+607|		var tick_arrived: int = _dict_int(entry, KEY_TICK_ARRIVED, 0)
+608|		if not _sample_visible(actor_id, port_id, tick_arrived):
+609|			continue
+610|		var day_taken: int = _dict_int(snap, KEY_DAY_TAKEN, 0)
+611|		var age: int = today - day_taken
+612|		if age < 0 or age >= window_d:
+613|			continue
+614|		var goods: Dictionary = snap.get(KEY_GOODS, {})
+615|		if not goods.has(String(good_id)):
+616|			continue
+617|		var g: Dictionary = goods[String(good_id)]
+618|		out.append({
+619|			KEY_SHIP_ID: snap.get(KEY_SHIP_ID, &""),
+620|			KEY_OWNER_ID: snap.get(KEY_OWNER_ID, &""),
+621|			KEY_ORIGIN_PORT: origin_port,
+622|			KEY_TICK_TAKEN: _dict_int(snap, KEY_TICK_TAKEN, 0),
+623|			KEY_DAY_TAKEN: day_taken,
+624|			KEY_MID_LI: _dict_int(g, KEY_MID_LI, 0),
+625|			KEY_BAND: _dict_int(g, KEY_BAND, 0),
+626|			KEY_WEEKS_X: g.get(KEY_WEEKS_X, null),
+627|			KEY_TICK_ARRIVED: tick_arrived,
+628|			KEY_AGE_DAYS: age,
+629|		})
+630|	return out
+```
+```
+autoload/intel_ledger.gd:413-426
+413|func board_for(
+414|	actor_id: StringName, port_id: StringName, origin_port: StringName, good_id: StringName
+415|) -> Dictionary:
+416|	## FRM-SYS15-06 + D-37c visibility.
+417|	assert(_loaded, "IntelLedger.board_for before load")
+418|	_clear_last()
+419|	if not _ids_ok(port_id, origin_port, good_id):
+420|		_record(ERR_SYS15_04, KEY_PORT_ID, port_id, "unknown port/origin/good")
+421|		return {}
+422|	if not _actor_present(actor_id, port_id):
+423|		_record(ERR_SYS15_04, KEY_OWNER_ID, actor_id, "actor not present at port")
+424|		return {}
+425|	var samples: Array = _visible_samples(actor_id, port_id, origin_port, good_id)
+426|	return _summarize_board(samples, good_id)
+```
+
+## Q2(b) 開局船報若不被修剪，日齡會流入哪些計算
+
+答案（逐一）：
+1. 可見樣本欄 KEY_AGE_DAYS：_visible_samples 計算 age＝today−day_taken 寫入樣本。
+2. 共識權重／價格共識：_summarize_board 用 w＝decay_d − age；加權得 KEY_CONSENSUS_MID、KEY_BAND（經 indicator_band）。
+3. weeks 共識：同權重 w 加權 KEY_WEEKS_X → KEY_CONSENSUS_WEEKS。
+4. 日齡統計：KEY_MEAN_AGE、KEY_NEWEST_AGE。
+5. 散商目的港情報：_dest_intel ← board_for 的 CONSENSUS_MID／CONSENSUS_WEEKS → weeks_f。
+6. 精算賣出收入：_estimate_sell_revenue 使用 weeks_v（自 _dest_intel），經 TradeEvaluator.estimate_sell_revenue_li／MarketPricer.batch_area 路徑（非樣本日齡直接入 MarketPricer）。
+7. 可信度：碼中無「可信度／trust／confidence」欄或函式以日齡計算。contact_level 不讀 age。
+8. MarketPricer 市價：mid_price／quote 用庫存 weeks（stock÷weekly），不讀船報 age_days。
+
+原文：
+```
+autoload/intel_ledger.gd:610-629
+610|		var day_taken: int = _dict_int(snap, KEY_DAY_TAKEN, 0)
+611|		var age: int = today - day_taken
+612|		if age < 0 or age >= window_d:
+613|			continue
+614|		var goods: Dictionary = snap.get(KEY_GOODS, {})
+615|		if not goods.has(String(good_id)):
+616|			continue
+617|		var g: Dictionary = goods[String(good_id)]
+618|		out.append({
+619|			KEY_SHIP_ID: snap.get(KEY_SHIP_ID, &""),
+620|			KEY_OWNER_ID: snap.get(KEY_OWNER_ID, &""),
+621|			KEY_ORIGIN_PORT: origin_port,
+622|			KEY_TICK_TAKEN: _dict_int(snap, KEY_TICK_TAKEN, 0),
+623|			KEY_DAY_TAKEN: day_taken,
+624|			KEY_MID_LI: _dict_int(g, KEY_MID_LI, 0),
+625|			KEY_BAND: _dict_int(g, KEY_BAND, 0),
+626|			KEY_WEEKS_X: g.get(KEY_WEEKS_X, null),
+627|			KEY_TICK_ARRIVED: tick_arrived,
+628|			KEY_AGE_DAYS: age,
+629|		})
+```
+```
+autoload/intel_ledger.gd:647-757
+647|	var decay_d: int = Params.get_int(StringName(PRM_DECAY_DAYS))
+648|	var ppm: int = Params.get_int(StringName(PRM_PPM_SCALE))
+649|	var sum_w: int = 0
+650|	var sum_wm: int = 0
+651|	var sum_wa: int = 0
+652|	var sum_ww: int = 0
+653|	var sum_w_weeks: int = 0
+654|	var min_mid: int = 0
+655|	var max_mid: int = 0
+656|	var newest_age: int = 0
+657|	var first := true
+658|	for s_variant in samples:
+659|		var s: Dictionary = s_variant
+660|		var age: int = _dict_int(s, KEY_AGE_DAYS, 0)
+661|		var w: int = decay_d - age
+662|		var mid: int = _dict_int(s, KEY_MID_LI, 0)
+663|		var prod_wm: Variant = _mul_checked(w, mid)
+664|		var prod_wa: Variant = _mul_checked(w, age)
+665|		if prod_wm == null or prod_wa == null:
+666|			_record(ERR_SYS15_07, KEY_CONSENSUS_MID, mid, "weighted sum overflow")
+667|			return {}
+668|		var prod_wm_i: int = _expect_int(prod_wm, KEY_CONSENSUS_MID)
+669|		var prod_wa_i: int = _expect_int(prod_wa, KEY_MEAN_AGE)
+670|		if not _add_checked(sum_w, w) or not _add_checked(sum_wm, prod_wm_i):
+671|			_record(ERR_SYS15_07, KEY_CONSENSUS_MID, mid, "weighted sum overflow")
+672|			return {}
+673|		if not _add_checked(sum_wa, prod_wa_i):
+674|			_record(ERR_SYS15_07, KEY_MEAN_AGE, age, "weighted age overflow")
+675|			return {}
+676|		sum_w = sum_w + w
+677|		sum_wm = sum_wm + prod_wm_i
+678|		sum_wa = sum_wa + prod_wa_i
+679|		var weeks_x: Variant = s.get(KEY_WEEKS_X, null)
+680|		if weeks_x != null:
+681|			var weeks_i: int = _expect_int(weeks_x, KEY_CONSENSUS_WEEKS)
+682|			var prod_ww: Variant = _mul_checked(w, weeks_i)
+683|			if prod_ww == null:
+684|				_record(ERR_SYS15_07, KEY_CONSENSUS_WEEKS, weeks_x, "weeks weighted overflow")
+685|				return {}
+686|			var prod_ww_i: int = _expect_int(prod_ww, KEY_CONSENSUS_WEEKS)
+687|			if not _add_checked(sum_ww, prod_ww_i):
+688|				_record(ERR_SYS15_07, KEY_CONSENSUS_WEEKS, weeks_x, "weeks weighted overflow")
+689|				return {}
+690|			if not _add_checked(sum_w_weeks, w):
+691|				_record(ERR_SYS15_07, KEY_CONSENSUS_WEEKS, weeks_x, "weeks weight overflow")
+692|				return {}
+693|			sum_ww = sum_ww + prod_ww_i
+694|			sum_w_weeks = sum_w_weeks + w
+695|		if first:
+696|			min_mid = mid
+697|			max_mid = mid
+698|			newest_age = age
+699|			first = false
+700|		else:
+701|			if mid < min_mid:
+702|				min_mid = mid
+703|			if mid > max_mid:
+704|				max_mid = mid
+705|			if age < newest_age:
+706|				newest_age = age
+707|	if sum_w <= 0:
+708|		return {
+709|			KEY_N: 0,
+710|			KEY_CONSENSUS_MID: null,
+711|			KEY_BAND: null,
+712|			KEY_CONSENSUS_WEEKS: null,
+713|			KEY_MEAN_AGE: null,
+714|			KEY_NEWEST_AGE: null,
+715|			KEY_DIV_PPM: null,
+716|			KEY_DIV_BAND: null,
+717|			KEY_DIRECTION: null,
+718|		}
+719|	## A27／FRM-SYS15-03／C-09: integer ÷ integer, no float.
+720|	var consensus: int = sum_wm / sum_w
+721|	var mean_age: int = sum_wa / sum_w
+722|	var consensus_weeks: Variant = null
+723|	if sum_w_weeks > 0:
+724|		consensus_weeks = sum_ww / sum_w_weeks
+725|	var good: GoodDef = GoodCatalog.get_good(String(good_id))
+726|	var base_li: int = good.base_price_li
+727|	var band: int = MarketPricer.indicator_band(
+728|		float(consensus) / float(base_li) if base_li > 0 else 0.0
+729|	)
+730|	var div_ppm: int = 0
+731|	var div_band: int = DivergenceBand.LOW
+732|	if n >= MIN_SAMPLES_FOR_TREND:
+733|		var span: int = max_mid - min_mid
+734|		var prod_div: Variant = _mul_checked(span, ppm)
+735|		if prod_div == null:
+736|			_record(ERR_SYS15_07, KEY_DIV_PPM, span, "divergence overflow")
+737|			return {}
+738|		var prod_div_i: int = _expect_int(prod_div, KEY_DIV_PPM)
+739|		## A27／FRM-SYS15-04／C-09: integer ÷ consensus_mid_li.
+740|		if consensus > 0:
+741|			div_ppm = prod_div_i / consensus
+742|		var lo: int = Params.get_int(StringName(PRM_DIV_LO))
+743|		var hi: int = Params.get_int(StringName(PRM_DIV_HI))
+744|		if div_ppm <= lo:
+745|			div_band = DivergenceBand.LOW
+746|		elif div_ppm <= hi:
+747|			div_band = DivergenceBand.MID
+748|		else:
+749|			div_band = DivergenceBand.HIGH
+750|	var direction: StringName = _direction_of(samples, ppm)
+751|	return {
+752|		KEY_N: n,
+753|		KEY_CONSENSUS_MID: consensus,
+754|		KEY_BAND: band,
+755|		KEY_CONSENSUS_WEEKS: consensus_weeks,
+756|		KEY_MEAN_AGE: mean_age,
+757|		KEY_NEWEST_AGE: newest_age,
+```
+```
+autoload/trader_registry.gd:988-1013
+988|func _dest_intel(
+989|	actor: StringName, present_port: StringName, dest: StringName, good: StringName
+990|) -> Dictionary:
+991|	## F2／FRM-SYS15-06 (2026-11-24): board_for(actor, 本港 P, 目的港 O, g).
+992|	var key := "%s|%s" % [String(dest), String(good)]
+993|	if _intel_override.has(key):
+994|		return (_intel_override[key] as Dictionary).duplicate(true)
+995|	if IntelLedger.is_loaded():
+996|		var board: Dictionary = IntelLedger.board_for(actor, present_port, dest, good)
+997|		if board.is_empty():
+998|			return {}
+999|		if int(board.get(IntelLedger.KEY_N, 0)) == 0:
+1000|			return {}
+1001|		if board.get(IntelLedger.KEY_CONSENSUS_MID, null) == null:
+1002|			return {}
+1003|		var weeks_x = board.get(IntelLedger.KEY_CONSENSUS_WEEKS, null)
+1004|		var weeks_f: Variant = null
+1005|		if weeks_x != null and typeof(weeks_x) == TYPE_INT and Params.has_prm("PRM-SYS15-WEEKS_SCALE"):
+1006|			var scale: int = Params.get_int("PRM-SYS15-WEEKS_SCALE")
+1007|			if scale > 0:
+1008|				weeks_f = float(int(weeks_x)) / float(scale)
+1009|		return {
+1010|			"mid_li": int(board[IntelLedger.KEY_CONSENSUS_MID]),
+1011|			"weeks": weeks_f if weeks_f != null else 0.0,
+1012|		}
+1013|	return {}
+```
+```
+autoload/trader_registry.gd:969-985
+969|func _estimate_sell_revenue(
+970|	dest: StringName, good: StringName, qty: int, mid_li: int, weeks_v: Variant, weekly: int
+971|) -> int:
+972|	## D-110(g)／F4③: MarketPricer.batch_area is the single trapezoid site (N-04).
+973|	if weekly < 1 or not MarketPricer.is_loaded():
+974|		return mid_li * qty
+975|	var anchor: int = 0
+976|	if GoodCatalog.is_loaded():
+977|		var gd: GoodDef = GoodCatalog.get_good(good)
+978|		if gd != null:
+979|			anchor = gd.base_price_li
+980|	if anchor <= 0:
+981|		return mid_li * qty
+982|	var w0: float = 0.0
+983|	if weeks_v != null and typeof(weeks_v) in [TYPE_FLOAT, TYPE_INT]:
+984|		w0 = float(weeks_v)
+985|	return TradeEvaluator.estimate_sell_revenue_li(anchor, float(weekly), w0, qty)
+```
+```
+autoload/market_pricer.gd:158-172
+158|func mid_price(port_id: StringName, good_id: StringName) -> float:
+159|	# FRM-SYS04-03: mid = anchor × m(w); w via single weeks formula (D-34d／N-04).
+160|	assert(_loaded, "MarketPricer.mid_price before load_and_validate")
+161|	_clear_last_error()
+162|	var ctx: Dictionary = _resolve_context(port_id, good_id)
+163|	if ctx.has(KEY_ERROR):
+164|		_fail_from_ctx(ctx)
+165|		return 0.0
+166|	var anchor: int = int(ctx[FIELD_ANCHOR])
+167|	# stock／weekly_offtake written as int／float in _context（C-09: no float→int via int()）.
+168|	var stock_mid: int = ctx["stock"]
+169|	var weekly_mid: float = ctx["weekly_offtake"]
+170|	var w: Variant = _stock_weeks_raw(stock_mid, weekly_mid)
+171|	var m: float = _floor_mult() if w == null else _m_of_w(float(w))
+172|	return float(anchor) * m
+```
+
+## Q2(c) PRM_TOP_N 在情境 Za_G0_A0 的值與來源
+
+答案：
+值＝3。
+來源鏈：
+1. 組名映射：tools/run_m1b.ps1／tools/m1b_prepare_scenario.py：Za_G0_A0 → docs/spec/scenario_M1b_G0.json。
+2. 情境覆寫：docs/spec/scenario_M1b_G0.json overrides「PRM-SYS17-TOP_N_PRECISE»: 3。
+3. 讀取：autoload/trader_registry.gd const PRM_TOP_N := "PRM-SYS17-TOP_N_PRECISE"；_evaluate_and_maybe_sail 內 Params.get_int(PRM_TOP_N)。
+
+原文：
+```
+tools/m1b_prepare_scenario.py:11
+11|    "Za_G0_A0": ("docs/spec/scenario_M1b_G0.json", 0, True, 1, False),
+```
+```
+docs/spec/scenario_M1b_G0.json:271
+271|    "PRM-SYS17-TOP_N_PRECISE": 3,
+```
+```
+autoload/trader_registry.gd:47-47
+47|const PRM_TOP_N := "PRM-SYS17-TOP_N_PRECISE"
+```
+```
+autoload/trader_registry.gd:860-861
+860|	var top_n: int = Params.get_int(StringName(PRM_TOP_N))
+861|	var top: Array = coarse.slice(0, mini(top_n, coarse.size()))
+```
+
+## Q2(d) 探索評估粗篩清單除 PRM_TOP_N 外有無其他大小上限
+
+答案：
+粗篩陣列 coarse：無元素個數上限；凡通過迴圈條件之（dest, good）皆 append。
+PRM_TOP_N 僅在粗篩排序後切片：top＝coarse.slice(0, mini(top_n, coarse.size()))，只限縮進入精算的筆數。
+其後 _filter_explore_candidates 只在 candidates（已是 top 精算結果）內再篩，不另設 N。
+未發現其他對 coarse 的 size／cap／max／resize 上限。
+
+原文：
+```
+autoload/trader_registry.gd:763-861
+763|	## Coarse pass then top-3 precise (D-104(c)⑤).
+764|	var coarse: Array = []
+765|	for dest_v in ports:
+766|		var dest: StringName = dest_v
+767|		if String(dest) == String(from_port):
+768|			continue
+769|		if not _can_enter(acct, dest):
+770|			continue
+771|		if not _draft_ok(sid, dest):
+772|			continue
+773|		var days: int = int(_voyage_days.get("%s|%s" % [String(from_port), String(dest)], 0))
+774|		if days < 1:
+775|			continue
+776|		var dest_had_intel := false
+777|		var dest_saw_good := false
+778|		for good_v in goods:
+779|			var good: StringName = good_v
+780|			if not _can_trade_good(acct, from_port, good, MarketPricer.SIDE_BUY):
+781|				continue
+782|			if not _can_trade_good(acct, dest, good, MarketPricer.SIDE_SELL):
+783|				continue
+784|			var market_qty: int = GoodsLedger.get_qty(GoodsLedger.make_market(String(from_port)), good)
+785|			if market_qty < 1:
+786|				continue
+787|			var intel: Dictionary = _dest_intel(acct, from_port, dest, good)
+788|			var mid: int = 0
+789|			var weeks_v: Variant = 0.0
+790|			if intel.is_empty() or intel.get("mid_li", null) == null:
+791|				## D-109(c)／F2: empty board → not a profit candidate.
+792|				## D-123(b)／FRM-SYS17-04: explore must still sail without board — use
+793|				## catalog base_price_li as ranking stand-in only (profit gate skipped).
+794|				## D-126（補正三甲／v6.99.222）：規格未定義「無 mid 時如何排序」；
+795|				## base_price_li 為 Owner 核准試驗值（非正式 FRM 數值），邏輯不變。
+796|				if not explore:
+797|					## excl_dests 語意不變：舊碼在 no_intel continue 前已要求 afford≥1。
+798|					## FRM-SYS17-02／FRM-SYS05-09／D-104(c)④：經區域快取取可負擔量。
+799|					var afford_excl: int = _afford_qty_cached(
+800|						afford_by_good, acct, from_port, good
+801|					)
+802|					if afford_excl >= 1:
+803|						dest_saw_good = true
+804|					continue
+805|				if not GoodCatalog.is_loaded():
+806|					continue
+807|				var gd_ex: GoodDef = GoodCatalog.get_good(good)
+808|				if gd_ex == null or gd_ex.base_price_li < 1:
+809|					continue
+810|				mid = gd_ex.base_price_li
+811|				weeks_v = 0.0
+812|			else:
+813|				dest_had_intel = true
+814|				mid = int(intel["mid_li"])
+815|				weeks_v = intel.get("weeks", 0.0)
+816|			var weekly: int = 0
+817|			if DemandModel.is_loaded() or DemandModel.has_potential_demand_provider():
+818|				weekly = DemandModel.weekly_potential_demand(dest, good)
+819|			if weekly < 1:
+820|				continue ## D-110(g)
+821|			## FRM-SYS17-02／FRM-SYS05-09／D-104(c)④：廉價判斷之後才取可負擔量（惰性）。
+822|			var afford: int = _afford_qty_cached(afford_by_good, acct, from_port, good)
+823|			if afford < 1:
+824|				continue
+825|			dest_saw_good = true
+826|			var q: int = mini(mini(afford, free_cap), market_qty)
+827|			if explore:
+828|				q = mini(q, Params.get_int(StringName(PRM_EXPLORE_QTY)))
+829|			if q < 1:
+830|				continue
+831|			var rough_buy: int = mid ## coarse; precise quote later
+832|			## Prefer 1-担 mid as rough unit cost proxy via MarketPricer.mid at origin (public).
+833|			## FRM-SYS17-02／D-104(c)／SYS-04 純函數（17-88 A1）：本港 mid 經區域快取。
+834|			var origin_mid: float = _mid_price_cached(mid_by_good, from_port, good)
+835|			rough_buy = floori(origin_mid * float(q))
+836|			var score: int = TradeEvaluator.coarse_score(mid, q, rough_buy, days)
+837|			coarse.append({
+838|				"port_id": dest,
+839|				"good_id": good,
+840|				"qty": q,
+841|				"voyage_days": days,
+842|				"mid_li": mid,
+843|				"weeks": weeks_v,
+844|				"weekly": weekly,
+845|				"score": score,
+846|				"rough_buy": rough_buy,
+847|			})
+848|		if dest_saw_good and not dest_had_intel and not explore:
+849|			excl_dests[String(dest)] = true
+850|	stats["excl_dests"] = excl_dests
+851|	coarse.sort_custom(func(a, b):
+852|		if int(a["score"]) != int(b["score"]):
+853|			return int(a["score"]) > int(b["score"])
+854|		var ap := String(a["port_id"])
+855|		var bp := String(b["port_id"])
+856|		if ap != bp:
+857|			return ap < bp
+858|		return String(a["good_id"]) < String(b["good_id"])
+859|	)
+860|	var top_n: int = Params.get_int(StringName(PRM_TOP_N))
+861|	var top: Array = coarse.slice(0, mini(top_n, coarse.size()))
+```
+```
+autoload/trader_registry.gd:887-890
+887|	stats["evaluable"] = candidates.size()
+888|	## Explore: destinations with no offtake history preferred; skip profit gate later.
+889|	if explore:
+890|		candidates = _filter_explore_candidates(candidates, from_port)
+```
+```
+autoload/trader_registry.gd:956-966
+956|func _filter_explore_candidates(candidates: Array, from_port: StringName) -> Array:
+957|	## Prefer destinations with empty offtake history for any candidate good.
+958|	var cold: Array = []
+959|	for c in candidates:
+960|		var dest: StringName = c["port_id"]
+961|		var good: StringName = c["good_id"]
+962|		var snap: Dictionary = GoodsLedger.offtake_snapshot(dest, good)
+963|		var wq: int = int(snap.get("window_qty", 0)) if not snap.is_empty() else 0
+964|		if wq == 0:
+965|			cold.append(c)
+966|	return cold if not cold.is_empty() else candidates
+```
+
+## Q2(e) 那霸 PT-11 在探索粗篩中各剔除條件是否可能觸發（只依碼＋靜態資料）
+
+前提靜態：Za_G0_A0 layers.QUAL_OPEN＝true；散商船型 SHIP_TYPE＝SH-03；SHIP_DRAFT[SH-03]＝1（DRAFT_MEDIUM）；data/ports/PT-11.tres draft_limit_class＝2；航程 Dijkstra 權重＝waypoints，TPW(SH-03)＝12、TICKS_PER_DAY＝24（fixture／scenario）；自 PT-01..16（≠11）至 PT-11 的 days＝6..11 皆 ≥1；opening_population PT-11 poor＝1230／citizen＝490／rich＝80；需求 rates 下 19 貨 opening 週需求≥1、其餘貨為 0。
+
+| 條件 | 是否可能對 dest＝PT-11 觸發 | 依據 |
+|------|------------------------------|------|
+| _can_enter | 否（QUAL_OPEN＝true 時恒 true） | trader_registry _can_enter；scenario QUAL_OPEN |
+| _draft_ok | 否（1 ≤ port_draft(PT-11)＝2） | SHIP_DRAFT／port_draft／PT-11.tres |
+| voyage_days < 1 | 否（他港→PT-11 days≥6） | _build_voyage_matrix＋data/sea |
+| 出發港庫存 market_qty < 1 | 需執行 | 運行時 GoodsLedger MARKET |
+| 目的港週潛在需求 weekly < 1 | 是（對 opening 週需求＝0 之貨）；對 ≥1 之貨則否。人口／缺料隨日變則後續日需執行 | DemandModel＋rates＋opening_population |
+| 可負擔量 afford < 1 | 需執行 | CashLedger.max_affordable_qty |
+
+原文：
+```
+docs/spec/scenario_M1b_G0.json:8-12
+8|  "layers": {
+9|    "RELOCATE": false,
+10|    "TRADERS": true,
+11|    "QUAL_OPEN": true,
+12|    "CITY_HOUSING": false
+```
+```
+autoload/trader_registry.gd:42-42
+42|const SHIP_TYPE := &"SH-03" ## D-104(c)／D-94 third type (250 擔)
+```
+```
+autoload/trader_registry.gd:1016-1046
+1016|func _can_enter(actor: StringName, port: StringName) -> bool:
+1017|	if _qual_open:
+1018|		return true
+1019|	if TradeDesk.has_method("has_qualification_provider") and TradeDesk.has_qualification_provider():
+1020|		## Use injected provider via a soft path: TradeDesk doesn't expose can_enter;
+1021|		## call through QualificationProvider if accessible — tests inject allow-all.
+1022|		pass
+1023|	## Without TierRegistry, QUAL_OPEN is the M1b path (D-109(e)).
+1024|	return _qual_open
+1025|
+1026|
+1027|func _can_trade_good(actor: StringName, port: StringName, good: StringName, side: int) -> bool:
+1028|	if _qual_open:
+1029|		return true
+1030|	return _qual_open
+1031|
+1032|
+1033|func _draft_ok(ship_id: StringName, dest: StringName) -> bool:
+1034|	var info: Dictionary = ShipRegistry.ship_info(ship_id)
+1035|	if info.is_empty():
+1036|		return false
+1037|	var type_s: String = String(info.get("type", ""))
+1038|	## F4②／C-06: unknown ship type → error, no silent default draft.
+1039|	if not ShipRegistry.SHIP_DRAFT.has(type_s):
+1040|		_day_errors.append(
+1041|			_err(ERR_SYS17_04, "ship_type", type_s, "SHIP_DRAFT missing type (C-06; no default)")
+1042|		)
+1043|		push_error("TraderRegistry: SHIP_DRAFT missing type %s (C-06)" % type_s)
+1044|		return false
+1045|	var ship_draft: int = int(ShipRegistry.SHIP_DRAFT[type_s])
+1046|	return ship_draft <= ShipRegistry.port_draft(dest)
+```
+```
+autoload/trader_registry.gd:765-830
+765|	for dest_v in ports:
+766|		var dest: StringName = dest_v
+767|		if String(dest) == String(from_port):
+768|			continue
+769|		if not _can_enter(acct, dest):
+770|			continue
+771|		if not _draft_ok(sid, dest):
+772|			continue
+773|		var days: int = int(_voyage_days.get("%s|%s" % [String(from_port), String(dest)], 0))
+774|		if days < 1:
+775|			continue
+776|		var dest_had_intel := false
+777|		var dest_saw_good := false
+778|		for good_v in goods:
+779|			var good: StringName = good_v
+780|			if not _can_trade_good(acct, from_port, good, MarketPricer.SIDE_BUY):
+781|				continue
+782|			if not _can_trade_good(acct, dest, good, MarketPricer.SIDE_SELL):
+783|				continue
+784|			var market_qty: int = GoodsLedger.get_qty(GoodsLedger.make_market(String(from_port)), good)
+785|			if market_qty < 1:
+786|				continue
+787|			var intel: Dictionary = _dest_intel(acct, from_port, dest, good)
+788|			var mid: int = 0
+789|			var weeks_v: Variant = 0.0
+790|			if intel.is_empty() or intel.get("mid_li", null) == null:
+791|				## D-109(c)／F2: empty board → not a profit candidate.
+792|				## D-123(b)／FRM-SYS17-04: explore must still sail without board — use
+793|				## catalog base_price_li as ranking stand-in only (profit gate skipped).
+794|				## D-126（補正三甲／v6.99.222）：規格未定義「無 mid 時如何排序」；
+795|				## base_price_li 為 Owner 核准試驗值（非正式 FRM 數值），邏輯不變。
+796|				if not explore:
+797|					## excl_dests 語意不變：舊碼在 no_intel continue 前已要求 afford≥1。
+798|					## FRM-SYS17-02／FRM-SYS05-09／D-104(c)④：經區域快取取可負擔量。
+799|					var afford_excl: int = _afford_qty_cached(
+800|						afford_by_good, acct, from_port, good
+801|					)
+802|					if afford_excl >= 1:
+803|						dest_saw_good = true
+804|					continue
+805|				if not GoodCatalog.is_loaded():
+806|					continue
+807|				var gd_ex: GoodDef = GoodCatalog.get_good(good)
+808|				if gd_ex == null or gd_ex.base_price_li < 1:
+809|					continue
+810|				mid = gd_ex.base_price_li
+811|				weeks_v = 0.0
+812|			else:
+813|				dest_had_intel = true
+814|				mid = int(intel["mid_li"])
+815|				weeks_v = intel.get("weeks", 0.0)
+816|			var weekly: int = 0
+817|			if DemandModel.is_loaded() or DemandModel.has_potential_demand_provider():
+818|				weekly = DemandModel.weekly_potential_demand(dest, good)
+819|			if weekly < 1:
+820|				continue ## D-110(g)
+821|			## FRM-SYS17-02／FRM-SYS05-09／D-104(c)④：廉價判斷之後才取可負擔量（惰性）。
+822|			var afford: int = _afford_qty_cached(afford_by_good, acct, from_port, good)
+823|			if afford < 1:
+824|				continue
+825|			dest_saw_good = true
+826|			var q: int = mini(mini(afford, free_cap), market_qty)
+827|			if explore:
+828|				q = mini(q, Params.get_int(StringName(PRM_EXPLORE_QTY)))
+829|			if q < 1:
+830|				continue
+```
+```
+autoload/ship_registry.gd:76-81
+76|const SHIP_DRAFT := {
+77|	"SH-01": DRAFT_SHALLOW,
+78|	"SH-02": DRAFT_MEDIUM,
+79|	"SH-03": DRAFT_MEDIUM,
+80|	"SH-04": DRAFT_DEEP,
+81|}
+```
+```
+data/ports/PT-11.tres（節錄）
+draft_limit_class = 2
+port_id = "PT-11"
+```
+```
+data/opening_population/PT-11.tres
+poor = 1230
+citizen = 490
+rich = 80
+```
+```
+靜態航程（SH-03）：PT-01→11 days=10；PT-02→11=10；PT-03→11=8；PT-04→11=9；PT-05→11=10；PT-06→11=10；PT-07→11=11；PT-08→11=6；PT-09→11=6；PT-10→11=10；PT-12→11=7；PT-13→11=7；PT-14→11=8；PT-15→11=6；PT-16→11=9。
+```

@@ -1,0 +1,339 @@
+q1-source-c-1.txt
+# commit=25a398492fa568a223fb4802adbb4f15bc40bcbb
+# part=1/1
+# file=autoload/market_pricer.gd
+# source_body_total_lines=280
+# Q1(c) functions converting weeks (stock weeks) to price; no sample age_days in this file
+
+## autoload/market_pricer.gd:158-174  commit=25a398492fa568a223fb4802adbb4f15bc40bcbb  func=mid_price  total_lines_this_func=17
+158|func mid_price(port_id: StringName, good_id: StringName) -> float:
+159|	# FRM-SYS04-03: mid = anchor × m(w); w via single weeks formula (D-34d／N-04).
+160|	assert(_loaded, "MarketPricer.mid_price before load_and_validate")
+161|	_clear_last_error()
+162|	var ctx: Dictionary = _resolve_context(port_id, good_id)
+163|	if ctx.has(KEY_ERROR):
+164|		_fail_from_ctx(ctx)
+165|		return 0.0
+166|	var anchor: int = int(ctx[FIELD_ANCHOR])
+167|	# stock／weekly_offtake written as int／float in _context（C-09: no float→int via int()）.
+168|	var stock_mid: int = ctx["stock"]
+169|	var weekly_mid: float = ctx["weekly_offtake"]
+170|	var w: Variant = _stock_weeks_raw(stock_mid, weekly_mid)
+171|	var m: float = _floor_mult() if w == null else _m_of_w(float(w))
+172|	return float(anchor) * m
+173|
+174|
+
+## autoload/market_pricer.gd:175-234  commit=25a398492fa568a223fb4802adbb4f15bc40bcbb  func=quote  total_lines_this_func=60
+175|func quote(port_id: StringName, good_id: StringName, side: int, qty: int) -> Dictionary:
+176|	# FRM-SYS04-04／05 + D-01: batch area; quantize_amount then CEIL buy／FLOOR sell.
+177|	assert(_loaded, "MarketPricer.quote before load_and_validate")
+178|	_clear_last_error()
+179|	var out: Dictionary = {
+180|		KEY_TOTAL_LI: 0,
+181|		KEY_AVG_LI: 0.0,
+182|		KEY_MID_AFTER: 0.0,
+183|		KEY_BAND_AFTER: BAND_EQUILIBRIUM,
+184|	}
+185|
+186|	if side != SIDE_BUY and side != SIDE_SELL:
+187|		out[KEY_ERROR] = ERR_SYS04_06
+188|		_record_error(ERR_SYS04_06, FIELD_SIDE, side, "invalid side")
+189|		return out
+190|
+191|	# ERR-SYS04-06 — q ≤ 0 or buy qty > stock
+192|	if qty <= 0:
+193|		out[KEY_ERROR] = ERR_SYS04_06
+194|		_record_error(ERR_SYS04_06, FIELD_QTY, qty, "qty<=0")
+195|		return out
+196|
+197|	var ctx: Dictionary = _resolve_context(port_id, good_id)
+198|	if ctx.has(KEY_ERROR):
+199|		out[KEY_ERROR] = ctx[KEY_ERROR]
+200|		_fail_from_ctx(ctx)
+201|		return out
+202|
+203|	var anchor: int = int(ctx[FIELD_ANCHOR])
+204|	var stock: int = int(ctx["stock"])
+205|	var weekly_offtake: float = float(ctx["weekly_offtake"])
+206|
+207|	if side == SIDE_BUY and qty > stock:
+208|		out[KEY_ERROR] = ERR_SYS04_06
+209|		_record_error(ERR_SYS04_06, FIELD_QTY, qty, "buy qty>%s stock" % stock)
+210|		return out
+211|
+212|	var stock_after: int = stock - qty if side == SIDE_BUY else stock + qty
+213|	var area: float = batch_area(anchor, weekly_offtake, stock, stock_after)
+214|	var half: float = Params.get_float(PRM_HALF_SPREAD)
+215|	var total: int = 0
+216|	if side == SIDE_BUY:
+217|		# FRM-SYS04-05 + D-01: CEIL(quantize(Area × (1 + HALF_SPREAD)))
+218|		total = ceili(AmountQuantize.quantize_amount(area * (EQ_MULT + half)))
+219|	else:
+220|		# FRM-SYS04-05 + D-01: FLOOR(quantize(Area × (1 − HALF_SPREAD)))
+221|		total = floori(AmountQuantize.quantize_amount(area * (EQ_MULT - half)))
+222|
+223|	var w_after: Variant = _stock_weeks_raw(stock_after, weekly_offtake)
+224|	var mid_after: float = (
+225|		float(anchor) * _floor_mult() if w_after == null else float(anchor) * _m_of_w(float(w_after))
+226|	)
+227|	var ratio: float = mid_after / float(anchor) if anchor > 0 else 0.0
+228|	out[KEY_TOTAL_LI] = total
+229|	out[KEY_AVG_LI] = float(total) / float(qty)
+230|	out[KEY_MID_AFTER] = mid_after
+231|	out[KEY_BAND_AFTER] = indicator_band(ratio)
+232|	return out
+233|
+234|
+
+## autoload/market_pricer.gd:235-247  commit=25a398492fa568a223fb4802adbb4f15bc40bcbb  func=stock_weeks  total_lines_this_func=13
+235|func stock_weeks(port_id: StringName, good_id: StringName) -> Variant:
+236|	## D-34d／FRM-SYS04-01: weeks = stock ÷ weekly_offtake；window_qty＝0 → null（不得填 0）.
+237|	assert(_loaded, "MarketPricer.stock_weeks before load_and_validate")
+238|	_clear_last_error()
+239|	var ctx: Dictionary = _resolve_context(port_id, good_id)
+240|	if ctx.has(KEY_ERROR):
+241|		_fail_from_ctx(ctx)
+242|		return null
+243|	var stock_sw: int = ctx["stock"]
+244|	var weekly_sw: float = ctx["weekly_offtake"]
+245|	return _stock_weeks_raw(stock_sw, weekly_sw)
+246|
+247|
+
+## autoload/market_pricer.gd:266-271  commit=25a398492fa568a223fb4802adbb4f15bc40bcbb  func=multiplier_at_weeks  total_lines_this_func=6
+266|func multiplier_at_weeks(w: float) -> float:
+267|	## Test／內部輔助：FRM-SYS04-02 m(w). Not in H; used by TST-SYS04-02／03 via mid_price path preferred.
+268|	assert(_loaded, "MarketPricer.multiplier_at_weeks before load")
+269|	return _m_of_w(w)
+270|
+271|
+
+## autoload/market_pricer.gd:272-372  commit=25a398492fa568a223fb4802adbb4f15bc40bcbb  func=_resolve_context  total_lines_this_func=101
+272|func _resolve_context(port_id: StringName, good_id: StringName) -> Dictionary:
+273|	var port_s: String = String(port_id)
+274|	var good_s: String = String(good_id)
+275|
+276|	# A21：先驗港口存在，再碰 GoodsLedger.make_market（查詢會登記容器）.
+277|	if not PortRegistry.is_loaded():
+278|		return {
+279|			KEY_ERROR: CODE_UNKNOWN_PORT,
+280|			"field": FIELD_PORT_ID,
+281|			"value": port_s,
+282|			"message": "PortRegistry not loaded",
+283|		}
+284|	var port_def: PortDef = PortRegistry.get_port(port_s)
+285|	if port_def == null:
+286|		return {
+287|			KEY_ERROR: CODE_UNKNOWN_PORT,
+288|			"field": FIELD_PORT_ID,
+289|			"value": port_s,
+290|			"message": "unknown port_id",
+291|		}
+292|
+293|	if not GoodCatalog.is_loaded():
+294|		return {KEY_ERROR: CODE_UNKNOWN_GOOD, "field": "good_id", "value": good_s, "message": "GoodCatalog not loaded"}
+295|	var good_found := false
+296|	for id_variant in GoodCatalog.all_ids():
+297|		if String(id_variant) == good_s:
+298|			good_found = true
+299|			break
+300|	if not good_found:
+301|		return {KEY_ERROR: CODE_UNKNOWN_GOOD, "field": "good_id", "value": good_s, "message": "unknown good_id"}
+302|
+303|	var good: GoodDef = GoodCatalog.get_good(good_s)
+304|	# FRM-SYS04-11: anchor always GoodDef.base_price_li (all ports／goods).
+305|	var anchor: int = good.base_price_li
+306|
+307|	if not GoodsLedger.is_loaded():
+308|		return {
+309|			KEY_ERROR: CODE_GOODS_LEDGER,
+310|			"field": FIELD_GOODS_LEDGER,
+311|			"value": null,
+312|			"message": "GoodsLedger not loaded",
+313|		}
+314|
+315|	# FRM-SYS04-01（改）: previous-day offtake snapshot; empty → window_qty 0 (floor).
+316|	# A22／C-06：非空快照缺 window_days 或 <1 不得靜默補 1.
+317|	var snap: Dictionary = GoodsLedger.offtake_snapshot(port_id, good_id)
+318|	var window_qty: int = 0
+319|	var window_days: int = 1
+320|	if not snap.is_empty():
+321|		window_qty = int(snap.get(FIELD_WINDOW_QTY, 0))
+322|		if not snap.has(FIELD_WINDOW_DAYS):
+323|			return {
+324|				KEY_ERROR: CODE_BAD_OFFTAKE,
+325|				"field": FIELD_WINDOW_DAYS,
+326|				"value": null,
+327|				"message": "offtake snapshot missing window_days",
+328|			}
+329|		var wd_v: Variant = snap[FIELD_WINDOW_DAYS]
+330|		if typeof(wd_v) != TYPE_INT:
+331|			return {
+332|				KEY_ERROR: CODE_BAD_OFFTAKE,
+333|				"field": FIELD_WINDOW_DAYS,
+334|				"value": wd_v,
+335|				"message": "offtake window_days must be int",
+336|			}
+337|		window_days = int(wd_v)
+338|		if window_days < 1:
+339|			return {
+340|				KEY_ERROR: CODE_BAD_OFFTAKE,
+341|				"field": FIELD_WINDOW_DAYS,
+342|				"value": window_days,
+343|				"message": "offtake window_days must be >= 1",
+344|			}
+345|
+346|	var weekly_offtake: float = 0.0
+347|	if window_qty > 0:
+348|		# Cast to float only when computing weekly_offtake／w (15-03).
+349|		var days_pw: int = Params.get_int(PRM_DAYS_PER_WEEK)
+350|		weekly_offtake = float(window_qty) * float(days_pw) / float(window_days)
+351|
+352|	## D-96(a)／FRM-SYS04-01（改）：weekly_basis = MAX(週去化, 週潛在需求).
+353|	var potential_dan: int = 0
+354|	if DemandModel.has_potential_demand_provider() or DemandModel.is_loaded():
+355|		potential_dan = DemandModel.weekly_potential_demand(port_id, good_id)
+356|	var weekly_basis: float = weekly_offtake
+357|	if float(potential_dan) > weekly_basis:
+358|		weekly_basis = float(potential_dan)
+359|
+360|	var market: Dictionary = GoodsLedger.make_market(port_s)
+361|	var stock: int = GoodsLedger.get_qty(market, good_id)
+362|	return {
+363|		FIELD_ANCHOR: anchor,
+364|		"stock": stock,
+365|		"weekly_offtake": weekly_basis, ## key kept for callers; value is weekly_basis (D-96a)
+366|		"weekly_basis": weekly_basis,
+367|		"weekly_offtake_raw": weekly_offtake,
+368|		"weekly_potential": potential_dan,
+369|		FIELD_OFFTAKE: snap,
+370|	}
+371|
+372|
+
+## autoload/market_pricer.gd:373-383  commit=25a398492fa568a223fb4802adbb4f15bc40bcbb  func=_stock_weeks_raw  total_lines_this_func=11
+373|func _stock_weeks_raw(stock: int, weekly_offtake: float) -> Variant:
+374|	## D-96(a)／FRM-SYS04-01（改）／09（改） single site (TST-SYS15-19／N-04):
+375|	## MARKET stock＝0 → w＝0（天花板）；stock>0 且 weekly_basis＝0 → null（地板）；
+376|	## else w＝stock÷weekly_basis.
+377|	if stock == 0:
+378|		return 0.0
+379|	if weekly_offtake <= 0.0:
+380|		return null
+381|	return float(stock) / weekly_offtake
+382|
+383|
+
+## autoload/market_pricer.gd:384-401  commit=25a398492fa568a223fb4802adbb4f15bc40bcbb  func=_m_of_w  total_lines_this_func=18
+384|func _m_of_w(w: float) -> float:
+385|	# FRM-SYS04-02: linear interpolation on breakpoints; w ≥ W_n → M_n
+386|	var n: int = _curve.point_count()
+387|	var last_i: int = n - 1
+388|	if w >= _curve.weeks[last_i]:
+389|		return _curve.mults[last_i]
+390|	var i: int = 0
+391|	while i < last_i:
+392|		var w_i: float = _curve.weeks[i]
+393|		var w_j: float = _curve.weeks[i + 1]
+394|		if w_i <= w and w < w_j:
+395|			var m_i: float = _curve.mults[i]
+396|			var m_j: float = _curve.mults[i + 1]
+397|			return m_i + (m_j - m_i) * (w - w_i) / (w_j - w_i)
+398|		i = i + 1
+399|	return _curve.mults[0]
+400|
+401|
+
+## autoload/market_pricer.gd:402-406  commit=25a398492fa568a223fb4802adbb4f15bc40bcbb  func=_floor_mult  total_lines_this_func=5
+402|func _floor_mult() -> float:
+403|	var last_i: int = _curve.point_count() - 1
+404|	return _curve.mults[last_i]
+405|
+406|
+
+## autoload/market_pricer.gd:407-426  commit=25a398492fa568a223fb4802adbb4f15bc40bcbb  func=batch_area  total_lines_this_func=20
+407|func batch_area(anchor: int, weekly_offtake: float, stock_before: int, stock_after: int) -> float:
+408|	## F4③／D-120(b)④／C-14: public rename of _batch_area (signature unchanged).
+409|	## FRM-SYS04-04／09（改）: Area uses weekly_offtake; weeks via _stock_weeks_raw (N-04).
+410|	## Signature: batch_area(anchor: int, weekly_offtake: float, stock_before: int, stock_after: int) -> float
+411|	var q: int = stock_after - stock_before
+412|	if q < 0:
+413|		q = 0 - q
+414|	var w_before: Variant = _stock_weeks_raw(stock_before, weekly_offtake)
+415|	var w_after: Variant = _stock_weeks_raw(stock_after, weekly_offtake)
+416|	## R9-65 高-2／D-96(a)／FRM-SYS04-09（改）: null-w = floor.
+417|	## Do not float(null) and do not substitute 0 (C-06).
+418|	if w_before == null or w_after == null:
+419|		return float(anchor) * _floor_mult() * float(q)
+420|	var c_f: float = weekly_offtake
+421|	var delta_g: float = _G(float(w_after)) - _G(float(w_before))
+422|	if delta_g < 0.0:
+423|		delta_g = 0.0 - delta_g
+424|	return float(anchor) * c_f * delta_g
+425|
+426|
+
+## autoload/market_pricer.gd:427-455  commit=25a398492fa568a223fb4802adbb4f15bc40bcbb  func=_G  total_lines_this_func=29
+427|func _G(x: float) -> float:
+428|	# FRM-SYS04-04: G(x) = ∫₀ˣ m(w) dw — piecewise trapezoid; beyond W_n = (x − W_n) × M_n
+429|	# Matches 03_Systems xlsx B460 array formula.
+430|	if x <= 0.0:
+431|		return 0.0
+432|	var n: int = _curve.point_count()
+433|	var last_i: int = n - 1
+434|	var total: float = 0.0
+435|	var i: int = 0
+436|	while i < last_i:
+437|		var w_a: float = _curve.weeks[i]
+438|		var w_b: float = _curve.weeks[i + 1]
+439|		var m_a: float = _curve.mults[i]
+440|		var m_b: float = _curve.mults[i + 1]
+441|		# Clamp integration end into [w_a, w_b]
+442|		var e: float = x
+443|		if e < w_a:
+444|			e = w_a
+445|		if e > w_b:
+446|			e = w_b
+447|		var m_e: float = m_a + (m_b - m_a) * (e - w_a) / (w_b - w_a)
+448|		total = total + (e - w_a) * (m_a + m_e) / TRAPEZOID_DENOM
+449|		i = i + 1
+450|	var w_n: float = _curve.weeks[last_i]
+451|	if x > w_n:
+452|		total = total + (x - w_n) * _curve.mults[last_i]
+453|	return total
+454|
+455|
+
+## ALL lines referencing weeks or age in autoload/market_pricer.gd  commit=25a398492fa568a223fb4802adbb4f15bc40bcbb  count=28
+75|const FIELD_WEEKS := "weeks"
+159|	# FRM-SYS04-03: mid = anchor × m(w); w via single weeks formula (D-34d／N-04).
+170|	var w: Variant = _stock_weeks_raw(stock_mid, weekly_mid)
+223|	var w_after: Variant = _stock_weeks_raw(stock_after, weekly_offtake)
+235|func stock_weeks(port_id: StringName, good_id: StringName) -> Variant:
+236|	## D-34d／FRM-SYS04-01: weeks = stock ÷ weekly_offtake；window_qty＝0 → null（不得填 0）.
+237|	assert(_loaded, "MarketPricer.stock_weeks before load_and_validate")
+245|	return _stock_weeks_raw(stock_sw, weekly_sw)
+266|func multiplier_at_weeks(w: float) -> float:
+268|	assert(_loaded, "MarketPricer.multiplier_at_weeks before load")
+373|func _stock_weeks_raw(stock: int, weekly_offtake: float) -> Variant:
+388|	if w >= _curve.weeks[last_i]:
+392|		var w_i: float = _curve.weeks[i]
+393|		var w_j: float = _curve.weeks[i + 1]
+409|	## FRM-SYS04-04／09（改）: Area uses weekly_offtake; weeks via _stock_weeks_raw (N-04).
+414|	var w_before: Variant = _stock_weeks_raw(stock_before, weekly_offtake)
+415|	var w_after: Variant = _stock_weeks_raw(stock_after, weekly_offtake)
+437|		var w_a: float = _curve.weeks[i]
+438|		var w_b: float = _curve.weeks[i + 1]
+450|	var w_n: float = _curve.weeks[last_i]
+460|	if curve.weeks.size() != curve.mults.size():
+461|		errors.append(_err(ERR_SYS04_02, curve_path, FIELD_CURVE, null, "weeks/mults length mismatch"))
+467|	# ERR-SYS04-01 — first weeks ≠ 0
+468|	if curve.weeks[0] != 0.0:
+469|		errors.append(_err(ERR_SYS04_01, curve_path, FIELD_WEEKS, curve.weeks[0], "W_1 must be 0"))
+471|	# ERR-SYS04-02 — weeks not strictly increasing
+474|		if not (curve.weeks[i + 1] > curve.weeks[i]):
+475|			errors.append(_err(ERR_SYS04_02, curve_path, FIELD_WEEKS, curve.weeks[i + 1], "weeks not strictly increasing"))
+# NOTE: no 日齡/age_days/\bage\b lines in market_pricer.gd; weeks here are stock/curve weeks.
+# part_content_lines=336
+# FILE_TOTAL_LINES=339
