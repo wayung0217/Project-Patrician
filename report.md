@@ -76,6 +76,17 @@ MATCH=yes
 - Branch tip: see `orphan_push.log` / `git ls-remote`
 - URL: https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-92-Q
 
-## FILES_TOTAL```
-FILES_TOTAL=見推送後最終清單（須等於實際檔數）
+## FILES_TOTAL
+
+```
+lane.txt
+ls-tree.txt
+orphan_push.log
+orphan_sha.txt
+q1-source-a-1.txt
+q1-source-b-1.txt
+q1-source-c-1.txt
+q2-answers.txt
+report.md
+FILES_TOTAL=9
 ```
