@@ -1,9 +1,11 @@
 orphan_push.log
 branch=review/overnight-17-92-P
-sha=448e43bd1e678cc7bda22d9cc2138c984fbf969c
-date_utc=2026-11-28T15:15:05Z
+sha=d65413cf62b71e28aebbc0545554a8582a80c1d6
+tip=11e874716abde0813dd9220999cc2eede41bc701
+date_utc=2026-11-28T15:15:53Z
 content_sha=d65413cf62b71e28aebbc0545554a8582a80c1d6
-note=sha= tip equals orphan_sha.txt; content_sha=d65413cf62b71e28aebbc0545554a8582a80c1d6 is first content commit
+note=orphan_sha.txt=content_sha (canonical B-6); tip= pushed tip; sha= matches orphan_sha.txt
 === git ls-remote origin explore-gap-1792 ===
+(empty = deleted)
 === git ls-remote origin review/overnight-17-92-P ===
-01b9bd3708f98bab1753a4dc57bd6dae22c858a2	refs/heads/review/overnight-17-92-P
+11e874716abde0813dd9220999cc2eede41bc701	refs/heads/review/overnight-17-92-P
