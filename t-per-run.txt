@@ -1,0 +1,12 @@
+t-per-run.txt
+NOTE=seconds from progress_timed DAY_PROGRESS UTC stamps; same job same machine; analyzed post-artifact after workflow Analyze step IndentationError
+SEG_1_27=epoch(day27)-start; SEG_28_90=epoch(day90)-epoch(day27); FULL=epoch(day90)-start
+AUTHORITATIVE_RUN=46156131868
+CPU=AMD EPYC 9V45 96-Core Processor
+label	round	commit	s_1_27	s_28_90	s_full	avg_1_27	avg_28_90	avg_full	n_day_stamps
+jia	1	aa098a8425a4c9d3e10a860a77a40c3f9b3878a6	147	140	287	5.444444	2.222222	3.188889	90
+yi	1	25a398492fa568a223fb4802adbb4f15bc40bcbb	124	121	245	4.592593	1.920635	2.722222	90
+jia	2	aa098a8425a4c9d3e10a860a77a40c3f9b3878a6	155	142	297	5.740741	2.253968	3.300000	90
+yi	2	25a398492fa568a223fb4802adbb4f15bc40bcbb	117	108	225	4.333333	1.714286	2.500000	90
+jia	3	aa098a8425a4c9d3e10a860a77a40c3f9b3878a6	146	150	296	5.407407	2.380952	3.288889	90
+yi	3	25a398492fa568a223fb4802adbb4f15bc40bcbb	128	121	249	4.740741	1.920635	2.766667	90

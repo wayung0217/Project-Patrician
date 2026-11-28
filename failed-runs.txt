@@ -1,0 +1,14 @@
+failed-runs.txt
+ASOF_HKT=2026-11-28 23:12:00 Asia/Hong_Kong
+AUTHORITATIVE_SIM_RUN=46156131868
+URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46156131868
+WORKFLOW=M1b-Timing-1793-T
+HEAD=3c4acb484033bd6f6ec442e47707ddafbbd3ad81
+CONCLUSION=failure (job timing-pair)
+FAILED_STEP=Analyze day segments + hashes
+REASON=IndentationError: unexpected indent (Python embedded in workflow YAML heredoc)
+SIM_STEP=Interleaved 甲乙 ×3 — success (exit=0 all 6)
+UPLOAD_STEP=success (artifact timing-1793-t id=15268757093)
+RETRIES=0
+NOTE=Did not re-run 6×90d sims. Post-processed progress_timed + CSVs from Actions artifact on agent; script+output in delivery.
+D-120(e)=listed

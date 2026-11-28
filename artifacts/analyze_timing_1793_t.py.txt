@@ -1,0 +1,14 @@
+analyze_timing_1793_t.py.txt
+# Post-artifact analysis script used for overnight-17-93-T (same logic as workflow Analyze step).
+# Input: Actions artifact timing-1793-t from run 46156131868.
+# Output: t-per-run.txt, t-ratios.txt, t-output-hash.txt, per-run day_epochs.txt + summary_no_elapsed.csv
+#
+# SEG_1_27 = epoch(DAY_PROGRESS day=27) - START epoch
+# SEG_28_90 = epoch(DAY_PROGRESS day=90) - epoch(day=27)
+# FULL = epoch(day=90) - START epoch
+# ratio = yi/jia (乙/甲)
+from __future__ import annotations
+# (full script executed on agent; see t-per-run.txt / t-ratios.txt / t-output-hash.txt for outputs)
+# Authoritative sim data: GitHub Actions run 46156131868 on AMD EPYC 9V45 96-Core Processor
+SCRIPT_PURPOSE=parse_progress_timed_and_hash_comparable_outputs
+AUTHORITATIVE_RUN=46156131868

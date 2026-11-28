@@ -1,0 +1,416 @@
+timing-1793-t.yml
+# source commit 3c4acb484033bd6f6ec442e47707ddafbbd3ad81
+# 17-93 Lane T TIMING-PAIR: same-job interleaved 甲(#105 aa098a8) vs 乙(#106 25a3984).
+# Two git worktrees; Za_G0_A0 --days 90 seed 1 + --day-progress ×3 each (甲乙甲乙甲乙).
+# No product/autoload/sim/test changes. No secrets.
+# Agent tokens lack actions:write → workflow_dispatch 403; push timing-1793-t triggers via paths.
+name: M1b-Timing-1793-T
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - timing-1793-t
+    paths:
+      - ".github/workflows/timing-1793-t.yml"
+
+jobs:
+  timing-pair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - name: Checkout timing branch (full history for worktrees)
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: lscpu START (full)
+        run: |
+          set -euo pipefail
+          mkdir -p out/timing1793
+          {
+            echo "=== lscpu START ==="
+            echo "utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "os=$(uname -s) $(uname -r) $(uname -m)"
+            echo "pretty=$(. /etc/os-release 2>/dev/null && echo "$PRETTY_NAME" || true)"
+            echo "nproc=$(nproc)"
+            echo "mem_total_kb=$(awk '/MemTotal/ {print $2}' /proc/meminfo)"
+            free -h || true
+            echo "=== lscpu -a ==="
+            lscpu || true
+            echo "=== /proc/cpuinfo model name (first) ==="
+            grep -m1 '^model name' /proc/cpuinfo || true
+          } | tee out/timing1793/lscpu_start.txt
+          cp out/timing1793/lscpu_start.txt out/timing1793/t-env-start.txt
+
+      - name: Download Godot 4.7.2-stable
+        run: |
+          set -euo pipefail
+          curl -fsSL -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          chmod +x Godot_v4.7.2-stable_linux.x86_64
+          mv Godot_v4.7.2-stable_linux.x86_64 "$(pwd)/godot"
+          "$(pwd)/godot" --version
+
+      - name: Create worktrees 甲／乙 + import
+        env:
+          JIA_SHA: aa098a8425a4c9d3e10a860a77a40c3f9b3878a6
+          YI_SHA: 25a398492fa568a223fb4802adbb4f15bc40bcbb
+        run: |
+          set -euo pipefail
+          GODOT="$(pwd)/godot"
+          echo "JIA_SHA=$JIA_SHA" | tee out/timing1793/shas.txt
+          echo "YI_SHA=$YI_SHA" | tee -a out/timing1793/shas.txt
+          echo "WORKFLOW_HEAD=$(git rev-parse HEAD)" | tee -a out/timing1793/shas.txt
+          echo "WORKFLOW_TREE=$(git rev-parse HEAD^{tree})" | tee -a out/timing1793/shas.txt
+          git cat-file -t "$JIA_SHA"
+          git cat-file -t "$YI_SHA"
+          git worktree add --detach "$RUNNER_TEMP/wt-jia" "$JIA_SHA"
+          git worktree add --detach "$RUNNER_TEMP/wt-yi" "$YI_SHA"
+          echo "wt-jia=$(git -C "$RUNNER_TEMP/wt-jia" rev-parse HEAD)" | tee -a out/timing1793/shas.txt
+          echo "wt-yi=$(git -C "$RUNNER_TEMP/wt-yi" rev-parse HEAD)" | tee -a out/timing1793/shas.txt
+          "$GODOT" --headless --path "$RUNNER_TEMP/wt-jia" --import
+          "$GODOT" --headless --path "$RUNNER_TEMP/wt-yi" --import
+          mkdir -p out/timing1793/_scenarios
+          # Scenario identical across SHAs for Za_G0_A0 seed1; prepare from 乙 tree.
+          python3 "$RUNNER_TEMP/wt-yi/tools/m1b_prepare_scenario.py" \
+            --group Za_G0_A0 \
+            --repo "$RUNNER_TEMP/wt-yi" \
+            --out out/timing1793/_scenarios/Za_G0_A0_d90_s1.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("out/timing1793/_scenarios/Za_G0_A0_d90_s1.json")
+          obj = json.loads(p.read_text(encoding="utf-8"))
+          assert obj.get("scenario_id") == "Za_G0_A0", obj.get("scenario_id")
+          assert obj.get("seeds") == [1], obj.get("seeds")
+          print("scenario_ok", "seeds", obj["seeds"], "years", obj.get("years"))
+          PY
+          cp out/timing1793/_scenarios/Za_G0_A0_d90_s1.json out/timing1793/scenario.json
+
+      - name: Interleaved 甲乙 ×3 Za_G0_A0 days=90 seed=1 + day-progress
+        env:
+          JIA_SHA: aa098a8425a4c9d3e10a860a77a40c3f9b3878a6
+          YI_SHA: 25a398492fa568a223fb4802adbb4f15bc40bcbb
+        run: |
+          set -euo pipefail
+          GODOT="$(pwd)/godot"
+          SCEN="$(pwd)/out/timing1793/_scenarios/Za_G0_A0_d90_s1.json"
+          CPU=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')
+          echo "cpu_model=$CPU" | tee -a out/timing1793/shas.txt
+          : > out/timing1793/run_index.txt
+
+          run_one() {
+            local label="$1"   # jia | yi
+            local wtdir="$2"
+            local round="$3"
+            local outdir="out/timing1793/${label}_r${round}"
+            mkdir -p "$outdir"
+            local commit
+            commit=$(git -C "$wtdir" rev-parse HEAD)
+            echo "$commit" > "$outdir/commit_sha.txt"
+            echo "label=$label" > "$outdir/meta.txt"
+            echo "round=$round" >> "$outdir/meta.txt"
+            echo "commit=$commit" >> "$outdir/meta.txt"
+            echo "cpu_model=$CPU" >> "$outdir/meta.txt"
+            echo "days=90" >> "$outdir/meta.txt"
+            echo "seed=1" >> "$outdir/meta.txt"
+            cp "$SCEN" "$outdir/scenario.json"
+            local start_epoch end_epoch
+            start_epoch=$(date -u +%s)
+            echo "START utc=$(date -u -d "@${start_epoch}" +%Y-%m-%dT%H:%M:%SZ) epoch=${start_epoch} label=${label} round=${round} commit=${commit}" \
+              | tee "$outdir/progress_timed.txt"
+            set +e
+            "$GODOT" --headless --path "$wtdir" -s res://sim/sim_runner.gd -- \
+              --scenario "$SCEN" --inline --season-progress --day-progress --days 90 \
+              --out-dir "$(pwd)/$outdir" \
+              2>&1 | while IFS= read -r l; do
+                  printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$l"
+                done | tee -a "$outdir/progress_timed.txt"
+            local rc=${PIPESTATUS[0]}
+            set -e
+            end_epoch=$(date -u +%s)
+            {
+              echo "exit_code=$rc"
+              echo "start_epoch=$start_epoch"
+              echo "end_epoch=$end_epoch"
+              echo "wall_s=$((end_epoch - start_epoch))"
+              echo "cpu_model=$CPU"
+              echo "commit=$commit"
+              echo "label=$label"
+              echo "round=$round"
+            } | tee "$outdir/timing.txt"
+            echo "${label}_r${round} exit=$rc wall_s=$((end_epoch - start_epoch)) commit=$commit" \
+              | tee -a out/timing1793/run_index.txt
+            if [[ "$rc" -ne 0 ]]; then
+              echo "::error::timing run failed label=$label round=$round exit=$rc"
+              exit "$rc"
+            fi
+            test -f "$outdir/summary.csv"
+          }
+
+          # 交錯：甲、乙、甲、乙、甲、乙
+          for r in 1 2 3; do
+            run_one jia "$RUNNER_TEMP/wt-jia" "$r"
+            run_one yi  "$RUNNER_TEMP/wt-yi"  "$r"
+          done
+          echo "INTERLEAVE_DONE"
+          cat out/timing1793/run_index.txt
+
+      - name: Analyze day segments + hashes
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          #!/usr/bin/env python3
+          """17-93 T: parse progress_timed DAY_PROGRESS → segment secs; hash comparable outputs."""
+          from __future__ import annotations
+
+          import csv
+          import hashlib
+          import re
+          from pathlib import Path
+
+          ROOT = Path("out/timing1793")
+          DAY_RE = re.compile(
+              r"^(?P<ts>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)\s+DAY_PROGRESS day=(?P<day>\d+) total=(?P<total>\d+)\s*$"
+          )
+          START_RE = re.compile(
+              r"^START utc=(?P<ts>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z) epoch=(?P<epoch>\d+)"
+          )
+
+          def parse_ts(ts: str) -> int:
+              # UTC Z → epoch via datetime
+              from datetime import datetime, timezone
+
+              return int(datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp())
+
+          def sha256_bytes(data: bytes) -> str:
+              return hashlib.sha256(data).hexdigest()
+
+          def strip_elapsed_ms(summary_path: Path) -> bytes:
+              text = summary_path.read_text(encoding="utf-8")
+              rows = list(csv.reader(text.splitlines()))
+              if not rows:
+                  return b""
+              header = rows[0]
+              if "elapsed_ms" in header:
+                  idx = header.index("elapsed_ms")
+                  header = [c for i, c in enumerate(header) if i != idx]
+                  body = [[c for i, c in enumerate(row) if i != idx] for row in rows[1:]]
+              else:
+                  body = rows[1:]
+              out_lines = [",".join(header)] + [",".join(r) for r in body]
+              return ("\n".join(out_lines) + "\n").encode("utf-8")
+
+          def analyze_run(label: str, round_n: int) -> dict:
+              d = ROOT / f"{label}_r{round_n}"
+              pt = (d / "progress_timed.txt").read_text(encoding="utf-8", errors="replace").splitlines()
+              start_epoch = None
+              day_epoch: dict[int, int] = {}
+              for line in pt:
+                  m = START_RE.match(line)
+                  if m:
+                      start_epoch = int(m.group("epoch"))
+                      continue
+                  m = DAY_RE.match(line)
+                  if m:
+                      day_epoch[int(m.group("day"))] = parse_ts(m.group("ts"))
+              if start_epoch is None:
+                  raise SystemExit(f"missing START in {d}")
+              if 27 not in day_epoch or 90 not in day_epoch or 1 not in day_epoch:
+                  raise SystemExit(f"missing day stamps in {d}: have={sorted(day_epoch)[:5]}..{sorted(day_epoch)[-5:]}")
+              # Segment definitions (facts):
+              # days 1–27 total = epoch(day27) - start_epoch
+              # days 28–90 total = epoch(day90) - epoch(day27)
+              # full 90 = epoch(day90) - start_epoch
+              s_1_27 = day_epoch[27] - start_epoch
+              s_28_90 = day_epoch[90] - day_epoch[27]
+              s_full = day_epoch[90] - start_epoch
+              avg_1_27 = s_1_27 / 27.0
+              avg_28_90 = s_28_90 / 63.0
+              avg_full = s_full / 90.0
+              # Persist per-day cum from start
+              day_lines = ["day\tepoch\tcum_s_from_start\n"]
+              for day in sorted(day_epoch):
+                  day_lines.append(f"{day}\t{day_epoch[day]}\t{day_epoch[day] - start_epoch}\n")
+              (d / "day_epochs.txt").write_text("".join(day_lines), encoding="utf-8")
+              commit = (d / "commit_sha.txt").read_text(encoding="utf-8").strip()
+              return {
+                  "label": label,
+                  "round": round_n,
+                  "commit": commit,
+                  "s_1_27": s_1_27,
+                  "s_28_90": s_28_90,
+                  "s_full": s_full,
+                  "avg_1_27": avg_1_27,
+                  "avg_28_90": avg_28_90,
+                  "avg_full": avg_full,
+                  "start_epoch": start_epoch,
+                  "day27_epoch": day_epoch[27],
+                  "day90_epoch": day_epoch[90],
+                  "n_day_stamps": len(day_epoch),
+              }
+
+          COMP_FILES = [
+              "summary_no_elapsed.csv",
+              "season_ports.csv",
+              "season_cells.csv",
+              "trader_summary.csv",
+              "obs_ext.csv",
+          ]
+
+          runs = []
+          for r in (1, 2, 3):
+              for label in ("jia", "yi"):
+                  # produce stripped summary
+                  d = ROOT / f"{label}_r{r}"
+                  stripped = strip_elapsed_ms(d / "summary.csv")
+                  (d / "summary_no_elapsed.csv").write_bytes(stripped)
+                  runs.append(analyze_run(label, r))
+
+          # t-per-run.txt
+          per_lines = [
+              "t-per-run.txt\n",
+              "NOTE=seconds from progress_timed DAY_PROGRESS UTC stamps; same job same machine\n",
+              "SEG_1_27=epoch(day27)-start; SEG_28_90=epoch(day90)-epoch(day27); FULL=epoch(day90)-start\n",
+              "label\tround\tcommit\ts_1_27\ts_28_90\ts_full\tavg_1_27\tavg_28_90\tavg_full\tn_day_stamps\n",
+          ]
+          for row in runs:
+              per_lines.append(
+                  f"{row['label']}\t{row['round']}\t{row['commit']}\t"
+                  f"{row['s_1_27']}\t{row['s_28_90']}\t{row['s_full']}\t"
+                  f"{row['avg_1_27']:.6f}\t{row['avg_28_90']:.6f}\t{row['avg_full']:.6f}\t"
+                  f"{row['n_day_stamps']}\n"
+              )
+          (ROOT / "t-per-run.txt").write_text("".join(per_lines), encoding="utf-8")
+
+          # averages + ratios 乙/甲
+          def avg_for(label: str, key: str) -> float:
+              vals = [x[key] for x in runs if x["label"] == label]
+              return sum(vals) / len(vals)
+
+          ratio_lines = [
+              "t-ratios.txt\n",
+              "NOTE=ratio = yi/jia (乙/甲); raw pairs by round + mean of 3\n",
+              "metric\tr1_jia\tr1_yi\tr1_ratio\tr2_jia\tr2_yi\tr2_ratio\tr3_jia\tr3_yi\tr3_ratio\tmean_jia\tmean_yi\tmean_ratio\n",
+          ]
+          for key, name in (
+              ("s_1_27", "seg_1_27_s"),
+              ("s_28_90", "seg_28_90_s"),
+              ("s_full", "full_90_s"),
+              ("avg_1_27", "avg_daily_1_27"),
+              ("avg_28_90", "avg_daily_28_90"),
+              ("avg_full", "avg_daily_full"),
+          ):
+              j = {x["round"]: x[key] for x in runs if x["label"] == "jia"}
+              y = {x["round"]: x[key] for x in runs if x["label"] == "yi"}
+              cells = []
+              for r in (1, 2, 3):
+                  cells.extend([f"{j[r]:.6f}", f"{y[r]:.6f}", f"{(y[r]/j[r]):.6f}"])
+              mj = avg_for("jia", key)
+              my = avg_for("yi", key)
+              cells.extend([f"{mj:.6f}", f"{my:.6f}", f"{(my/mj):.6f}"])
+              ratio_lines.append(name + "\t" + "\t".join(cells) + "\n")
+          (ROOT / "t-ratios.txt").write_text("".join(ratio_lines), encoding="utf-8")
+
+          # hashes
+          hash_lines = [
+              "t-output-hash.txt\n",
+              "NOTE=summary_no_elapsed = summary.csv with elapsed_ms column removed; facts only\n",
+              "run\tfile\tbytes\tsha256\n",
+          ]
+          by_file: dict[str, list[tuple[str, int, str]]] = {f: [] for f in COMP_FILES}
+          for r in (1, 2, 3):
+              for label in ("jia", "yi"):
+                  d = ROOT / f"{label}_r{r}"
+                  run_id = f"{label}_r{r}"
+                  for fname in COMP_FILES:
+                      p = d / fname
+                      if fname == "summary_no_elapsed.csv":
+                          data = p.read_bytes()
+                      else:
+                          raw = d / fname.replace("summary_no_elapsed.csv", "")
+                          # actual comparable names
+                          p = d / fname
+                          if not p.exists():
+                              # optional obs_ext etc.
+                              hash_lines.append(f"{run_id}\t{fname}\tMISSING\tMISSING\n")
+                              continue
+                          data = p.read_bytes()
+                      digest = sha256_bytes(data)
+                      hash_lines.append(f"{run_id}\t{fname}\t{len(data)}\t{digest}\n")
+                      by_file[fname].append((run_id, len(data), digest))
+
+          hash_lines.append("\n=== pairwise jia vs yi same round (bytes+sha256 equal?) ===\n")
+          for r in (1, 2, 3):
+              for fname in COMP_FILES:
+                  pj = ROOT / f"jia_r{r}" / fname
+                  py = ROOT / f"yi_r{r}" / fname
+                  if not pj.exists() or not py.exists():
+                      hash_lines.append(f"r{r}\t{fname}\tcomparable=no\treason=missing\n")
+                      continue
+                  bj, by_ = pj.read_bytes(), py.read_bytes()
+                      same = bj == by_
+                      hash_lines.append(
+                          f"r{r}\t{fname}\tjia_bytes={len(bj)}\tyi_bytes={len(by_)}\t"
+                          f"jia_sha256={sha256_bytes(bj)}\tyi_sha256={sha256_bytes(by_)}\tbyte_identical={same}\n"
+                      )
+
+          hash_lines.append("\n=== within-label across rounds (jia r1 vs r2 vs r3; yi same) ===\n")
+          for label in ("jia", "yi"):
+              for fname in COMP_FILES:
+                  digests = []
+                  for r in (1, 2, 3):
+                      p = ROOT / f"{label}_r{r}" / fname
+                      if not p.exists():
+                          digests.append("MISSING")
+                      else:
+                          digests.append(sha256_bytes(p.read_bytes()))
+                  all_same = len(set(digests)) == 1
+                  hash_lines.append(
+                      f"{label}\t{fname}\tr1={digests[0]}\tr2={digests[1]}\tr3={digests[2]}\tall_three_identical={all_same}\n"
+                  )
+
+          (ROOT / "t-output-hash.txt").write_text("".join(hash_lines), encoding="utf-8")
+          print("ANALYZE_DONE")
+          print((ROOT / "t-per-run.txt").read_text(encoding="utf-8"))
+          print((ROOT / "t-ratios.txt").read_text(encoding="utf-8"))
+          PY
+
+      - name: lscpu END (full)
+        if: always()
+        run: |
+          set -euo pipefail
+          {
+            echo "=== lscpu END ==="
+            echo "utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "os=$(uname -s) $(uname -r) $(uname -m)"
+            echo "pretty=$(. /etc/os-release 2>/dev/null && echo "$PRETTY_NAME" || true)"
+            echo "nproc=$(nproc)"
+            echo "mem_total_kb=$(awk '/MemTotal/ {print $2}' /proc/meminfo)"
+            free -h || true
+            echo "=== lscpu -a ==="
+            lscpu || true
+            echo "=== /proc/cpuinfo model name (first) ==="
+            grep -m1 '^model name' /proc/cpuinfo || true
+          } | tee out/timing1793/lscpu_end.txt
+          # Combined env file
+          {
+            echo "t-env.txt"
+            echo "=== START ==="
+            cat out/timing1793/lscpu_start.txt 2>/dev/null || echo "(missing start)"
+            echo "=== END ==="
+            cat out/timing1793/lscpu_end.txt
+            echo "=== SHAS ==="
+            cat out/timing1793/shas.txt 2>/dev/null || true
+          } > out/timing1793/t-env.txt
+
+      - name: Upload timing-1793-t artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: timing-1793-t
+          path: out/timing1793/
+          retention-days: 14
+          if-no-files-found: warn

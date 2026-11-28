@@ -1,0 +1,27 @@
+lane.txt
+LANE=T
+NAME=TIMING-PAIR
+PACK=overnight-17-93-T
+ORPHAN=review/overnight-17-93-T
+ORPHAN_SHA=SEE orphan_sha.txt
+BRANCH=timing-1793-t
+BRANCH_SHA=3c4acb484033bd6f6ec442e47707ddafbbd3ad81
+BRANCH_TREE=4e0333cd6165543e6d175e60b30307414a94859a
+STATUS=DONE
+JIA_SHA=aa098a8425a4c9d3e10a860a77a40c3f9b3878a6
+YI_SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+AUTHORITATIVE_RUN=46156131868
+RUN_URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46156131868
+SIM_STEP=success 6/6
+ANALYZE_STEP=failure IndentationError (post-processed from artifact; retries=0)
+CPU=AMD EPYC 9V45 96-Core Processor
+MEAN_FULL_JIA_S=293.333333
+MEAN_FULL_YI_S=239.666667
+MEAN_RATIO_YI_OVER_JIA_FULL=0.817045
+MEAN_RATIO_SEG_1_27=0.823661
+MEAN_RATIO_SEG_28_90=0.810185
+OUTPUT_BYTE_IDENTICAL_JIA_YI=True (summary_no_elapsed, season_ports, season_cells, trader_summary, obs_ext; all rounds)
+VERIFY_BRANCH_DELETED=pending
+FAILED_RUNS=46156131868 analyze-step only; sims ok
+RETRIES=0
+GRADE=L-甲
