@@ -1,0 +1,14 @@
+p2-determinism.txt
+PACK=overnight-17-92-P
+COMPARE_TO=overnight-17-91-P artifacts/d360_s*
+FILES=season_ports.csv trader_summary.csv
+RUN=46156236464 explore-gap-1792b
+
+A0_s1_season_ports.csv byte_identical=True a0_sha16=f03e27e62acc24df base_sha16=f03e27e62acc24df
+A0_s1_trader_summary.csv byte_identical=True a0_sha16=59a874b9e76aff4e base_sha16=59a874b9e76aff4e
+A0_s2_season_ports.csv byte_identical=True a0_sha16=bd7ac09326395ca6 base_sha16=bd7ac09326395ca6
+A0_s2_trader_summary.csv byte_identical=True a0_sha16=00eb9efedcb71298 base_sha16=00eb9efedcb71298
+A0_s3_season_ports.csv byte_identical=True a0_sha16=66fec41fd19f7dc2 base_sha16=66fec41fd19f7dc2
+A0_s3_trader_summary.csv byte_identical=True a0_sha16=f26dbde1b21cfd79 base_sha16=f26dbde1b21cfd79
+
+P2_DETERMINISM=PASS

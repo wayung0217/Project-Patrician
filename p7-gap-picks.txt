@@ -1,0 +1,40 @@
+p7-gap-picks.txt
+PACK=overnight-17-92-P
+
+## arm=A0 seed=1
+n_picks=1076
+dest_counts=PT-01:77,PT-02:100,PT-03:56,PT-04:18,PT-05:2,PT-06:172,PT-07:43,PT-08:42,PT-09:10,PT-10:82,PT-12:88,PT-13:179,PT-14:53,PT-15:79,PT-16:75
+max_gap_eligible_avg=13.7704 eligible_n_avg=14.9963
+picked_gap_eq_max_gap=91/1076
+
+## arm=A0 seed=2
+n_picks=1047
+dest_counts=PT-01:90,PT-02:101,PT-03:49,PT-04:22,PT-05:19,PT-06:135,PT-07:22,PT-08:50,PT-09:45,PT-10:30,PT-12:90,PT-13:157,PT-14:42,PT-15:46,PT-16:149
+max_gap_eligible_avg=13.9360 eligible_n_avg=15.0000
+picked_gap_eq_max_gap=77/1047
+
+## arm=A0 seed=3
+n_picks=1073
+dest_counts=PT-01:90,PT-02:98,PT-03:68,PT-04:16,PT-05:9,PT-06:123,PT-07:36,PT-08:35,PT-09:49,PT-10:58,PT-12:70,PT-13:150,PT-14:61,PT-15:64,PT-16:146
+max_gap_eligible_avg=13.8350 eligible_n_avg=14.9972
+picked_gap_eq_max_gap=88/1073
+
+## arm=A1 seed=1
+n_picks=802
+dest_counts=PT-01:84,PT-02:24,PT-03:14,PT-04:49,PT-05:43,PT-06:48,PT-07:64,PT-08:77,PT-09:91,PT-10:56,PT-11:77,PT-14:58,PT-15:34,PT-16:83
+max_gap_eligible_avg=13.0985 eligible_n_avg=15.0000
+picked_gap_eq_max_gap=802/802
+
+## arm=A1 seed=2
+n_picks=787
+dest_counts=PT-01:89,PT-02:16,PT-03:30,PT-04:65,PT-05:36,PT-06:41,PT-07:64,PT-08:74,PT-09:45,PT-10:23,PT-11:89,PT-14:100,PT-15:49,PT-16:66
+max_gap_eligible_avg=13.1067 eligible_n_avg=15.0000
+picked_gap_eq_max_gap=787/787
+
+## arm=A1 seed=3
+n_picks=813
+dest_counts=PT-01:65,PT-02:20,PT-03:12,PT-04:59,PT-05:56,PT-06:33,PT-07:7,PT-08:64,PT-09:114,PT-10:50,PT-11:132,PT-14:69,PT-15:57,PT-16:75
+max_gap_eligible_avg=13.0148 eligible_n_avg=15.0000
+picked_gap_eq_max_gap=813/813
+
+## A2 STOPPED

@@ -1,0 +1,52 @@
+p5-explore-targets.txt
+PACK=overnight-17-92-P
+
+## arm=A0 seed=1
+explore_sailed=1076
+dest_dist=PT-01:77,PT-02:100,PT-03:56,PT-04:18,PT-05:2,PT-06:172,PT-07:43,PT-08:42,PT-09:10,PT-10:82,PT-11:0,PT-12:88,PT-13:179,PT-14:53,PT-15:79,PT-16:75
+five_sum=72 five_pct_of_explore=6.69
+gap_d_avg=11.1859 gap_d_n=1076
+gap_d_dist=0:88,9:7,10:36,11:140,12:481,13:238,14:83,15:3
+explore_sail_chosen_neg_daily_profit=435
+
+## arm=A0 seed=2
+explore_sailed=1047
+dest_dist=PT-01:90,PT-02:101,PT-03:49,PT-04:22,PT-05:19,PT-06:135,PT-07:22,PT-08:50,PT-09:45,PT-10:30,PT-11:0,PT-12:90,PT-13:157,PT-14:42,PT-15:46,PT-16:149
+five_sum=136 five_pct_of_explore=12.99
+gap_d_avg=11.2798 gap_d_n=1047
+gap_d_dist=0:74,9:3,10:25,11:170,12:478,13:234,14:60,15:3
+explore_sail_chosen_neg_daily_profit=403
+
+## arm=A0 seed=3
+explore_sailed=1073
+dest_dist=PT-01:90,PT-02:98,PT-03:68,PT-04:16,PT-05:9,PT-06:123,PT-07:36,PT-08:35,PT-09:49,PT-10:58,PT-11:0,PT-12:70,PT-13:150,PT-14:61,PT-15:64,PT-16:146
+five_sum=109 five_pct_of_explore=10.16
+gap_d_avg=11.1286 gap_d_n=1073
+gap_d_dist=0:83,9:5,10:68,11:211,12:354,13:285,14:63,15:4
+explore_sail_chosen_neg_daily_profit=448
+
+## arm=A1 seed=1
+explore_sailed=802
+dest_dist=PT-01:84,PT-02:24,PT-03:14,PT-04:49,PT-05:43,PT-06:48,PT-07:64,PT-08:77,PT-09:91,PT-10:56,PT-11:77,PT-12:0,PT-13:0,PT-14:58,PT-15:34,PT-16:83
+five_sum=337 five_pct_of_explore=42.02
+gap_d_avg=13.0985 gap_d_n=802
+gap_d_dist=0:78,14:355,15:369
+explore_sail_chosen_neg_daily_profit=155
+
+## arm=A1 seed=2
+explore_sailed=787
+dest_dist=PT-01:89,PT-02:16,PT-03:30,PT-04:65,PT-05:36,PT-06:41,PT-07:64,PT-08:74,PT-09:45,PT-10:23,PT-11:89,PT-12:0,PT-13:0,PT-14:100,PT-15:49,PT-16:66
+five_sum=309 five_pct_of_explore=39.26
+gap_d_avg=13.1067 gap_d_n=787
+gap_d_dist=0:64,13:31,14:468,15:224
+explore_sail_chosen_neg_daily_profit=137
+
+## arm=A1 seed=3
+explore_sailed=813
+dest_dist=PT-01:65,PT-02:20,PT-03:12,PT-04:59,PT-05:56,PT-06:33,PT-07:7,PT-08:64,PT-09:114,PT-10:50,PT-11:132,PT-12:0,PT-13:0,PT-14:69,PT-15:57,PT-16:75
+five_sum=425 five_pct_of_explore=52.28
+gap_d_avg=13.0148 gap_d_n=813
+gap_d_dist=0:77,13:30,14:399,15:307
+explore_sail_chosen_neg_daily_profit=150
+
+## A2 STOPPED

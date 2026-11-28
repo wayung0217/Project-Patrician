@@ -1,0 +1,1080 @@
+p1-probe-diff-2.txt
+PACK=overnight-17-92-P
+PART=2/2 LINES=1076
+DIFF_RANGE=25a3984..b59368d
++			var profit: int = TradeEvaluator.daily_marginal_profit(sell_rev, buy_cost, TAX_LI, days2)
++			candidates.append({
++				"port_id": dest2,
++				"good_id": good2,
++				"qty": q2,
++				"voyage_days": days2,
++				"daily_profit_li": profit,
++				"buy_cost_li": buy_cost,
++				"sell_revenue_li": sell_rev,
++			})
++		## Explore A0: destinations with no offtake history preferred; skip profit gate later.
++		if explore:
++			candidates = _filter_explore_candidates(candidates, from_port)
+ 	stats["evaluable"] = candidates.size()
+-	## Explore: destinations with no offtake history preferred; skip profit gate later.
+-	if explore:
+-		candidates = _filter_explore_candidates(candidates, from_port)
+ 
+ 	var best: Dictionary = TradeEvaluator.pick_best_candidate(candidates)
+ 	var profit_min: int = Params.get_int(StringName(PRM_PROFIT_MIN))
+@@ -897,6 +1049,11 @@ func _evaluate_and_maybe_sail(
+ 	if best.is_empty():
+ 		idle_map[String(sid)] = idle + 1
+ 		_clear_plan(t, sid)
++		M1bDiagInfo.note_skip(from_s, "-", M1bDiagInfo.R_OTHER)
++		M1bDiagInfo.note_candidates(
++			from_s, String(tid), String(sid), explore, candidates, {}, false
++		)
++		M1bDiagInfo.set_explore_ctx(false)
+ 		return stats
+ 	var decision: Dictionary
+ 	if explore:
+@@ -915,6 +1072,11 @@ func _evaluate_and_maybe_sail(
+ 	if not bool(decision["sail"]):
+ 		idle_map[String(sid)] = int(decision["idle_days_after"])
+ 		_clear_plan(t, sid)
++		M1bDiagInfo.note_skip(from_s, String(best["port_id"]), M1bDiagInfo.R_DECIDE_IDLE)
++		M1bDiagInfo.note_candidates(
++			from_s, String(tid), String(sid), explore, candidates, best, false
++		)
++		M1bDiagInfo.set_explore_ctx(false)
+ 		return stats
+ 	## Execute buy + sail (FRM-SYS17-03 via TradeDesk).
+ 	var dest_f: StringName = best["port_id"]
+@@ -929,12 +1091,22 @@ func _evaluate_and_maybe_sail(
+ 		_day_errors.append(_wrap_trade_reject(tid, TradeDesk.last_error()))
+ 		_clear_plan(t, sid)
+ 		idle_map[String(sid)] = idle + 1
++		M1bDiagInfo.note_skip(from_s, String(dest_f), M1bDiagInfo.R_BUY_FAIL)
++		M1bDiagInfo.note_candidates(
++			from_s, String(tid), String(sid), explore, candidates, best, false
++		)
++		M1bDiagInfo.set_explore_ctx(false)
+ 		return stats
+ 	var arrival: int = ShipRegistry.sail(acct, sid, dest_f)
+ 	if arrival < 1:
+ 		## Rollback not available as single API — leave goods in hold; clear plan; record.
+ 		_day_errors.append(_err(ERR_SYS17_06, "sail", sid, "sail failed after buy"))
+ 		_clear_plan(t, sid)
++		M1bDiagInfo.note_skip(from_s, String(dest_f), M1bDiagInfo.R_SAIL_FAIL)
++		M1bDiagInfo.note_candidates(
++			from_s, String(tid), String(sid), explore, candidates, best, false
++		)
++		M1bDiagInfo.set_explore_ctx(false)
+ 		return stats
+ 	var new_plan := {
+ 		"phase": TradeEvaluator.PHASE_OUTBOUND,
+@@ -950,6 +1122,27 @@ func _evaluate_and_maybe_sail(
+ 	_queue_signal("trader_plan_set", [tid, sid, new_plan])
+ 	_record_season_sail(from_port, good_f, qty_f, int(best["daily_profit_li"]))
+ 	stats["sailed"] = 1
++	## 17-91 DIAG-INFO: close prior explore stay, then record this depart (observe only).
++	M1bDiagInfo.mark_explore_depart_chain(String(sid), from_s, String(dest_f), explore)
++	M1bDiagInfo.note_sailed(
++		from_s, String(dest_f), String(good_f), qty_f, explore, String(tid), String(sid)
++	)
++	M1bDiagInfo.note_candidates(
++		from_s, String(tid), String(sid), explore, candidates, best, true
++	)
++	if explore:
++		var gap_sel: int = M1bDiagInfo.gap_of(String(dest_f))
++		var gap_day: int = int(Clock.day) if Clock != null else 0
++		M1bDiagInfo.note_gap_pick(
++			gap_day,
++			String(sid),
++			from_s,
++			String(dest_f),
++			gap_sel,
++			max_gap_elig,
++			eligible_dests.size()
++		)
++	M1bDiagInfo.set_explore_ctx(false)
+ 	return stats
+ 
+ 
+diff --git a/sim/m1b_diag_info.gd b/sim/m1b_diag_info.gd
+new file mode 100644
+index 0000000..a4be154
+--- /dev/null
++++ b/sim/m1b_diag_info.gd
+@@ -0,0 +1,931 @@
++class_name M1bDiagInfo
++extends RefCounted
++## 17-92 Lane P EXPLORE-GAP: gated probe (env M1B_DIAG_INFO=1).
++## Count + record only on A0. Must not change decisions, sort, RNG, or existing CSVs when arm=A0.
++## Arms via M1B_EXPLORE_ARM=A0|A1|A2 (A2 stopped — see pack a2-gap). Probe under M1B_DIAG_INFO_OUT.
++
++
++const ENV_FLAG := "M1B_DIAG_INFO"
++const ENV_OUT := "M1B_DIAG_INFO_OUT"
++const ENV_ARM := "M1B_EXPLORE_ARM"
++
++const R_MARKET_QTY := "skip.market_qty"
++const R_AFFORD := "skip.afford"
++const R_NO_INTEL := "skip.no_intel"
++const R_WEEKLY := "skip.weekly_demand"
++const R_DRAFT := "skip.draft"
++const R_ENTRY := "skip.entry"
++const R_GOOD_ADMIT := "skip.good_admit"
++const R_OTHER := "skip.other"
++const R_NO_VOYAGE := "skip.no_voyage"
++const R_HOLD_FULL := "skip.hold_full"
++const R_Q_LT1 := "skip.q_lt1"
++const R_QUOTE_ERR := "skip.quote_err"
++const R_BUY_COST := "skip.buy_cost"
++const R_DECIDE_IDLE := "skip.decide_idle"
++const R_BUY_FAIL := "skip.buy_fail"
++const R_SAIL_FAIL := "skip.sail_fail"
++
++const FIVE := ["PT-04", "PT-05", "PT-08", "PT-09", "PT-11"]
++const FOCUS_STAY := ["PT-04", "PT-05", "PT-08", "PT-09", "PT-11", "PT-12", "PT-13"]
++
++static var _checked: bool = false
++static var _active: bool = false
++static var _out_dir: String = ""
++static var _day: int = 0
++static var _season: int = 0
++static var _tick: int = 0
++
++## ship_id → true if last depart was explore
++static var _explore_ship: Dictionary = {}
++## ship_id → pending explore voyage dict (open until next-publish check)
++static var _explore_pending: Dictionary = {}
++## ship_id → joined row awaiting next-voyage publish of origin=D onto arrive port
++static var _explore_await_publish: Dictionary = {}
++## ship_id → last arrive {day, port}
++static var _last_arrive: Dictionary = {}
++## ship_id → last depart day/port for stay calc
++static var _docked_since: Dictionary = {}
++
++static var _intel_sample_lines: Array = []
++static var _intel_zero_lines: Array = []
++static var _publish_lines: Array = []
++static var _publish_season_origin: Dictionary = {} ## season|O → count
++static var _arrive_lines: Array = []
++static var _depart_lines: Array = []
++static var _stay_samples: Array = [] ## {port, days}
++static var _explore_events: Array = []
++static var _explore_joined: Array = []
++static var _cand_lines: Array = []
++static var _pick_lines: Array = []
++static var _pick_no_idle_days: int = 0
++static var _pick_no_idle_traders: int = 0
++static var _offtake_lines: Array = []
++static var _offtake_zero_lines: Array = []
++static var _job_skip_totals: Dictionary = {}
++static var _no_intel_n0: int = 0
++static var _no_intel_n1: int = 0
++static var _season_no_intel_n0: Dictionary = {} ## season|from|to → n
++static var _season_no_intel_n1: Dictionary = {}
++static var _route_sailed: Dictionary = {} ## from|to → count (job)
++static var _port_sail_out: Dictionary = {} ## port → departures
++static var _sampled_days: Dictionary = {}
++static var _arm: String = "A0"
++static var _arm_checked: bool = false
++static var _explore_ctx: bool = false
++static var _gap_by_dest: Dictionary = {} ## D → gap count (cached per day)
++static var _gap_day: int = -1
++static var _explore_dest_reasons: Dictionary = {} ## X|D|reason → n
++static var _gap_pick_lines: Array = []
++static var _gap_table_lines: Array = []
++static var _pass_dests_this_eval: Dictionary = {} ## dest → true within one explore eval
++
++
++static func is_active() -> bool:
++	if not _checked:
++		_checked = true
++		_active = OS.get_environment(ENV_FLAG) == "1"
++		_out_dir = String(OS.get_environment(ENV_OUT)).strip_edges()
++		_ensure_arm()
++		if _active:
++			var out_s: String = _out_dir if not _out_dir.is_empty() else "(stdout-only)"
++			print("DIAG_INFO: enabled out=%s arm=%s" % [out_s, _arm])
++	return _active
++
++
++static func _ensure_arm() -> void:
++	if _arm_checked:
++		return
++	_arm_checked = true
++	var raw: String = String(OS.get_environment(ENV_ARM)).strip_edges().to_upper()
++	if raw.is_empty():
++		_arm = "A0"
++	elif raw == "A0" or raw == "A1" or raw == "A2":
++		_arm = raw
++	else:
++		_arm = "A0"
++		print("DIAG_INFO: unknown M1B_EXPLORE_ARM=%s → A0" % raw)
++	if _arm == "A2":
++		## A2 STOP (17-92): OPENING never-prune/never-age-invisible requires weight/age math
++		## when WINDOW_DAYS==DECAY_DAYS==28 (w=decay-age≤0). Do not invent; treat arm as A1
++		## for explore-dest only is also inventing — callers must not enable A2 jobs.
++		print("DIAG_INFO_A2_GAP: A2 stopped; OPENING age-exempt needs price/weight change")
++
++
++static func explore_arm() -> String:
++	_ensure_arm()
++	return _arm
++
++
++static func is_arm_a1() -> bool:
++	## A1 explore-dest selection. A2 not implemented (gap).
++	return explore_arm() == "A1"
++
++
++static func set_explore_ctx(v: bool) -> void:
++	_explore_ctx = v
++	if not v:
++		_pass_dests_this_eval.clear()
++
++
++static func note_explore_dest_pass(from_port: String, dest: String) -> void:
++	if not is_active() or not _explore_ctx:
++		return
++	if dest.is_empty() or dest == "-":
++		return
++	if _pass_dests_this_eval.has(dest):
++		return
++	_pass_dests_this_eval[dest] = true
++	_inc(_explore_dest_reasons, "%s|%s|pass" % [from_port, dest], 1)
++
++
++static func reset() -> void:
++	_checked = false
++	_active = false
++	_out_dir = ""
++	_day = 0
++	_season = 0
++	_tick = 0
++	_explore_ship.clear()
++	_explore_pending.clear()
++	_explore_await_publish.clear()
++	_last_arrive.clear()
++	_docked_since.clear()
++	_intel_sample_lines.clear()
++	_intel_zero_lines.clear()
++	_publish_lines.clear()
++	_publish_season_origin.clear()
++	_arrive_lines.clear()
++	_depart_lines.clear()
++	_stay_samples.clear()
++	_explore_events.clear()
++	_explore_joined.clear()
++	_cand_lines.clear()
++	_pick_lines.clear()
++	_pick_no_idle_days = 0
++	_pick_no_idle_traders = 0
++	_offtake_lines.clear()
++	_offtake_zero_lines.clear()
++	_job_skip_totals.clear()
++	_no_intel_n0 = 0
++	_no_intel_n1 = 0
++	_season_no_intel_n0.clear()
++	_season_no_intel_n1.clear()
++	_route_sailed.clear()
++	_port_sail_out.clear()
++	_sampled_days.clear()
++	_arm = "A0"
++	_arm_checked = false
++	_explore_ctx = false
++	_gap_by_dest.clear()
++	_gap_day = -1
++	_explore_dest_reasons.clear()
++	_gap_pick_lines.clear()
++	_gap_table_lines.clear()
++	_pass_dests_this_eval.clear()
++
++
++static func begin_from_env() -> void:
++	reset()
++	_checked = false
++	is_active()
++
++
++static func set_day(day: int) -> void:
++	if not is_active():
++		return
++	_day = day
++	if Clock != null:
++		_season = int(Clock.season_index)
++		_tick = int(Clock.tick)
++	## P2: cache gap(D) once per day at trader-processing start (post IntelLedger prune).
++	_cache_gaps_for_day(day)
++	## P1-A sample days: day 1, every 5, season ends (90/180/270/360).
++	if _should_sample_intel(day):
++		_sample_intel_coverage(day)
++		_sample_gap_table(day)
++	## P1-G season-end offtake (days_per_season=90 assumed via day%90==0).
++	if day > 0 and day % 90 == 0:
++		_sample_offtake(day)
++
++
++static func _should_sample_intel(day: int) -> bool:
++	if day < 1:
++		return false
++	if day == 1:
++		return true
++	if day % 5 == 0:
++		return true
++	if day % 90 == 0:
++		return true
++	return false
++
++
++static func _sample_intel_coverage(day: int) -> void:
++	var key := str(day)
++	if _sampled_days.has(key):
++		return
++	_sampled_days[key] = true
++	if not PortRegistry.is_loaded() or not IntelLedger.has_method("diag_origin_board_stats"):
++		return
++	var ports: Array = []
++	for p in PortRegistry.all_ids():
++		ports.append(String(p))
++	ports.sort()
++	var zero_n := 0
++	for p in ports:
++		for d in ports:
++			if p == d:
++				continue
++			var st: Dictionary = IntelLedger.diag_origin_board_stats(StringName(p), StringName(d))
++			var n: int = int(st.get("n", 0))
++			var age: int = int(st.get("newest_age_days", -1))
++			var opening: int = 1 if bool(st.get("has_opening", false)) else 0
++			_intel_sample_lines.append(
++				"%d,%d,%s,%s,%d,%d,%d" % [day, _season, p, d, n, age, opening]
++			)
++			if n == 0:
++				zero_n += 1
++	_intel_zero_lines.append("%d,%d,%d" % [day, _season, zero_n])
++	print("DIAG_INFO_INTEL_ZERO day=%d season=%d n0_pairs=%d" % [day, _season, zero_n])
++
++
++static func _sample_offtake(day: int) -> void:
++	if not PortRegistry.is_loaded() or not GoodCatalog.is_loaded():
++		return
++	var ports: Array = []
++	for p in PortRegistry.all_ids():
++		ports.append(String(p))
++	ports.sort()
++	var goods: Array = []
++	for g in GoodCatalog.all_ids():
++		goods.append(String(g))
++	goods.sort()
++	for p in ports:
++		var zero_goods := 0
++		for g in goods:
++			var snap: Dictionary = GoodsLedger.offtake_snapshot(StringName(p), StringName(g))
++			var wq: int = int(snap.get("window_qty", 0)) if not snap.is_empty() else 0
++			_offtake_lines.append("%d,%d,%s,%s,%d" % [day, _season, p, g, wq])
++			if wq == 0:
++				zero_goods += 1
++		_offtake_zero_lines.append("%d,%d,%s,%d" % [day, _season, p, zero_goods])
++
++
++static func _cache_gaps_for_day(day: int) -> void:
++	if _gap_day == day and not _gap_by_dest.is_empty():
++		return
++	_gap_by_dest.clear()
++	_gap_day = day
++	if not PortRegistry.is_loaded() or not IntelLedger.has_method("diag_origin_board_stats"):
++		return
++	var window_d: int = 28
++	if Params != null and Params.has_method("get_int"):
++		window_d = Params.get_int(StringName("PRM-SYS15-WINDOW_DAYS"))
++	var ports: Array = []
++	for p in PortRegistry.all_ids():
++		ports.append(String(p))
++	ports.sort()
++	for d in ports:
++		var gap_n := 0
++		for p in ports:
++			if p == d:
++				continue
++			var st: Dictionary = IntelLedger.diag_origin_board_stats(StringName(p), StringName(d))
++			var n: int = int(st.get("n", 0))
++			var age: int = int(st.get("newest_age_days", -1))
++			## Fresh iff some origin=D report with age < WINDOW (newest_age = min age).
++			var fresh: bool = n >= 1 and age >= 0 and age < window_d
++			if not fresh:
++				gap_n += 1
++		_gap_by_dest[d] = gap_n
++
++
++static func gap_of(dest: String) -> int:
++	## Read-only; uses day cache. Safe for A0 observe.
++	if _gap_day != _day:
++		_cache_gaps_for_day(_day)
++	return int(_gap_by_dest.get(dest, 0))
++
++
++static func _sample_gap_table(day: int) -> void:
++	if _gap_day != day:
++		_cache_gaps_for_day(day)
++	var ports: Array = _gap_by_dest.keys()
++	ports.sort()
++	for d in ports:
++		_gap_table_lines.append("%d,%d,%s,%d" % [day, _season, String(d), int(_gap_by_dest[d])])
++
++
++static func note_gap_pick(
++	day: int,
++	sid: String,
++	from_port: String,
++	dest: String,
++	gap_d: int,
++	max_gap: int,
++	eligible_n: int
++) -> void:
++	if not is_active():
++		return
++	_gap_pick_lines.append(
++		"%d,%s,%s,%s,%d,%d,%d" % [day, sid, from_port, dest, gap_d, max_gap, eligible_n]
++	)
++
++
++static func note_explore_picks(day: int, explore_set: Dictionary, idle_by_tid: Dictionary) -> void:
++	if not is_active():
++		return
++	var ids: Array = explore_set.keys()
++	ids.sort()
++	var day_no_idle := 0
++	for tid in ids:
++		var idle_n: int = int(idle_by_tid.get(String(tid), 0))
++		_pick_lines.append("%d,%d,%s,%d" % [day, _season, String(tid), idle_n])
++		if idle_n < 1:
++			day_no_idle += 1
++			_pick_no_idle_traders += 1
++	if day_no_idle > 0:
++		_pick_no_idle_days += 1
++	print("DIAG_INFO_EXPLORE_PICK day=%d n=%d no_idle=%d" % [day, ids.size(), day_no_idle])
++
++
++static func note_explore_eval_outcome(
++	tid: String, sid: String, explore: bool, evaluable: int, sailed: int, reason: String
++) -> void:
++	if not is_active() or not explore:
++		return
++	_pick_lines.append(
++		"OUT,%d,%d,%s,%s,eval=%d,sailed=%d,reason=%s"
++		% [_day, _season, tid, sid, evaluable, sailed, reason]
++	)
++
++
++static func note_skip(from_port: String, dest: String, reason: String) -> void:
++	if not is_active():
++		return
++	_inc(_job_skip_totals, reason, 1)
++	if _explore_ctx and dest != "-" and from_port != "-":
++		_inc(_explore_dest_reasons, "%s|%s|%s" % [from_port, dest, reason], 1)
++	if reason == R_NO_INTEL and dest != "-" and from_port != "-":
++		var n := 0
++		if IntelLedger.has_method("diag_origin_board_stats"):
++			var st: Dictionary = IntelLedger.diag_origin_board_stats(
++				StringName(from_port), StringName(dest)
++			)
++			n = int(st.get("n", 0))
++		if n < 1:
++			_no_intel_n0 += 1
++			_inc(_season_no_intel_n0, "%d|%s|%s" % [_season, from_port, dest], 1)
++		else:
++			_no_intel_n1 += 1
++			_inc(_season_no_intel_n1, "%d|%s|%s" % [_season, from_port, dest], 1)
++
++
++static func note_candidates(
++	from_port: String,
++	tid: String,
++	sid: String,
++	explore: bool,
++	candidates: Array,
++	best: Dictionary,
++	decision_sail: bool
++) -> void:
++	if not is_active():
++		return
++	var record := false
++	if explore:
++		record = true
++	elif FIVE.has(from_port):
++		record = true
++	elif _day % 5 == 0:
++		record = true
++	if not record:
++		return
++	var top: Array = []
++	var sorted: Array = candidates.duplicate()
++	sorted.sort_custom(func(a, b):
++		if int(a.get("daily_profit_li", 0)) != int(b.get("daily_profit_li", 0)):
++			return int(a.get("daily_profit_li", 0)) > int(b.get("daily_profit_li", 0))
++		var ap := String(a.get("port_id", ""))
++		var bp := String(b.get("port_id", ""))
++		if ap != bp:
++			return ap < bp
++		return String(a.get("good_id", "")) < String(b.get("good_id", ""))
++	)
++	for i in range(mini(3, sorted.size())):
++		var c: Dictionary = sorted[i]
++		top.append(
++			"%s/%s/%d/%d"
++			% [
++				String(c.get("port_id", "")),
++				String(c.get("good_id", "")),
++				int(c.get("daily_profit_li", 0)),
++				int(c.get("qty", 0)),
++			]
++		)
++	var chosen := "-"
++	if not best.is_empty():
++		chosen = "%s/%s/%d/%d" % [
++			String(best.get("port_id", "")),
++			String(best.get("good_id", "")),
++			int(best.get("daily_profit_li", 0)),
++			int(best.get("qty", 0)),
++		]
++	var dec := "sail" if decision_sail else "idle"
++	_cand_lines.append(
++		"%d,%d,%s,%s,%s,%d,%d,%s,%s,%s"
++		% [
++			_day,
++			_season,
++			from_port,
++			tid,
++			sid,
++			1 if explore else 0,
++			candidates.size(),
++			"|".join(top) if not top.is_empty() else "-",
++			chosen,
++			dec,
++		]
++	)
++
++
++static func note_sailed(
++	from_port: String,
++	dest: String,
++	good: String,
++	qty: int,
++	explore: bool,
++	tid: String,
++	sid: String
++) -> void:
++	if not is_active():
++		return
++	_inc(_route_sailed, "%s|%s" % [from_port, dest], 1)
++	_inc(_port_sail_out, from_port, 1)
++	_explore_ship[sid] = explore
++	## Stay: if we knew docked_since, compute stay days.
++	if _docked_since.has(sid):
++		var ds: Dictionary = _docked_since[sid]
++		var stay_port: String = String(ds.get("port", ""))
++		var since: int = int(ds.get("day", _day))
++		var stay_days: int = _day - since
++		if stay_days >= 0:
++			_stay_samples.append({"port": stay_port, "days": stay_days})
++		_docked_since.erase(sid)
++	_depart_lines.append(
++		"%d,%d,%s,%s,%s,%s,%d,%d"
++		% [_day, _tick, sid, from_port, dest, tid, 1 if explore else 0, qty]
++	)
++	if explore:
++		_explore_pending[sid] = {
++			"tid": tid,
++			"from": from_port,
++			"to": dest,
++			"good": good,
++			"qty": qty,
++			"depart_day": _day,
++			"arrive_day": -1,
++			"sell_ok": -1,
++			"sell_reason": "",
++			"next_depart_day": -1,
++			"next_from": "",
++			"next_to": "",
++			"d_on_next_board": -1,
++		}
++		_explore_events.append(
++			"DEPART day=%d sid=%s tid=%s from=%s to=%s good=%s qty=%d"
++			% [_day, sid, tid, from_port, dest, good, qty]
++		)
++
++
++static func note_arrive(day: int, tick: int, sid: String, port: String, from_port: String) -> void:
++	if not is_active():
++		return
++	_arrive_lines.append("%d,%d,%s,%s,%s" % [day, tick, sid, port, from_port])
++	_last_arrive[sid] = {"day": day, "port": port}
++	_docked_since[sid] = {"day": day, "port": port}
++	if _explore_pending.has(sid):
++		var pe: Dictionary = _explore_pending[sid]
++		pe["arrive_day"] = day
++		_explore_pending[sid] = pe
++		_explore_events.append("ARRIVE day=%d sid=%s port=%s from=%s" % [day, sid, port, from_port])
++
++
++static func note_publish(
++	day: int,
++	tick: int,
++	sid: String,
++	tid: String,
++	origin: String,
++	port: String,
++	goods_n: int,
++	published: bool,
++	same_port_skip: bool
++) -> void:
++	if not is_active():
++		return
++	var explore := 1 if bool(_explore_ship.get(sid, false)) else 0
++	_publish_lines.append(
++		"%d,%d,%s,%s,%s,%s,%d,%d,%d,%d"
++		% [
++			day,
++			tick,
++			sid,
++			tid,
++			origin,
++			port,
++			explore,
++			goods_n,
++			1 if published else 0,
++			1 if same_port_skip else 0,
++		]
++	)
++	if published:
++		_inc(_publish_season_origin, "%d|%s" % [_season, origin], 1)
++	## P1-D: after next voyage publishes, check whether explore dest D is on arrive board.
++	if _explore_await_publish.has(sid):
++		var aw: Dictionary = _explore_await_publish[sid]
++		var d_port: String = String(aw.get("d_port", ""))
++		if published and origin == d_port and port == String(aw.get("next_to", "")):
++			var n := 0
++			if IntelLedger.has_method("diag_origin_board_stats"):
++				var st: Dictionary = IntelLedger.diag_origin_board_stats(
++					StringName(port), StringName(d_port)
++				)
++				n = int(st.get("n", 0))
++			aw["d_on_next_board"] = n
++			_explore_joined.append(_fmt_joined(aw, sid))
++			_explore_events.append(
++				"PUBLISH_CHECK day=%d sid=%s arrive=%s origin_d=%s n=%d"
++				% [day, sid, port, d_port, n]
++			)
++			_explore_await_publish.erase(sid)
++		elif same_port_skip and origin == d_port:
++			aw["d_on_next_board"] = 0
++			_explore_joined.append(_fmt_joined(aw, sid))
++			_explore_events.append(
++				"PUBLISH_SKIP_SAME day=%d sid=%s port=%s" % [day, sid, port]
++			)
++			_explore_await_publish.erase(sid)
++
++
++static func note_sell(sid: String, tid: String, port: String, ok: bool, reason: String) -> void:
++	if not is_active():
++		return
++	if not _explore_pending.has(sid):
++		return
++	var pe: Dictionary = _explore_pending[sid]
++	pe["sell_ok"] = 1 if ok else 0
++	pe["sell_reason"] = reason
++	_explore_pending[sid] = pe
++	_explore_events.append(
++		"SELL day=%d sid=%s tid=%s port=%s ok=%d reason=%s"
++		% [_day, sid, tid, port, 1 if ok else 0, reason]
++	)
++
++
++static func note_post_explore_depart(sid: String, from_port: String, dest: String) -> void:
++	## Called on first depart after an explore arrival; await publish of origin=D onto dest.
++	if not is_active():
++		return
++	if not _explore_pending.has(sid):
++		return
++	var pe: Dictionary = _explore_pending[sid]
++	if int(pe.get("arrive_day", -1)) < 0:
++		return
++	if int(pe.get("next_depart_day", -1)) >= 0:
++		return
++	pe["next_depart_day"] = _day
++	pe["next_from"] = from_port
++	pe["next_to"] = dest
++	pe["d_port"] = String(pe.get("to", ""))
++	pe["d_on_next_board"] = -1
++	_explore_await_publish[sid] = pe.duplicate(true)
++	_explore_events.append(
++		"NEXT_DEPART day=%d sid=%s from=%s to=%s await_publish_d=%s"
++		% [_day, sid, from_port, dest, String(pe.get("to", ""))]
++	)
++	_explore_pending.erase(sid)
++
++
++static func _fmt_joined(pe: Dictionary, sid: String) -> String:
++	return "%s,%s,%s,%s,%s,%d,%d,%d,%d,%s,%d,%s,%s,%d" % [
++		sid,
++		String(pe.get("tid", "")),
++		String(pe.get("from", "")),
++		String(pe.get("to", "")),
++		String(pe.get("good", "")),
++		int(pe.get("qty", 0)),
++		int(pe.get("depart_day", -1)),
++		int(pe.get("arrive_day", -1)),
++		int(pe.get("sell_ok", -1)),
++		String(pe.get("sell_reason", "")),
++		int(pe.get("next_depart_day", -1)),
++		String(pe.get("next_from", "")),
++		String(pe.get("next_to", "")),
++		int(pe.get("d_on_next_board", -1)),
++	]
++
++
++static func mark_explore_depart_chain(
++	sid: String, from_port: String, dest: String, _explore: bool
++) -> void:
++	## If this depart closes a prior explore stay, move to await-publish.
++	if not is_active():
++		return
++	if _explore_pending.has(sid) and int(_explore_pending[sid].get("arrive_day", -1)) >= 0:
++		note_post_explore_depart(sid, from_port, dest)
++
++
++static func finish() -> void:
++	if not is_active():
++		return
++	## Flush unfinished explore pending / await-publish as open joined rows.
++	var open_keys: Array = _explore_pending.keys()
++	open_keys.sort()
++	for sid in open_keys:
++		var pe: Dictionary = _explore_pending[sid]
++		_explore_joined.append(_fmt_joined(pe, String(sid)))
++	var aw_keys: Array = _explore_await_publish.keys()
++	aw_keys.sort()
++	for sid2 in aw_keys:
++		var aw: Dictionary = _explore_await_publish[sid2]
++		_explore_joined.append(_fmt_joined(aw, String(sid2)))
++	print(
++		"DIAG_INFO: writing probe files day_max=%d publish=%d explore_joined=%d"
++		% [_day, _publish_lines.size(), _explore_joined.size()]
++	)
++	_emit_job_totals()
++	if _out_dir.is_empty():
++		return
++	var abs_dir: String = _out_dir
++	if not abs_dir.is_absolute_path():
++		abs_dir = ProjectSettings.globalize_path("res://").trim_suffix("/").path_join(_out_dir)
++	DirAccess.make_dir_recursive_absolute(abs_dir)
++	_write_text(abs_dir.path_join("diag_info_intel_coverage.csv"), _fmt_intel())
++	_write_text(abs_dir.path_join("diag_info_intel_zero.csv"), _fmt_intel_zero())
++	_write_text(abs_dir.path_join("diag_info_publish_events.csv"), _fmt_publish())
++	_write_text(abs_dir.path_join("diag_info_publish_by_origin.txt"), _fmt_publish_origin())
++	_write_text(abs_dir.path_join("diag_info_arrivals.csv"), _fmt_arrivals())
++	_write_text(abs_dir.path_join("diag_info_departures.csv"), _fmt_departures())
++	_write_text(abs_dir.path_join("diag_info_stays.txt"), _fmt_stays())
++	_write_text(abs_dir.path_join("diag_info_explore_events.txt"), _fmt_explore_events())
++	_write_text(abs_dir.path_join("diag_info_explore_joined.csv"), _fmt_explore_joined())
++	_write_text(abs_dir.path_join("diag_info_candidates.csv"), _fmt_candidates())
++	_write_text(abs_dir.path_join("diag_info_explore_picks.txt"), _fmt_picks())
++	_write_text(abs_dir.path_join("diag_info_offtake.csv"), _fmt_offtake())
++	_write_text(abs_dir.path_join("diag_info_offtake_zero.csv"), _fmt_offtake_zero())
++	_write_text(abs_dir.path_join("diag_info_skip_totals.txt"), _fmt_skip_totals())
++	_write_text(abs_dir.path_join("diag_info_route_sailed.txt"), _fmt_route_sailed())
++	_write_text(abs_dir.path_join("diag_info_explore_dest_reasons.csv"), _fmt_explore_dest_reasons())
++	_write_text(abs_dir.path_join("diag_info_gap_picks.csv"), _fmt_gap_picks())
++	_write_text(abs_dir.path_join("diag_info_gap_table.csv"), _fmt_gap_table())
++	print("DIAG_INFO: wrote under %s" % abs_dir)
++
++
++static func _emit_job_totals() -> void:
++	var keys: Array = _job_skip_totals.keys()
++	keys.sort()
++	for k in keys:
++		print("DIAG_INFO_JOB_SKIP reason=%s n=%d" % [String(k), int(_job_skip_totals[k])])
++	print("DIAG_INFO_NO_INTEL n0=%d n_ge1=%d" % [_no_intel_n0, _no_intel_n1])
++	print(
++		"DIAG_INFO_PICK_NO_IDLE days=%d trader_hits=%d"
++		% [_pick_no_idle_days, _pick_no_idle_traders]
++	)
++
++
++static func _fmt_intel() -> String:
++	var lines: PackedStringArray = PackedStringArray()
++	lines.append("day,season,port_p,origin_d,n,newest_age_days,has_opening")
++	for L in _intel_sample_lines:
++		lines.append(String(L))
++	return "\n".join(lines) + "\n"
++
++
++static func _fmt_intel_zero() -> String:
++	var lines: PackedStringArray = PackedStringArray()
++	lines.append("day,season,n0_pairs")
++	for L in _intel_zero_lines:
++		lines.append(String(L))
++	return "\n".join(lines) + "\n"
++
++
++static func _fmt_publish() -> String:
++	var lines: PackedStringArray = PackedStringArray()
++	lines.append(
++		"day,tick,ship_id,trader_id,origin_o,arrive_p,explore,goods_n,published,same_port_skip"
++	)
++	for L in _publish_lines:
++		lines.append(String(L))
++	return "\n".join(lines) + "\n"
++
++
++static func _fmt_publish_origin() -> String:
++	var lines: PackedStringArray = PackedStringArray()
++	lines.append("diag_info_publish_by_origin.txt")
++	lines.append("season,origin,publish_count")
++	var keys: Array = _publish_season_origin.keys()
++	keys.sort()
++	for k in keys:
++		var parts: PackedStringArray = String(k).split("|")
++		lines.append("%s,%s,%d" % [parts[0], parts[1], int(_publish_season_origin[k])])
++	return "\n".join(lines) + "\n"
++
++
++static func _fmt_arrivals() -> String:
++	var lines: PackedStringArray = PackedStringArray()
++	lines.append("day,tick,ship_id,port,from_port")
++	for L in _arrive_lines:
++		lines.append(String(L))
++	return "\n".join(lines) + "\n"
++
++
++static func _fmt_departures() -> String:
++	var lines: PackedStringArray = PackedStringArray()
++	lines.append("day,tick,ship_id,from_port,dest,trader_id,explore,qty")
++	for L in _depart_lines:
++		lines.append(String(L))
++	return "\n".join(lines) + "\n"
++
++
++static func _fmt_stays() -> String:
++	var lines: PackedStringArray = PackedStringArray()
++	lines.append("diag_info_stays.txt")
++	lines.append("## arrive→depart days distribution by port (focus ports)")
++	var by_port: Dictionary = {}
++	for s in _stay_samples:
++		var p: String = String(s["port"])
++		var d: int = int(s["days"])
++		if not by_port.has(p):
++			by_port[p] = []
++		(by_port[p] as Array).append(d)
++	var ports: Array = by_port.keys()
++	ports.sort()
++	lines.append("port,n,min,p50,p90,max,mean")
++	for p in ports:
++		if not FOCUS_STAY.has(String(p)) and not FIVE.has(String(p)):
++			## still include all for completeness but mark
++			pass
++		var arr: Array = by_port[p]
++		arr.sort()
++		var n: int = arr.size()
++		if n < 1:
++			continue
++		var mn: int = int(arr[0])
++		var mx: int = int(arr[n - 1])
++		var p50: int = int(arr[int((n - 1) * 0.5)])
++		var p90: int = int(arr[int((n - 1) * 0.9)])
++		var sum := 0
++		for v in arr:
++			sum += int(v)
++		var mean: float = float(sum) / float(n)
++		lines.append("%s,%d,%d,%d,%d,%d,%.2f" % [p, n, mn, p50, p90, mx, mean])
++	return "\n".join(lines) + "\n"
++
++
++static func _fmt_explore_events() -> String:
++	var lines: PackedStringArray = PackedStringArray()
++	lines.append("diag_info_explore_events.txt")
++	for L in _explore_events:
++		lines.append(String(L))
++	return "\n".join(lines) + "\n"
++
++
++static func _fmt_explore_joined() -> String:
++	var lines: PackedStringArray = PackedStringArray()
++	lines.append(
++		"ship_id,tid,from,to,good,qty,depart_day,arrive_day,sell_ok,sell_reason,next_depart_day,next_from,next_to,d_on_next_board_n"
++	)
++	for L in _explore_joined:
++		lines.append(String(L))
++	return "\n".join(lines) + "\n"
++
++
++static func _fmt_candidates() -> String:
++	var lines: PackedStringArray = PackedStringArray()
++	lines.append(
++		"day,season,from_port,tid,sid,explore,cand_n,top3,chosen,decision"
++	)
++	for L in _cand_lines:
++		lines.append(String(L))
++	return "\n".join(lines) + "\n"
++
++
++static func _fmt_picks() -> String:
++	var lines: PackedStringArray = PackedStringArray()
++	lines.append("diag_info_explore_picks.txt")
++	lines.append(
++		"pick_no_idle_days=%d pick_no_idle_trader_hits=%d" % [_pick_no_idle_days, _pick_no_idle_traders]
++	)
++	lines.append("## day,season,tid,idle_docked_n  OR  OUT,... eval outcomes")
++	for L in _pick_lines:
++		lines.append(String(L))
++	return "\n".join(lines) + "\n"
++
++
++static func _fmt_offtake() -> String:
++	var lines: PackedStringArray = PackedStringArray()
++	lines.append("day,season,port,good,window_qty")
++	for L in _offtake_lines:
++		lines.append(String(L))
++	return "\n".join(lines) + "\n"
++
++
++static func _fmt_offtake_zero() -> String:
++	var lines: PackedStringArray = PackedStringArray()
++	lines.append("day,season,port,zero_good_count")
++	for L in _offtake_zero_lines:
++		lines.append(String(L))
++	return "\n".join(lines) + "\n"
++
++
++static func _fmt_skip_totals() -> String:
++	var lines: PackedStringArray = PackedStringArray()
++	lines.append("diag_info_skip_totals.txt")
++	var keys: Array = _job_skip_totals.keys()
++	keys.sort()
++	for k in keys:
++		lines.append("%s=%d" % [String(k), int(_job_skip_totals[k])])
++	lines.append("skip.no_intel.n0=%d" % _no_intel_n0)
++	lines.append("skip.no_intel.n_ge1=%d" % _no_intel_n1)
++	lines.append("## season|from|to n0 counts")
++	var k0: Array = _season_no_intel_n0.keys()
++	k0.sort()
++	for k in k0:
++		lines.append("n0,%s,%d" % [String(k), int(_season_no_intel_n0[k])])
++	lines.append("## season|from|to n_ge1 counts")
++	var k1: Array = _season_no_intel_n1.keys()
++	k1.sort()
++	for k in k1:
++		lines.append("n_ge1,%s,%d" % [String(k), int(_season_no_intel_n1[k])])
++	return "\n".join(lines) + "\n"
++
++
++static func _fmt_route_sailed() -> String:
++	var lines: PackedStringArray = PackedStringArray()
++	lines.append("diag_info_route_sailed.txt")
++	lines.append("## from|to sailed counts (job)")
++	var keys: Array = _route_sailed.keys()
++	keys.sort()
++	for k in keys:
++		lines.append("%s,%d" % [String(k), int(_route_sailed[k])])
++	lines.append("## port departures (job)")
++	var pk: Array = _port_sail_out.keys()
++	pk.sort()
++	for k in pk:
++		lines.append("OUT,%s,%d" % [String(k), int(_port_sail_out[k])])
++	## five-port focus numbers
++	for p in FIVE:
++		var out_n: int = int(_port_sail_out.get(p, 0))
++		var in_n := 0
++		for k in keys:
++			var parts: PackedStringArray = String(k).split("|")
++			if parts.size() == 2 and parts[1] == p:
++				in_n += int(_route_sailed[k])
++		lines.append("FIVE_OUT,%s,%d" % [p, out_n])
++		lines.append("FIVE_IN,%s,%d" % [p, in_n])
++	return "\n".join(lines) + "\n"
++
++
++static func _fmt_explore_dest_reasons() -> String:
++	var lines: PackedStringArray = PackedStringArray()
++	lines.append("from_port,dest,reason,n")
++	var keys: Array = _explore_dest_reasons.keys()
++	keys.sort()
++	for k in keys:
++		var parts: PackedStringArray = String(k).split("|")
++		if parts.size() != 3:
++			continue
++		lines.append("%s,%s,%s,%d" % [parts[0], parts[1], parts[2], int(_explore_dest_reasons[k])])
++	return "\n".join(lines) + "\n"
++
++
++static func _fmt_gap_picks() -> String:
++	var lines: PackedStringArray = PackedStringArray()
++	lines.append("day,ship_id,from_port,dest,gap_d,max_gap_eligible,eligible_n")
++	for L in _gap_pick_lines:
++		lines.append(String(L))
++	return "\n".join(lines) + "\n"
++
++
++static func _fmt_gap_table() -> String:
++	var lines: PackedStringArray = PackedStringArray()
++	lines.append("day,season,dest,gap")
++	for L in _gap_table_lines:
++		lines.append(String(L))
++	return "\n".join(lines) + "\n"
++
++
++static func _inc(store: Dictionary, key: String, n: int) -> void:
++	store[key] = int(store.get(key, 0)) + n
++
++
++static func _write_text(path: String, body: String) -> void:
++	var f: FileAccess = FileAccess.open(path, FileAccess.WRITE)
++	if f == null:
++		print("DIAG_INFO: write failed path=%s err=%s" % [path, FileAccess.get_open_error()])
++		return
++	f.store_string(body)
++	f.close()
+diff --git a/sim/m1b_diag_info.gd.uid b/sim/m1b_diag_info.gd.uid
+new file mode 100644
+index 0000000..97f7d99
+--- /dev/null
++++ b/sim/m1b_diag_info.gd.uid
+@@ -0,0 +1 @@
++uid://cm1bdiaginfo1791
+diff --git a/sim/sim_engine.gd b/sim/sim_engine.gd
+index 72ae877..2c57c92 100644
+--- a/sim/sim_engine.gd
++++ b/sim/sim_engine.gd
+@@ -158,6 +158,8 @@ func _run_one_job(
+ 	var diag_z := M1bDiagZ.new()
+ 	diag_z.begin_from_env()
+ 	TraderRegistry.set_diag_z(diag_z if diag_z.is_active() else null)
++	## 17-91 DIAG-INFO: gated probe (env M1B_DIAG_INFO=1); no behaviour change when off.
++	M1bDiagInfo.begin_from_env()
+ 
+ 	# D-60f／D-63b: sim expects successful boot → inject fixtures（not formal always-allow）.
+ 	# D-120(f): QUAL_OPEN＝1 → SimQualificationOpenFixture (sim/ only); else deny-all.
+@@ -193,6 +195,7 @@ func _run_one_job(
+ 	if not boot_errors.is_empty() or not SimLoop.is_booted():
+ 		diag_z.record_roster_after_boot()
+ 		diag_z.finish()
++		M1bDiagInfo.finish()
+ 		TraderRegistry.set_diag_z(null)
+ 		acc.disconnect_ledger()
+ 		sampler.disconnect_unmet()
+@@ -216,6 +219,7 @@ func _run_one_job(
+ 		)
+ 		if not bool(conv.get("ok", false)):
+ 			diag_z.finish()
++			M1bDiagInfo.finish()
+ 			TraderRegistry.set_diag_z(null)
+ 			acc.disconnect_ledger()
+ 			sampler.disconnect_unmet()
+@@ -294,6 +298,7 @@ func _run_one_job(
+ 		var si_final: int = int(Clock.season_index) if Clock != null else 0
+ 		_emit_season_progress(si_final, total_days, days_per_season, seasons_y, sampler)
+ 	diag_z.finish()
++	M1bDiagInfo.finish()
+ 	TraderRegistry.set_diag_z(null)
+ 	acc.disconnect_ledger()
+ 	sampler.disconnect_unmet()

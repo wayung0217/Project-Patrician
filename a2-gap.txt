@@ -1,0 +1,9 @@
+a2-gap.txt
+PACK=overnight-17-92-P
+ARM=A2
+STATUS=STOPPED
+GAP=OPENING ship reports never pruned / never invisible by age ONLY
+BLOCKER=PRM-SYS15-WINDOW_DAYS==PRM-SYS15-DECAY_DAYS==28 (Za_G0_A0)
+DETAIL=_summarize_board weight=decay_d-age; age>=28 → w<=0; mixed samples can corrupt consensus. Achieving never-age-invisible requires changing price/weight/age math. Brief: stop A2, list gap, do not invent.
+NO_SIM=yes
+MATRIX_JOBS=A2×seeds1/2/3 emit gap artifact only (no godot run)

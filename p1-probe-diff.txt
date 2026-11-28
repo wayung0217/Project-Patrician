@@ -1,0 +1,896 @@
+p1-probe-diff.txt
+PACK=overnight-17-92-P
+PART=1/2 LINES=892
+DIFF_RANGE=25a3984..b59368d
+diff --git a/.github/workflows/explore-gap-1792.yml b/.github/workflows/explore-gap-1792.yml
+new file mode 100644
+index 0000000..cddb9b4
+--- /dev/null
++++ b/.github/workflows/explore-gap-1792.yml
+@@ -0,0 +1,229 @@
++# 17-92 Lane P EXPLORE-GAP: Za_G0_A0 360d × arms A0/A1/A2 × seeds 1/2/3 (temp; branch explore-gap-1792).
++# Product base = 25a398492fa568a223fb4802adbb4f15bc40bcbb. Paths filter → this file only.
++# Matrix 9 jobs in ONE workflow, one push. No secrets. No PR. No force-push. Delete branch after pack.
++# Max 1 retry → new filename (e.g. explore-gap-1792b.yml). Never edit this file to re-trigger.
++# A2: STOPPED (OPENING never-age-invisible needs weight/age math when WINDOW==DECAY==28). Gap artifact only.
++name: M1b-Explore-Gap-1792
++
++on:
++  push:
++    branches:
++      - explore-gap-1792
++    paths:
++      - ".github/workflows/explore-gap-1792.yml"
++
++jobs:
++  za-g0-explore-gap:
++    runs-on: ubuntu-latest
++    timeout-minutes: 180
++    strategy:
++      fail-fast: false
++      matrix:
++        arm: [A0, A1, A2]
++        seed: [1, 2, 3]
++    env:
++      LANE: P
++      PRODUCT_BASE_SHA: 25a398492fa568a223fb4802adbb4f15bc40bcbb
++      PRODUCT_TREE_SHA: adc21ebce033a02bd00f5225dca1d5a717fe0dc9
++      BASELINE_TRADER_BLOB: bdb1601f212a2f286033596cddc2d0fbd5a1819c
++      BASELINE_INTEL_BLOB: bf057cf9551c155b6117425e30fb572a3e0d28d8
++      BASELINE_GOODS_BLOB: c41cd983db11cf280a6939cd14a0dcfdbadc6bb1
++      M1B_DIAG_INFO: "1"
++      M1B_EXPLORE_ARM: "${{ matrix.arm }}"
++    steps:
++      - name: Checkout
++        uses: actions/checkout@v7
++
++      - name: A2 gap stop (no sim)
++        if: matrix.arm == 'A2'
++        run: |
++          set -euo pipefail
++          OUT="out/m1b_explore_gap/A2_d360_s${{ matrix.seed }}"
++          mkdir -p "$OUT"
++          {
++            echo "a2-gap.txt"
++            echo "PACK=overnight-17-92-P"
++            echo "ARM=A2"
++            echo "SEED=${{ matrix.seed }}"
++            echo "STATUS=STOPPED"
++            echo "GAP=OPENING ship reports never pruned / never invisible by age ONLY"
++            echo "BLOCKER=PRM-SYS15-WINDOW_DAYS==PRM-SYS15-DECAY_DAYS==28"
++            echo "DETAIL=Exempting OPENING from age visibility when age>=28 yields weight=decay-age<=0 in _summarize_board; mixed with fresh samples can corrupt consensus. Fixing requires changing price/weight/age math. Brief: stop A2, list gap, do not invent."
++            echo "PRODUCT_BASE=${PRODUCT_BASE_SHA}"
++            echo "NO_SIM=yes"
++          } | tee "$OUT/a2-gap.txt"
++          CPU=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')
++          {
++            echo "timing.txt"
++            echo "arm=A2"
++            echo "seed=${{ matrix.seed }}"
++            echo "status=stopped_gap"
++            echo "cpu_model=$CPU"
++            echo "duration_s=0"
++          } > "$OUT/timing.txt"
++
++      - name: Record runner specs
++        if: matrix.arm != 'A2'
++        run: |
++          set -euo pipefail
++          {
++            echo "=== runner specs ==="
++            echo "os=$(uname -s) $(uname -r) $(uname -m)"
++            echo "pretty=$(. /etc/os-release 2>/dev/null && echo "$PRETTY_NAME" || true)"
++            echo "nproc=$(nproc)"
++            echo "cpu_model=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')"
++            echo "mem_total_kb=$(awk '/MemTotal/ {print $2}' /proc/meminfo)"
++            echo "lane=${LANE}"
++            echo "product_base_sha=${PRODUCT_BASE_SHA}"
++            echo "product_tree_sha=${PRODUCT_TREE_SHA}"
++            echo "baseline_trader_blob=${BASELINE_TRADER_BLOB}"
++            echo "baseline_intel_blob=${BASELINE_INTEL_BLOB}"
++            echo "baseline_goods_blob=${BASELINE_GOODS_BLOB}"
++            echo "workflow_head_sha=$(git rev-parse HEAD)"
++            echo "trader_registry_blob=$(git rev-parse HEAD:autoload/trader_registry.gd)"
++            echo "intel_ledger_blob=$(git rev-parse HEAD:autoload/intel_ledger.gd)"
++            echo "goods_ledger_blob=$(git rev-parse HEAD:autoload/goods_ledger.gd)"
++            echo "diag_info_script_blob=$(git rev-parse HEAD:sim/m1b_diag_info.gd)"
++            echo "matrix_arm=${{ matrix.arm }}"
++            echo "matrix_seed=${{ matrix.seed }}"
++            echo "m1b_explore_arm=${M1B_EXPLORE_ARM}"
++            free -h || true
++            lscpu || true
++          } | tee out_runner_specs.txt
++          mkdir -p "out/m1b_explore_gap/${{ matrix.arm }}_d360_s${{ matrix.seed }}"
++          cp out_runner_specs.txt "out/m1b_explore_gap/${{ matrix.arm }}_d360_s${{ matrix.seed }}/runner_specs.txt"
++
++      - name: Download Godot 4.7.2-stable
++        if: matrix.arm != 'A2'
++        run: |
++          set -euo pipefail
++          curl -fsSL -o godot.zip \
++            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
++          unzip -q godot.zip
++          chmod +x Godot_v4.7.2-stable_linux.x86_64
++          mv Godot_v4.7.2-stable_linux.x86_64 godot
++          ./godot --version
++
++      - name: Import project
++        if: matrix.arm != 'A2'
++        run: ./godot --headless --path . --import
++
++      - name: Run Za_G0_A0 EXPLORE-GAP 360d
++        if: matrix.arm != 'A2'
++        timeout-minutes: 160
++        env:
++          M1B_GROUP_NAME: Za_G0_A0
++          M1B_GROUP_I: "1"
++          M1B_GROUP_N: "1"
++          M1B_DAYS: "360"
++          M1B_SEED: "${{ matrix.seed }}"
++          M1B_DIAG_INFO: "1"
++          M1B_EXPLORE_ARM: "${{ matrix.arm }}"
++          M1B_DIAG_INFO_OUT: out/m1b_explore_gap/${{ matrix.arm }}_d360_s${{ matrix.seed }}/probe
++        run: |
++          set -euo pipefail
++          G=Za_G0_A0
++          ARM="${{ matrix.arm }}"
++          DAYS="${M1B_DAYS}"
++          SEED="${M1B_SEED}"
++          OUT="out/m1b_explore_gap/${ARM}_d${DAYS}_s${SEED}"
++          mkdir -p "$OUT" "$OUT/probe" "out/m1b_explore_gap/_scenarios"
++          python3 tools/m1b_prepare_scenario.py --group "$G" --out "out/m1b_explore_gap/_scenarios/${ARM}_d${DAYS}_s${SEED}.json"
++          python3 - <<PY
++          import json
++          from pathlib import Path
++          p = Path("out/m1b_explore_gap/_scenarios/${ARM}_d${DAYS}_s${SEED}.json")
++          obj = json.loads(p.read_text(encoding="utf-8"))
++          obj["seeds"] = [int("${SEED}")]
++          p.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
++          print("scenario_id", obj.get("scenario_id"), "seeds", obj["seeds"], "years", obj.get("years"), "warmup_years", obj.get("warmup_years"))
++          print("years_x_360", int(obj.get("years", 0)) * 360)
++          PY
++          cp "out/m1b_explore_gap/_scenarios/${ARM}_d${DAYS}_s${SEED}.json" "$OUT/scenario.json"
++          START_EPOCH=$(date -u +%s)
++          START=$(date -u -d "@${START_EPOCH}" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -r "${START_EPOCH}" +%Y-%m-%dT%H:%M:%SZ)
++          SHA=$(git rev-parse HEAD)
++          echo "$SHA" > "$OUT/commit_sha.txt"
++          echo "$PRODUCT_BASE_SHA" > "$OUT/product_base_sha.txt"
++          echo "$PRODUCT_TREE_SHA" > "$OUT/product_tree_sha.txt"
++          git rev-parse HEAD:autoload/trader_registry.gd > "$OUT/trader_registry_blob.txt"
++          git rev-parse HEAD:autoload/intel_ledger.gd > "$OUT/intel_ledger_blob.txt"
++          git rev-parse HEAD:autoload/goods_ledger.gd > "$OUT/goods_ledger_blob.txt"
++          echo "$BASELINE_TRADER_BLOB" > "$OUT/baseline_trader_blob.txt"
++          echo "$BASELINE_INTEL_BLOB" > "$OUT/baseline_intel_blob.txt"
++          echo "$BASELINE_GOODS_BLOB" > "$OUT/baseline_goods_blob.txt"
++          echo "$ARM" > "$OUT/explore_arm.txt"
++          {
++            echo "progress_timed.txt"
++            echo "START utc=$START epoch=$START_EPOCH arm=$ARM days=$DAYS seed=$SEED commit=$SHA"
++          } > "$OUT/progress_timed.txt"
++          set +e
++          ./godot --headless --path . -s res://sim/sim_runner.gd -- \
++            --scenario "$(pwd)/out/m1b_explore_gap/_scenarios/${ARM}_d${DAYS}_s${SEED}.json" \
++            --inline --season-progress --day-progress --days "$DAYS" \
++            --out-dir "$(pwd)/$OUT" \
++            2>&1 | tee "$OUT/sim_runner.log" | while IFS= read -r l; do
++              printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$l"
++            done >> "$OUT/progress_timed.txt"
++          RC=${PIPESTATUS[0]}
++          set -e
++          END_EPOCH=$(date -u +%s)
++          END=$(date -u -d "@${END_EPOCH}" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -r "${END_EPOCH}" +%Y-%m-%dT%H:%M:%SZ)
++          DUR_S=$((END_EPOCH - START_EPOCH))
++          STATUS=ok
++          if [[ "$RC" -ne 0 ]]; then STATUS=fail; fi
++          CPU=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')
++          {
++            echo "commit_sha=$SHA"
++            echo "product_base_sha=${PRODUCT_BASE_SHA}"
++            echo "product_tree_sha=${PRODUCT_TREE_SHA}"
++            echo "trader_registry_blob=$(cat "$OUT/trader_registry_blob.txt")"
++            echo "intel_ledger_blob=$(cat "$OUT/intel_ledger_blob.txt")"
++            echo "goods_ledger_blob=$(cat "$OUT/goods_ledger_blob.txt")"
++            echo "baseline_trader_blob=${BASELINE_TRADER_BLOB}"
++            echo "baseline_intel_blob=${BASELINE_INTEL_BLOB}"
++            echo "baseline_goods_blob=${BASELINE_GOODS_BLOB}"
++            echo "lane=${LANE}"
++            echo "arm=$ARM"
++            echo "start=$START"
++            echo "end=$END"
++            echo "duration_s=${DUR_S}"
++            echo "status=$STATUS"
++            echo "exit_code=$RC"
++            echo "days=$DAYS"
++            echo "seed=$SEED"
++            echo "group=$G"
++            echo "cpu_model=$CPU"
++            echo "m1b_diag_info=1"
++            echo "m1b_explore_arm=$ARM"
++          } > "$OUT/timing.txt"
++          grep -E '^PROGRESS ' "$OUT/sim_runner.log" | tee "$OUT/progress_snip.log" || true
++          grep -E '^DAY_PROGRESS ' "$OUT/sim_runner.log" | tail -n 5 | tee "$OUT/day_progress_tail.log" || true
++          grep -E '^DIAG_INFO' "$OUT/sim_runner.log" | tee "$OUT/diag_info_lines.txt" || true
++          ls -la "$OUT" "$OUT/probe" || true
++          if [[ "$STATUS" != "ok" ]]; then
++            echo "::error::EXPLORE-GAP arm=$ARM days=$DAYS seed=$SEED failed exit=$RC"
++            grep -E 'DAY_PROGRESS' "$OUT/progress_timed.txt" | tail -n 3 || true
++            exit "$RC"
++          fi
++          test -f "$OUT/summary.csv"
++          test -f "$OUT/season_ports.csv"
++          test -f "$OUT/trader_summary.csv"
++          test -f "$OUT/probe/diag_info_intel_coverage.csv"
++          test -f "$OUT/probe/diag_info_publish_events.csv"
++          test -f "$OUT/probe/diag_info_explore_joined.csv"
++          test -f "$OUT/probe/diag_info_skip_totals.txt"
++          test -f "$OUT/probe/diag_info_route_sailed.txt"
++          test -f "$OUT/probe/diag_info_explore_dest_reasons.csv"
++          test -f "$OUT/probe/diag_info_gap_picks.csv"
++          test -f "$OUT/probe/diag_info_gap_table.csv"
++          echo "EXPLORE_GAP_DONE arm=$ARM days=$DAYS seed=$SEED duration_s=$DUR_S cpu_model=$CPU"
++
++      - name: Upload explore-gap artifact
++        if: always()
++        uses: actions/upload-artifact@v7
++        with:
++          name: m1b-explore-gap-${{ matrix.arm }}-d360-s${{ matrix.seed }}
++          path: out/m1b_explore_gap/
++          retention-days: 14
++          if-no-files-found: warn
+diff --git a/.github/workflows/explore-gap-1792b.yml b/.github/workflows/explore-gap-1792b.yml
+new file mode 100644
+index 0000000..ac029d5
+--- /dev/null
++++ b/.github/workflows/explore-gap-1792b.yml
+@@ -0,0 +1,229 @@
++# 17-92 Lane P EXPLORE-GAP: Za_G0_A0 360d × arms A0/A1/A2 × seeds 1/2/3 (temp; branch explore-gap-1792).
++# Product base = 25a398492fa568a223fb4802adbb4f15bc40bcbb. Paths filter → this file only.
++# Matrix 9 jobs in ONE workflow, one push. No secrets. No PR. No force-push. Delete branch after pack.
++# Retry of explore-gap-1792.yml after M1bDiagInfo parse fix. Do not edit this file to re-trigger again.
++# A2: STOPPED (OPENING never-age-invisible needs weight/age math when WINDOW==DECAY==28). Gap artifact only.
++name: M1b-Explore-Gap-1792b
++
++on:
++  push:
++    branches:
++      - explore-gap-1792
++    paths:
++      - ".github/workflows/explore-gap-1792b.yml"
++
++jobs:
++  za-g0-explore-gap:
++    runs-on: ubuntu-latest
++    timeout-minutes: 180
++    strategy:
++      fail-fast: false
++      matrix:
++        arm: [A0, A1, A2]
++        seed: [1, 2, 3]
++    env:
++      LANE: P
++      PRODUCT_BASE_SHA: 25a398492fa568a223fb4802adbb4f15bc40bcbb
++      PRODUCT_TREE_SHA: adc21ebce033a02bd00f5225dca1d5a717fe0dc9
++      BASELINE_TRADER_BLOB: bdb1601f212a2f286033596cddc2d0fbd5a1819c
++      BASELINE_INTEL_BLOB: bf057cf9551c155b6117425e30fb572a3e0d28d8
++      BASELINE_GOODS_BLOB: c41cd983db11cf280a6939cd14a0dcfdbadc6bb1
++      M1B_DIAG_INFO: "1"
++      M1B_EXPLORE_ARM: "${{ matrix.arm }}"
++    steps:
++      - name: Checkout
++        uses: actions/checkout@v7
++
++      - name: A2 gap stop (no sim)
++        if: matrix.arm == 'A2'
++        run: |
++          set -euo pipefail
++          OUT="out/m1b_explore_gap/A2_d360_s${{ matrix.seed }}"
++          mkdir -p "$OUT"
++          {
++            echo "a2-gap.txt"
++            echo "PACK=overnight-17-92-P"
++            echo "ARM=A2"
++            echo "SEED=${{ matrix.seed }}"
++            echo "STATUS=STOPPED"
++            echo "GAP=OPENING ship reports never pruned / never invisible by age ONLY"
++            echo "BLOCKER=PRM-SYS15-WINDOW_DAYS==PRM-SYS15-DECAY_DAYS==28"
++            echo "DETAIL=Exempting OPENING from age visibility when age>=28 yields weight=decay-age<=0 in _summarize_board; mixed with fresh samples can corrupt consensus. Fixing requires changing price/weight/age math. Brief: stop A2, list gap, do not invent."
++            echo "PRODUCT_BASE=${PRODUCT_BASE_SHA}"
++            echo "NO_SIM=yes"
++          } | tee "$OUT/a2-gap.txt"
++          CPU=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')
++          {
++            echo "timing.txt"
++            echo "arm=A2"
++            echo "seed=${{ matrix.seed }}"
++            echo "status=stopped_gap"
++            echo "cpu_model=$CPU"
++            echo "duration_s=0"
++          } > "$OUT/timing.txt"
++
++      - name: Record runner specs
++        if: matrix.arm != 'A2'
++        run: |
++          set -euo pipefail
++          {
++            echo "=== runner specs ==="
++            echo "os=$(uname -s) $(uname -r) $(uname -m)"
++            echo "pretty=$(. /etc/os-release 2>/dev/null && echo "$PRETTY_NAME" || true)"
++            echo "nproc=$(nproc)"
++            echo "cpu_model=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')"
++            echo "mem_total_kb=$(awk '/MemTotal/ {print $2}' /proc/meminfo)"
++            echo "lane=${LANE}"
++            echo "product_base_sha=${PRODUCT_BASE_SHA}"
++            echo "product_tree_sha=${PRODUCT_TREE_SHA}"
++            echo "baseline_trader_blob=${BASELINE_TRADER_BLOB}"
++            echo "baseline_intel_blob=${BASELINE_INTEL_BLOB}"
++            echo "baseline_goods_blob=${BASELINE_GOODS_BLOB}"
++            echo "workflow_head_sha=$(git rev-parse HEAD)"
++            echo "trader_registry_blob=$(git rev-parse HEAD:autoload/trader_registry.gd)"
++            echo "intel_ledger_blob=$(git rev-parse HEAD:autoload/intel_ledger.gd)"
++            echo "goods_ledger_blob=$(git rev-parse HEAD:autoload/goods_ledger.gd)"
++            echo "diag_info_script_blob=$(git rev-parse HEAD:sim/m1b_diag_info.gd)"
++            echo "matrix_arm=${{ matrix.arm }}"
++            echo "matrix_seed=${{ matrix.seed }}"
++            echo "m1b_explore_arm=${M1B_EXPLORE_ARM}"
++            free -h || true
++            lscpu || true
++          } | tee out_runner_specs.txt
++          mkdir -p "out/m1b_explore_gap/${{ matrix.arm }}_d360_s${{ matrix.seed }}"
++          cp out_runner_specs.txt "out/m1b_explore_gap/${{ matrix.arm }}_d360_s${{ matrix.seed }}/runner_specs.txt"
++
++      - name: Download Godot 4.7.2-stable
++        if: matrix.arm != 'A2'
++        run: |
++          set -euo pipefail
++          curl -fsSL -o godot.zip \
++            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
++          unzip -q godot.zip
++          chmod +x Godot_v4.7.2-stable_linux.x86_64
++          mv Godot_v4.7.2-stable_linux.x86_64 godot
++          ./godot --version
++
++      - name: Import project
++        if: matrix.arm != 'A2'
++        run: ./godot --headless --path . --import
++
++      - name: Run Za_G0_A0 EXPLORE-GAP 360d
++        if: matrix.arm != 'A2'
++        timeout-minutes: 160
++        env:
++          M1B_GROUP_NAME: Za_G0_A0
++          M1B_GROUP_I: "1"
++          M1B_GROUP_N: "1"
++          M1B_DAYS: "360"
++          M1B_SEED: "${{ matrix.seed }}"
++          M1B_DIAG_INFO: "1"
++          M1B_EXPLORE_ARM: "${{ matrix.arm }}"
++          M1B_DIAG_INFO_OUT: out/m1b_explore_gap/${{ matrix.arm }}_d360_s${{ matrix.seed }}/probe
++        run: |
++          set -euo pipefail
++          G=Za_G0_A0
++          ARM="${{ matrix.arm }}"
++          DAYS="${M1B_DAYS}"
++          SEED="${M1B_SEED}"
++          OUT="out/m1b_explore_gap/${ARM}_d${DAYS}_s${SEED}"
++          mkdir -p "$OUT" "$OUT/probe" "out/m1b_explore_gap/_scenarios"
++          python3 tools/m1b_prepare_scenario.py --group "$G" --out "out/m1b_explore_gap/_scenarios/${ARM}_d${DAYS}_s${SEED}.json"
++          python3 - <<PY
++          import json
++          from pathlib import Path
++          p = Path("out/m1b_explore_gap/_scenarios/${ARM}_d${DAYS}_s${SEED}.json")
++          obj = json.loads(p.read_text(encoding="utf-8"))
++          obj["seeds"] = [int("${SEED}")]
++          p.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
++          print("scenario_id", obj.get("scenario_id"), "seeds", obj["seeds"], "years", obj.get("years"), "warmup_years", obj.get("warmup_years"))
++          print("years_x_360", int(obj.get("years", 0)) * 360)
++          PY
++          cp "out/m1b_explore_gap/_scenarios/${ARM}_d${DAYS}_s${SEED}.json" "$OUT/scenario.json"
++          START_EPOCH=$(date -u +%s)
++          START=$(date -u -d "@${START_EPOCH}" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -r "${START_EPOCH}" +%Y-%m-%dT%H:%M:%SZ)
++          SHA=$(git rev-parse HEAD)
++          echo "$SHA" > "$OUT/commit_sha.txt"
++          echo "$PRODUCT_BASE_SHA" > "$OUT/product_base_sha.txt"
++          echo "$PRODUCT_TREE_SHA" > "$OUT/product_tree_sha.txt"
++          git rev-parse HEAD:autoload/trader_registry.gd > "$OUT/trader_registry_blob.txt"
++          git rev-parse HEAD:autoload/intel_ledger.gd > "$OUT/intel_ledger_blob.txt"
++          git rev-parse HEAD:autoload/goods_ledger.gd > "$OUT/goods_ledger_blob.txt"
++          echo "$BASELINE_TRADER_BLOB" > "$OUT/baseline_trader_blob.txt"
++          echo "$BASELINE_INTEL_BLOB" > "$OUT/baseline_intel_blob.txt"
++          echo "$BASELINE_GOODS_BLOB" > "$OUT/baseline_goods_blob.txt"
++          echo "$ARM" > "$OUT/explore_arm.txt"
++          {
++            echo "progress_timed.txt"
++            echo "START utc=$START epoch=$START_EPOCH arm=$ARM days=$DAYS seed=$SEED commit=$SHA"
++          } > "$OUT/progress_timed.txt"
++          set +e
++          ./godot --headless --path . -s res://sim/sim_runner.gd -- \
++            --scenario "$(pwd)/out/m1b_explore_gap/_scenarios/${ARM}_d${DAYS}_s${SEED}.json" \
++            --inline --season-progress --day-progress --days "$DAYS" \
++            --out-dir "$(pwd)/$OUT" \
++            2>&1 | tee "$OUT/sim_runner.log" | while IFS= read -r l; do
++              printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$l"
++            done >> "$OUT/progress_timed.txt"
++          RC=${PIPESTATUS[0]}
++          set -e
++          END_EPOCH=$(date -u +%s)
++          END=$(date -u -d "@${END_EPOCH}" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -r "${END_EPOCH}" +%Y-%m-%dT%H:%M:%SZ)
++          DUR_S=$((END_EPOCH - START_EPOCH))
++          STATUS=ok
++          if [[ "$RC" -ne 0 ]]; then STATUS=fail; fi
++          CPU=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')
++          {
++            echo "commit_sha=$SHA"
++            echo "product_base_sha=${PRODUCT_BASE_SHA}"
++            echo "product_tree_sha=${PRODUCT_TREE_SHA}"
++            echo "trader_registry_blob=$(cat "$OUT/trader_registry_blob.txt")"
++            echo "intel_ledger_blob=$(cat "$OUT/intel_ledger_blob.txt")"
++            echo "goods_ledger_blob=$(cat "$OUT/goods_ledger_blob.txt")"
++            echo "baseline_trader_blob=${BASELINE_TRADER_BLOB}"
++            echo "baseline_intel_blob=${BASELINE_INTEL_BLOB}"
++            echo "baseline_goods_blob=${BASELINE_GOODS_BLOB}"
++            echo "lane=${LANE}"
++            echo "arm=$ARM"
++            echo "start=$START"
++            echo "end=$END"
++            echo "duration_s=${DUR_S}"
++            echo "status=$STATUS"
++            echo "exit_code=$RC"
++            echo "days=$DAYS"
++            echo "seed=$SEED"
++            echo "group=$G"
++            echo "cpu_model=$CPU"
++            echo "m1b_diag_info=1"
++            echo "m1b_explore_arm=$ARM"
++          } > "$OUT/timing.txt"
++          grep -E '^PROGRESS ' "$OUT/sim_runner.log" | tee "$OUT/progress_snip.log" || true
++          grep -E '^DAY_PROGRESS ' "$OUT/sim_runner.log" | tail -n 5 | tee "$OUT/day_progress_tail.log" || true
++          grep -E '^DIAG_INFO' "$OUT/sim_runner.log" | tee "$OUT/diag_info_lines.txt" || true
++          ls -la "$OUT" "$OUT/probe" || true
++          if [[ "$STATUS" != "ok" ]]; then
++            echo "::error::EXPLORE-GAP arm=$ARM days=$DAYS seed=$SEED failed exit=$RC"
++            grep -E 'DAY_PROGRESS' "$OUT/progress_timed.txt" | tail -n 3 || true
++            exit "$RC"
++          fi
++          test -f "$OUT/summary.csv"
++          test -f "$OUT/season_ports.csv"
++          test -f "$OUT/trader_summary.csv"
++          test -f "$OUT/probe/diag_info_intel_coverage.csv"
++          test -f "$OUT/probe/diag_info_publish_events.csv"
++          test -f "$OUT/probe/diag_info_explore_joined.csv"
++          test -f "$OUT/probe/diag_info_skip_totals.txt"
++          test -f "$OUT/probe/diag_info_route_sailed.txt"
++          test -f "$OUT/probe/diag_info_explore_dest_reasons.csv"
++          test -f "$OUT/probe/diag_info_gap_picks.csv"
++          test -f "$OUT/probe/diag_info_gap_table.csv"
++          echo "EXPLORE_GAP_DONE arm=$ARM days=$DAYS seed=$SEED duration_s=$DUR_S cpu_model=$CPU"
++
++      - name: Upload explore-gap artifact
++        if: always()
++        uses: actions/upload-artifact@v7
++        with:
++          name: m1b-explore-gap-${{ matrix.arm }}-d360-s${{ matrix.seed }}
++          path: out/m1b_explore_gap/
++          retention-days: 14
++          if-no-files-found: warn
+diff --git a/autoload/intel_ledger.gd b/autoload/intel_ledger.gd
+index bf057cf..e90e347 100644
+--- a/autoload/intel_ledger.gd
++++ b/autoload/intel_ledger.gd
+@@ -331,6 +331,15 @@ func on_arrivals(tick: int, arrivals: Array) -> void:
+ 		var port_id: StringName = item.get(KEY_PORT_ID, &"")
+ 		var from_port: StringName = item.get(KEY_FROM_PORT_ID, &"")
+ 		_bump_contact(owner_id, port_id)
++		## 17-91 DIAG-INFO: observe arrive (no state change).
++		if M1bDiagInfo.is_active():
++			M1bDiagInfo.note_arrive(
++				Clock.day if Clock != null else 0,
++				tick,
++				String(sid),
++				String(port_id),
++				String(from_port)
++			)
+ 		var snap: Variant = _ship_snap.get(String(sid), null)
+ 		if typeof(snap) != TYPE_DICTIONARY:
+ 			continue
+@@ -338,7 +347,24 @@ func on_arrivals(tick: int, arrivals: Array) -> void:
+ 		if bool(snap_d.get(KEY_PUBLISHED, false)):
+ 			continue
+ 		var origin: StringName = snap_d.get(KEY_ORIGIN_PORT, &"")
++		var goods_n: int = 0
++		var goods_v: Variant = snap_d.get(KEY_GOODS, {})
++		if typeof(goods_v) == TYPE_DICTIONARY:
++			goods_n = (goods_v as Dictionary).size()
+ 		if String(origin) == String(port_id):
++			## 17-91 DIAG-INFO: same-port skip (no publish).
++			if M1bDiagInfo.is_active():
++				M1bDiagInfo.note_publish(
++					Clock.day if Clock != null else 0,
++					tick,
++					String(sid),
++					String(owner_id),
++					String(origin),
++					String(port_id),
++					goods_n,
++					false,
++					true
++				)
+ 			continue
+ 		var port_s: String = String(port_id)
+ 		if not _rec.has(port_s):
+@@ -351,6 +377,18 @@ func on_arrivals(tick: int, arrivals: Array) -> void:
+ 		snap_d[KEY_PUBLISHED] = true
+ 		_ship_snap[String(sid)] = snap_d
+ 		ports_touched[port_s] = true
++		if M1bDiagInfo.is_active():
++			M1bDiagInfo.note_publish(
++				Clock.day if Clock != null else 0,
++				tick,
++				String(sid),
++				String(owner_id),
++				String(origin),
++				String(port_id),
++				goods_n,
++				true,
++				false
++			)
+ 	var port_keys: Array = ports_touched.keys()
+ 	port_keys.sort()
+ 	for p in port_keys:
+@@ -434,6 +472,42 @@ func diag_recorded_report_count(port_id: StringName) -> int:
+ 	return (board_v as Dictionary).size()
+ 
+ 
++func diag_origin_board_stats(port_id: StringName, origin: StringName) -> Dictionary:
++	## 17-91 DIAG-INFO read-only: reports on board P with origin_port=D.
++	## Returns {n, newest_age_days, has_opening}. Does not mutate state.
++	var out := {"n": 0, "newest_age_days": -1, "has_opening": false}
++	var board_v: Variant = _rec.get(String(port_id), {})
++	if typeof(board_v) != TYPE_DICTIONARY:
++		return out
++	var origin_s: String = String(origin)
++	var today: int = Clock.day if Clock != null else 0
++	var newest_age := -1
++	var n := 0
++	var has_opening := false
++	for pair_v in (board_v as Dictionary).keys():
++		var entry_v: Variant = (board_v as Dictionary)[pair_v]
++		if typeof(entry_v) != TYPE_DICTIONARY:
++			continue
++		var entry: Dictionary = entry_v
++		var snap_v: Variant = entry.get(KEY_SNAPSHOT, {})
++		if typeof(snap_v) != TYPE_DICTIONARY:
++			continue
++		var snap: Dictionary = snap_v
++		if String(snap.get(KEY_ORIGIN_PORT, "")) != origin_s:
++			continue
++		n += 1
++		var day_taken: int = _dict_int(snap, KEY_DAY_TAKEN, 0)
++		var age: int = today - day_taken
++		if newest_age < 0 or age < newest_age:
++			newest_age = age
++		if String(snap.get(KEY_SHIP_ID, "")) == String(OPENING_SHIP_ID):
++			has_opening = true
++	out["n"] = n
++	out["newest_age_days"] = newest_age
++	out["has_opening"] = has_opening
++	return out
++
++
+ func board_samples(
+ 	actor_id: StringName,
+ 	port_id: StringName,
+diff --git a/autoload/trader_registry.gd b/autoload/trader_registry.gd
+index bdb1601..14d7579 100644
+--- a/autoload/trader_registry.gd
++++ b/autoload/trader_registry.gd
+@@ -373,8 +373,15 @@ func daily_step(day: int) -> Array:
+ 		return _day_errors
+ 	_refresh_freeze_from_arrears()
+ 	_build_board_cache_day()
++	## 17-91 DIAG-INFO: day stamp only (no state change).
++	M1bDiagInfo.set_day(day)
+ 	## Explore lottery once per day (FRM-SYS17-04).
+ 	var explore_set: Dictionary = _pick_explore_traders(day)
++	if M1bDiagInfo.is_active():
++		var idle_by_tid: Dictionary = {}
++		for tid_v in explore_set.keys():
++			idle_by_tid[String(tid_v)] = _diag_count_idle_docked(StringName(tid_v))
++		M1bDiagInfo.note_explore_picks(day, explore_set, idle_by_tid)
+ 	## Process (trader_id, ship_id) ascending (D-109 plan-per-ship).
+ 	var pairs: Array = []
+ 	for tid in all_trader_ids():
+@@ -408,6 +415,16 @@ func daily_step(day: int) -> Array:
+ 		if typeof(excl_v) == TYPE_DICTIONARY:
+ 			for dk in (excl_v as Dictionary).keys():
+ 				diag_excl_ports[String(dk)] = true
++		if M1bDiagInfo.is_active() and explore_set.has(String(tid)):
++			var reason := "ok" if int(st.get("sailed", 0)) > 0 else "no_sail"
++			M1bDiagInfo.note_explore_eval_outcome(
++				String(tid),
++				String(sid),
++				true,
++				int(st.get("evaluable", 0)),
++				int(st.get("sailed", 0)),
++				reason
++			)
+ 	if _diag_z != null and _diag_z.has_method("note_day_eval"):
+ 		_diag_z.call(
+ 			"note_day_eval",
+@@ -420,6 +437,27 @@ func daily_step(day: int) -> Array:
+ 	return _day_errors
+ 
+ 
++func _diag_count_idle_docked(tid: StringName) -> int:
++	## 17-91 DIAG-INFO read-only: docked ships not holding OUTBOUND plan.
++	if not _traders.has(String(tid)):
++		return 0
++	var t: Dictionary = _traders[String(tid)]
++	var n := 0
++	var plans: Dictionary = t.get("plans", {})
++	for sid_v in t.get("ship_ids", []):
++		var sid: StringName = sid_v
++		var info: Dictionary = ShipRegistry.ship_info(sid)
++		if info.is_empty():
++			continue
++		if StringName(info.get("state", &"")) != Ship.STATE_DOCKED:
++			continue
++		var plan: Dictionary = plans.get(String(sid), TradeEvaluator.empty_plan())
++		if StringName(plan.get("phase", &"")) == TradeEvaluator.PHASE_OUTBOUND:
++			continue
++		n += 1
++	return n
++
++
+ func flush_signals() -> void:
+ 	for item_v in _pending_signals:
+ 		var item: Dictionary = item_v
+@@ -703,6 +741,7 @@ func _try_sell(tid: StringName, sid: StringName, t: Dictionary, plan: Dictionary
+ 		_note_plan_inconsistent(tid, sid, "OUTBOUND but hold empty")
+ 		_clear_plan(t, sid)
+ 		t["mode"] = MODE_IDLE
++		M1bDiagInfo.note_sell(String(sid), String(tid), String(port), true, "hold_empty")
+ 		return
+ 	var quote: Dictionary = MarketPricer.quote(port, good, MarketPricer.SIDE_SELL, qty)
+ 	var preview: int = int(quote.get(MarketPricer.KEY_TOTAL_LI, 0))
+@@ -712,10 +751,12 @@ func _try_sell(tid: StringName, sid: StringName, t: Dictionary, plan: Dictionary
+ 	if seq < 1:
+ 		## Stay; retry next day (FRM-SYS17-05).
+ 		_day_errors.append(_wrap_trade_reject(tid, TradeDesk.last_error()))
++		M1bDiagInfo.note_sell(String(sid), String(tid), String(port), false, "sell_reject")
+ 		return
+ 	_clear_plan(t, sid)
+ 	t["mode"] = MODE_IDLE
+ 	(t["idle_days"] as Dictionary)[String(sid)] = 0
++	M1bDiagInfo.note_sell(String(sid), String(tid), String(port), true, "sold")
+ 
+ 
+ func _evaluate_and_maybe_sail(
+@@ -736,8 +777,14 @@ func _evaluate_and_maybe_sail(
+ 		for g in GoodCatalog.all_ids():
+ 			used += GoodsLedger.get_qty(hold_dict, g)
+ 	var free_cap: int = hold_cap - used
++	var from_s: String = String(from_port)
++	## 17-92: explore dest-reason context (observe only; no decision change).
++	if explore:
++		M1bDiagInfo.set_explore_ctx(true)
+ 	if free_cap < 1:
+ 		idle_map[String(sid)] = idle + 1
++		M1bDiagInfo.note_skip(from_s, "-", M1bDiagInfo.R_HOLD_FULL)
++		M1bDiagInfo.set_explore_ctx(false)
+ 		return stats
+ 	var goods: Array = []
+ 	if GoodCatalog.is_loaded():
+@@ -764,25 +811,32 @@ func _evaluate_and_maybe_sail(
+ 	var coarse: Array = []
+ 	for dest_v in ports:
+ 		var dest: StringName = dest_v
+-		if String(dest) == String(from_port):
++		var dest_s: String = String(dest)
++		if dest_s == from_s:
+ 			continue
+ 		if not _can_enter(acct, dest):
++			M1bDiagInfo.note_skip(from_s, dest_s, M1bDiagInfo.R_ENTRY)
+ 			continue
+ 		if not _draft_ok(sid, dest):
++			M1bDiagInfo.note_skip(from_s, dest_s, M1bDiagInfo.R_DRAFT)
+ 			continue
+-		var days: int = int(_voyage_days.get("%s|%s" % [String(from_port), String(dest)], 0))
++		var days: int = int(_voyage_days.get("%s|%s" % [from_s, dest_s], 0))
+ 		if days < 1:
++			M1bDiagInfo.note_skip(from_s, dest_s, M1bDiagInfo.R_NO_VOYAGE)
+ 			continue
+ 		var dest_had_intel := false
+ 		var dest_saw_good := false
+ 		for good_v in goods:
+ 			var good: StringName = good_v
+ 			if not _can_trade_good(acct, from_port, good, MarketPricer.SIDE_BUY):
++				M1bDiagInfo.note_skip(from_s, dest_s, M1bDiagInfo.R_GOOD_ADMIT)
+ 				continue
+ 			if not _can_trade_good(acct, dest, good, MarketPricer.SIDE_SELL):
++				M1bDiagInfo.note_skip(from_s, dest_s, M1bDiagInfo.R_GOOD_ADMIT)
+ 				continue
+-			var market_qty: int = GoodsLedger.get_qty(GoodsLedger.make_market(String(from_port)), good)
++			var market_qty: int = GoodsLedger.get_qty(GoodsLedger.make_market(from_s), good)
+ 			if market_qty < 1:
++				M1bDiagInfo.note_skip(from_s, dest_s, M1bDiagInfo.R_MARKET_QTY)
+ 				continue
+ 			var intel: Dictionary = _dest_intel(acct, from_port, dest, good)
+ 			var mid: int = 0
+@@ -801,11 +855,14 @@ func _evaluate_and_maybe_sail(
+ 					)
+ 					if afford_excl >= 1:
+ 						dest_saw_good = true
++					M1bDiagInfo.note_skip(from_s, dest_s, M1bDiagInfo.R_NO_INTEL)
+ 					continue
+ 				if not GoodCatalog.is_loaded():
++					M1bDiagInfo.note_skip(from_s, dest_s, M1bDiagInfo.R_OTHER)
+ 					continue
+ 				var gd_ex: GoodDef = GoodCatalog.get_good(good)
+ 				if gd_ex == null or gd_ex.base_price_li < 1:
++					M1bDiagInfo.note_skip(from_s, dest_s, M1bDiagInfo.R_OTHER)
+ 					continue
+ 				mid = gd_ex.base_price_li
+ 				weeks_v = 0.0
+@@ -817,16 +874,19 @@ func _evaluate_and_maybe_sail(
+ 			if DemandModel.is_loaded() or DemandModel.has_potential_demand_provider():
+ 				weekly = DemandModel.weekly_potential_demand(dest, good)
+ 			if weekly < 1:
++				M1bDiagInfo.note_skip(from_s, dest_s, M1bDiagInfo.R_WEEKLY)
+ 				continue ## D-110(g)
+ 			## FRM-SYS17-02／FRM-SYS05-09／D-104(c)④：廉價判斷之後才取可負擔量（惰性）。
+ 			var afford: int = _afford_qty_cached(afford_by_good, acct, from_port, good)
+ 			if afford < 1:
++				M1bDiagInfo.note_skip(from_s, dest_s, M1bDiagInfo.R_AFFORD)
+ 				continue
+ 			dest_saw_good = true
+ 			var q: int = mini(mini(afford, free_cap), market_qty)
+ 			if explore:
+ 				q = mini(q, Params.get_int(StringName(PRM_EXPLORE_QTY)))
+ 			if q < 1:
++				M1bDiagInfo.note_skip(from_s, dest_s, M1bDiagInfo.R_Q_LT1)
+ 				continue
+ 			var rough_buy: int = mid ## coarse; precise quote later
+ 			## Prefer 1-担 mid as rough unit cost proxy via MarketPricer.mid at origin (public).
+@@ -845,6 +905,8 @@ func _evaluate_and_maybe_sail(
+ 				"score": score,
+ 				"rough_buy": rough_buy,
+ 			})
++			if explore:
++				M1bDiagInfo.note_explore_dest_pass(from_s, dest_s)
+ 		if dest_saw_good and not dest_had_intel and not explore:
+ 			excl_dests[String(dest)] = true
+ 	stats["excl_dests"] = excl_dests
+@@ -857,37 +919,127 @@ func _evaluate_and_maybe_sail(
+ 			return ap < bp
+ 		return String(a["good_id"]) < String(b["good_id"])
+ 	)
+-	var top_n: int = Params.get_int(StringName(PRM_TOP_N))
+-	var top: Array = coarse.slice(0, mini(top_n, coarse.size()))
+-	for c in top:
+-		var dest2: StringName = c["port_id"]
+-		var good2: StringName = c["good_id"]
+-		var q2: int = int(c["qty"])
+-		var days2: int = int(c["voyage_days"])
+-		var buy_q: Dictionary = MarketPricer.quote(from_port, good2, MarketPricer.SIDE_BUY, q2)
+-		if buy_q.has(MarketPricer.KEY_ERROR):
++	## Eligible dest set for gap observe / A1 (unique D in coarse).
++	var eligible_dests: Array = []
++	var eligible_seen: Dictionary = {}
++	for c0 in coarse:
++		var ds0: String = String(c0["port_id"])
++		if eligible_seen.has(ds0):
+ 			continue
+-		var buy_cost: int = int(buy_q.get(MarketPricer.KEY_TOTAL_LI, 0))
+-		## Recompute affordable with precise quote.
+-		if buy_cost > CashLedger.balance(acct):
+-			continue
+-		var sell_rev: int = _estimate_sell_revenue(
+-			dest2, good2, q2, int(c["mid_li"]), c.get("weeks", 0.0), int(c["weekly"])
++		eligible_seen[ds0] = true
++		eligible_dests.append(ds0)
++	eligible_dests.sort()
++	var max_gap_elig := 0
++	for ds1 in eligible_dests:
++		var g1: int = M1bDiagInfo.gap_of(String(ds1))
++		if g1 > max_gap_elig:
++			max_gap_elig = g1
++	var use_a1: bool = explore and M1bDiagInfo.is_arm_a1()
++	if use_a1:
++		## 17-92 A1: pick D by max gap (tie → min port_id); good by coarse score.
++		## No PRM_TOP_N; no _filter_explore_candidates. Empty eligible → undefined, idle.
++		if eligible_dests.is_empty():
++			idle_map[String(sid)] = idle + 1
++			_clear_plan(t, sid)
++			M1bDiagInfo.note_skip(from_s, "-", M1bDiagInfo.R_OTHER)
++			M1bDiagInfo.note_candidates(
++				from_s, String(tid), String(sid), explore, candidates, {}, false
++			)
++			M1bDiagInfo.set_explore_ctx(false)
++			return stats
++		var best_d: String = String(eligible_dests[0])
++		var best_gap: int = M1bDiagInfo.gap_of(best_d)
++		for ds2 in eligible_dests:
++			var g2: int = M1bDiagInfo.gap_of(String(ds2))
++			if g2 > best_gap or (g2 == best_gap and String(ds2) < best_d):
++				best_gap = g2
++				best_d = String(ds2)
++		var picked_c: Dictionary = {}
++		for c1 in coarse:
++			if String(c1["port_id"]) != best_d:
++				continue
++			picked_c = c1
++			break
++		if picked_c.is_empty():
++			idle_map[String(sid)] = idle + 1
++			_clear_plan(t, sid)
++			M1bDiagInfo.note_skip(from_s, "-", M1bDiagInfo.R_OTHER)
++			M1bDiagInfo.note_candidates(
++				from_s, String(tid), String(sid), explore, candidates, {}, false
++			)
++			M1bDiagInfo.set_explore_ctx(false)
++			return stats
++		var dest2a: StringName = picked_c["port_id"]
++		var good2a: StringName = picked_c["good_id"]
++		var q2a: int = int(picked_c["qty"])
++		var days2a: int = int(picked_c["voyage_days"])
++		var buy_qa: Dictionary = MarketPricer.quote(from_port, good2a, MarketPricer.SIDE_BUY, q2a)
++		if buy_qa.has(MarketPricer.KEY_ERROR):
++			M1bDiagInfo.note_skip(from_s, String(dest2a), M1bDiagInfo.R_QUOTE_ERR)
++			idle_map[String(sid)] = idle + 1
++			_clear_plan(t, sid)
++			M1bDiagInfo.note_candidates(
++				from_s, String(tid), String(sid), explore, candidates, {}, false
++			)
++			M1bDiagInfo.set_explore_ctx(false)
++			return stats
++		var buy_costa: int = int(buy_qa.get(MarketPricer.KEY_TOTAL_LI, 0))
++		if buy_costa > CashLedger.balance(acct):
++			M1bDiagInfo.note_skip(from_s, String(dest2a), M1bDiagInfo.R_BUY_COST)
++			idle_map[String(sid)] = idle + 1
++			_clear_plan(t, sid)
++			M1bDiagInfo.note_candidates(
++				from_s, String(tid), String(sid), explore, candidates, {}, false
++			)
++			M1bDiagInfo.set_explore_ctx(false)
++			return stats
++		var sell_reva: int = _estimate_sell_revenue(
++			dest2a, good2a, q2a, int(picked_c["mid_li"]), picked_c.get("weeks", 0.0), int(picked_c["weekly"])
+ 		)
+-		var profit: int = TradeEvaluator.daily_marginal_profit(sell_rev, buy_cost, TAX_LI, days2)
++		var profita: int = TradeEvaluator.daily_marginal_profit(sell_reva, buy_costa, TAX_LI, days2a)
+ 		candidates.append({
+-			"port_id": dest2,
+-			"good_id": good2,
+-			"qty": q2,
+-			"voyage_days": days2,
+-			"daily_profit_li": profit,
+-			"buy_cost_li": buy_cost,
+-			"sell_revenue_li": sell_rev,
++			"port_id": dest2a,
++			"good_id": good2a,
++			"qty": q2a,
++			"voyage_days": days2a,
++			"daily_profit_li": profita,
++			"buy_cost_li": buy_costa,
++			"sell_revenue_li": sell_reva,
+ 		})
++	else:
++		var top_n: int = Params.get_int(StringName(PRM_TOP_N))
++		var top: Array = coarse.slice(0, mini(top_n, coarse.size()))
++		for c in top:
++			var dest2: StringName = c["port_id"]
++			var good2: StringName = c["good_id"]
++			var q2: int = int(c["qty"])
++			var days2: int = int(c["voyage_days"])
++			var buy_q: Dictionary = MarketPricer.quote(from_port, good2, MarketPricer.SIDE_BUY, q2)
++			if buy_q.has(MarketPricer.KEY_ERROR):
++				M1bDiagInfo.note_skip(from_s, String(dest2), M1bDiagInfo.R_QUOTE_ERR)
++				continue
++			var buy_cost: int = int(buy_q.get(MarketPricer.KEY_TOTAL_LI, 0))
++			## Recompute affordable with precise quote.
++			if buy_cost > CashLedger.balance(acct):
++				M1bDiagInfo.note_skip(from_s, String(dest2), M1bDiagInfo.R_BUY_COST)
++				continue
++			var sell_rev: int = _estimate_sell_revenue(
++				dest2, good2, q2, int(c["mid_li"]), c.get("weeks", 0.0), int(c["weekly"])
++			)

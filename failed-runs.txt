@@ -1,0 +1,11 @@
+failed-runs.txt
+PACK=overnight-17-92-P
+RUN1=https://github.com/wayung0217/Project-Patrician/actions/runs/46155180331
+RUN1_CONCLUSION=failure
+RUN1_FAILED=A0×1,A0×2,A0×3,A1×1,A1×2,A1×3
+RUN1_OK=A2×1,A2×2,A2×3
+RUN1_REASON=Parse Error sim/m1b_diag_info.gd:93 Expected closing ) — ternary inside % (a,b)
+RETRY=explore-gap-1792b.yml (new filename; no force-push)
+RUN2=https://github.com/wayung0217/Project-Patrician/actions/runs/46156236464
+RUN2_CONCLUSION=success
+RUN2_JOBS=9/9

@@ -1,0 +1,14 @@
+p9-timing.txt
+PACK=overnight-17-92-P
+NOTE=per-job CPU; do not cross-compare CPUs (B-8)
+RUN=https://github.com/wayung0217/Project-Patrician/actions/runs/46156236464
+
+arm=A0 seed=1 duration_s=902 status=ok cpu_model=AMD EPYC 9V74 80-Core Processor
+arm=A0 seed=2 duration_s=882 status=ok cpu_model=AMD EPYC 9V74 80-Core Processor
+arm=A0 seed=3 duration_s=1139 status=ok cpu_model=INTEL(R) XEON(R) PLATINUM 8573C
+arm=A1 seed=1 duration_s=905 status=ok cpu_model=AMD EPYC 7763 64-Core Processor
+arm=A1 seed=2 duration_s=942 status=ok cpu_model=AMD EPYC 7763 64-Core Processor
+arm=A1 seed=3 duration_s=601 status=ok cpu_model=Intel(R) Xeon(R) 6973P-C
+arm=A2 seed=1 duration_s=0 status=stopped_gap cpu_model=AMD EPYC 7763 64-Core Processor
+arm=A2 seed=2 duration_s=0 status=stopped_gap cpu_model=AMD EPYC 9V74 80-Core Processor
+arm=A2 seed=3 duration_s=0 status=stopped_gap cpu_model=Intel(R) Xeon(R) 6975P-C

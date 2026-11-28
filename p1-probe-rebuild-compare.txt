@@ -1,0 +1,15 @@
+p1-probe-rebuild-compare.txt
+PACK=overnight-17-92-P
+PROBE_SHA_2e5e7ec_REACHABLE=no
+SOURCE=overnight-17-91-P/p1-probe-diff.txt + p1-probe-diff-2.txt
+METHOD=git apply combined patch onto 25a3984 worktree; git add; compare normalized diffs
+RESULT_IDENTICAL_NORM=yes for all 6 files of 17-91 probe:
+  .github/workflows/diag-info-1791.yml identical_norm=True
+  autoload/intel_ledger.gd identical_norm=True
+  autoload/trader_registry.gd identical_norm=True
+  sim/m1b_diag_info.gd identical_norm=True
+  sim/m1b_diag_info.gd.uid identical_norm=True
+  sim/sim_engine.gd identical_norm=True
+NOTE=diag-info-1791.yml then removed; replaced by explore-gap-1792.yml
+NOTE=subsequent commit 870d808 layers P2/A1 on top of rebuilt probe
+TRIAL_SHA=870d8084f7ed78803a6c3c7d3fdf9736722fb8b4

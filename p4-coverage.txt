@@ -1,0 +1,60 @@
+p4-coverage.txt
+PACK=overnight-17-92-P
+DAYS=1,30,60,90,180,270,360
+n0=(P,D) pairs with n=0; five_n1=count of five-port D pairs among 75 with n>=1
+
+## arm=A0 seed=1
+day=1 n0_pairs=0 five_D_pairs=75 five_n1=75
+day=30 n0_pairs=198 five_D_pairs=75 five_n1=11
+day=60 n0_pairs=205 five_D_pairs=75 five_n1=5
+day=90 n0_pairs=202 five_D_pairs=75 five_n1=8
+day=180 n0_pairs=205 five_D_pairs=75 five_n1=3
+day=270 n0_pairs=200 five_D_pairs=75 five_n1=5
+day=360 n0_pairs=209 five_D_pairs=75 five_n1=2
+
+## arm=A0 seed=2
+day=1 n0_pairs=0 five_D_pairs=75 five_n1=75
+day=30 n0_pairs=199 five_D_pairs=75 five_n1=10
+day=60 n0_pairs=204 five_D_pairs=75 five_n1=8
+day=90 n0_pairs=203 five_D_pairs=75 five_n1=9
+day=180 n0_pairs=203 five_D_pairs=75 five_n1=6
+day=270 n0_pairs=200 five_D_pairs=75 five_n1=12
+day=360 n0_pairs=204 five_D_pairs=75 five_n1=5
+
+## arm=A0 seed=3
+day=1 n0_pairs=0 five_D_pairs=75 five_n1=75
+day=30 n0_pairs=201 five_D_pairs=75 five_n1=13
+day=60 n0_pairs=204 five_D_pairs=75 five_n1=7
+day=90 n0_pairs=200 five_D_pairs=75 five_n1=7
+day=180 n0_pairs=197 five_D_pairs=75 five_n1=9
+day=270 n0_pairs=209 five_D_pairs=75 five_n1=7
+day=360 n0_pairs=196 five_D_pairs=75 five_n1=7
+
+## arm=A1 seed=1
+day=1 n0_pairs=0 five_D_pairs=75 five_n1=75
+day=30 n0_pairs=200 five_D_pairs=75 five_n1=9
+day=60 n0_pairs=198 five_D_pairs=75 five_n1=9
+day=90 n0_pairs=179 five_D_pairs=75 five_n1=18
+day=180 n0_pairs=199 five_D_pairs=75 five_n1=13
+day=270 n0_pairs=193 five_D_pairs=75 five_n1=16
+day=360 n0_pairs=190 five_D_pairs=75 five_n1=18
+
+## arm=A1 seed=2
+day=1 n0_pairs=0 five_D_pairs=75 five_n1=75
+day=30 n0_pairs=198 five_D_pairs=75 five_n1=10
+day=60 n0_pairs=193 five_D_pairs=75 five_n1=12
+day=90 n0_pairs=197 five_D_pairs=75 five_n1=8
+day=180 n0_pairs=194 five_D_pairs=75 five_n1=14
+day=270 n0_pairs=184 five_D_pairs=75 five_n1=15
+day=360 n0_pairs=199 five_D_pairs=75 five_n1=13
+
+## arm=A1 seed=3
+day=1 n0_pairs=0 five_D_pairs=75 five_n1=75
+day=30 n0_pairs=197 five_D_pairs=75 five_n1=10
+day=60 n0_pairs=193 five_D_pairs=75 five_n1=16
+day=90 n0_pairs=194 five_D_pairs=75 five_n1=12
+day=180 n0_pairs=184 five_D_pairs=75 five_n1=17
+day=270 n0_pairs=195 five_D_pairs=75 five_n1=12
+day=360 n0_pairs=198 five_D_pairs=75 five_n1=17
+
+## A2 STOPPED — no coverage

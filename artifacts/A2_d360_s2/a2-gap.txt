@@ -1,0 +1,10 @@
+a2-gap.txt
+PACK=overnight-17-92-P
+ARM=A2
+SEED=2
+STATUS=STOPPED
+GAP=OPENING ship reports never pruned / never invisible by age ONLY
+BLOCKER=PRM-SYS15-WINDOW_DAYS==PRM-SYS15-DECAY_DAYS==28
+DETAIL=Exempting OPENING from age visibility when age>=28 yields weight=decay-age<=0 in _summarize_board; mixed with fresh samples can corrupt consensus. Fixing requires changing price/weight/age math. Brief: stop A2, list gap, do not invent.
+PRODUCT_BASE=25a398492fa568a223fb4802adbb4f15bc40bcbb
+NO_SIM=yes
