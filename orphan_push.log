@@ -1,0 +1,15 @@
+orphan_push.log
+=== orphan push review/overnight-17-92-Q 2026-11-28 22:27:35 Asia/Hong_Kong ===
+orphan_sha.txt=b99ce615c6559545a4f6e5df3defc919dc79e845
+branch_tip=PENDING
+b99ce615c6559545a4f6e5df3defc919dc79e845	refs/heads/review/overnight-17-92-Q
+=== git ls-tree -r -l ===
+100644 blob 037018de00cd67c598d39614f66c13ec76118d0c     453	lane.txt
+100644 blob f35f7ad31a8c622eff693eb8a3f76e885ae1c6d2    9598	q1-source-a-1.txt
+100644 blob 1262da83ec5343b2df7ab29200cbbfdad771d5fa    4482	q1-source-b-1.txt
+100644 blob eaef64e8afe1b97fe4bd5cf0dd896894c978c0d4   14529	q1-source-c-1.txt
+100644 blob 36c16379d5713d8793cae5007fe82a5c4206a370   26744	q2-answers.txt
+100644 blob ccfe92e51ba8995ebc29009083670453c1ab018b    3204	report.md
+NO_PR=yes
+NO_MERGE=yes
+NOTE=B-6: orphan_sha.txt=b99ce615c6559545a4f6e5df3defc919dc79e845 is canonical content commit; tip may advance with meta files.

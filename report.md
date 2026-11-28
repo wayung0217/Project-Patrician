@@ -72,12 +72,10 @@ MATCH=yes
 ## Orphan (S9d)
 
 - Branch: `review/overnight-17-92-Q`
-- Full SHA (orphan_sha.txt): see `orphan_sha.txt`
+- Full SHA (orphan_sha.txt): `orphan_sha.txt`
 - Branch tip: see `orphan_push.log` / `git ls-remote`
 - URL: https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-92-Q
 
-## FILES_TOTAL
-
-```
+## FILES_TOTAL```
 FILES_TOTAL=見推送後最終清單（須等於實際檔數）
 ```
