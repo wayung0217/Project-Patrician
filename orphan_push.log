@@ -1,9 +1,79 @@
 orphan_push.log
-=== orphan push review/overnight-17-93-L 2026-11-29 00:53:59 Asia/Hong_Kong ===
+=== orphan push review/overnight-17-93-L 2026-11-29 00:54:07 Asia/Hong_Kong ===
 orphan_sha.txt=c7ac83db0872ba1b512841fc6b77eb4a218908db
-branch_tip=c94de86942d4254b4dd1fef2c89200a08b731601
-c94de86942d4254b4dd1fef2c89200a08b731601	refs/heads/review/overnight-17-93-L
+branch_tip=8a689a42275cf903ec2f949a3983cb115d577f1a
+8a689a42275cf903ec2f949a3983cb115d577f1a	refs/heads/review/overnight-17-93-L
 FILES_TOTAL=69
+=== paths ===
+artifacts/_scenarios/Za_G0_A0_d3600_s1.json
+artifacts/_scenarios/Za_G0_A0_d3600_s2.json
+artifacts/_scenarios/Za_G0_A0_d3600_s3.json
+artifacts/d3600-s1/combos.csv
+artifacts/d3600-s1/commit_sha.txt
+artifacts/d3600-s1/day_progress_tail.log
+artifacts/d3600-s1/lscpu_end.txt
+artifacts/d3600-s1/obs_ext.csv
+artifacts/d3600-s1/product_base_sha.txt
+artifacts/d3600-s1/product_tree_sha.txt
+artifacts/d3600-s1/progress_snip.log
+artifacts/d3600-s1/progress_timed.txt
+artifacts/d3600-s1/runner_specs.txt
+artifacts/d3600-s1/scenario.json
+artifacts/d3600-s1/season_cells.csv
+artifacts/d3600-s1/season_ports.csv
+artifacts/d3600-s1/sim_runner.log
+artifacts/d3600-s1/summary.csv
+artifacts/d3600-s1/timing.txt
+artifacts/d3600-s1/trader_registry_blob.txt
+artifacts/d3600-s1/trader_summary.csv
+artifacts/d3600-s2/combos.csv
+artifacts/d3600-s2/commit_sha.txt
+artifacts/d3600-s2/day_progress_tail.log
+artifacts/d3600-s2/lscpu_end.txt
+artifacts/d3600-s2/obs_ext.csv
+artifacts/d3600-s2/product_base_sha.txt
+artifacts/d3600-s2/product_tree_sha.txt
+artifacts/d3600-s2/progress_snip.log
+artifacts/d3600-s2/progress_timed.txt
+artifacts/d3600-s2/runner_specs.txt
+artifacts/d3600-s2/scenario.json
+artifacts/d3600-s2/season_cells.csv
+artifacts/d3600-s2/season_ports.csv
+artifacts/d3600-s2/sim_runner.log
+artifacts/d3600-s2/summary.csv
+artifacts/d3600-s2/timing.txt
+artifacts/d3600-s2/trader_registry_blob.txt
+artifacts/d3600-s2/trader_summary.csv
+artifacts/d3600-s3/combos.csv
+artifacts/d3600-s3/commit_sha.txt
+artifacts/d3600-s3/day_progress_tail.log
+artifacts/d3600-s3/lscpu_end.txt
+artifacts/d3600-s3/obs_ext.csv
+artifacts/d3600-s3/product_base_sha.txt
+artifacts/d3600-s3/product_tree_sha.txt
+artifacts/d3600-s3/progress_snip.log
+artifacts/d3600-s3/progress_timed.txt
+artifacts/d3600-s3/runner_specs.txt
+artifacts/d3600-s3/scenario.json
+artifacts/d3600-s3/season_cells.csv
+artifacts/d3600-s3/season_ports.csv
+artifacts/d3600-s3/sim_runner.log
+artifacts/d3600-s3/summary.csv
+artifacts/d3600-s3/timing.txt
+artifacts/d3600-s3/trader_registry_blob.txt
+artifacts/d3600-s3/trader_summary.csv
+dispatch-l1.txt
+failed-runs.txt
+l-compare-s1.txt
+l-env.txt
+l-met.txt
+l-timing.txt
+lane.txt
+ls-tree.txt
+orphan_push.log
+orphan_sha.txt
+report.md
+verify-branch-deleted.txt
 NO_PR=yes
 NO_MERGE=yes
-NOTE=B-8: orphan_sha.txt=c7ac83db0872ba1b512841fc6b77eb4a218908db. Prior broken tip deleted; fresh orphan re-pushed (not force-push).
+NOTE=B-8: orphan_sha.txt=c7ac83db0872ba1b512841fc6b77eb4a218908db. branch_tip=8a689a42275cf903ec2f949a3983cb115d577f1a.
