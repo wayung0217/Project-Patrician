@@ -1,0 +1,135 @@
+l-timing.txt
+SOURCE=artifacts/d3600-s{1,2,3}/progress_timed.txt DAY_PROGRESS UTC stamps + START epoch
+WINDOW=90 days (1-90, 91-180, …, 3511-3600)
+FORMULA=window 1-90: window_sec=t(day90)-START_epoch; later windows: window_sec=t(end)-t(end-90); avg_sec_per_day=window_sec/90; stamp_total_sec=t(3600)-START_epoch
+SCRIPT=inline python3 in lane L pack (parse progress_timed)
+
+=== seed=1 days=3600 cpu=AMD EPYC 7763 64-Core Processor timing_duration_s=7520 summary_elapsed_ms=7518253 ===
+START_epoch=1795876957 START_utc=2026-11-28T14:42:37Z day3600_utc=2026-11-28T16:47:56Z stamp_total_sec=7519
+window_days=0001-0090 window_sec=391 avg_sec_per_day=4.344444
+window_days=0091-0180 window_sec=251 avg_sec_per_day=2.788889
+window_days=0181-0270 window_sec=233 avg_sec_per_day=2.588889
+window_days=0271-0360 window_sec=235 avg_sec_per_day=2.611111
+window_days=0361-0450 window_sec=234 avg_sec_per_day=2.600000
+window_days=0451-0540 window_sec=235 avg_sec_per_day=2.611111
+window_days=0541-0630 window_sec=233 avg_sec_per_day=2.588889
+window_days=0631-0720 window_sec=242 avg_sec_per_day=2.688889
+window_days=0721-0810 window_sec=233 avg_sec_per_day=2.588889
+window_days=0811-0900 window_sec=226 avg_sec_per_day=2.511111
+window_days=0901-0990 window_sec=227 avg_sec_per_day=2.522222
+window_days=0991-1080 window_sec=236 avg_sec_per_day=2.622222
+window_days=1081-1170 window_sec=238 avg_sec_per_day=2.644444
+window_days=1171-1260 window_sec=218 avg_sec_per_day=2.422222
+window_days=1261-1350 window_sec=197 avg_sec_per_day=2.188889
+window_days=1351-1440 window_sec=186 avg_sec_per_day=2.066667
+window_days=1441-1530 window_sec=194 avg_sec_per_day=2.155556
+window_days=1531-1620 window_sec=168 avg_sec_per_day=1.866667
+window_days=1621-1710 window_sec=174 avg_sec_per_day=1.933333
+window_days=1711-1800 window_sec=167 avg_sec_per_day=1.855556
+window_days=1801-1890 window_sec=165 avg_sec_per_day=1.833333
+window_days=1891-1980 window_sec=163 avg_sec_per_day=1.811111
+window_days=1981-2070 window_sec=165 avg_sec_per_day=1.833333
+window_days=2071-2160 window_sec=157 avg_sec_per_day=1.744444
+window_days=2161-2250 window_sec=160 avg_sec_per_day=1.777778
+window_days=2251-2340 window_sec=171 avg_sec_per_day=1.900000
+window_days=2341-2430 window_sec=165 avg_sec_per_day=1.833333
+window_days=2431-2520 window_sec=164 avg_sec_per_day=1.822222
+window_days=2521-2610 window_sec=151 avg_sec_per_day=1.677778
+window_days=2611-2700 window_sec=147 avg_sec_per_day=1.633333
+window_days=2701-2790 window_sec=138 avg_sec_per_day=1.533333
+window_days=2791-2880 window_sec=138 avg_sec_per_day=1.533333
+window_days=2881-2970 window_sec=139 avg_sec_per_day=1.544444
+window_days=2971-3060 window_sec=138 avg_sec_per_day=1.533333
+window_days=3061-3150 window_sec=137 avg_sec_per_day=1.522222
+window_days=3151-3240 window_sec=136 avg_sec_per_day=1.511111
+window_days=3241-3330 window_sec=143 avg_sec_per_day=1.588889
+window_days=3331-3420 window_sec=136 avg_sec_per_day=1.511111
+window_days=3421-3510 window_sec=144 avg_sec_per_day=1.600000
+window_days=3511-3600 window_sec=144 avg_sec_per_day=1.600000
+
+=== seed=2 days=3600 cpu=AMD EPYC 9V45 96-Core Processor timing_duration_s=4612 summary_elapsed_ms=4611073 ===
+START_epoch=1795876951 START_utc=2026-11-28T14:42:31Z day3600_utc=2026-11-28T15:59:22Z stamp_total_sec=4611
+window_days=0001-0090 window_sec=208 avg_sec_per_day=2.311111
+window_days=0091-0180 window_sec=136 avg_sec_per_day=1.511111
+window_days=0181-0270 window_sec=136 avg_sec_per_day=1.511111
+window_days=0271-0360 window_sec=126 avg_sec_per_day=1.400000
+window_days=0361-0450 window_sec=140 avg_sec_per_day=1.555556
+window_days=0451-0540 window_sec=124 avg_sec_per_day=1.377778
+window_days=0541-0630 window_sec=124 avg_sec_per_day=1.377778
+window_days=0631-0720 window_sec=127 avg_sec_per_day=1.411111
+window_days=0721-0810 window_sec=127 avg_sec_per_day=1.411111
+window_days=0811-0900 window_sec=135 avg_sec_per_day=1.500000
+window_days=0901-0990 window_sec=129 avg_sec_per_day=1.433333
+window_days=0991-1080 window_sec=127 avg_sec_per_day=1.411111
+window_days=1081-1170 window_sec=125 avg_sec_per_day=1.388889
+window_days=1171-1260 window_sec=117 avg_sec_per_day=1.300000
+window_days=1261-1350 window_sec=116 avg_sec_per_day=1.288889
+window_days=1351-1440 window_sec=123 avg_sec_per_day=1.366667
+window_days=1441-1530 window_sec=122 avg_sec_per_day=1.355556
+window_days=1531-1620 window_sec=110 avg_sec_per_day=1.222222
+window_days=1621-1710 window_sec=110 avg_sec_per_day=1.222222
+window_days=1711-1800 window_sec=116 avg_sec_per_day=1.288889
+window_days=1801-1890 window_sec=105 avg_sec_per_day=1.166667
+window_days=1891-1980 window_sec=106 avg_sec_per_day=1.177778
+window_days=1981-2070 window_sec=107 avg_sec_per_day=1.188889
+window_days=2071-2160 window_sec=104 avg_sec_per_day=1.155556
+window_days=2161-2250 window_sec=102 avg_sec_per_day=1.133333
+window_days=2251-2340 window_sec=104 avg_sec_per_day=1.155556
+window_days=2341-2430 window_sec=102 avg_sec_per_day=1.133333
+window_days=2431-2520 window_sec=101 avg_sec_per_day=1.122222
+window_days=2521-2610 window_sec=105 avg_sec_per_day=1.166667
+window_days=2611-2700 window_sec=105 avg_sec_per_day=1.166667
+window_days=2701-2790 window_sec=98 avg_sec_per_day=1.088889
+window_days=2791-2880 window_sec=94 avg_sec_per_day=1.044444
+window_days=2881-2970 window_sec=98 avg_sec_per_day=1.088889
+window_days=2971-3060 window_sec=101 avg_sec_per_day=1.122222
+window_days=3061-3150 window_sec=103 avg_sec_per_day=1.144444
+window_days=3151-3240 window_sec=97 avg_sec_per_day=1.077778
+window_days=3241-3330 window_sec=100 avg_sec_per_day=1.111111
+window_days=3331-3420 window_sec=98 avg_sec_per_day=1.088889
+window_days=3421-3510 window_sec=101 avg_sec_per_day=1.122222
+window_days=3511-3600 window_sec=102 avg_sec_per_day=1.133333
+
+=== seed=3 days=3600 cpu=AMD EPYC 9V74 80-Core Processor timing_duration_s=5031 summary_elapsed_ms=5029517 ===
+START_epoch=1795876953 START_utc=2026-11-28T14:42:33Z day3600_utc=2026-11-28T16:06:23Z stamp_total_sec=5030
+window_days=0001-0090 window_sec=276 avg_sec_per_day=3.066667
+window_days=0091-0180 window_sec=172 avg_sec_per_day=1.911111
+window_days=0181-0270 window_sec=174 avg_sec_per_day=1.933333
+window_days=0271-0360 window_sec=155 avg_sec_per_day=1.722222
+window_days=0361-0450 window_sec=177 avg_sec_per_day=1.966667
+window_days=0451-0540 window_sec=169 avg_sec_per_day=1.877778
+window_days=0541-0630 window_sec=160 avg_sec_per_day=1.777778
+window_days=0631-0720 window_sec=165 avg_sec_per_day=1.833333
+window_days=0721-0810 window_sec=165 avg_sec_per_day=1.833333
+window_days=0811-0900 window_sec=160 avg_sec_per_day=1.777778
+window_days=0901-0990 window_sec=157 avg_sec_per_day=1.744444
+window_days=0991-1080 window_sec=150 avg_sec_per_day=1.666667
+window_days=1081-1170 window_sec=142 avg_sec_per_day=1.577778
+window_days=1171-1260 window_sec=137 avg_sec_per_day=1.522222
+window_days=1261-1350 window_sec=136 avg_sec_per_day=1.511111
+window_days=1351-1440 window_sec=129 avg_sec_per_day=1.433333
+window_days=1441-1530 window_sec=124 avg_sec_per_day=1.377778
+window_days=1531-1620 window_sec=111 avg_sec_per_day=1.233333
+window_days=1621-1710 window_sec=116 avg_sec_per_day=1.288889
+window_days=1711-1800 window_sec=118 avg_sec_per_day=1.311111
+window_days=1801-1890 window_sec=110 avg_sec_per_day=1.222222
+window_days=1891-1980 window_sec=110 avg_sec_per_day=1.222222
+window_days=1981-2070 window_sec=107 avg_sec_per_day=1.188889
+window_days=2071-2160 window_sec=105 avg_sec_per_day=1.166667
+window_days=2161-2250 window_sec=104 avg_sec_per_day=1.155556
+window_days=2251-2340 window_sec=100 avg_sec_per_day=1.111111
+window_days=2341-2430 window_sec=97 avg_sec_per_day=1.077778
+window_days=2431-2520 window_sec=92 avg_sec_per_day=1.022222
+window_days=2521-2610 window_sec=93 avg_sec_per_day=1.033333
+window_days=2611-2700 window_sec=96 avg_sec_per_day=1.066667
+window_days=2701-2790 window_sec=94 avg_sec_per_day=1.044444
+window_days=2791-2880 window_sec=93 avg_sec_per_day=1.033333
+window_days=2881-2970 window_sec=90 avg_sec_per_day=1.000000
+window_days=2971-3060 window_sec=94 avg_sec_per_day=1.044444
+window_days=3061-3150 window_sec=88 avg_sec_per_day=0.977778
+window_days=3151-3240 window_sec=94 avg_sec_per_day=1.044444
+window_days=3241-3330 window_sec=95 avg_sec_per_day=1.055556
+window_days=3331-3420 window_sec=92 avg_sec_per_day=1.022222
+window_days=3421-3510 window_sec=91 avg_sec_per_day=1.011111
+window_days=3511-3600 window_sec=92 avg_sec_per_day=1.022222
+

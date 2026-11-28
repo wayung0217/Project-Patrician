@@ -1,0 +1,53 @@
+l-compare-s1.txt
+THIS=overnight-17-93-L artifacts/d3600-s1 product_base=25a398492fa568a223fb4802adbb4f15bc40bcbb (#106)
+PRIOR_STORE=/cursor/stores/bc-384468d1-b190-4297-a5ea-281d48ea7ac0/overnight-17-88-L/artifacts/d3600 product_base=107c17fea29da54363713e5896805a2ebd630a0e (#105)
+PRIOR_ORPHAN=review/overnight-17-88-L
+PRIOR_ORPHAN_LS_REMOTE=a1dc97eb88d173affca836cb4a7f0b7fe98b5d8c refs/heads/review/overnight-17-88-L
+COMPARE_ASOF_HKT=2026-11-29 Asia/Hong_Kong
+
+=== L4 MET-01 / MET-04 ===
+PRIOR_MET-01=0.05948653725736
+THIS_MET-01=0.05948653725736
+MET-01_equal=True
+PRIOR_MET-04=202
+THIS_MET-04=202
+MET-04_equal=True
+
+=== other MET / OBS (facts) ===
+PRIOR_MET-02=15 THIS_MET-02=15 equal=True
+PRIOR_MET-03=0 THIS_MET-03=0 equal=True
+PRIOR_MET-05a=0 THIS_MET-05a=0 equal=True
+PRIOR_MET-05b=6.62841302773958 THIS_MET-05b=6.62841302773958 equal=True
+PRIOR_MET-06=0 THIS_MET-06=0 equal=True
+PRIOR_OBS-02=0.17919075144509 THIS_OBS-02=0.17919075144509 equal=True
+PRIOR_elapsed_ms=6794658 THIS_elapsed_ms=7518253
+
+=== sha256 comparable files ===
+file=summary.csv
+  THIS bytes=483 sha256=6b2a46d0df4e8dc87e7e7f939f312ef9ea9b4282a1238b567949e2f1135d21fd
+  PRIOR bytes=483 sha256=92b716b27d5b072befae3a93856237b22c00bfaed85b6baa8244e7050c7d9827
+  equal_bytes=True equal_sha256=False
+file=season_ports.csv
+  THIS bytes=176757 sha256=d35b44bf606fd95275b028082760dd935da45e86e1706556f5770d3724cd4477
+  PRIOR bytes=176757 sha256=d35b44bf606fd95275b028082760dd935da45e86e1706556f5770d3724cd4477
+  equal_bytes=True equal_sha256=True
+file=season_cells.csv
+  THIS bytes=875081 sha256=11fecc60f1e1ef430139f01baad6caedab0ab516a1cfaaaa9eff7ccf02232dd4
+  PRIOR bytes=875081 sha256=11fecc60f1e1ef430139f01baad6caedab0ab516a1cfaaaa9eff7ccf02232dd4
+  equal_bytes=True equal_sha256=True
+file=trader_summary.csv
+  THIS bytes=91450 sha256=02a5e653f8650d73424b30692f45733745289dfeff3676df860a5ed9bb5218c0
+  PRIOR bytes=91450 sha256=02a5e653f8650d73424b30692f45733745289dfeff3676df860a5ed9bb5218c0
+  equal_bytes=True equal_sha256=True
+file=obs_ext.csv
+  THIS bytes=156714 sha256=2ac2023441ae24c2feb0ac7ccf0616147126e17d3f25e328b47650318972105c
+  PRIOR bytes=156714 sha256=2ac2023441ae24c2feb0ac7ccf0616147126e17d3f25e328b47650318972105c
+  equal_bytes=True equal_sha256=True
+
+=== summary.csv with elapsed_ms column removed ===
+THIS_sha256=84fa5d0a0c445cfd25023c5e04fa391508fb666bfeb4dddae4fd4d01056d8fc1 bytes=464
+PRIOR_sha256=84fa5d0a0c445cfd25023c5e04fa391508fb666bfeb4dddae4fd4d01056d8fc1 bytes=464
+equal=True
+
+=== not byte-compared (wall/CPU/workflow differ) ===
+progress_timed.txt timing.txt runner_specs.txt lscpu_end.txt commit_sha.txt product_base_sha.txt product_tree_sha.txt trader_registry_blob.txt sim_runner.log scenario.json combos.csv progress_snip.log day_progress_tail.log

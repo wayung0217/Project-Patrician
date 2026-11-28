@@ -1,0 +1,18 @@
+dispatch-l1.txt
+METHOD=push long-1793-l (workflow_dispatch typically 403)
+WORKFLOW=.github/workflows/long-1793-l.yml
+REF=long-1793-l @ fa90634f70c5da286adf8f5b560ed45a9f63fe52
+PRODUCT_BASE=25a398492fa568a223fb4802adbb4f15bc40bcbb
+PRODUCT_TREE=adc21ebce033a02bd00f5225dca1d5a717fe0dc9
+TRADER_REGISTRY_BLOB=bdb1601f212a2f286033596cddc2d0fbd5a1819c
+MATRIX=3600/s1 3600/s2 3600/s3
+TIMEOUT_MIN=340
+COMMAND_PATTERN=17-88 L: ./godot --headless --path . -s res://sim/sim_runner.gd -- --scenario <json> --inline --season-progress --day-progress --days 3600 --out-dir <out>
+RUN=46156026136
+URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46156026136
+STATUS_AT_DISPATCH=in_progress
+ASOF_UTC=2026-11-28T14:42:20Z
+ASOF_HKT=2026-11-28 22:42:20 Asia/Hong_Kong
+NO_FORCE_PUSH=yes
+NO_CODE_PARAM_CHANGE=yes
+NO_TOUCH_EXPLORE_GAP=yes

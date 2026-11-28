@@ -1,0 +1,45 @@
+l-met.txt
+SOURCE=artifacts/d3600-s{1,2,3}/summary.csv final row only
+
+=== seed=1 days=3600 ===
+MET-01=0.05948653725736
+MET-02=15
+MET-03=0
+MET-04=202
+MET-05a=0
+MET-05b=6.62841302773958
+MET-06=0
+elapsed_ms=7518253
+cpu_model=AMD EPYC 7763 64-Core Processor
+
+duration_s=7520
+
+
+=== seed=2 days=3600 ===
+MET-01=0.06195965417867
+MET-02=15
+MET-03=0
+MET-04=263
+MET-05a=0
+MET-05b=11.748820749545
+MET-06=0
+elapsed_ms=4611073
+cpu_model=AMD EPYC 9V45 96-Core Processor
+
+duration_s=4612
+
+
+=== seed=3 days=3600 ===
+MET-01=0.05901495713123
+MET-02=15
+MET-03=0
+MET-04=291
+MET-05a=0
+MET-05b=8.25774523537735
+MET-06=0
+elapsed_ms=5029517
+cpu_model=AMD EPYC 9V74 80-Core Processor
+
+duration_s=5031
+
+
