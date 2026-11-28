@@ -1,0 +1,90 @@
+c-counts.txt
+PACK=overnight-17-93-C
+LANE=C CALLCOUNT-PROBE
+ACTIONS_RUN=https://github.com/wayung0217/Project-Patrician/actions/runs/46156628640
+PROBE_SHA=e25264093bd35e264c803b919400a680103f8eec
+SCENARIO=Za_G0_A0 --days 60 seed 1
+FACTS_ONLY=yes
+NOTE_REF=探針与提交不同，仅供参考，不相除
+REF_17_87_P_dcea87f_d60: max_affordable_qty total=1,069,350 (s0=0 all_s=705,180 cant1=3,270 search=360,900); mid_price=676,111
+
+===== tip_env1 =====
+product_base_sha=25a398492fa568a223fb4802adbb4f15bc40bcbb
+port_kind=tip106
+callcount_matrix=1
+callcount_env='1'
+cpu_model=AMD EPYC 9V74 80-Core Processor
+duration_s=218
+--- (a)(b)(c) callcount_job.txt ---
+afford_total=69748
+s0_stock0=0
+eq_stock=46046
+r0_stock_ge1=212
+rest=23490
+fast_path=46046
+search_path=23702
+search_quotes=412514
+mid_price=87216
+quote=497654
+LOG CALLCOUNT_JOB afford_total=69748 s0_stock0=0 eq_stock=46046 r0_stock_ge1=212 rest=23490 fast=46046 search=23702 search_quotes=412514 mid_price=87216 quote=497654
+
+===== tip_noenv =====
+product_base_sha=25a398492fa568a223fb4802adbb4f15bc40bcbb
+port_kind=tip106
+callcount_matrix=0
+callcount_env=''
+cpu_model=AMD EPYC 9V45 96-Core Processor
+duration_s=197
+probe_inactive=yes
+callcount_lines_empty=True
+
+===== aa098a8_ported =====
+product_base_sha=aa098a8425a4c9d3e10a860a77a40c3f9b3878a6
+port_kind=pre106
+callcount_matrix=1
+callcount_env='1'
+cpu_model=AMD EPYC 7763 64-Core Processor
+duration_s=391
+--- (a)(b)(c) callcount_job.txt ---
+afford_total=69748
+s0_stock0=0
+eq_stock=46046
+r0_stock_ge1=212
+rest=23490
+fast_path=0
+search_path=69748
+search_quotes=1040055
+mid_price=676111
+quote=1055447
+LOG CALLCOUNT_JOB afford_total=69748 s0_stock0=0 eq_stock=46046 r0_stock_ge1=212 rest=23490 fast=0 search=69748 search_quotes=1040055 mid_price=676111 quote=1055447
+
+===== dcea87f_ported =====
+product_base_sha=dcea87f338f3bea4b49197ce3cbb1c407a28a250
+port_kind=pre106
+callcount_matrix=1
+callcount_env='1'
+cpu_model=AMD EPYC 9V74 80-Core Processor
+duration_s=1077
+--- (a)(b)(c) callcount_job.txt ---
+afford_total=1069350
+s0_stock0=0
+eq_stock=705180
+r0_stock_ge1=3270
+rest=360900
+fast_path=0
+search_path=1069350
+search_quotes=15944205
+mid_price=676111
+quote=15959597
+LOG CALLCOUNT_JOB afford_total=1069350 s0_stock0=0 eq_stock=705180 r0_stock_ge1=3270 rest=360900 fast=0 search=1069350 search_quotes=15944205 mid_price=676111 quote=15959597
+
+===== side-by-side (a)(b)(c) totals =====
+job	afford_total	s0_stock0
+eq_stock	r0_stock_ge1	rest	fast_path	search_path	search_quotes	mid_price	quote
+tip_env1	69748	0	46046	212	23490	46046	23702	412514	87216	497654
+tip_noenv	(probe inactive)
+aa098a8_ported	69748	0	46046	212	23490	0	69748	1040055	676111	1055447
+dcea87f_ported	1069350	0	705180	3270	360900	0	1069350	15944205	676111	15959597
+
+REF_17_87_P (dcea87f d60): afford=1069350 s0=0 all_s=705180 cant1=3270 search=360900 mid_price=676111
+NOTE: 17-87 labels ≠ 17-93 C axes; juxtapose only; do not divide.

@@ -1,0 +1,9 @@
+=== merge-base --is-ancestor ===
+aa098a8 is-ancestor of 25a3984 exit=0
+dcea87f is-ancestor of 25a3984 exit=0
+aa098a8 is-ancestor of origin/main exit=0
+dcea87f is-ancestor of origin/main exit=0
+workflow_head=e25264093bd35e264c803b919400a680103f8eec
+job_id=tip_noenv
+product_sha=25a398492fa568a223fb4802adbb4f15bc40bcbb
+port=tip106

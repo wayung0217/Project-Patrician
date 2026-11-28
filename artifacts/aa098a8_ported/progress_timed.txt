@@ -1,0 +1,72 @@
+progress_timed.txt
+START utc=2026-11-28T14:49:48Z epoch=1795877388 days=60 seed=1 job=aa098a8_ported product=aa098a8425a4c9d3e10a860a77a40c3f9b3878a6
+2026-11-28T14:49:48Z Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+2026-11-28T14:49:48Z 
+2026-11-28T14:49:49Z sim_runner: scenario_id=Za_G0_A0 jobs=1 inline=true
+2026-11-28T14:49:49Z sim_runner_inline_job: user://sim_jobs/job_0.json
+2026-11-28T14:49:49Z CALLCOUNT: enabled out=out/m1b_callcount/aa098a8_ported/probe
+2026-11-28T14:51:07Z CALLCOUNT_DAY day=1 afford_total=1701 s0_stock0=0 eq_stock=1113 r0_stock_ge1=12 rest=576 fast=0 search=1701 search_quotes=25138 mid_price=25124 quote=25487
+2026-11-28T14:51:14Z CALLCOUNT_DAY day=2 afford_total=1307 s0_stock0=0 eq_stock=824 r0_stock_ge1=10 rest=473 fast=0 search=1307 search_quotes=19175 mid_price=19416 quote=19508
+2026-11-28T14:51:19Z CALLCOUNT_DAY day=3 afford_total=1069 s0_stock0=0 eq_stock=596 r0_stock_ge1=5 rest=468 fast=0 search=1069 search_quotes=15593 mid_price=15371 quote=15831
+2026-11-28T14:51:25Z CALLCOUNT_DAY day=4 afford_total=1243 s0_stock0=0 eq_stock=723 r0_stock_ge1=6 rest=514 fast=0 search=1243 search_quotes=17864 mid_price=18301 quote=18160
+2026-11-28T14:51:30Z CALLCOUNT_DAY day=5 afford_total=1039 s0_stock0=0 eq_stock=593 r0_stock_ge1=4 rest=442 fast=0 search=1039 search_quotes=15173 mid_price=14920 quote=15383
+2026-11-28T14:51:36Z CALLCOUNT_DAY day=6 afford_total=1296 s0_stock0=0 eq_stock=798 r0_stock_ge1=5 rest=493 fast=0 search=1296 search_quotes=18804 mid_price=18802 quote=19075
+2026-11-28T14:51:43Z CALLCOUNT_DAY day=7 afford_total=1271 s0_stock0=0 eq_stock=829 r0_stock_ge1=3 rest=439 fast=0 search=1271 search_quotes=18373 mid_price=18542 quote=18629
+2026-11-28T14:51:49Z CALLCOUNT_DAY day=8 afford_total=1207 s0_stock0=0 eq_stock=786 r0_stock_ge1=0 rest=421 fast=0 search=1207 search_quotes=17515 mid_price=17487 quote=17750
+2026-11-28T14:51:55Z CALLCOUNT_DAY day=9 afford_total=1219 s0_stock0=0 eq_stock=837 r0_stock_ge1=0 rest=382 fast=0 search=1219 search_quotes=17633 mid_price=17652 quote=17867
+2026-11-28T14:52:01Z CALLCOUNT_DAY day=10 afford_total=1285 s0_stock0=0 eq_stock=861 r0_stock_ge1=0 rest=424 fast=0 search=1285 search_quotes=18736 mid_price=18312 quote=18968
+2026-11-28T14:52:08Z CALLCOUNT_DAY day=11 afford_total=1342 s0_stock0=0 eq_stock=887 r0_stock_ge1=0 rest=455 fast=0 search=1342 search_quotes=19540 mid_price=19087 quote=19775
+2026-11-28T14:52:15Z CALLCOUNT_DAY day=12 afford_total=1363 s0_stock0=0 eq_stock=926 r0_stock_ge1=0 rest=437 fast=0 search=1363 search_quotes=19647 mid_price=19501 quote=19886
+2026-11-28T14:52:22Z CALLCOUNT_DAY day=13 afford_total=1357 s0_stock0=0 eq_stock=871 r0_stock_ge1=8 rest=478 fast=0 search=1357 search_quotes=19496 mid_price=19224 quote=19730
+2026-11-28T14:52:29Z CALLCOUNT_DAY day=14 afford_total=1334 s0_stock0=0 eq_stock=875 r0_stock_ge1=2 rest=457 fast=0 search=1334 search_quotes=19169 mid_price=18966 quote=19398
+2026-11-28T14:52:37Z CALLCOUNT_DAY day=15 afford_total=1450 s0_stock0=0 eq_stock=985 r0_stock_ge1=0 rest=465 fast=0 search=1450 search_quotes=21093 mid_price=20588 quote=21343
+2026-11-28T14:52:45Z CALLCOUNT_DAY day=16 afford_total=1460 s0_stock0=0 eq_stock=1011 r0_stock_ge1=0 rest=449 fast=0 search=1460 search_quotes=21233 mid_price=20986 quote=21485
+2026-11-28T14:52:53Z CALLCOUNT_DAY day=17 afford_total=1415 s0_stock0=0 eq_stock=989 r0_stock_ge1=0 rest=426 fast=0 search=1415 search_quotes=20494 mid_price=20370 quote=20728
+2026-11-28T14:53:00Z CALLCOUNT_DAY day=18 afford_total=1465 s0_stock0=0 eq_stock=1039 r0_stock_ge1=1 rest=425 fast=0 search=1465 search_quotes=21073 mid_price=21141 quote=21328
+2026-11-28T14:53:09Z CALLCOUNT_DAY day=19 afford_total=1543 s0_stock0=0 eq_stock=1058 r0_stock_ge1=1 rest=484 fast=0 search=1543 search_quotes=22218 mid_price=22225 quote=22494
+2026-11-28T14:53:17Z CALLCOUNT_DAY day=20 afford_total=1483 s0_stock0=0 eq_stock=1052 r0_stock_ge1=0 rest=431 fast=0 search=1483 search_quotes=21014 mid_price=21415 quote=21268
+2026-11-28T14:53:25Z CALLCOUNT_DAY day=21 afford_total=1511 s0_stock0=0 eq_stock=1071 r0_stock_ge1=0 rest=440 fast=0 search=1511 search_quotes=21599 mid_price=21712 quote=21866
+2026-11-28T14:53:33Z CALLCOUNT_DAY day=22 afford_total=1508 s0_stock0=0 eq_stock=1084 r0_stock_ge1=0 rest=424 fast=0 search=1508 search_quotes=21392 mid_price=21676 quote=21647
+2026-11-28T14:53:41Z CALLCOUNT_DAY day=23 afford_total=1474 s0_stock0=0 eq_stock=1074 r0_stock_ge1=0 rest=400 fast=0 search=1474 search_quotes=20790 mid_price=21414 quote=21046
+2026-11-28T14:53:49Z CALLCOUNT_DAY day=24 afford_total=1458 s0_stock0=0 eq_stock=1051 r0_stock_ge1=0 rest=407 fast=0 search=1458 search_quotes=20134 mid_price=21157 quote=20393
+2026-11-28T14:53:57Z CALLCOUNT_DAY day=25 afford_total=1476 s0_stock0=0 eq_stock=1076 r0_stock_ge1=0 rest=400 fast=0 search=1476 search_quotes=19985 mid_price=21527 quote=20263
+2026-11-28T14:54:06Z CALLCOUNT_DAY day=26 afford_total=1441 s0_stock0=0 eq_stock=1052 r0_stock_ge1=1 rest=388 fast=0 search=1441 search_quotes=19254 mid_price=20944 quote=19512
+2026-11-28T14:54:14Z CALLCOUNT_DAY day=27 afford_total=1440 s0_stock0=0 eq_stock=1019 r0_stock_ge1=0 rest=421 fast=0 search=1440 search_quotes=19213 mid_price=21178 quote=19494
+2026-11-28T14:54:19Z CALLCOUNT_DAY day=28 afford_total=1321 s0_stock0=0 eq_stock=924 r0_stock_ge1=9 rest=388 fast=0 search=1321 search_quotes=17481 mid_price=7332 quote=17715
+2026-11-28T14:54:23Z CALLCOUNT_DAY day=29 afford_total=1179 s0_stock0=0 eq_stock=786 r0_stock_ge1=0 rest=393 fast=0 search=1179 search_quotes=16840 mid_price=6150 quote=17096
+2026-11-28T14:54:28Z CALLCOUNT_DAY day=30 afford_total=1010 s0_stock0=0 eq_stock=590 r0_stock_ge1=1 rest=419 fast=0 search=1010 search_quotes=16742 mid_price=5177 quote=17021
+2026-11-28T14:54:32Z CALLCOUNT_DAY day=31 afford_total=1013 s0_stock0=0 eq_stock=604 r0_stock_ge1=0 rest=409 fast=0 search=1013 search_quotes=16595 mid_price=5239 quote=16920
+2026-11-28T14:54:36Z CALLCOUNT_DAY day=32 afford_total=941 s0_stock0=0 eq_stock=548 r0_stock_ge1=3 rest=390 fast=0 search=941 search_quotes=15032 mid_price=4802 quote=15325
+2026-11-28T14:54:39Z CALLCOUNT_DAY day=33 afford_total=920 s0_stock0=0 eq_stock=544 r0_stock_ge1=18 rest=358 fast=0 search=920 search_quotes=14856 mid_price=4232 quote=15106
+2026-11-28T14:54:43Z CALLCOUNT_DAY day=34 afford_total=926 s0_stock0=0 eq_stock=553 r0_stock_ge1=14 rest=359 fast=0 search=926 search_quotes=14869 mid_price=3857 quote=15107
+2026-11-28T14:54:47Z CALLCOUNT_DAY day=35 afford_total=1012 s0_stock0=0 eq_stock=604 r0_stock_ge1=14 rest=394 fast=0 search=1012 search_quotes=16144 mid_price=4199 quote=16414
+2026-11-28T14:54:51Z CALLCOUNT_DAY day=36 afford_total=998 s0_stock0=0 eq_stock=599 r0_stock_ge1=13 rest=386 fast=0 search=998 search_quotes=16036 mid_price=4382 quote=16283
+2026-11-28T14:54:55Z CALLCOUNT_DAY day=37 afford_total=1131 s0_stock0=0 eq_stock=717 r0_stock_ge1=0 rest=414 fast=0 search=1131 search_quotes=17984 mid_price=4890 quote=18258
+2026-11-28T14:54:59Z CALLCOUNT_DAY day=38 afford_total=1049 s0_stock0=0 eq_stock=666 r0_stock_ge1=0 rest=383 fast=0 search=1049 search_quotes=16946 mid_price=4571 quote=17197
+2026-11-28T14:55:04Z CALLCOUNT_DAY day=39 afford_total=1053 s0_stock0=0 eq_stock=662 r0_stock_ge1=0 rest=391 fast=0 search=1053 search_quotes=17000 mid_price=4623 quote=17259
+2026-11-28T14:55:08Z CALLCOUNT_DAY day=40 afford_total=1050 s0_stock0=0 eq_stock=660 r0_stock_ge1=0 rest=390 fast=0 search=1050 search_quotes=16832 mid_price=4054 quote=17082
+2026-11-28T14:55:12Z CALLCOUNT_DAY day=41 afford_total=1024 s0_stock0=0 eq_stock=639 r0_stock_ge1=0 rest=385 fast=0 search=1024 search_quotes=16248 mid_price=4139 quote=16497
+2026-11-28T14:55:16Z CALLCOUNT_DAY day=42 afford_total=1034 s0_stock0=0 eq_stock=633 r0_stock_ge1=0 rest=401 fast=0 search=1034 search_quotes=16725 mid_price=4299 quote=16995
+2026-11-28T14:55:20Z CALLCOUNT_DAY day=43 afford_total=1021 s0_stock0=0 eq_stock=617 r0_stock_ge1=0 rest=404 fast=0 search=1021 search_quotes=16215 mid_price=4463 quote=16490
+2026-11-28T14:55:23Z CALLCOUNT_DAY day=44 afford_total=935 s0_stock0=0 eq_stock=562 r0_stock_ge1=0 rest=373 fast=0 search=935 search_quotes=14871 mid_price=3601 quote=15096
+2026-11-28T14:55:27Z CALLCOUNT_DAY day=45 afford_total=961 s0_stock0=0 eq_stock=583 r0_stock_ge1=0 rest=378 fast=0 search=961 search_quotes=15139 mid_price=3882 quote=15378
+2026-11-28T14:55:31Z CALLCOUNT_DAY day=46 afford_total=984 s0_stock0=0 eq_stock=613 r0_stock_ge1=0 rest=371 fast=0 search=984 search_quotes=15415 mid_price=3977 quote=15666
+2026-11-28T14:55:34Z CALLCOUNT_DAY day=47 afford_total=968 s0_stock0=0 eq_stock=611 r0_stock_ge1=0 rest=357 fast=0 search=968 search_quotes=15204 mid_price=3595 quote=15453
+2026-11-28T14:55:38Z CALLCOUNT_DAY day=48 afford_total=966 s0_stock0=0 eq_stock=628 r0_stock_ge1=0 rest=338 fast=0 search=966 search_quotes=14808 mid_price=3954 quote=15058
+2026-11-28T14:55:41Z CALLCOUNT_DAY day=49 afford_total=949 s0_stock0=0 eq_stock=636 r0_stock_ge1=0 rest=313 fast=0 search=949 search_quotes=14485 mid_price=3562 quote=14731
+2026-11-28T14:55:45Z CALLCOUNT_DAY day=50 afford_total=946 s0_stock0=0 eq_stock=624 r0_stock_ge1=0 rest=322 fast=0 search=946 search_quotes=14878 mid_price=3548 quote=15130
+2026-11-28T14:55:49Z CALLCOUNT_DAY day=51 afford_total=925 s0_stock0=0 eq_stock=602 r0_stock_ge1=0 rest=323 fast=0 search=925 search_quotes=14601 mid_price=3305 quote=14843
+2026-11-28T14:55:52Z CALLCOUNT_DAY day=52 afford_total=937 s0_stock0=0 eq_stock=602 r0_stock_ge1=0 rest=335 fast=0 search=937 search_quotes=14925 mid_price=3893 quote=15168
+2026-11-28T14:55:56Z CALLCOUNT_DAY day=53 afford_total=993 s0_stock0=0 eq_stock=658 r0_stock_ge1=0 rest=335 fast=0 search=993 search_quotes=15767 mid_price=3491 quote=16018
+2026-11-28T14:56:00Z CALLCOUNT_DAY day=54 afford_total=1036 s0_stock0=0 eq_stock=722 r0_stock_ge1=0 rest=314 fast=0 search=1036 search_quotes=16443 mid_price=3794 quote=16714
+2026-11-28T14:56:03Z CALLCOUNT_DAY day=55 afford_total=930 s0_stock0=0 eq_stock=678 r0_stock_ge1=0 rest=252 fast=0 search=930 search_quotes=14653 mid_price=3477 quote=14887
+2026-11-28T14:56:06Z CALLCOUNT_DAY day=56 afford_total=884 s0_stock0=0 eq_stock=613 r0_stock_ge1=18 rest=253 fast=0 search=884 search_quotes=13229 mid_price=3412 quote=13453
+2026-11-28T14:56:09Z CALLCOUNT_DAY day=57 afford_total=884 s0_stock0=0 eq_stock=620 r0_stock_ge1=5 rest=259 fast=0 search=884 search_quotes=13228 mid_price=3385 quote=13476
+2026-11-28T14:56:13Z CALLCOUNT_DAY day=58 afford_total=884 s0_stock0=0 eq_stock=627 r0_stock_ge1=22 rest=235 fast=0 search=884 search_quotes=12982 mid_price=3214 quote=13222
+2026-11-28T14:56:16Z CALLCOUNT_DAY day=59 afford_total=869 s0_stock0=0 eq_stock=626 r0_stock_ge1=14 rest=229 fast=0 search=869 search_quotes=12878 mid_price=3980 quote=13145
+2026-11-28T14:56:19Z CALLCOUNT_DAY day=60 afford_total=858 s0_stock0=0 eq_stock=615 r0_stock_ge1=23 rest=220 fast=0 search=858 search_quotes=12656 mid_price=4146 quote=12930
+2026-11-28T14:56:19Z PROGRESS pct=100 all_pct=100 group=1/1 Za_G0_A0 y=1 q=1 elapsed=0:06 eta=0:00 pop=0 sails_cum=0
+2026-11-28T14:56:19Z CALLCOUNT_JOB afford_total=69748 s0_stock0=0 eq_stock=46046 r0_stock_ge1=212 rest=23490 fast=0 search=69748 search_quotes=1040055 mid_price=676111 quote=1055447
+2026-11-28T14:56:19Z CALLCOUNT: wrote out/m1b_callcount/aa098a8_ported/probe/callcount_perday.csv and out/m1b_callcount/aa098a8_ported/probe/callcount_job.txt
+2026-11-28T14:56:19Z sim_runner: wrote outputs under user://sim_out/Za_G0_A0/
+2026-11-28T14:56:19Z sim_runner: copied outputs to /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_callcount/aa098a8_ported

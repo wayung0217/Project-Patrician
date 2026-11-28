@@ -1,0 +1,11 @@
+verify-branch-deleted.txt
+BRANCH=count-1793-c
+WAS_SHA=e25264093bd35e264c803b919400a680103f8eec
+WAS_TREE=0f3a6e826e228274461bd74e905fe7bde23101c8
+=== git rev-parse count-1793-c (before delete) ===
+e25264093bd35e264c803b919400a680103f8eec
+=== git rev-parse count-1793-c^{tree} ===
+0f3a6e826e228274461bd74e905fe7bde23101c8
+=== git ls-remote origin count-1793-c ===
+(empty = deleted)
+deleted_at_utc=2026-11-28T15:16:09Z

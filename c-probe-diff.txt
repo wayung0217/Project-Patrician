@@ -1,0 +1,3903 @@
+c-probe-diff.txt
+PACK=overnight-17-93-C
+LANE=C CALLCOUNT-PROBE
+DIFF_RANGE=25a398492fa568a223fb4802adbb4f15bc40bcbb..e25264093bd35e264c803b919400a680103f8eec
+PROBE_SHA=e25264093bd35e264c803b919400a680103f8eec
+=== git diff --stat ===
+ .github/workflows/count-1793-c.yml             |  246 ++++++
+ autoload/cash_ledger.gd                        |   31 +
+ autoload/market_pricer.gd                      |    6 +
+ sim/callcount_ports/README.txt                 |    5 +
+ sim/callcount_ports/cash_ledger_pre106.gd      | 1052 +++++++++++++++++++++++
+ sim/callcount_ports/cash_ledger_tip106.gd      | 1060 ++++++++++++++++++++++++
+ sim/callcount_ports/market_pricer_callcount.gd |  561 +++++++++++++
+ sim/callcount_ports/sim_engine_callcount.gd    |  490 +++++++++++
+ sim/m1b_callcount.gd                           |  250 ++++++
+ sim/m1b_callcount.gd.uid                       |    1 +
+ sim/sim_engine.gd                              |   11 +
+ 11 files changed, 3713 insertions(+)
+=== git diff (full) ===
+diff --git a/.github/workflows/count-1793-c.yml b/.github/workflows/count-1793-c.yml
+new file mode 100644
+index 0000000..3ba248e
+--- /dev/null
++++ b/.github/workflows/count-1793-c.yml
+@@ -0,0 +1,246 @@
++# 17-93 Lane C CALLCOUNT-PROBE: Za_G0_A0 60×s1 matrix (temp; branch count-1793-c).
++# Product pin tip = 25a398492fa568a223fb4802adbb4f15bc40bcbb; also aa098a8／dcea87f ports.
++# Paths filter → this file only. No secrets. No PR. No force-push. Delete branch after pack.
++name: M1b-Callcount-1793-C
++
++on:
++  push:
++    branches:
++      - count-1793-c
++    paths:
++      - ".github/workflows/count-1793-c.yml"
++
++jobs:
++  za-g0-a0-callcount:
++    runs-on: ubuntu-latest
++    timeout-minutes: 120
++    strategy:
++      fail-fast: false
++      matrix:
++        include:
++          - job_id: tip_env1
++            product_sha: 25a398492fa568a223fb4802adbb4f15bc40bcbb
++            product_tree: adc21ebce033a02bd00f5225dca1d5a717fe0dc9
++            port: tip106
++            callcount: "1"
++          - job_id: tip_noenv
++            product_sha: 25a398492fa568a223fb4802adbb4f15bc40bcbb
++            product_tree: adc21ebce033a02bd00f5225dca1d5a717fe0dc9
++            port: tip106
++            callcount: "0"
++          - job_id: aa098a8_ported
++            product_sha: aa098a8425a4c9d3e10a860a77a40c3f9b3878a6
++            product_tree: 079aad6732ea1125a862d1bb9bb970921f2acfd9
++            port: pre106
++            callcount: "1"
++          - job_id: dcea87f_ported
++            product_sha: dcea87f338f3bea4b49197ce3cbb1c407a28a250
++            product_tree: a76ac1aed12bb0f951867df055a77d3d0acdb4bf
++            port: pre106
++            callcount: "1"
++    env:
++      LANE: C
++      PRODUCT_BASE_SHA: ${{ matrix.product_sha }}
++      PRODUCT_TREE_SHA: ${{ matrix.product_tree }}
++      JOB_ID: ${{ matrix.job_id }}
++      PORT_KIND: ${{ matrix.port }}
++    steps:
++      - name: Checkout
++        uses: actions/checkout@v7
++        with:
++          fetch-depth: 0
++
++      - name: Record merge-base ancestors
++        run: |
++          set -euo pipefail
++          {
++            echo "=== merge-base --is-ancestor ==="
++            TIP=25a398492fa568a223fb4802adbb4f15bc40bcbb
++            A=aa098a8425a4c9d3e10a860a77a40c3f9b3878a6
++            D=dcea87f338f3bea4b49197ce3cbb1c407a28a250
++            git merge-base --is-ancestor "$A" "$TIP"; echo "aa098a8 is-ancestor of 25a3984 exit=$?"
++            git merge-base --is-ancestor "$D" "$TIP"; echo "dcea87f is-ancestor of 25a3984 exit=$?"
++            git merge-base --is-ancestor "$A" origin/main; echo "aa098a8 is-ancestor of origin/main exit=$?"
++            git merge-base --is-ancestor "$D" origin/main; echo "dcea87f is-ancestor of origin/main exit=$?"
++            echo "workflow_head=$(git rev-parse HEAD)"
++            echo "job_id=${JOB_ID}"
++            echo "product_sha=${PRODUCT_BASE_SHA}"
++            echo "port=${PORT_KIND}"
++          } | tee out_ancestors.txt
++
++      - name: Apply product SHA + callcount overlay
++        run: |
++          set -euo pipefail
++          PROBE_REF=$(git rev-parse HEAD)
++          echo "probe_ref=$PROBE_REF"
++          # Preserve probe overlay before resetting product tree.
++          mkdir -p /tmp/callcount_overlay
++          cp -a sim/m1b_callcount.gd sim/m1b_callcount.gd.uid sim/callcount_ports /tmp/callcount_overlay/
++          cp -a .github/workflows/count-1793-c.yml /tmp/callcount_overlay/
++          # Reset tracked product paths to matrix product SHA (ancestors available via fetch-depth 0).
++          git checkout "${PRODUCT_BASE_SHA}" -- \
++            autoload core data sim tools tests project.godot icon.svg \
++            export_presets.cfg 2>/dev/null || \
++          git checkout "${PRODUCT_BASE_SHA}" -- autoload core data sim tools tests project.godot
++          # Restore probe files.
++          cp -a /tmp/callcount_overlay/m1b_callcount.gd sim/m1b_callcount.gd
++          cp -a /tmp/callcount_overlay/m1b_callcount.gd.uid sim/m1b_callcount.gd.uid
++          rm -rf sim/callcount_ports
++          cp -a /tmp/callcount_overlay/callcount_ports sim/callcount_ports
++          mkdir -p .github/workflows
++          cp -a /tmp/callcount_overlay/count-1793-c.yml .github/workflows/count-1793-c.yml
++          # Overlay instrumented autoloads／sim_engine from ports.
++          if [[ "${PORT_KIND}" == "tip106" ]]; then
++            cp -a sim/callcount_ports/cash_ledger_tip106.gd autoload/cash_ledger.gd
++          else
++            cp -a sim/callcount_ports/cash_ledger_pre106.gd autoload/cash_ledger.gd
++          fi
++          cp -a sim/callcount_ports/market_pricer_callcount.gd autoload/market_pricer.gd
++          cp -a sim/callcount_ports/sim_engine_callcount.gd sim/sim_engine.gd
++          echo "cash_ledger_head=$(head -n 1 autoload/cash_ledger.gd)"
++          rg -n 'M1bCallcount|t_stock|17-88 A2' autoload/cash_ledger.gd | head -n 20 || true
++          rg -n 'M1bCallcount' autoload/market_pricer.gd sim/sim_engine.gd | head -n 20 || true
++          test -f sim/m1b_callcount.gd
++
++      - name: Record runner specs
++        run: |
++          set -euo pipefail
++          OUT="out/m1b_callcount/${JOB_ID}"
++          mkdir -p "$OUT/probe"
++          {
++            echo "=== runner specs ==="
++            echo "os=$(uname -s) $(uname -r) $(uname -m)"
++            echo "pretty=$(. /etc/os-release 2>/dev/null && echo "$PRETTY_NAME" || true)"
++            echo "nproc=$(nproc)"
++            echo "cpu_model=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')"
++            echo "mem_total_kb=$(awk '/MemTotal/ {print $2}' /proc/meminfo)"
++            echo "lane=${LANE}"
++            echo "job_id=${JOB_ID}"
++            echo "product_base_sha=${PRODUCT_BASE_SHA}"
++            echo "product_tree_sha=${PRODUCT_TREE_SHA}"
++            echo "port_kind=${PORT_KIND}"
++            echo "callcount_matrix=${{ matrix.callcount }}"
++            echo "workflow_head_sha=$(git rev-parse HEAD)"
++            free -h || true
++            lscpu || true
++          } | tee "$OUT/runner_specs.txt"
++          cp out_ancestors.txt "$OUT/ancestors.txt" || true
++
++      - name: Download Godot 4.7.2-stable
++        run: |
++          set -euo pipefail
++          curl -fsSL -o godot.zip \
++            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
++          unzip -q godot.zip
++          chmod +x Godot_v4.7.2-stable_linux.x86_64
++          mv Godot_v4.7.2-stable_linux.x86_64 godot
++          ./godot --version
++
++      - name: Import project
++        run: ./godot --headless --path . --import
++
++      - name: Run Za_G0_A0 CALLCOUNT 60d seed1
++        timeout-minutes: 100
++        env:
++          M1B_GROUP_NAME: Za_G0_A0
++          M1B_GROUP_I: "1"
++          M1B_GROUP_N: "1"
++          M1B_DAYS: "60"
++          M1B_SEED: "1"
++          M1B_CALLCOUNT_MATRIX: ${{ matrix.callcount }}
++          M1B_CALLCOUNT_OUT: out/m1b_callcount/${{ matrix.job_id }}/probe
++        run: |
++          set -euo pipefail
++          # Probe active only when matrix callcount == 1 (仿 M1B_DIAG_INFO). Else unset env.
++          if [[ "${M1B_CALLCOUNT_MATRIX}" == "1" ]]; then
++            export M1B_CALLCOUNT=1
++          else
++            unset M1B_CALLCOUNT || true
++            export M1B_CALLCOUNT_OUT=""
++          fi
++          G=Za_G0_A0
++          DAYS="${M1B_DAYS}"
++          SEED="${M1B_SEED}"
++          OUT="out/m1b_callcount/${JOB_ID}"
++          mkdir -p "$OUT" "$OUT/probe" "out/m1b_callcount/_scenarios"
++          python3 tools/m1b_prepare_scenario.py --group "$G" --out "out/m1b_callcount/_scenarios/${G}_d${DAYS}_s${SEED}.json"
++          python3 - <<PY
++          import json
++          from pathlib import Path
++          p = Path("out/m1b_callcount/_scenarios/${G}_d${DAYS}_s${SEED}.json")
++          obj = json.loads(p.read_text(encoding="utf-8"))
++          obj["seeds"] = [int("${SEED}")]
++          p.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
++          print("scenario_id", obj.get("scenario_id"), "seeds", obj["seeds"], "years", obj.get("years"), "warmup_years", obj.get("warmup_years"))
++          PY
++          cp "out/m1b_callcount/_scenarios/${G}_d${DAYS}_s${SEED}.json" "$OUT/scenario.json"
++          START_EPOCH=$(date -u +%s)
++          START=$(date -u -d "@${START_EPOCH}" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -r "${START_EPOCH}" +%Y-%m-%dT%H:%M:%SZ)
++          echo "${PRODUCT_BASE_SHA}" > "$OUT/product_base_sha.txt"
++          echo "${PRODUCT_TREE_SHA}" > "$OUT/product_tree_sha.txt"
++          echo "${JOB_ID}" > "$OUT/job_id.txt"
++          echo "${PORT_KIND}" > "$OUT/port_kind.txt"
++          echo -n "${M1B_CALLCOUNT_MATRIX}" > "$OUT/callcount_matrix.txt"
++          if [[ "${M1B_CALLCOUNT_MATRIX}" == "1" ]]; then echo -n "1" > "$OUT/callcount_env.txt"; else echo -n "" > "$OUT/callcount_env.txt"; fi
++          {
++            echo "progress_timed.txt"
++            echo "START utc=$START epoch=$START_EPOCH days=$DAYS seed=$SEED job=${JOB_ID} product=${PRODUCT_BASE_SHA}"
++          } > "$OUT/progress_timed.txt"
++          set +e
++          ./godot --headless --path . -s res://sim/sim_runner.gd -- \
++            --scenario "$(pwd)/out/m1b_callcount/_scenarios/${G}_d${DAYS}_s${SEED}.json" \
++            --inline --season-progress --days "$DAYS" \
++            --out-dir "$(pwd)/$OUT" \
++            2>&1 | tee "$OUT/sim_runner.log" | while IFS= read -r l; do
++              printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$l"
++            done >> "$OUT/progress_timed.txt"
++          RC=${PIPESTATUS[0]}
++          set -e
++          END_EPOCH=$(date -u +%s)
++          END=$(date -u -d "@${END_EPOCH}" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -r "${END_EPOCH}" +%Y-%m-%dT%H:%M:%SZ)
++          DUR_S=$((END_EPOCH - START_EPOCH))
++          STATUS=ok
++          if [[ "$RC" -ne 0 ]]; then STATUS=fail; fi
++          CPU=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')
++          {
++            echo "product_base_sha=${PRODUCT_BASE_SHA}"
++            echo "product_tree_sha=${PRODUCT_TREE_SHA}"
++            echo "job_id=${JOB_ID}"
++            echo "port_kind=${PORT_KIND}"
++            echo "callcount_matrix=${M1B_CALLCOUNT_MATRIX}"
++            echo "callcount_env=${M1B_CALLCOUNT:-}"
++            echo "lane=${LANE}"
++            echo "start=$START"
++            echo "end=$END"
++            echo "duration_s=${DUR_S}"
++            echo "status=$STATUS"
++            echo "exit_code=$RC"
++            echo "days=$DAYS"
++            echo "seed=$SEED"
++            echo "group=$G"
++            echo "cpu_model=$CPU"
++          } > "$OUT/timing.txt"
++          grep -E '^PROGRESS ' "$OUT/sim_runner.log" | tee "$OUT/progress_snip.log" || true
++          grep -E '^CALLCOUNT' "$OUT/sim_runner.log" | tee "$OUT/callcount_lines.txt" || true
++          ls -la "$OUT" "$OUT/probe" || true
++          test -f "$OUT/summary.csv"
++          test -f "$OUT/season_ports.csv"
++          test -f "$OUT/trader_summary.csv"
++          if [[ "${M1B_CALLCOUNT:-}" == "1" ]]; then
++            test -f "$OUT/probe/callcount_job.txt"
++            test -f "$OUT/probe/callcount_perday.csv"
++          fi
++          if [[ "$STATUS" != "ok" ]]; then
++            echo "::error::CALLCOUNT job=${JOB_ID} failed exit=$RC"
++            exit "$RC"
++          fi
++          echo "CALLCOUNT_DONE job=${JOB_ID} duration_s=$DUR_S cpu_model=$CPU"
++
++      - name: Upload callcount artifact
++        if: always()
++        uses: actions/upload-artifact@v7
++        with:
++          name: m1b-callcount-${{ matrix.job_id }}
++          path: out/m1b_callcount/
++          retention-days: 14
++          if-no-files-found: warn
+diff --git a/autoload/cash_ledger.gd b/autoload/cash_ledger.gd
+index 7e88600..736ca14 100644
+--- a/autoload/cash_ledger.gd
++++ b/autoload/cash_ledger.gd
+@@ -666,10 +666,19 @@ func max_affordable_qty(actor: StringName, port: StringName, good: StringName) -
+ 	# 數值例：frm_examples EX-05-09-01 至 03。庫存不再於 FRM-SYS05-10 重做。
+ 	assert(_loaded, "CashLedger.max_affordable_qty before load")
+ 	var bal: int = balance(actor)
++	## 17-93 C CALLCOUNT: classify from path outcome／known stock only（no extra quote／mid_price）.
++	var cc_on: bool = M1bCallcount.is_active()
++	var stock_seen: int = -1
+ 	if bal <= 0:
++		if cc_on:
++			stock_seen = _callcount_stock(port, good)
++			M1bCallcount.note_afford(0, stock_seen, false, false, 0)
+ 		return 0
+ 	if _quote_provider == null:
+ 		_record_error(ERR_SYS05_04, "quote_provider", null, "quote provider missing (MarketPricer WP-06 gap)")
++		if cc_on:
++			stock_seen = _callcount_stock(port, good)
++			M1bCallcount.note_afford(0, stock_seen, false, false, 0)
+ 		return 0
+ 	## FRM-SYS05-09／D-124／D-125 甲（Owner 2026-11-25；v6.99.222）：
+ 	## 庫存上界無條件適用（不限 MarketPricer／DemoQuoteProvider）；
+@@ -687,8 +696,11 @@ func max_affordable_qty(actor: StringName, port: StringName, good: StringName) -
+ 			GoodsLedger.KEY_PORT: port_s,
+ 		}
+ 		var stock_cap: int = GoodsLedger.get_qty(market, good)
++		stock_seen = stock_cap
+ 		## D-124／EX-05-09-03：s = 0 → 0；不得以 q = 1 呼叫 quote()。
+ 		if stock_cap < 1:
++			if cc_on:
++				M1bCallcount.note_afford(0, stock_seen, false, false, 0)
+ 			return 0
+ 		abs_hi = stock_cap + 1
+ 		## FRM-SYS05-09／D-124（17-88 A2／H5）：
+@@ -696,15 +708,19 @@ func max_affordable_qty(actor: StringName, port: StringName, good: StringName) -
+ 		## 否則（報價失敗或總額 > 餘額）走現行搜尋；結果與副作用不變；不以 q > s 呼叫 quote。
+ 		var t_stock: int = _quote_buy_total(port, good, stock_cap)
+ 		if t_stock >= 0 and t_stock <= bal:
++			if cc_on:
++				M1bCallcount.note_afford(stock_cap, stock_seen, true, false, 0)
+ 			return stock_cap
+ 	# 擴張上界：hi 倍增直到 total > bal 或 quote 失敗（或碰到 s+1，永不 quote q>s）
+ 	var lo: int = 0
+ 	var hi: int = 1
++	var search_quotes: int = 0
+ 	while true:
+ 		if abs_hi > 0 and hi >= abs_hi:
+ 			hi = abs_hi
+ 			break
+ 		var t_hi: int = _quote_buy_total(port, good, hi)
++		search_quotes += 1
+ 		if t_hi < 0 or t_hi > bal:
+ 			break
+ 		lo = hi
+@@ -721,6 +737,7 @@ func max_affordable_qty(actor: StringName, port: StringName, good: StringName) -
+ 	while lo + 1 < hi:
+ 		var mid: int = floori((lo + hi) / INT_DIV_MID_DENOM)
+ 		var t_mid: int = _quote_buy_total(port, good, mid)
++		search_quotes += 1
+ 		if t_mid < 0 or t_mid > bal:
+ 			hi = mid
+ 		else:
+@@ -728,11 +745,25 @@ func max_affordable_qty(actor: StringName, port: StringName, good: StringName) -
+ 	# 整數 quote 校正：確認 lo 可負擔、lo+1 不可
+ 	if lo > 0:
+ 		var t_lo: int = _quote_buy_total(port, good, lo)
++		search_quotes += 1
+ 		if t_lo < 0 or t_lo > bal:
+ 			lo = lo - 1
++	if cc_on:
++		M1bCallcount.note_afford(lo, stock_seen, false, true, search_quotes)
+ 	return lo
+ 
+ 
++func _callcount_stock(port: StringName, good: StringName) -> int:
++	## 17-93 C: read MARKET stock for classification only（GoodsLedger；no quote／mid_price）.
++	if not GoodsLedger.is_loaded():
++		return -1
++	var market: Dictionary = {
++		GoodsLedger.KEY_KIND: GoodsLedger.KIND_MARKET,
++		GoodsLedger.KEY_PORT: String(port),
++	}
++	return GoodsLedger.get_qty(market, good)
++
++
+ func buy_slider_max(q_afford: int, hold_free: int, stock: int) -> int:
+ 	# FRM-SYS05-10：買 = MIN(q_afford, hold_free, stock)
+ 	# D-124：庫存上界已在 FRM-SYS05-09 的 q_afford；此處不再重做 stock 語意。
+diff --git a/autoload/market_pricer.gd b/autoload/market_pricer.gd
+index 6c87f8e..702d6c5 100644
+--- a/autoload/market_pricer.gd
++++ b/autoload/market_pricer.gd
+@@ -158,6 +158,9 @@ func validate() -> Array:
+ func mid_price(port_id: StringName, good_id: StringName) -> float:
+ 	# FRM-SYS04-03: mid = anchor × m(w); w via single weeks formula (D-34d／N-04).
+ 	assert(_loaded, "MarketPricer.mid_price before load_and_validate")
++	## 17-93 C CALLCOUNT: count only（no behaviour change）.
++	if M1bCallcount.is_active():
++		M1bCallcount.note_mid_price()
+ 	_clear_last_error()
+ 	var ctx: Dictionary = _resolve_context(port_id, good_id)
+ 	if ctx.has(KEY_ERROR):
+@@ -175,6 +178,9 @@ func mid_price(port_id: StringName, good_id: StringName) -> float:
+ func quote(port_id: StringName, good_id: StringName, side: int, qty: int) -> Dictionary:
+ 	# FRM-SYS04-04／05 + D-01: batch area; quantize_amount then CEIL buy／FLOOR sell.
+ 	assert(_loaded, "MarketPricer.quote before load_and_validate")
++	## 17-93 C CALLCOUNT: count only（no behaviour change）.
++	if M1bCallcount.is_active():
++		M1bCallcount.note_quote()
+ 	_clear_last_error()
+ 	var out: Dictionary = {
+ 		KEY_TOTAL_LI: 0,
+diff --git a/sim/callcount_ports/README.txt b/sim/callcount_ports/README.txt
+new file mode 100644
+index 0000000..dca448e
+--- /dev/null
++++ b/sim/callcount_ports/README.txt
+@@ -0,0 +1,5 @@
++17-93 C callcount ports
++cash_ledger_pre106.gd = aa098a8/dcea87f cash_ledger + CALLCOUNT (no #106 single-quote fast path)
++Tip jobs use autoload/cash_ledger.gd on branch HEAD (#106 fast path present).
++market_pricer.gd identical across dcea87f/aa098a8/25a3984 — tip instrumented copy reused after product checkout.
++sim_engine.gd identical across the three SHAs — tip instrumented copy reused.
+diff --git a/sim/callcount_ports/cash_ledger_pre106.gd b/sim/callcount_ports/cash_ledger_pre106.gd
+new file mode 100644
+index 0000000..f85d201
+--- /dev/null
++++ b/sim/callcount_ports/cash_ledger_pre106.gd
+@@ -0,0 +1,1052 @@
++extends Node
++## Autoload: CashLedger — SYS-05 ST-CASH (TechSpec 3.6 / WP-07).
++## _ready() only clears fields; load_and_validate() inits SOURCE／SINK (2.2-01).
++## TradeSlider／帳本報表 UI 不做（1-A8）。
++## D-04／R2-05: post() -> Error：成功 OK、失敗 FAILED；原因只經 last_error()（03_Systems r589／TechSpec D290）.
++## D-03: genesis_grant() API only（SimLoop.boot 呼叫屬 WP-08）.
++## D-01／N-04: money float→int only via AmountQuantize.quantize_amount then ceili／floori（from WP-06）.
++
++signal cash_changed(id: StringName, new_balance: int, delta: int, reason: StringName)
++signal arrears_changed(id: StringName, arrears: int, seasons: int)
++signal bankruptcy_referred(id: StringName)
++signal season_ledger_closed(season_index: int, report: SeasonLedgerReport)
++
++const SYS_ID := &"SYS-05"
++const SCRIPT_PATH := "res://autoload/cash_ledger.gd"
++
++const PRM_DAYS_PER_SEASON := "PRM-SYS00-DAYS_PER_SEASON"
++const PRM_START_CASH := "PRM-SYS05-START_CASH"
++const PRM_ARREARS_SEASONS_TO_BANKRUPT := "PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT"
++const PRM_MIN_CASH_UNIT := "PRM-SYS05-MIN_CASH_UNIT"
++
++## post()／create_account／revalidate／genesis use Godot Error OK／FAILED (r589／D290／R2-05).
++## paid／qty returns stay domain ints; ->int fail surfaces as 0 only where applicable (D-04).
++
++const ERR_SYS05_01 := &"ERR-SYS05-01"
++const ERR_SYS05_02 := &"ERR-SYS05-02"
++const ERR_SYS05_03 := &"ERR-SYS05-03"
++const ERR_SYS05_04 := &"ERR-SYS05-04"
++const ERR_SYS05_05 := &"ERR-SYS05-05"
++const ERR_SYS05_06 := &"ERR-SYS05-06"
++const ERR_SYS05_07 := &"ERR-SYS05-07"
++const ERR_SYS05_08 := &"ERR-SYS05-08"
++const ERR_SYS05_09 := &"ERR-SYS05-09"
++
++const CODE_PARAMS_NOT_LOADED := &"PARAMS_NOT_LOADED"
++const CODE_MISSING_KEY := &"MISSING_KEY"
++const CODE_MIN_CASH_UNIT := &"MIN_CASH_UNIT"
++
++## 帳戶 id 具名常數（TechSpec 3.6）；組 id 一律經常數，不得手打字串判斷種類。
++const PREFIX_ACT := "ACT-"
++const PREFIX_CITY := "CITY-"
++const PREFIX_REG := "REG-"
++const ID_SOURCE := &"SOURCE"
++const ID_SINK := &"SINK"
++## D-03: player actor account; kind = ACTOR. AI ACT-AI-nn is SYS-18（Phase 0 不建）.
++const ACCOUNT_PLAYER := &"ACT-PLAYER"
++
++## ERR-SYS05-06 授權請求者清單（來源：03_Systems ST-CASH r73／TechSpec G ERR-SYS05-06）。
++## D-03: list itself unchanged — genesis exception is a separate named constant below.
++const AUTHORIZED_REQUESTERS: Array[StringName] = [
++	&"SYS-04",
++	&"SYS-08",
++	&"SYS-09",
++	&"SYS-10",
++	&"SYS-12",
++	&"SYS-13",
++	&"SYS-16",
++	&"SYS-21",
++]
++
++## D-03: sole ERR-SYS05-06 exception for genesis_grant()（裁決 D-03）；不寫入 AUTHORIZED_REQUESTERS。
++const REQUESTER_GENESIS_GRANT := &"GENESIS_GRANT"
++## D-23c／WP-36: second sole exception for TraderRegistry.grant_genesis_cash()；清單本身不改。
++const REQUESTER_TRADER_GENESIS_GRANT := &"TRADER_GENESIS_GRANT"
++const REASON_GENESIS_CASH := &"GENESIS_CASH"
++
++## quote side（TechSpec 3.5 H：BUY=0, SELL=1）
++const SIDE_BUY := 0
++const SIDE_SELL := 1
++
++## quantize_money mode literals 0／1 only (D-04／C-03); ceili／floori after AmountQuantize.
++const MODE_CEIL := 0
++const MODE_FLOOR := 1
++
++const FIELD_PARAMS := "Params"
++const FIELD_ENTRIES := "entries"
++const FIELD_AMOUNT := "amount"
++const FIELD_REQUESTER := "requester"
++const FIELD_ACCOUNT := "account_id"
++const FIELD_WEIGHTS := "weights"
++const KEY_TOTAL_LI := "total_li"
++## A18: MarketPricer.quote failure key（與 MarketPricer.KEY_ERROR 對齊）.
++const KEY_ERROR := "error"
++
++## Day／season 占位：本堆疊無 Clock（WP-02）— 見 PR 缺口。
++const DAY_PLACEHOLDER := 1
++
++var _accounts: Dictionary = {} ## String → Account
++## D-84f: binary-search midpoint divisor (was 1+1).
++const INT_DIV_MID_DENOM := 2
++## D-84f／EX-02: failure sentinel for int APIs.
++const INT_API_FAILURE := -1
++var _postings: Array = [] ## Array[Posting] 本季明細
++var _charges: Array = [] ## Array[ChargeSchedule] 登記序
++var _next_posting_id: int = 1
++var _day: int = DAY_PLACEHOLDER
++var _season_index: int = 0
++var _season_start_day: int = DAY_PLACEHOLDER
++## account_id → 本季彙總列（SeasonLedgerReport KEY_*）
++var _season_stats: Dictionary = {}
++var _loaded: bool = false
++## 缺口：應呼叫 MarketPricer.quote；WP-06 平行未登錄。暫用 set_quote_provider。
++var _quote_provider: Object = null
++## D-04: last single-call ErrorInfo {code,sys,detail}; empty Dictionary when none.
++var _last_error: Dictionary = {}
++## A19: accounts that already emitted bankruptcy_referred while continuously over threshold.
++var _bankruptcy_referred_ids: Dictionary = {} ## String → true
++## A23: last successful post apply meta for reverse_last_post（待追認）.
++## Each row: {id, balance_delta, arrears_delta, sink_credit, debit_stat, credit_stat}
++var _last_apply_meta: Array = []
++var _last_post_reason: StringName = &""
++
++
++func _ready() -> void:
++	_clear_state()
++
++
++func load_and_validate() -> Array:
++	# 2.2-01／2.2-02: field init + Params gate；開局 SOURCE／SINK。
++	var errors: Array = []
++	_clear_state()
++	if not Params.is_loaded():
++		errors.append(_err(CODE_PARAMS_NOT_LOADED, FIELD_PARAMS, null, "Params must load_and_validate before CashLedger"))
++		_emit_errors(errors)
++		return errors
++	# 1-A8: START_CASH／ARREARS_SEASONS_TO_BANKRUPT 缺鍵由 Params 拒絕；此處再確認可讀。
++	if not Params.has_prm(PRM_START_CASH):
++		errors.append(_err(CODE_MISSING_KEY, PRM_START_CASH, null, "PRM-SYS05-START_CASH required (1-A8)"))
++	if not Params.has_prm(PRM_ARREARS_SEASONS_TO_BANKRUPT):
++		errors.append(_err(CODE_MISSING_KEY, PRM_ARREARS_SEASONS_TO_BANKRUPT, null, "PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT required (1-A8)"))
++	if not errors.is_empty():
++		_emit_errors(errors)
++		return errors
++	# 讀取以確認型別可用；正式值 [待審] 不得寫入 params.json（測試用 fixtures）。
++	var _start: int = Params.get_int(PRM_START_CASH)
++	var _arrears_lim: int = Params.get_int(PRM_ARREARS_SEASONS_TO_BANKRUPT)
++	var _min_unit: int = Params.get_int(PRM_MIN_CASH_UNIT)
++	if _min_unit != 1:
++		errors.append(_err(CODE_MIN_CASH_UNIT, PRM_MIN_CASH_UNIT, _min_unit, "MIN_CASH_UNIT must be 1"))
++		_emit_errors(errors)
++		return errors
++	_ensure_system_account(ID_SOURCE, Account.Kind.SOURCE)
++	_ensure_system_account(ID_SINK, Account.Kind.SINK)
++	_next_posting_id = 1
++	_day = DAY_PLACEHOLDER
++	_season_index = 0
++	_season_start_day = DAY_PLACEHOLDER
++	_loaded = true
++	# D-03: START_CASH 發放經 genesis_grant()；SimLoop.boot 呼叫屬 WP-08，此處不自動發放。
++	return errors
++
++
++func is_loaded() -> bool:
++	return _loaded
++
++
++func last_error() -> Dictionary:
++	# D-04: single-call failures (post／revalidate／create_account／genesis_grant／charge) expose ErrorInfo here.
++	return _last_error.duplicate(true)
++
++
++func set_day(day: int) -> void:
++	## 缺口：應由 Clock.day 驅動；無 Clock 時測試／呼叫端可 set_day。
++	_day = day
++
++
++func set_quote_provider(provider: Object) -> void:
++	## 缺口：TechSpec 寫呼叫 MarketPricer.quote()；WP-06 平行未登錄。
++	_quote_provider = provider
++
++
++func create_account(id: StringName, kind: Account.Kind, owner_id: StringName = &"") -> Error:
++	## 缺口：H 未列建戶 API；測試／開局需要。SOURCE／SINK 已於 load 建立。
++	## D-04／R2-05: OK／FAILED + last_error.
++	assert(_loaded, "CashLedger.create_account before load")
++	_clear_last_error()
++	var key := String(id)
++	if _accounts.has(key):
++		return OK
++	if kind == Account.Kind.SOURCE or kind == Account.Kind.SINK:
++		return _fail(ERR_SYS05_04, FIELD_ACCOUNT, id, "system accounts are singleton")
++	var acc := Account.new()
++	acc.id = id
++	acc.kind = kind
++	acc.owner_id = owner_id
++	acc.balance = 0
++	acc.arrears = 0
++	acc.arrears_seasons = 0
++	_accounts[key] = acc
++	_init_season_stats(key)
++	return OK
++
++
++func make_actor_id(owner_token: String) -> StringName:
++	# 組 id 經常數前綴（TechSpec 3.6）
++	return StringName(PREFIX_ACT + owner_token)
++
++
++func make_city_id(owner_token: String) -> StringName:
++	return StringName(PREFIX_CITY + owner_token)
++
++
++func make_regime_id(owner_token: String) -> StringName:
++	return StringName(PREFIX_REG + owner_token)
++
++
++func register_charge(schedule: ChargeSchedule) -> void:
++	## 缺口：H 未列登記 API；季末 FRM-SYS05-05 需要 ChargeSchedule。
++	assert(_loaded, "CashLedger.register_charge before load")
++	_charges.append(schedule)
++
++
++func genesis_grant() -> Error:
++	# D-03: {SOURCE: −START_CASH, ACT-PLAYER: +START_CASH}, reason GENESIS_CASH.
++	# Sole ERR-SYS05-06 exception via REQUESTER_GENESIS_GRANT. SimLoop.boot calls once（WP-08）.
++	assert(_loaded, "CashLedger.genesis_grant before load")
++	_clear_last_error()
++	var start_cash: int = Params.get_int(PRM_START_CASH)
++	if not _accounts.has(String(ACCOUNT_PLAYER)):
++		var created: Error = create_account(ACCOUNT_PLAYER, Account.Kind.ACTOR)
++		if created != OK:
++			return created
++	return post([
++		make_entry(ID_SOURCE, 0 - start_cash),
++		make_entry(ACCOUNT_PLAYER, start_cash),
++	], REASON_GENESIS_CASH, REQUESTER_GENESIS_GRANT)
++
++
++func post(entries: Array, reason: StringName, requester: StringName) -> Error:
++	# FRM-SYS05-01／02；授權 ERR-SYS05-06；金額 ERR-SYS05-05
++	# 03_Systems r589／TechSpec D290（R2-05）：成功 OK、失敗 FAILED；原因只經 last_error().
++	assert(_loaded, "CashLedger.post before load")
++	_clear_last_error()
++
++	# 1 驗證請求者（D-03 genesis exception）
++	if not _is_authorized(requester):
++		return _fail(ERR_SYS05_06, FIELD_REQUESTER, requester, "unauthorized requester")
++
++	if entries.is_empty():
++		return _fail(ERR_SYS05_02, FIELD_ENTRIES, entries, "empty posting")
++
++	var parsed: Array = [] ## Array[PostingEntry]
++	var sum_amount: int = 0
++	for item in entries:
++		var pe: PostingEntry = _coerce_entry(item)
++		if pe == null:
++			return _fail(ERR_SYS05_05, FIELD_AMOUNT, item, "invalid entry")
++		# ERR-SYS05-05：金額須為非整 0 的整數（正入／負出）；≤0 且非負入帳之出帳已含於 amount==0
++		if pe.amount == 0:
++			return _fail(ERR_SYS05_05, FIELD_AMOUNT, pe.amount, "amount must be non-zero int")
++		var acc_key := String(pe.account_id)
++		if not _accounts.has(acc_key):
++			return _fail(ERR_SYS05_04, FIELD_ACCOUNT, pe.account_id, "unknown account")
++		if not _add_checked(sum_amount, pe.amount):
++			return _fail(ERR_SYS05_08, FIELD_AMOUNT, pe.amount, "int64 overflow on sum")
++		sum_amount = sum_amount + pe.amount
++		parsed.append(pe)
++
++	# FRM-SYS05-01
++	if sum_amount != 0:
++		return _fail(ERR_SYS05_02, FIELD_ENTRIES, sum_amount, "unbalanced posting")
++
++	# A22: posting.seq 必須經 GoodsLedger；未載入不得靜默退回 posting_id（C-06）.
++	if not GoodsLedger.is_loaded():
++		return _fail(ERR_SYS05_04, "seq", null, "GoodsLedger must be loaded for posting.seq")
++
++	# Snapshot for rollback（A20：含 SINK 與季統計，欠款抵償會寫入 SINK）
++	var snap_balances: Dictionary = {}
++	var snap_arrears: Dictionary = {}
++	for pe2 in parsed:
++		var k2 := String(pe2.account_id)
++		var acc2: Account = _accounts[k2]
++		snap_balances[k2] = acc2.balance
++		snap_arrears[k2] = acc2.arrears
++	var sink_key := String(ID_SINK)
++	if not snap_balances.has(sink_key):
++		var sink0: Account = _accounts[sink_key]
++		snap_balances[sink_key] = sink0.balance
++		snap_arrears[sink_key] = sink0.arrears
++	var snap_season_stats: Dictionary = _season_stats.duplicate(true)
++
++	# 預檢自願支出非負（FRM-SYS05-02）；欠款抵償入帳在 apply 時處理
++	for pe3 in parsed:
++		var acc3: Account = _accounts[String(pe3.account_id)]
++		if pe3.amount < 0 and acc3.kind != Account.Kind.SOURCE:
++			var projected: int = acc3.balance + pe3.amount
++			if projected < 0:
++				return _fail(ERR_SYS05_01, FIELD_AMOUNT, pe3.amount, "insufficient cash")
++
++	# Apply entries；正入帳走 FRM-SYS05-07
++	var deltas: Array = [] ## {id, delta, reason} for signals after commit
++	var arrears_signals: Array = []
++	var apply_meta: Array = []
++	for pe4 in parsed:
++		var acc4: Account = _accounts[String(pe4.account_id)]
++		if pe4.amount > 0:
++			var applied: Dictionary = apply_inbound_credit(acc4, pe4.amount)
++			if bool(applied.get("overflow", false)):
++				_restore_snap(snap_balances, snap_arrears, snap_season_stats)
++				return _fail(ERR_SYS05_08, FIELD_AMOUNT, pe4.amount, "overflow on credit")
++			var bal_delta: int = int(applied["balance_delta"])
++			var arr_off: int = int(applied["arrears_offset"])
++			deltas.append({"id": acc4.id, "delta": bal_delta, "reason": reason})
++			var meta_row: Dictionary = {
++				"id": acc4.id,
++				"balance_delta": bal_delta,
++				"arrears_delta": 0 - arr_off,
++				"sink_credit": arr_off,
++			}
++			if arr_off > 0:
++				var sink: Account = _accounts[sink_key]
++				if not _add_checked(sink.balance, arr_off):
++					_restore_snap(snap_balances, snap_arrears, snap_season_stats)
++					return _fail(ERR_SYS05_08, FIELD_AMOUNT, arr_off, "overflow on SINK")
++				sink.balance = sink.balance + arr_off
++				deltas.append({"id": ID_SINK, "delta": arr_off, "reason": reason})
++				_bump_season_stat(sink_key, SeasonLedgerReport.KEY_SUM_CREDIT, arr_off)
++				_bump_season_stat(String(acc4.id), SeasonLedgerReport.KEY_SUM_DEBIT, arr_off)
++				arrears_signals.append(acc4.id)
++			if bal_delta > 0:
++				_bump_season_stat(String(acc4.id), SeasonLedgerReport.KEY_SUM_CREDIT, bal_delta)
++			apply_meta.append(meta_row)
++		else:
++			# 出帳
++			if not _add_checked(acc4.balance, pe4.amount):
++				_restore_snap(snap_balances, snap_arrears, snap_season_stats)
++				return _fail(ERR_SYS05_08, FIELD_AMOUNT, pe4.amount, "overflow on debit")
++			var new_bal: int = acc4.balance + pe4.amount
++			if acc4.kind != Account.Kind.SOURCE and new_bal < 0:
++				# ERR-SYS05-03 保底
++				_restore_snap(snap_balances, snap_arrears, snap_season_stats)
++				return _fail(ERR_SYS05_03, FIELD_AMOUNT, pe4.amount, "negative balance")
++			acc4.balance = new_bal
++			deltas.append({"id": acc4.id, "delta": pe4.amount, "reason": reason})
++			_bump_season_stat(String(acc4.id), SeasonLedgerReport.KEY_SUM_DEBIT, 0 - pe4.amount)
++			apply_meta.append({
++				"id": acc4.id,
++				"balance_delta": pe4.amount,
++				"arrears_delta": 0,
++				"sink_credit": 0,
++			})
++
++	# Commit posting record
++	var posting := Posting.new()
++	posting.posting_id = _next_posting_id
++	_next_posting_id = _next_posting_id + 1
++	posting.day = _day
++	# seq 與貨物事件共用 GoodsLedger 序列（TechSpec D148）；A22：已於上方閘門
++	posting.seq = GoodsLedger.next_seq()
++	posting.requester = requester
++	posting.reason = reason
++	posting.entries = parsed
++	_postings.append(posting)
++	_last_apply_meta = apply_meta
++	_last_post_reason = reason
++
++	for d in deltas:
++		var did: StringName = d["id"]
++		var acc_d: Account = _accounts[String(did)]
++		cash_changed.emit(did, acc_d.balance, int(d["delta"]), reason)
++	for aid in arrears_signals:
++		var acc_a: Account = _accounts[String(aid)]
++		arrears_changed.emit(acc_a.id, acc_a.arrears, acc_a.arrears_seasons)
++	return OK
++
++
++func reverse_last_post(requester: StringName) -> Error:
++	## WP-63 (f)／D-96d: validate-all-then-write；保留原分錄、只追加沖銷分錄.
++	## TradeDesk 步驟 6 備用回滾；不經入帳抵欠路徑，直接還原 balance／arrears／SINK／季統計效應.
++	assert(_loaded, "CashLedger.reverse_last_post before load")
++	_clear_last_error()
++	if not _is_authorized(requester):
++		return _fail(ERR_SYS05_06, FIELD_REQUESTER, requester, "unauthorized requester")
++	if _last_apply_meta.is_empty() or _postings.is_empty():
++		return _fail(ERR_SYS05_04, FIELD_ENTRIES, null, "no posting to reverse")
++	if not GoodsLedger.is_loaded():
++		return _fail(ERR_SYS05_04, "seq", null, "GoodsLedger must be loaded for reverse_last_post")
++
++	var sink: Account = _accounts[String(ID_SINK)]
++	## Phase 1: complete validation (all-or-nothing); no writes.
++	var i_v: int = _last_apply_meta.size()
++	while i_v > 0:
++		i_v = i_v - 1
++		var mv: Dictionary = _last_apply_meta[i_v]
++		var aid_v: StringName = mv["id"]
++		var acc_v: Account = _accounts[String(aid_v)]
++		var bal_dv: int = int(mv["balance_delta"])
++		var arr_dv: int = int(mv["arrears_delta"])
++		var sink_cv: int = int(mv["sink_credit"])
++		if bal_dv != 0 and not _add_checked(acc_v.balance, 0 - bal_dv):
++			return _fail(ERR_SYS05_08, FIELD_AMOUNT, bal_dv, "overflow reversing balance")
++		if arr_dv != 0 and acc_v.arrears - arr_dv < 0:
++			return _fail(ERR_SYS05_03, "arrears", acc_v.arrears - arr_dv, "arrears underflow on reverse")
++		if sink_cv > 0 and not _add_checked(sink.balance, 0 - sink_cv):
++			return _fail(ERR_SYS05_08, FIELD_AMOUNT, sink_cv, "overflow reversing SINK")
++
++	## Phase 2: apply undo writes.
++	var signals_cash: Array = []
++	var signals_arr: Array = []
++	var i: int = _last_apply_meta.size()
++	while i > 0:
++		i = i - 1
++		var m: Dictionary = _last_apply_meta[i]
++		var aid: StringName = m["id"]
++		var acc: Account = _accounts[String(aid)]
++		var bal_d: int = int(m["balance_delta"])
++		var arr_d: int = int(m["arrears_delta"])
++		var sink_c: int = int(m["sink_credit"])
++		if bal_d != 0:
++			acc.balance = acc.balance - bal_d
++			signals_cash.append({"id": aid, "delta": 0 - bal_d})
++			if bal_d > 0:
++				_bump_season_stat(String(aid), SeasonLedgerReport.KEY_SUM_CREDIT, 0 - bal_d)
++			elif bal_d < 0:
++				_bump_season_stat(String(aid), SeasonLedgerReport.KEY_SUM_DEBIT, bal_d)
++		if arr_d != 0:
++			acc.arrears = acc.arrears - arr_d
++			signals_arr.append(aid)
++		if sink_c > 0:
++			sink.balance = sink.balance - sink_c
++			signals_cash.append({"id": ID_SINK, "delta": 0 - sink_c})
++			_bump_season_stat(String(ID_SINK), SeasonLedgerReport.KEY_SUM_CREDIT, 0 - sink_c)
++			_bump_season_stat(String(aid), SeasonLedgerReport.KEY_SUM_DEBIT, 0 - sink_c)
++
++	## Keep original posting; append reverse audit row with new seq (D-96d).
++	var orig: Posting = _postings[_postings.size() - 1] as Posting
++	var rev := Posting.new()
++	rev.posting_id = _next_posting_id
++	_next_posting_id = _next_posting_id + 1
++	rev.day = _day
++	rev.seq = GoodsLedger.next_seq()
++	rev.requester = requester
++	rev.reason = orig.reason
++	rev.entries = []
++	for pe_o in orig.entries:
++		var pe_r: PostingEntry = make_entry(pe_o.account_id, 0 - pe_o.amount)
++		rev.entries.append(pe_r)
++	_postings.append(rev)
++	_last_apply_meta = []
++	_last_post_reason = &""
++
++	for sc in signals_cash:
++		var sid: StringName = sc["id"]
++		var sacc: Account = _accounts[String(sid)]
++		cash_changed.emit(sid, sacc.balance, int(sc["delta"]), orig.reason)
++	for arid in signals_arr:
++		var aacc: Account = _accounts[String(arid)]
++		arrears_changed.emit(aacc.id, aacc.arrears, aacc.arrears_seasons)
++	return OK
++
++
++func has_account(id: StringName) -> bool:
++	## FRM-SYS05-13 (0)(b): assert-free existence check for TradeDesk pre-validation.
++	assert(_loaded, "CashLedger.has_account before load")
++	return _accounts.has(String(id))
++
++
++func balance(id: StringName) -> int:
++	assert(_loaded, "CashLedger.balance before load")
++	var key := String(id)
++	assert(_accounts.has(key), "unknown account %s" % key)
++	return (_accounts[key] as Account).balance
++
++
++
++func last_posting_seq() -> int:
++	## D-89b 待追認: readonly last Posting.seq (was _postings cross-module).
++	assert(_loaded, "CashLedger.last_posting_seq before load")
++	if _postings.is_empty():
++		return 0
++	return int((_postings[_postings.size() - 1] as Posting).seq)
++
++func arrears(id: StringName) -> int:
++	assert(_loaded, "CashLedger.arrears before load")
++	var key := String(id)
++	assert(_accounts.has(key), "unknown account %s" % key)
++	return (_accounts[key] as Account).arrears
++
++
++func arrears_seasons(id: StringName) -> int:
++	assert(_loaded, "CashLedger.arrears_seasons before load")
++	var key := String(id)
++	assert(_accounts.has(key), "unknown account %s" % key)
++	return (_accounts[key] as Account).arrears_seasons
++
++
++func can_afford(id: StringName, amount: int) -> bool:
++	assert(_loaded, "CashLedger.can_afford before load")
++	if amount <= 0:
++		return false
++	return balance(id) >= amount
++
++
++func make_entry(account_id: StringName, amount: int) -> PostingEntry:
++	var pe := PostingEntry.new()
++	pe.account_id = account_id
++	pe.amount = amount
++	return pe
++
++
++func apply_inbound_credit(account: Account, credit: int) -> Dictionary:
++	# FRM-SYS05-07：欠款優先抵償 — 獨立單一函數（D153）
++	# 有 arrears 時，入帳先轉 SINK 抵欠，餘額才入 balance。
++	var result := {
++		"balance_delta": 0,
++		"arrears_offset": 0,
++		"overflow": false,
++	}
++	if credit <= 0:
++		return result
++	var offset: int = credit
++	if account.arrears < offset:
++		offset = account.arrears
++	if offset > 0:
++		account.arrears = account.arrears - offset
++		result["arrears_offset"] = offset
++	var to_balance: int = credit - offset
++	if to_balance > 0:
++		if not _add_checked(account.balance, to_balance):
++			result["overflow"] = true
++			return result
++		account.balance = account.balance + to_balance
++		result["balance_delta"] = to_balance
++	return result
++
++
++func revalidate_submit(account_balance: int, new_total_b_prime: int) -> Error:
++	# FRM-SYS05-11：提交重驗 — 獨立單一函數（D157）
++	# B′ ≤ balance → OK；否則 ERR-SYS05-07，不自動減量。
++	# D-04／R2-05: OK／FAILED + last_error.
++	_clear_last_error()
++	if new_total_b_prime <= 0:
++		return _fail(ERR_SYS05_05, FIELD_AMOUNT, new_total_b_prime, "B' must be > 0")
++	if new_total_b_prime <= account_balance:
++		return OK
++	return _fail(ERR_SYS05_07, FIELD_AMOUNT, new_total_b_prime, "stale quote unaffordable")
++
++
++func split_largest_remainder(total: int, weights: Array) -> Array:
++	# FRM-SYS05-12：最大餘數分攤 — 獨立單一函數（D158）
++	# base_i = FLOOR(T·w_i ÷ W)；r = T − Σbase；依 MOD(T·w_i, W) 大到小、同值索引小者先，前 r 名 +1
++	# A20／C-10：乘法溢位 → ERR-SYS05-08
++	var out: Array = []
++	_clear_last_error()
++	if total < 0:
++		_record_error(ERR_SYS05_09, FIELD_WEIGHTS, total, "total negative")
++		return out
++	if weights.is_empty():
++		_record_error(ERR_SYS05_09, FIELD_WEIGHTS, weights, "empty weights")
++		return out
++	var w_sum: int = 0
++	var w_ints: Array = []
++	for w_variant in weights:
++		if typeof(w_variant) != TYPE_INT and typeof(w_variant) != TYPE_FLOAT:
++			_record_error(ERR_SYS05_09, FIELD_WEIGHTS, w_variant, "non-numeric weight")
++			return []
++		if typeof(w_variant) == TYPE_FLOAT and float(w_variant) != floorf(float(w_variant)):
++			_record_error(ERR_SYS05_09, FIELD_WEIGHTS, w_variant, "non-int weight")
++			return []
++		var wi: int = int(w_variant)
++		if wi < 0:
++			_record_error(ERR_SYS05_09, FIELD_WEIGHTS, wi, "negative weight")
++			return []
++		w_ints.append(wi)
++		if not _add_checked(w_sum, wi):
++			_record_error(ERR_SYS05_08, FIELD_WEIGHTS, wi, "weight sum overflow")
++			return []
++		w_sum = w_sum + wi
++	if w_sum == 0:
++		_record_error(ERR_SYS05_09, FIELD_WEIGHTS, w_sum, "weight sum 0")
++		return []
++
++	var bases: Array = []
++	var mods: Array = [] ## {mod, index}
++	var base_sum: int = 0
++	for i in range(w_ints.size()):
++		var wi2: int = int(w_ints[i])
++		if not _mul_checked(total, wi2):
++			_record_error(ERR_SYS05_08, FIELD_AMOUNT, {"total": total, "weight": wi2}, "split multiply overflow")
++			return []
++		var product: int = total * wi2
++		var base_i: int = floori(product / w_sum)
++		bases.append(base_i)
++		base_sum = base_sum + base_i
++		var mod_i: int = product % w_sum
++		mods.append({"mod": mod_i, "index": i})
++	var remainder: int = total - base_sum
++	mods.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
++		if int(a["mod"]) == int(b["mod"]):
++			return int(a["index"]) < int(b["index"])
++		return int(a["mod"]) > int(b["mod"])
++	)
++	for j in range(remainder):
++		var idx: int = int(mods[j]["index"])
++		bases[idx] = int(bases[idx]) + 1
++	return bases
++
++
++func prorate(fee: int, days_held: int) -> int:
++	# FRM-SYS05-05：CEIL(fee × days_held ÷ D)；D = PRM-SYS00-DAYS_PER_SEASON
++	# A20／C-10：乘法溢位 → ERR-SYS05-08
++	assert(_loaded, "CashLedger.prorate before load")
++	_clear_last_error()
++	if fee < 0 or days_held < 0:
++		_record_error(ERR_SYS05_05, FIELD_AMOUNT, {"fee": fee, "days_held": days_held}, "prorate negative input")
++		return 0
++	var days_d: int = Params.get_int(PRM_DAYS_PER_SEASON)
++	assert(days_d > 0, "DAYS_PER_SEASON must be > 0")
++	if days_held == 0 or fee == 0:
++		return 0
++	if not _mul_checked(fee, days_held):
++		_record_error(ERR_SYS05_08, FIELD_AMOUNT, {"fee": fee, "days_held": days_held}, "prorate multiply overflow")
++		return INT_API_FAILURE
++	var product: int = fee * days_held
++	var pad: int = days_d - 1
++	if not _add_checked(product, pad):
++		_record_error(ERR_SYS05_08, FIELD_AMOUNT, product, "prorate ceil-pad overflow")
++		return INT_API_FAILURE
++	# 整數 CEIL(fee * days_held / D) = (fee * days_held + D - 1) / D
++	var numer: int = product + pad
++	return floori(numer / days_d)
++
++
++func charge_mandatory(id: StringName, due: int, reason: StringName, requester: StringName) -> int:
++	# FRM-SYS05-06：paid = MIN(balance, due)；arrears += due − paid；balance 最低到 0
++	assert(_loaded, "CashLedger.charge_mandatory before load")
++	_clear_last_error()
++	if not _is_authorized(requester):
++		_fail(ERR_SYS05_06, FIELD_REQUESTER, requester, "unauthorized")
++		return 0
++	if due <= 0:
++		_fail(ERR_SYS05_05, FIELD_AMOUNT, due, "due must be > 0")
++		return 0
++	var key := String(id)
++	if not _accounts.has(key):
++		_fail(ERR_SYS05_04, FIELD_ACCOUNT, id, "unknown account")
++		return 0
++	var acc: Account = _accounts[key]
++	var paid: int = due
++	if acc.balance < paid:
++		paid = acc.balance
++	var unpaid: int = due - paid
++	if paid > 0:
++		# 分錄：帳戶 −paid，SINK +paid
++		var err: Error = post([
++			make_entry(id, 0 - paid),
++			make_entry(ID_SINK, paid),
++		], reason, requester)
++		if err != OK:
++			return 0
++	if unpaid > 0:
++		acc.arrears = acc.arrears + unpaid
++		_bump_season_stat(key, SeasonLedgerReport.KEY_ARREARS_NEW, unpaid)
++		arrears_changed.emit(acc.id, acc.arrears, acc.arrears_seasons)
++	_bump_season_stat(key, SeasonLedgerReport.KEY_CHARGES, due)
++	return paid
++
++
++func max_affordable_qty(actor: StringName, port: StringName, good: StringName) -> int:
++	# FRM-SYS05-09／D-124（Owner 2026-11-24；docs/spec v6.99.220；03_Systems r574）：
++	# q_afford = 最大 q 同時滿足 buy_total(q) ≤ balance 且 q ≤ s
++	# ＝ MIN(現金可負擔量, s)；s = 該港該貨 MARKET 庫存。
++	# s = 0 → 回 0，不以 q = 1 試探；倍增／二分不得以 q > s 呼叫 quote()
++	# （r451：買量須 ≤ s，否則 ERR-SYS04-06；收斂上界＝回到 quote 定義域，非 C-06 clamp）。
++	# A18：quote 失敗不得當 total＝0；視為該 q 不可買。
++	# 數值例：frm_examples EX-05-09-01 至 03。庫存不再於 FRM-SYS05-10 重做。
++	assert(_loaded, "CashLedger.max_affordable_qty before load")
++	var bal: int = balance(actor)
++	## 17-93 C CALLCOUNT: classify from path outcome／known stock only（no extra quote／mid_price）.
++	var cc_on: bool = M1bCallcount.is_active()
++	var stock_seen: int = -1
++	if bal <= 0:
++		if cc_on:
++			stock_seen = _callcount_stock(port, good)
++			M1bCallcount.note_afford(0, stock_seen, false, false, 0)
++		return 0
++	if _quote_provider == null:
++		_record_error(ERR_SYS05_04, "quote_provider", null, "quote provider missing (MarketPricer WP-06 gap)")
++		if cc_on:
++			stock_seen = _callcount_stock(port, good)
++			M1bCallcount.note_afford(0, stock_seen, false, false, 0)
++		return 0
++	## FRM-SYS05-09／D-124／D-125 甲（Owner 2026-11-25；v6.99.222）：
++	## 庫存上界無條件適用（不限 MarketPricer／DemoQuoteProvider）；
++	## exclusive upper = s+1；s = MARKET 庫存。舊測 Given 須先種足量庫存。
++	## abs_hi sentinel -1 =「尚未設庫存上界」(AI_README 6.2 EX-02；不得輸出／存檔)。
++	## D-08d：容器地址字串只由 GoodsLedger.container_id 產生；KIND+PORT Dictionary
++	## → get_qty → _container_key → container_id（不用 make_market）。
++	## 2.8：GoodsLedger.is_loaded 未見 03_Systems H → 缺口見 evening-17-69-lane2
++	## （is_loaded 沿用既有 Autoload 慣例）。
++	var abs_hi: int = -1
++	if GoodsLedger.is_loaded():
++		var port_s: String = String(port)
++		var market: Dictionary = {
++			GoodsLedger.KEY_KIND: GoodsLedger.KIND_MARKET,
++			GoodsLedger.KEY_PORT: port_s,
++		}
++		var stock_cap: int = GoodsLedger.get_qty(market, good)
++		stock_seen = stock_cap
++		## D-124／EX-05-09-03：s = 0 → 0；不得以 q = 1 呼叫 quote()。
++		if stock_cap < 1:
++			if cc_on:
++				M1bCallcount.note_afford(0, stock_seen, false, false, 0)
++			return 0
++		abs_hi = stock_cap + 1
++	# 擴張上界：hi 倍增直到 total > bal 或 quote 失敗（或碰到 s+1，永不 quote q>s）
++	var lo: int = 0
++	var hi: int = 1
++	var search_quotes: int = 0
++	while true:
++		if abs_hi > 0 and hi >= abs_hi:
++			hi = abs_hi
++			break
++		var t_hi: int = _quote_buy_total(port, good, hi)
++		search_quotes += 1
++		if t_hi < 0 or t_hi > bal:
++			break
++		lo = hi
++		# hi = hi * 2 without literal 2
++		var next_hi: int = hi + hi
++		if next_hi <= hi:
++			# overflow / cap
++			break
++		if abs_hi > 0 and next_hi >= abs_hi:
++			hi = abs_hi
++			break
++		hi = next_hi
++	# 二分
++	while lo + 1 < hi:
++		var mid: int = floori((lo + hi) / INT_DIV_MID_DENOM)
++		var t_mid: int = _quote_buy_total(port, good, mid)
++		search_quotes += 1
++		if t_mid < 0 or t_mid > bal:
++			hi = mid
++		else:
++			lo = mid
++	# 整數 quote 校正：確認 lo 可負擔、lo+1 不可
++	if lo > 0:
++		var t_lo: int = _quote_buy_total(port, good, lo)
++		search_quotes += 1
++		if t_lo < 0 or t_lo > bal:
++			lo = lo - 1
++	if cc_on:
++		M1bCallcount.note_afford(lo, stock_seen, false, true, search_quotes)
++	return lo
++
++
++func _callcount_stock(port: StringName, good: StringName) -> int:
++	## 17-93 C: read MARKET stock for classification only（GoodsLedger；no quote／mid_price）.
++	if not GoodsLedger.is_loaded():
++		return -1
++	var market: Dictionary = {
++		GoodsLedger.KEY_KIND: GoodsLedger.KIND_MARKET,
++		GoodsLedger.KEY_PORT: String(port),
++	}
++	return GoodsLedger.get_qty(market, good)
++
++
++func buy_slider_max(q_afford: int, hold_free: int, stock: int) -> int:
++	# FRM-SYS05-10：買 = MIN(q_afford, hold_free, stock)
++	# D-124：庫存上界已在 FRM-SYS05-09 的 q_afford；此處不再重做 stock 語意。
++	# A22／C-06：負數不得靜默夾成 0
++	_clear_last_error()
++	if q_afford < 0 or hold_free < 0 or stock < 0:
++		_record_error(
++			ERR_SYS05_05,
++			FIELD_AMOUNT,
++			{"q_afford": q_afford, "hold_free": hold_free, "stock": stock},
++			"buy_slider_max negative input"
++		)
++		return INT_API_FAILURE
++	var m: int = q_afford
++	if hold_free < m:
++		m = hold_free
++	if stock < m:
++		m = stock
++	return m
++
++
++func sell_slider_max(cargo_held: int) -> int:
++	# FRM-SYS05-10：賣 = cargo_held（不受現金限制）
++	if cargo_held < 0:
++		return 0
++	return cargo_held
++
++
++func close_season() -> SeasonLedgerReport:
++	# F 季末：1 帳戶升序 → 2 ChargeSchedule 登記序 FRM-05 → 3 FRM-06 → 4 FRM-08 → 5 報表 → 6 清明細
++	assert(_loaded, "CashLedger.close_season before load")
++	var days_d: int = Params.get_int(PRM_DAYS_PER_SEASON)
++	var bankrupt_lim: int = Params.get_int(PRM_ARREARS_SEASONS_TO_BANKRUPT)
++	var season_end_exclusive: int = _season_start_day + days_d
++
++	var ids: Array = _accounts.keys()
++	ids.sort()
++	for id_variant in ids:
++		var acc_id: String = String(id_variant)
++		var acc: Account = _accounts[acc_id]
++		if acc.kind == Account.Kind.SOURCE or acc.kind == Account.Kind.SINK:
++			continue
++		# 2 依 ChargeSchedule 登記序
++		for sched_variant in _charges:
++			var sched: ChargeSchedule = sched_variant
++			if String(sched.account_id) != acc_id:
++				continue
++			var days_held: int = _days_held_in_season(sched, _season_start_day, season_end_exclusive)
++			if days_held <= 0:
++				continue
++			var due: int = prorate(sched.fee_per_season, days_held)
++			if due <= 0:
++				continue
++			# 3 FRM-SYS05-06 扣費入 SINK
++			charge_mandatory(sched.account_id, due, sched.reason, sched.requester)
++		# 4 FRM-SYS05-08；A19：達門檻只發一次，清償歸零後可再發
++		if acc.arrears > 0:
++			acc.arrears_seasons = acc.arrears_seasons + 1
++		else:
++			acc.arrears_seasons = 0
++			_bankruptcy_referred_ids.erase(acc_id)
++		arrears_changed.emit(acc.id, acc.arrears, acc.arrears_seasons)
++		if acc.arrears_seasons >= bankrupt_lim:
++			if not _bankruptcy_referred_ids.has(acc_id):
++				_bankruptcy_referred_ids[acc_id] = true
++				bankruptcy_referred.emit(acc.id)
++
++	# 5 SeasonLedgerReport
++	var report := SeasonLedgerReport.new()
++	report.season_index = _season_index
++	for id_variant2 in ids:
++		var k: String = String(id_variant2)
++		var acc_r: Account = _accounts[k]
++		var stats: Dictionary = _season_stats.get(k, _empty_stats())
++		stats[SeasonLedgerReport.KEY_CLOSING] = acc_r.balance
++		report.accounts[k] = stats.duplicate()
++
++	# 6 清除上季 Posting 明細
++	_postings.clear()
++	_season_index = _season_index + 1
++	_season_start_day = season_end_exclusive
++	_reset_season_stats_opening()
++	# D-05(c): emit closed season_index（首季 0）；report already holds pre-bump index.
++	season_ledger_closed.emit(report.season_index, report)
++	return report
++
++
++func sum_all_balances() -> int:
++	## 守恆觀察：Σ 全帳戶 balance（示範 5.1 / FRM-SYS05-01）
++	assert(_loaded, "CashLedger.sum_all_balances before load")
++	var keys: Array = _accounts.keys()
++	keys.sort()
++	var s: int = 0
++	for k in keys:
++		s = s + (_accounts[k] as Account).balance
++	return s
++
++
++func market_net_recovery_delta(sink_delta: int, source_issued_delta: int) -> int:
++	# FRM-SYS05-04：ΔSINK − Δ|SOURCE| 發出
++	return sink_delta - source_issued_delta
++
++
++func quantize_money(x: float, mode: int) -> int:
++	# D-01／N-04: sole snap = AmountQuantize.quantize_amount；then ceili／floori (C-09).
++	assert(mode == MODE_CEIL or mode == MODE_FLOOR, "CashLedger.quantize_money mode must be CEIL or FLOOR")
++	var q: float = AmountQuantize.quantize_amount(x)
++	if mode == MODE_CEIL:
++		return ceili(q)
++	return floori(q)
++
++
++func _quote_buy_total(port: StringName, good: StringName, qty: int) -> int:
++	## A18：quote 失敗（error 鍵）回 INT_API_FAILURE，不得把 total_li＝0 當可負擔.
++	if _quote_provider == null:
++		return INT_API_FAILURE
++	if not _quote_provider.has_method("quote"):
++		_record_error(ERR_SYS05_04, "quote_provider", null, "quote provider missing quote()")
++		return INT_API_FAILURE
++	var q: Variant = _quote_provider.call("quote", port, good, SIDE_BUY, qty)
++	if typeof(q) != TYPE_DICTIONARY:
++		return INT_API_FAILURE
++	var d: Dictionary = q
++	if d.has(KEY_ERROR):
++		return INT_API_FAILURE
++	if not d.has(KEY_TOTAL_LI):
++		return INT_API_FAILURE
++	return int(d[KEY_TOTAL_LI])
++
++
++func _days_held_in_season(sched: ChargeSchedule, season_start: int, season_end_exclusive: int) -> int:
++	# 含起日、不含止日；裁切至本季
++	var start_i: int = sched.start_day
++	if start_i < season_start:
++		start_i = season_start
++	var end_i: int = season_end_exclusive
++	if sched.end_day >= 0 and sched.end_day < end_i:
++		end_i = sched.end_day
++	if end_i <= start_i:
++		return 0
++	return end_i - start_i
++
++
++func _is_authorized(requester: StringName) -> bool:
++	# AUTHORIZED_REQUESTERS unchanged（D-03／D-23c）；exceptions are named constants only.
++	if requester == REQUESTER_GENESIS_GRANT:
++		return true
++	if requester == REQUESTER_TRADER_GENESIS_GRANT:
++		return true
++	for r in AUTHORIZED_REQUESTERS:
++		if r == requester:
++			return true
++	return false
++
++
++func _coerce_entry(item: Variant) -> PostingEntry:
++	if item is PostingEntry:
++		var pe: PostingEntry = item
++		if not _is_int_amount(pe.amount):
++			return null
++		return pe
++	if typeof(item) == TYPE_DICTIONARY:
++		var d: Dictionary = item
++		if not d.has("account_id") or not d.has("amount"):
++			return null
++		var amt: Variant = d["amount"]
++		if not _is_int_amount(amt):
++			return null
++		return make_entry(StringName(String(d["account_id"])), int(amt))
++	return null
++
++
++func _is_int_amount(value: Variant) -> bool:
++	# ERR-SYS05-05：非整數拒絕（含 1.5）
++	if typeof(value) == TYPE_INT:
++		return true
++	if typeof(value) == TYPE_FLOAT:
++		return float(value) == floorf(float(value))
++	return false
++
++
++func _add_checked(a: int, b: int) -> bool:
++	# ERR-SYS05-08 粗檢：同號相加不可變號反向溢位
++	if b == 0:
++		return true
++	if b > 0:
++		return a <= a + b
++	return a >= a + b
++
++
++func _mul_checked(a: int, b: int) -> bool:
++	# A20／C-10／ERR-SYS05-08：乘法溢位檢查（不得依賴環繞）
++	if a == 0 or b == 0:
++		return true
++	var product: int = a * b
++	return product / a == b
++
++
++func _restore_snap(balances: Dictionary, arrears_map: Dictionary, season_stats: Dictionary = {}) -> void:
++	## A20：還原分錄帳戶＋SINK 抵欠與季統計
++	for k in balances.keys():
++		var acc: Account = _accounts[k]
++		acc.balance = int(balances[k])
++		acc.arrears = int(arrears_map[k])
++	if not season_stats.is_empty():
++		_season_stats = season_stats.duplicate(true)
++
++
++func _ensure_system_account(id: StringName, kind: Account.Kind) -> void:
++	var key := String(id)
++	if _accounts.has(key):
++		return
++	var acc := Account.new()
++	acc.id = id
++	acc.kind = kind
++	acc.owner_id = &""
++	acc.balance = 0
++	acc.arrears = 0
++	acc.arrears_seasons = 0
++	_accounts[key] = acc
++	_init_season_stats(key)
++
++
++func _init_season_stats(key: String) -> void:
++	_season_stats[key] = _empty_stats()
++	var acc: Account = _accounts[key]
++	_season_stats[key][SeasonLedgerReport.KEY_OPENING] = acc.balance
++
++
++func _empty_stats() -> Dictionary:
++	return {
++		SeasonLedgerReport.KEY_OPENING: 0,
++		SeasonLedgerReport.KEY_SUM_CREDIT: 0,
++		SeasonLedgerReport.KEY_SUM_DEBIT: 0,
++		SeasonLedgerReport.KEY_CHARGES: 0,
++		SeasonLedgerReport.KEY_ARREARS_NEW: 0,
++		SeasonLedgerReport.KEY_CLOSING: 0,
++	}
++
++
++func _bump_season_stat(key: String, field: String, delta: int) -> void:
++	if not _season_stats.has(key):
++		_init_season_stats(key)
++	var row: Dictionary = _season_stats[key]
++	row[field] = int(row.get(field, 0)) + delta
++	_season_stats[key] = row
++
++
++func _reset_season_stats_opening() -> void:
++	for k in _accounts.keys():
++		_init_season_stats(String(k))
++
++
++func _clear_state() -> void:
++	_accounts = {}
++	_postings = []
++	_charges = []
++	_next_posting_id = 1
++	_day = DAY_PLACEHOLDER
++	_season_index = 0
++	_season_start_day = DAY_PLACEHOLDER
++	_season_stats = {}
++	_loaded = false
++	_quote_provider = null
++	_bankruptcy_referred_ids = {}
++	_last_apply_meta = []
++	_last_post_reason = &""
++	_clear_last_error()
++
++
++func _clear_last_error() -> void:
++	_last_error = {}
++
++
++func _fail(code: StringName, field: String, value: Variant, message: String) -> Error:
++	# r589／D290／R2-05: status fail → FAILED；ErrorInfo via last_error() only.
++	_record_error(code, field, value, message)
++	return FAILED
++
++
++func _record_error(code: StringName, field: String, value: Variant, message: String) -> void:
++	var info: Dictionary = _err(code, field, value, message)
++	_last_error = info
++	push_error("CashLedger: %s" % str(info))
++
++
++func _err(code: StringName, field: String, value: Variant, message: String) -> Dictionary:
++	# D-04 ErrorInfo = {code, sys, detail}; C-06 file/field/value live in detail.
++	return ErrorInfoUtil.make_validation(code, SYS_ID, SCRIPT_PATH, field, value, message)
++
++
++func _emit_errors(errors: Array) -> void:
++	for e in errors:
++		push_error("CashLedger: %s" % str(e))
+diff --git a/sim/callcount_ports/cash_ledger_tip106.gd b/sim/callcount_ports/cash_ledger_tip106.gd
+new file mode 100644
+index 0000000..736ca14
+--- /dev/null
++++ b/sim/callcount_ports/cash_ledger_tip106.gd
+@@ -0,0 +1,1060 @@
++extends Node
++## Autoload: CashLedger — SYS-05 ST-CASH (TechSpec 3.6 / WP-07).
++## _ready() only clears fields; load_and_validate() inits SOURCE／SINK (2.2-01).
++## TradeSlider／帳本報表 UI 不做（1-A8）。
++## D-04／R2-05: post() -> Error：成功 OK、失敗 FAILED；原因只經 last_error()（03_Systems r589／TechSpec D290）.
++## D-03: genesis_grant() API only（SimLoop.boot 呼叫屬 WP-08）.
++## D-01／N-04: money float→int only via AmountQuantize.quantize_amount then ceili／floori（from WP-06）.
++
++signal cash_changed(id: StringName, new_balance: int, delta: int, reason: StringName)
++signal arrears_changed(id: StringName, arrears: int, seasons: int)
++signal bankruptcy_referred(id: StringName)
++signal season_ledger_closed(season_index: int, report: SeasonLedgerReport)
++
++const SYS_ID := &"SYS-05"
++const SCRIPT_PATH := "res://autoload/cash_ledger.gd"
++
++const PRM_DAYS_PER_SEASON := "PRM-SYS00-DAYS_PER_SEASON"
++const PRM_START_CASH := "PRM-SYS05-START_CASH"
++const PRM_ARREARS_SEASONS_TO_BANKRUPT := "PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT"
++const PRM_MIN_CASH_UNIT := "PRM-SYS05-MIN_CASH_UNIT"
++
++## post()／create_account／revalidate／genesis use Godot Error OK／FAILED (r589／D290／R2-05).
++## paid／qty returns stay domain ints; ->int fail surfaces as 0 only where applicable (D-04).
++
++const ERR_SYS05_01 := &"ERR-SYS05-01"
++const ERR_SYS05_02 := &"ERR-SYS05-02"
++const ERR_SYS05_03 := &"ERR-SYS05-03"
++const ERR_SYS05_04 := &"ERR-SYS05-04"
++const ERR_SYS05_05 := &"ERR-SYS05-05"
++const ERR_SYS05_06 := &"ERR-SYS05-06"
++const ERR_SYS05_07 := &"ERR-SYS05-07"
++const ERR_SYS05_08 := &"ERR-SYS05-08"
++const ERR_SYS05_09 := &"ERR-SYS05-09"
++
++const CODE_PARAMS_NOT_LOADED := &"PARAMS_NOT_LOADED"
++const CODE_MISSING_KEY := &"MISSING_KEY"
++const CODE_MIN_CASH_UNIT := &"MIN_CASH_UNIT"
++
++## 帳戶 id 具名常數（TechSpec 3.6）；組 id 一律經常數，不得手打字串判斷種類。
++const PREFIX_ACT := "ACT-"
++const PREFIX_CITY := "CITY-"
++const PREFIX_REG := "REG-"
++const ID_SOURCE := &"SOURCE"
++const ID_SINK := &"SINK"
++## D-03: player actor account; kind = ACTOR. AI ACT-AI-nn is SYS-18（Phase 0 不建）.
++const ACCOUNT_PLAYER := &"ACT-PLAYER"
++
++## ERR-SYS05-06 授權請求者清單（來源：03_Systems ST-CASH r73／TechSpec G ERR-SYS05-06）。
++## D-03: list itself unchanged — genesis exception is a separate named constant below.
++const AUTHORIZED_REQUESTERS: Array[StringName] = [
++	&"SYS-04",
++	&"SYS-08",
++	&"SYS-09",
++	&"SYS-10",
++	&"SYS-12",
++	&"SYS-13",
++	&"SYS-16",
++	&"SYS-21",
++]
++
++## D-03: sole ERR-SYS05-06 exception for genesis_grant()（裁決 D-03）；不寫入 AUTHORIZED_REQUESTERS。
++const REQUESTER_GENESIS_GRANT := &"GENESIS_GRANT"
++## D-23c／WP-36: second sole exception for TraderRegistry.grant_genesis_cash()；清單本身不改。
++const REQUESTER_TRADER_GENESIS_GRANT := &"TRADER_GENESIS_GRANT"
++const REASON_GENESIS_CASH := &"GENESIS_CASH"
++
++## quote side（TechSpec 3.5 H：BUY=0, SELL=1）
++const SIDE_BUY := 0
++const SIDE_SELL := 1
++
++## quantize_money mode literals 0／1 only (D-04／C-03); ceili／floori after AmountQuantize.
++const MODE_CEIL := 0
++const MODE_FLOOR := 1
++
++const FIELD_PARAMS := "Params"
++const FIELD_ENTRIES := "entries"
++const FIELD_AMOUNT := "amount"
++const FIELD_REQUESTER := "requester"
++const FIELD_ACCOUNT := "account_id"
++const FIELD_WEIGHTS := "weights"
++const KEY_TOTAL_LI := "total_li"
++## A18: MarketPricer.quote failure key（與 MarketPricer.KEY_ERROR 對齊）.
++const KEY_ERROR := "error"
++
++## Day／season 占位：本堆疊無 Clock（WP-02）— 見 PR 缺口。
++const DAY_PLACEHOLDER := 1
++
++var _accounts: Dictionary = {} ## String → Account
++## D-84f: binary-search midpoint divisor (was 1+1).
++const INT_DIV_MID_DENOM := 2
++## D-84f／EX-02: failure sentinel for int APIs.
++const INT_API_FAILURE := -1
++var _postings: Array = [] ## Array[Posting] 本季明細
++var _charges: Array = [] ## Array[ChargeSchedule] 登記序
++var _next_posting_id: int = 1
++var _day: int = DAY_PLACEHOLDER
++var _season_index: int = 0
++var _season_start_day: int = DAY_PLACEHOLDER
++## account_id → 本季彙總列（SeasonLedgerReport KEY_*）
++var _season_stats: Dictionary = {}
++var _loaded: bool = false
++## 缺口：應呼叫 MarketPricer.quote；WP-06 平行未登錄。暫用 set_quote_provider。
++var _quote_provider: Object = null
++## D-04: last single-call ErrorInfo {code,sys,detail}; empty Dictionary when none.
++var _last_error: Dictionary = {}
++## A19: accounts that already emitted bankruptcy_referred while continuously over threshold.
++var _bankruptcy_referred_ids: Dictionary = {} ## String → true
++## A23: last successful post apply meta for reverse_last_post（待追認）.
++## Each row: {id, balance_delta, arrears_delta, sink_credit, debit_stat, credit_stat}
++var _last_apply_meta: Array = []
++var _last_post_reason: StringName = &""
++
++
++func _ready() -> void:
++	_clear_state()
++
++
++func load_and_validate() -> Array:
++	# 2.2-01／2.2-02: field init + Params gate；開局 SOURCE／SINK。
++	var errors: Array = []
++	_clear_state()
++	if not Params.is_loaded():
++		errors.append(_err(CODE_PARAMS_NOT_LOADED, FIELD_PARAMS, null, "Params must load_and_validate before CashLedger"))
++		_emit_errors(errors)
++		return errors
++	# 1-A8: START_CASH／ARREARS_SEASONS_TO_BANKRUPT 缺鍵由 Params 拒絕；此處再確認可讀。
++	if not Params.has_prm(PRM_START_CASH):
++		errors.append(_err(CODE_MISSING_KEY, PRM_START_CASH, null, "PRM-SYS05-START_CASH required (1-A8)"))
++	if not Params.has_prm(PRM_ARREARS_SEASONS_TO_BANKRUPT):
++		errors.append(_err(CODE_MISSING_KEY, PRM_ARREARS_SEASONS_TO_BANKRUPT, null, "PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT required (1-A8)"))
++	if not errors.is_empty():
++		_emit_errors(errors)
++		return errors
++	# 讀取以確認型別可用；正式值 [待審] 不得寫入 params.json（測試用 fixtures）。
++	var _start: int = Params.get_int(PRM_START_CASH)
++	var _arrears_lim: int = Params.get_int(PRM_ARREARS_SEASONS_TO_BANKRUPT)
++	var _min_unit: int = Params.get_int(PRM_MIN_CASH_UNIT)
++	if _min_unit != 1:
++		errors.append(_err(CODE_MIN_CASH_UNIT, PRM_MIN_CASH_UNIT, _min_unit, "MIN_CASH_UNIT must be 1"))
++		_emit_errors(errors)
++		return errors
++	_ensure_system_account(ID_SOURCE, Account.Kind.SOURCE)
++	_ensure_system_account(ID_SINK, Account.Kind.SINK)
++	_next_posting_id = 1
++	_day = DAY_PLACEHOLDER
++	_season_index = 0
++	_season_start_day = DAY_PLACEHOLDER
++	_loaded = true
++	# D-03: START_CASH 發放經 genesis_grant()；SimLoop.boot 呼叫屬 WP-08，此處不自動發放。
++	return errors
++
++
++func is_loaded() -> bool:
++	return _loaded
++
++
++func last_error() -> Dictionary:
++	# D-04: single-call failures (post／revalidate／create_account／genesis_grant／charge) expose ErrorInfo here.
++	return _last_error.duplicate(true)
++
++
++func set_day(day: int) -> void:
++	## 缺口：應由 Clock.day 驅動；無 Clock 時測試／呼叫端可 set_day。
++	_day = day
++
++
++func set_quote_provider(provider: Object) -> void:
++	## 缺口：TechSpec 寫呼叫 MarketPricer.quote()；WP-06 平行未登錄。
++	_quote_provider = provider
++
++
++func create_account(id: StringName, kind: Account.Kind, owner_id: StringName = &"") -> Error:
++	## 缺口：H 未列建戶 API；測試／開局需要。SOURCE／SINK 已於 load 建立。
++	## D-04／R2-05: OK／FAILED + last_error.
++	assert(_loaded, "CashLedger.create_account before load")
++	_clear_last_error()
++	var key := String(id)
++	if _accounts.has(key):
++		return OK
++	if kind == Account.Kind.SOURCE or kind == Account.Kind.SINK:
++		return _fail(ERR_SYS05_04, FIELD_ACCOUNT, id, "system accounts are singleton")
++	var acc := Account.new()
++	acc.id = id
++	acc.kind = kind
++	acc.owner_id = owner_id
++	acc.balance = 0
++	acc.arrears = 0
++	acc.arrears_seasons = 0
++	_accounts[key] = acc
++	_init_season_stats(key)
++	return OK
++
++
++func make_actor_id(owner_token: String) -> StringName:
++	# 組 id 經常數前綴（TechSpec 3.6）
++	return StringName(PREFIX_ACT + owner_token)
++
++
++func make_city_id(owner_token: String) -> StringName:
++	return StringName(PREFIX_CITY + owner_token)
++
++
++func make_regime_id(owner_token: String) -> StringName:
++	return StringName(PREFIX_REG + owner_token)
++
++
++func register_charge(schedule: ChargeSchedule) -> void:
++	## 缺口：H 未列登記 API；季末 FRM-SYS05-05 需要 ChargeSchedule。
++	assert(_loaded, "CashLedger.register_charge before load")
++	_charges.append(schedule)
++
++
++func genesis_grant() -> Error:
++	# D-03: {SOURCE: −START_CASH, ACT-PLAYER: +START_CASH}, reason GENESIS_CASH.
++	# Sole ERR-SYS05-06 exception via REQUESTER_GENESIS_GRANT. SimLoop.boot calls once（WP-08）.
++	assert(_loaded, "CashLedger.genesis_grant before load")
++	_clear_last_error()
++	var start_cash: int = Params.get_int(PRM_START_CASH)
++	if not _accounts.has(String(ACCOUNT_PLAYER)):
++		var created: Error = create_account(ACCOUNT_PLAYER, Account.Kind.ACTOR)
++		if created != OK:
++			return created
++	return post([
++		make_entry(ID_SOURCE, 0 - start_cash),
++		make_entry(ACCOUNT_PLAYER, start_cash),
++	], REASON_GENESIS_CASH, REQUESTER_GENESIS_GRANT)
++
++
++func post(entries: Array, reason: StringName, requester: StringName) -> Error:
++	# FRM-SYS05-01／02；授權 ERR-SYS05-06；金額 ERR-SYS05-05
++	# 03_Systems r589／TechSpec D290（R2-05）：成功 OK、失敗 FAILED；原因只經 last_error().
++	assert(_loaded, "CashLedger.post before load")
++	_clear_last_error()
++
++	# 1 驗證請求者（D-03 genesis exception）
++	if not _is_authorized(requester):
++		return _fail(ERR_SYS05_06, FIELD_REQUESTER, requester, "unauthorized requester")
++
++	if entries.is_empty():
++		return _fail(ERR_SYS05_02, FIELD_ENTRIES, entries, "empty posting")
++
++	var parsed: Array = [] ## Array[PostingEntry]
++	var sum_amount: int = 0
++	for item in entries:
++		var pe: PostingEntry = _coerce_entry(item)
++		if pe == null:
++			return _fail(ERR_SYS05_05, FIELD_AMOUNT, item, "invalid entry")
++		# ERR-SYS05-05：金額須為非整 0 的整數（正入／負出）；≤0 且非負入帳之出帳已含於 amount==0
++		if pe.amount == 0:
++			return _fail(ERR_SYS05_05, FIELD_AMOUNT, pe.amount, "amount must be non-zero int")
++		var acc_key := String(pe.account_id)
++		if not _accounts.has(acc_key):
++			return _fail(ERR_SYS05_04, FIELD_ACCOUNT, pe.account_id, "unknown account")
++		if not _add_checked(sum_amount, pe.amount):
++			return _fail(ERR_SYS05_08, FIELD_AMOUNT, pe.amount, "int64 overflow on sum")
++		sum_amount = sum_amount + pe.amount
++		parsed.append(pe)
++
++	# FRM-SYS05-01
++	if sum_amount != 0:
++		return _fail(ERR_SYS05_02, FIELD_ENTRIES, sum_amount, "unbalanced posting")
++
++	# A22: posting.seq 必須經 GoodsLedger；未載入不得靜默退回 posting_id（C-06）.
++	if not GoodsLedger.is_loaded():
++		return _fail(ERR_SYS05_04, "seq", null, "GoodsLedger must be loaded for posting.seq")
++
++	# Snapshot for rollback（A20：含 SINK 與季統計，欠款抵償會寫入 SINK）
++	var snap_balances: Dictionary = {}
++	var snap_arrears: Dictionary = {}
++	for pe2 in parsed:
++		var k2 := String(pe2.account_id)
++		var acc2: Account = _accounts[k2]
++		snap_balances[k2] = acc2.balance
++		snap_arrears[k2] = acc2.arrears
++	var sink_key := String(ID_SINK)
++	if not snap_balances.has(sink_key):
++		var sink0: Account = _accounts[sink_key]
++		snap_balances[sink_key] = sink0.balance
++		snap_arrears[sink_key] = sink0.arrears
++	var snap_season_stats: Dictionary = _season_stats.duplicate(true)
++
++	# 預檢自願支出非負（FRM-SYS05-02）；欠款抵償入帳在 apply 時處理
++	for pe3 in parsed:
++		var acc3: Account = _accounts[String(pe3.account_id)]
++		if pe3.amount < 0 and acc3.kind != Account.Kind.SOURCE:
++			var projected: int = acc3.balance + pe3.amount
++			if projected < 0:
++				return _fail(ERR_SYS05_01, FIELD_AMOUNT, pe3.amount, "insufficient cash")
++
++	# Apply entries；正入帳走 FRM-SYS05-07
++	var deltas: Array = [] ## {id, delta, reason} for signals after commit
++	var arrears_signals: Array = []
++	var apply_meta: Array = []
++	for pe4 in parsed:
++		var acc4: Account = _accounts[String(pe4.account_id)]
++		if pe4.amount > 0:
++			var applied: Dictionary = apply_inbound_credit(acc4, pe4.amount)
++			if bool(applied.get("overflow", false)):
++				_restore_snap(snap_balances, snap_arrears, snap_season_stats)
++				return _fail(ERR_SYS05_08, FIELD_AMOUNT, pe4.amount, "overflow on credit")
++			var bal_delta: int = int(applied["balance_delta"])
++			var arr_off: int = int(applied["arrears_offset"])
++			deltas.append({"id": acc4.id, "delta": bal_delta, "reason": reason})
++			var meta_row: Dictionary = {
++				"id": acc4.id,
++				"balance_delta": bal_delta,
++				"arrears_delta": 0 - arr_off,
++				"sink_credit": arr_off,
++			}
++			if arr_off > 0:
++				var sink: Account = _accounts[sink_key]
++				if not _add_checked(sink.balance, arr_off):
++					_restore_snap(snap_balances, snap_arrears, snap_season_stats)
++					return _fail(ERR_SYS05_08, FIELD_AMOUNT, arr_off, "overflow on SINK")
++				sink.balance = sink.balance + arr_off
++				deltas.append({"id": ID_SINK, "delta": arr_off, "reason": reason})
++				_bump_season_stat(sink_key, SeasonLedgerReport.KEY_SUM_CREDIT, arr_off)
++				_bump_season_stat(String(acc4.id), SeasonLedgerReport.KEY_SUM_DEBIT, arr_off)
++				arrears_signals.append(acc4.id)
++			if bal_delta > 0:
++				_bump_season_stat(String(acc4.id), SeasonLedgerReport.KEY_SUM_CREDIT, bal_delta)
++			apply_meta.append(meta_row)
++		else:
++			# 出帳
++			if not _add_checked(acc4.balance, pe4.amount):
++				_restore_snap(snap_balances, snap_arrears, snap_season_stats)
++				return _fail(ERR_SYS05_08, FIELD_AMOUNT, pe4.amount, "overflow on debit")
++			var new_bal: int = acc4.balance + pe4.amount
++			if acc4.kind != Account.Kind.SOURCE and new_bal < 0:
++				# ERR-SYS05-03 保底
++				_restore_snap(snap_balances, snap_arrears, snap_season_stats)
++				return _fail(ERR_SYS05_03, FIELD_AMOUNT, pe4.amount, "negative balance")
++			acc4.balance = new_bal
++			deltas.append({"id": acc4.id, "delta": pe4.amount, "reason": reason})
++			_bump_season_stat(String(acc4.id), SeasonLedgerReport.KEY_SUM_DEBIT, 0 - pe4.amount)
++			apply_meta.append({
++				"id": acc4.id,
++				"balance_delta": pe4.amount,
++				"arrears_delta": 0,
++				"sink_credit": 0,
++			})
++
++	# Commit posting record
++	var posting := Posting.new()
++	posting.posting_id = _next_posting_id
++	_next_posting_id = _next_posting_id + 1
++	posting.day = _day
++	# seq 與貨物事件共用 GoodsLedger 序列（TechSpec D148）；A22：已於上方閘門
++	posting.seq = GoodsLedger.next_seq()
++	posting.requester = requester
++	posting.reason = reason
++	posting.entries = parsed
++	_postings.append(posting)
++	_last_apply_meta = apply_meta
++	_last_post_reason = reason
++
++	for d in deltas:
++		var did: StringName = d["id"]
++		var acc_d: Account = _accounts[String(did)]
++		cash_changed.emit(did, acc_d.balance, int(d["delta"]), reason)
++	for aid in arrears_signals:
++		var acc_a: Account = _accounts[String(aid)]
++		arrears_changed.emit(acc_a.id, acc_a.arrears, acc_a.arrears_seasons)
++	return OK
++
++
++func reverse_last_post(requester: StringName) -> Error:
++	## WP-63 (f)／D-96d: validate-all-then-write；保留原分錄、只追加沖銷分錄.
++	## TradeDesk 步驟 6 備用回滾；不經入帳抵欠路徑，直接還原 balance／arrears／SINK／季統計效應.
++	assert(_loaded, "CashLedger.reverse_last_post before load")
++	_clear_last_error()
++	if not _is_authorized(requester):
++		return _fail(ERR_SYS05_06, FIELD_REQUESTER, requester, "unauthorized requester")
++	if _last_apply_meta.is_empty() or _postings.is_empty():
++		return _fail(ERR_SYS05_04, FIELD_ENTRIES, null, "no posting to reverse")
++	if not GoodsLedger.is_loaded():
++		return _fail(ERR_SYS05_04, "seq", null, "GoodsLedger must be loaded for reverse_last_post")
++
++	var sink: Account = _accounts[String(ID_SINK)]
++	## Phase 1: complete validation (all-or-nothing); no writes.
++	var i_v: int = _last_apply_meta.size()
++	while i_v > 0:
++		i_v = i_v - 1
++		var mv: Dictionary = _last_apply_meta[i_v]
++		var aid_v: StringName = mv["id"]
++		var acc_v: Account = _accounts[String(aid_v)]
++		var bal_dv: int = int(mv["balance_delta"])
++		var arr_dv: int = int(mv["arrears_delta"])
++		var sink_cv: int = int(mv["sink_credit"])
++		if bal_dv != 0 and not _add_checked(acc_v.balance, 0 - bal_dv):
++			return _fail(ERR_SYS05_08, FIELD_AMOUNT, bal_dv, "overflow reversing balance")
++		if arr_dv != 0 and acc_v.arrears - arr_dv < 0:
++			return _fail(ERR_SYS05_03, "arrears", acc_v.arrears - arr_dv, "arrears underflow on reverse")
++		if sink_cv > 0 and not _add_checked(sink.balance, 0 - sink_cv):
++			return _fail(ERR_SYS05_08, FIELD_AMOUNT, sink_cv, "overflow reversing SINK")
++
++	## Phase 2: apply undo writes.
++	var signals_cash: Array = []
++	var signals_arr: Array = []
++	var i: int = _last_apply_meta.size()
++	while i > 0:
++		i = i - 1
++		var m: Dictionary = _last_apply_meta[i]
++		var aid: StringName = m["id"]
++		var acc: Account = _accounts[String(aid)]
++		var bal_d: int = int(m["balance_delta"])
++		var arr_d: int = int(m["arrears_delta"])
++		var sink_c: int = int(m["sink_credit"])
++		if bal_d != 0:
++			acc.balance = acc.balance - bal_d
++			signals_cash.append({"id": aid, "delta": 0 - bal_d})
++			if bal_d > 0:
++				_bump_season_stat(String(aid), SeasonLedgerReport.KEY_SUM_CREDIT, 0 - bal_d)
++			elif bal_d < 0:
++				_bump_season_stat(String(aid), SeasonLedgerReport.KEY_SUM_DEBIT, bal_d)
++		if arr_d != 0:
++			acc.arrears = acc.arrears - arr_d
++			signals_arr.append(aid)
++		if sink_c > 0:
++			sink.balance = sink.balance - sink_c
++			signals_cash.append({"id": ID_SINK, "delta": 0 - sink_c})
++			_bump_season_stat(String(ID_SINK), SeasonLedgerReport.KEY_SUM_CREDIT, 0 - sink_c)
++			_bump_season_stat(String(aid), SeasonLedgerReport.KEY_SUM_DEBIT, 0 - sink_c)
++
++	## Keep original posting; append reverse audit row with new seq (D-96d).
++	var orig: Posting = _postings[_postings.size() - 1] as Posting
++	var rev := Posting.new()
++	rev.posting_id = _next_posting_id
++	_next_posting_id = _next_posting_id + 1
++	rev.day = _day
++	rev.seq = GoodsLedger.next_seq()
++	rev.requester = requester
++	rev.reason = orig.reason
++	rev.entries = []
++	for pe_o in orig.entries:
++		var pe_r: PostingEntry = make_entry(pe_o.account_id, 0 - pe_o.amount)
++		rev.entries.append(pe_r)
++	_postings.append(rev)
++	_last_apply_meta = []
++	_last_post_reason = &""
++
++	for sc in signals_cash:
++		var sid: StringName = sc["id"]
++		var sacc: Account = _accounts[String(sid)]
++		cash_changed.emit(sid, sacc.balance, int(sc["delta"]), orig.reason)
++	for arid in signals_arr:
++		var aacc: Account = _accounts[String(arid)]
++		arrears_changed.emit(aacc.id, aacc.arrears, aacc.arrears_seasons)
++	return OK
++
++
++func has_account(id: StringName) -> bool:
++	## FRM-SYS05-13 (0)(b): assert-free existence check for TradeDesk pre-validation.
++	assert(_loaded, "CashLedger.has_account before load")
++	return _accounts.has(String(id))
++
++
++func balance(id: StringName) -> int:
++	assert(_loaded, "CashLedger.balance before load")
++	var key := String(id)
++	assert(_accounts.has(key), "unknown account %s" % key)
++	return (_accounts[key] as Account).balance
++
++
++
++func last_posting_seq() -> int:
++	## D-89b 待追認: readonly last Posting.seq (was _postings cross-module).
++	assert(_loaded, "CashLedger.last_posting_seq before load")
++	if _postings.is_empty():
++		return 0
++	return int((_postings[_postings.size() - 1] as Posting).seq)
++
++func arrears(id: StringName) -> int:
++	assert(_loaded, "CashLedger.arrears before load")
++	var key := String(id)
++	assert(_accounts.has(key), "unknown account %s" % key)
++	return (_accounts[key] as Account).arrears
++
++
++func arrears_seasons(id: StringName) -> int:
++	assert(_loaded, "CashLedger.arrears_seasons before load")
++	var key := String(id)
++	assert(_accounts.has(key), "unknown account %s" % key)
++	return (_accounts[key] as Account).arrears_seasons
++
++
++func can_afford(id: StringName, amount: int) -> bool:
++	assert(_loaded, "CashLedger.can_afford before load")
++	if amount <= 0:
++		return false
++	return balance(id) >= amount
++
++
++func make_entry(account_id: StringName, amount: int) -> PostingEntry:
++	var pe := PostingEntry.new()
++	pe.account_id = account_id
++	pe.amount = amount
++	return pe
++
++
++func apply_inbound_credit(account: Account, credit: int) -> Dictionary:
++	# FRM-SYS05-07：欠款優先抵償 — 獨立單一函數（D153）
++	# 有 arrears 時，入帳先轉 SINK 抵欠，餘額才入 balance。
++	var result := {
++		"balance_delta": 0,
++		"arrears_offset": 0,
++		"overflow": false,
++	}
++	if credit <= 0:
++		return result
++	var offset: int = credit
++	if account.arrears < offset:
++		offset = account.arrears
++	if offset > 0:
++		account.arrears = account.arrears - offset
++		result["arrears_offset"] = offset
++	var to_balance: int = credit - offset
++	if to_balance > 0:
++		if not _add_checked(account.balance, to_balance):
++			result["overflow"] = true
++			return result
++		account.balance = account.balance + to_balance
++		result["balance_delta"] = to_balance
++	return result
++
++
++func revalidate_submit(account_balance: int, new_total_b_prime: int) -> Error:
++	# FRM-SYS05-11：提交重驗 — 獨立單一函數（D157）
++	# B′ ≤ balance → OK；否則 ERR-SYS05-07，不自動減量。
++	# D-04／R2-05: OK／FAILED + last_error.
++	_clear_last_error()
++	if new_total_b_prime <= 0:
++		return _fail(ERR_SYS05_05, FIELD_AMOUNT, new_total_b_prime, "B' must be > 0")
++	if new_total_b_prime <= account_balance:
++		return OK
++	return _fail(ERR_SYS05_07, FIELD_AMOUNT, new_total_b_prime, "stale quote unaffordable")
++
++
++func split_largest_remainder(total: int, weights: Array) -> Array:
++	# FRM-SYS05-12：最大餘數分攤 — 獨立單一函數（D158）
++	# base_i = FLOOR(T·w_i ÷ W)；r = T − Σbase；依 MOD(T·w_i, W) 大到小、同值索引小者先，前 r 名 +1
++	# A20／C-10：乘法溢位 → ERR-SYS05-08
++	var out: Array = []
++	_clear_last_error()
++	if total < 0:
++		_record_error(ERR_SYS05_09, FIELD_WEIGHTS, total, "total negative")
++		return out
++	if weights.is_empty():
++		_record_error(ERR_SYS05_09, FIELD_WEIGHTS, weights, "empty weights")
++		return out
++	var w_sum: int = 0
++	var w_ints: Array = []
++	for w_variant in weights:
++		if typeof(w_variant) != TYPE_INT and typeof(w_variant) != TYPE_FLOAT:
++			_record_error(ERR_SYS05_09, FIELD_WEIGHTS, w_variant, "non-numeric weight")
++			return []
++		if typeof(w_variant) == TYPE_FLOAT and float(w_variant) != floorf(float(w_variant)):
++			_record_error(ERR_SYS05_09, FIELD_WEIGHTS, w_variant, "non-int weight")
++			return []
++		var wi: int = int(w_variant)
++		if wi < 0:
++			_record_error(ERR_SYS05_09, FIELD_WEIGHTS, wi, "negative weight")
++			return []
++		w_ints.append(wi)
++		if not _add_checked(w_sum, wi):
++			_record_error(ERR_SYS05_08, FIELD_WEIGHTS, wi, "weight sum overflow")
++			return []
++		w_sum = w_sum + wi
++	if w_sum == 0:
++		_record_error(ERR_SYS05_09, FIELD_WEIGHTS, w_sum, "weight sum 0")
++		return []
++
++	var bases: Array = []
++	var mods: Array = [] ## {mod, index}
++	var base_sum: int = 0
++	for i in range(w_ints.size()):
++		var wi2: int = int(w_ints[i])
++		if not _mul_checked(total, wi2):
++			_record_error(ERR_SYS05_08, FIELD_AMOUNT, {"total": total, "weight": wi2}, "split multiply overflow")
++			return []
++		var product: int = total * wi2
++		var base_i: int = floori(product / w_sum)
++		bases.append(base_i)
++		base_sum = base_sum + base_i
++		var mod_i: int = product % w_sum
++		mods.append({"mod": mod_i, "index": i})
++	var remainder: int = total - base_sum
++	mods.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
++		if int(a["mod"]) == int(b["mod"]):
++			return int(a["index"]) < int(b["index"])
++		return int(a["mod"]) > int(b["mod"])
++	)
++	for j in range(remainder):
++		var idx: int = int(mods[j]["index"])
++		bases[idx] = int(bases[idx]) + 1
++	return bases
++
++
++func prorate(fee: int, days_held: int) -> int:
++	# FRM-SYS05-05：CEIL(fee × days_held ÷ D)；D = PRM-SYS00-DAYS_PER_SEASON
++	# A20／C-10：乘法溢位 → ERR-SYS05-08
++	assert(_loaded, "CashLedger.prorate before load")
++	_clear_last_error()
++	if fee < 0 or days_held < 0:
++		_record_error(ERR_SYS05_05, FIELD_AMOUNT, {"fee": fee, "days_held": days_held}, "prorate negative input")
++		return 0
++	var days_d: int = Params.get_int(PRM_DAYS_PER_SEASON)
++	assert(days_d > 0, "DAYS_PER_SEASON must be > 0")
++	if days_held == 0 or fee == 0:
++		return 0
++	if not _mul_checked(fee, days_held):
++		_record_error(ERR_SYS05_08, FIELD_AMOUNT, {"fee": fee, "days_held": days_held}, "prorate multiply overflow")
++		return INT_API_FAILURE
++	var product: int = fee * days_held
++	var pad: int = days_d - 1
++	if not _add_checked(product, pad):
++		_record_error(ERR_SYS05_08, FIELD_AMOUNT, product, "prorate ceil-pad overflow")
++		return INT_API_FAILURE
++	# 整數 CEIL(fee * days_held / D) = (fee * days_held + D - 1) / D
++	var numer: int = product + pad
++	return floori(numer / days_d)
++
++
++func charge_mandatory(id: StringName, due: int, reason: StringName, requester: StringName) -> int:
++	# FRM-SYS05-06：paid = MIN(balance, due)；arrears += due − paid；balance 最低到 0
++	assert(_loaded, "CashLedger.charge_mandatory before load")
++	_clear_last_error()
++	if not _is_authorized(requester):
++		_fail(ERR_SYS05_06, FIELD_REQUESTER, requester, "unauthorized")
++		return 0
++	if due <= 0:
++		_fail(ERR_SYS05_05, FIELD_AMOUNT, due, "due must be > 0")
++		return 0
++	var key := String(id)
++	if not _accounts.has(key):
++		_fail(ERR_SYS05_04, FIELD_ACCOUNT, id, "unknown account")
++		return 0
++	var acc: Account = _accounts[key]
++	var paid: int = due
++	if acc.balance < paid:
++		paid = acc.balance
++	var unpaid: int = due - paid
++	if paid > 0:
++		# 分錄：帳戶 −paid，SINK +paid
++		var err: Error = post([
++			make_entry(id, 0 - paid),
++			make_entry(ID_SINK, paid),
++		], reason, requester)
++		if err != OK:
++			return 0
++	if unpaid > 0:
++		acc.arrears = acc.arrears + unpaid
++		_bump_season_stat(key, SeasonLedgerReport.KEY_ARREARS_NEW, unpaid)
++		arrears_changed.emit(acc.id, acc.arrears, acc.arrears_seasons)
++	_bump_season_stat(key, SeasonLedgerReport.KEY_CHARGES, due)
++	return paid
++
++
++func max_affordable_qty(actor: StringName, port: StringName, good: StringName) -> int:
++	# FRM-SYS05-09／D-124（Owner 2026-11-24；docs/spec v6.99.220；03_Systems r574）：
++	# q_afford = 最大 q 同時滿足 buy_total(q) ≤ balance 且 q ≤ s
++	# ＝ MIN(現金可負擔量, s)；s = 該港該貨 MARKET 庫存。
++	# s = 0 → 回 0，不以 q = 1 試探；倍增／二分不得以 q > s 呼叫 quote()
++	# （r451：買量須 ≤ s，否則 ERR-SYS04-06；收斂上界＝回到 quote 定義域，非 C-06 clamp）。
++	# A18：quote 失敗不得當 total＝0；視為該 q 不可買。
++	# 數值例：frm_examples EX-05-09-01 至 03。庫存不再於 FRM-SYS05-10 重做。
++	assert(_loaded, "CashLedger.max_affordable_qty before load")
++	var bal: int = balance(actor)
++	## 17-93 C CALLCOUNT: classify from path outcome／known stock only（no extra quote／mid_price）.
++	var cc_on: bool = M1bCallcount.is_active()
++	var stock_seen: int = -1
++	if bal <= 0:
++		if cc_on:
++			stock_seen = _callcount_stock(port, good)
++			M1bCallcount.note_afford(0, stock_seen, false, false, 0)
++		return 0
++	if _quote_provider == null:
++		_record_error(ERR_SYS05_04, "quote_provider", null, "quote provider missing (MarketPricer WP-06 gap)")
++		if cc_on:
++			stock_seen = _callcount_stock(port, good)
++			M1bCallcount.note_afford(0, stock_seen, false, false, 0)
++		return 0
++	## FRM-SYS05-09／D-124／D-125 甲（Owner 2026-11-25；v6.99.222）：
++	## 庫存上界無條件適用（不限 MarketPricer／DemoQuoteProvider）；
++	## exclusive upper = s+1；s = MARKET 庫存。舊測 Given 須先種足量庫存。
++	## abs_hi sentinel -1 =「尚未設庫存上界」(AI_README 6.2 EX-02；不得輸出／存檔)。
++	## D-08d：容器地址字串只由 GoodsLedger.container_id 產生；KIND+PORT Dictionary
++	## → get_qty → _container_key → container_id（不用 make_market）。
++	## 2.8：GoodsLedger.is_loaded 未見 03_Systems H → 缺口見 evening-17-69-lane2
++	## （is_loaded 沿用既有 Autoload 慣例）。
++	var abs_hi: int = -1
++	if GoodsLedger.is_loaded():
++		var port_s: String = String(port)
++		var market: Dictionary = {
++			GoodsLedger.KEY_KIND: GoodsLedger.KIND_MARKET,
++			GoodsLedger.KEY_PORT: port_s,
++		}
++		var stock_cap: int = GoodsLedger.get_qty(market, good)
++		stock_seen = stock_cap
++		## D-124／EX-05-09-03：s = 0 → 0；不得以 q = 1 呼叫 quote()。
++		if stock_cap < 1:
++			if cc_on:
++				M1bCallcount.note_afford(0, stock_seen, false, false, 0)
++			return 0
++		abs_hi = stock_cap + 1
++		## FRM-SYS05-09／D-124（17-88 A2／H5）：
++		## abs_hi 已定且 s≥1 後，先單次 quote(q＝s) 取總額；總額有效且 ≤ 餘額 → 直接回 s。
++		## 否則（報價失敗或總額 > 餘額）走現行搜尋；結果與副作用不變；不以 q > s 呼叫 quote。
++		var t_stock: int = _quote_buy_total(port, good, stock_cap)
++		if t_stock >= 0 and t_stock <= bal:
++			if cc_on:
++				M1bCallcount.note_afford(stock_cap, stock_seen, true, false, 0)
++			return stock_cap
++	# 擴張上界：hi 倍增直到 total > bal 或 quote 失敗（或碰到 s+1，永不 quote q>s）
++	var lo: int = 0
++	var hi: int = 1
++	var search_quotes: int = 0
++	while true:
++		if abs_hi > 0 and hi >= abs_hi:
++			hi = abs_hi
++			break
++		var t_hi: int = _quote_buy_total(port, good, hi)
++		search_quotes += 1
++		if t_hi < 0 or t_hi > bal:
++			break
++		lo = hi
++		# hi = hi * 2 without literal 2
++		var next_hi: int = hi + hi
++		if next_hi <= hi:
++			# overflow / cap
++			break
++		if abs_hi > 0 and next_hi >= abs_hi:
++			hi = abs_hi
++			break
++		hi = next_hi
++	# 二分
++	while lo + 1 < hi:
++		var mid: int = floori((lo + hi) / INT_DIV_MID_DENOM)
++		var t_mid: int = _quote_buy_total(port, good, mid)
++		search_quotes += 1
++		if t_mid < 0 or t_mid > bal:
++			hi = mid
++		else:
++			lo = mid
++	# 整數 quote 校正：確認 lo 可負擔、lo+1 不可
++	if lo > 0:
++		var t_lo: int = _quote_buy_total(port, good, lo)
++		search_quotes += 1
++		if t_lo < 0 or t_lo > bal:
++			lo = lo - 1
++	if cc_on:
++		M1bCallcount.note_afford(lo, stock_seen, false, true, search_quotes)
++	return lo
++
++
++func _callcount_stock(port: StringName, good: StringName) -> int:
++	## 17-93 C: read MARKET stock for classification only（GoodsLedger；no quote／mid_price）.
++	if not GoodsLedger.is_loaded():
++		return -1
++	var market: Dictionary = {
++		GoodsLedger.KEY_KIND: GoodsLedger.KIND_MARKET,
++		GoodsLedger.KEY_PORT: String(port),
++	}
++	return GoodsLedger.get_qty(market, good)
++
++
++func buy_slider_max(q_afford: int, hold_free: int, stock: int) -> int:
++	# FRM-SYS05-10：買 = MIN(q_afford, hold_free, stock)
++	# D-124：庫存上界已在 FRM-SYS05-09 的 q_afford；此處不再重做 stock 語意。
++	# A22／C-06：負數不得靜默夾成 0
++	_clear_last_error()
++	if q_afford < 0 or hold_free < 0 or stock < 0:
++		_record_error(
++			ERR_SYS05_05,
++			FIELD_AMOUNT,
++			{"q_afford": q_afford, "hold_free": hold_free, "stock": stock},
++			"buy_slider_max negative input"
++		)
++		return INT_API_FAILURE
++	var m: int = q_afford
++	if hold_free < m:
++		m = hold_free
++	if stock < m:
++		m = stock
++	return m
++
++
++func sell_slider_max(cargo_held: int) -> int:
++	# FRM-SYS05-10：賣 = cargo_held（不受現金限制）
++	if cargo_held < 0:
++		return 0
++	return cargo_held
++
++
++func close_season() -> SeasonLedgerReport:
++	# F 季末：1 帳戶升序 → 2 ChargeSchedule 登記序 FRM-05 → 3 FRM-06 → 4 FRM-08 → 5 報表 → 6 清明細
++	assert(_loaded, "CashLedger.close_season before load")
++	var days_d: int = Params.get_int(PRM_DAYS_PER_SEASON)
++	var bankrupt_lim: int = Params.get_int(PRM_ARREARS_SEASONS_TO_BANKRUPT)
++	var season_end_exclusive: int = _season_start_day + days_d
++
++	var ids: Array = _accounts.keys()
++	ids.sort()
++	for id_variant in ids:
++		var acc_id: String = String(id_variant)
++		var acc: Account = _accounts[acc_id]
++		if acc.kind == Account.Kind.SOURCE or acc.kind == Account.Kind.SINK:
++			continue
++		# 2 依 ChargeSchedule 登記序
++		for sched_variant in _charges:
++			var sched: ChargeSchedule = sched_variant
++			if String(sched.account_id) != acc_id:
++				continue
++			var days_held: int = _days_held_in_season(sched, _season_start_day, season_end_exclusive)
++			if days_held <= 0:
++				continue
++			var due: int = prorate(sched.fee_per_season, days_held)
++			if due <= 0:
++				continue
++			# 3 FRM-SYS05-06 扣費入 SINK
++			charge_mandatory(sched.account_id, due, sched.reason, sched.requester)
++		# 4 FRM-SYS05-08；A19：達門檻只發一次，清償歸零後可再發
++		if acc.arrears > 0:
++			acc.arrears_seasons = acc.arrears_seasons + 1
++		else:
++			acc.arrears_seasons = 0
++			_bankruptcy_referred_ids.erase(acc_id)
++		arrears_changed.emit(acc.id, acc.arrears, acc.arrears_seasons)
++		if acc.arrears_seasons >= bankrupt_lim:
++			if not _bankruptcy_referred_ids.has(acc_id):
++				_bankruptcy_referred_ids[acc_id] = true
++				bankruptcy_referred.emit(acc.id)
++
++	# 5 SeasonLedgerReport
++	var report := SeasonLedgerReport.new()
++	report.season_index = _season_index
++	for id_variant2 in ids:
++		var k: String = String(id_variant2)
++		var acc_r: Account = _accounts[k]
++		var stats: Dictionary = _season_stats.get(k, _empty_stats())
++		stats[SeasonLedgerReport.KEY_CLOSING] = acc_r.balance
++		report.accounts[k] = stats.duplicate()
++
++	# 6 清除上季 Posting 明細
++	_postings.clear()
++	_season_index = _season_index + 1
++	_season_start_day = season_end_exclusive
++	_reset_season_stats_opening()
++	# D-05(c): emit closed season_index（首季 0）；report already holds pre-bump index.
++	season_ledger_closed.emit(report.season_index, report)
++	return report
++
++
++func sum_all_balances() -> int:
++	## 守恆觀察：Σ 全帳戶 balance（示範 5.1 / FRM-SYS05-01）
++	assert(_loaded, "CashLedger.sum_all_balances before load")
++	var keys: Array = _accounts.keys()
++	keys.sort()
++	var s: int = 0
++	for k in keys:
++		s = s + (_accounts[k] as Account).balance
++	return s
++
++
++func market_net_recovery_delta(sink_delta: int, source_issued_delta: int) -> int:
++	# FRM-SYS05-04：ΔSINK − Δ|SOURCE| 發出
++	return sink_delta - source_issued_delta
++
++
++func quantize_money(x: float, mode: int) -> int:
++	# D-01／N-04: sole snap = AmountQuantize.quantize_amount；then ceili／floori (C-09).
++	assert(mode == MODE_CEIL or mode == MODE_FLOOR, "CashLedger.quantize_money mode must be CEIL or FLOOR")
++	var q: float = AmountQuantize.quantize_amount(x)
++	if mode == MODE_CEIL:
++		return ceili(q)
++	return floori(q)
++
++
++func _quote_buy_total(port: StringName, good: StringName, qty: int) -> int:
++	## A18：quote 失敗（error 鍵）回 INT_API_FAILURE，不得把 total_li＝0 當可負擔.
++	if _quote_provider == null:
++		return INT_API_FAILURE
++	if not _quote_provider.has_method("quote"):
++		_record_error(ERR_SYS05_04, "quote_provider", null, "quote provider missing quote()")
++		return INT_API_FAILURE
++	var q: Variant = _quote_provider.call("quote", port, good, SIDE_BUY, qty)
++	if typeof(q) != TYPE_DICTIONARY:
++		return INT_API_FAILURE
++	var d: Dictionary = q
++	if d.has(KEY_ERROR):
++		return INT_API_FAILURE
++	if not d.has(KEY_TOTAL_LI):
++		return INT_API_FAILURE
++	return int(d[KEY_TOTAL_LI])
++
++
++func _days_held_in_season(sched: ChargeSchedule, season_start: int, season_end_exclusive: int) -> int:
++	# 含起日、不含止日；裁切至本季
++	var start_i: int = sched.start_day
++	if start_i < season_start:
++		start_i = season_start
++	var end_i: int = season_end_exclusive
++	if sched.end_day >= 0 and sched.end_day < end_i:
++		end_i = sched.end_day
++	if end_i <= start_i:
++		return 0
++	return end_i - start_i
++
++
++func _is_authorized(requester: StringName) -> bool:
++	# AUTHORIZED_REQUESTERS unchanged（D-03／D-23c）；exceptions are named constants only.
++	if requester == REQUESTER_GENESIS_GRANT:
++		return true
++	if requester == REQUESTER_TRADER_GENESIS_GRANT:
++		return true
++	for r in AUTHORIZED_REQUESTERS:
++		if r == requester:
++			return true
++	return false
++
++
++func _coerce_entry(item: Variant) -> PostingEntry:
++	if item is PostingEntry:
++		var pe: PostingEntry = item
++		if not _is_int_amount(pe.amount):
++			return null
++		return pe
++	if typeof(item) == TYPE_DICTIONARY:
++		var d: Dictionary = item
++		if not d.has("account_id") or not d.has("amount"):
++			return null
++		var amt: Variant = d["amount"]
++		if not _is_int_amount(amt):
++			return null
++		return make_entry(StringName(String(d["account_id"])), int(amt))
++	return null
++
++
++func _is_int_amount(value: Variant) -> bool:
++	# ERR-SYS05-05：非整數拒絕（含 1.5）
++	if typeof(value) == TYPE_INT:
++		return true
++	if typeof(value) == TYPE_FLOAT:
++		return float(value) == floorf(float(value))
++	return false
++
++
++func _add_checked(a: int, b: int) -> bool:
++	# ERR-SYS05-08 粗檢：同號相加不可變號反向溢位
++	if b == 0:
++		return true
++	if b > 0:
++		return a <= a + b
++	return a >= a + b
++
++
++func _mul_checked(a: int, b: int) -> bool:
++	# A20／C-10／ERR-SYS05-08：乘法溢位檢查（不得依賴環繞）
++	if a == 0 or b == 0:
++		return true
++	var product: int = a * b
++	return product / a == b
++
++
++func _restore_snap(balances: Dictionary, arrears_map: Dictionary, season_stats: Dictionary = {}) -> void:
++	## A20：還原分錄帳戶＋SINK 抵欠與季統計
++	for k in balances.keys():
++		var acc: Account = _accounts[k]
++		acc.balance = int(balances[k])
++		acc.arrears = int(arrears_map[k])
++	if not season_stats.is_empty():
++		_season_stats = season_stats.duplicate(true)
++
++
++func _ensure_system_account(id: StringName, kind: Account.Kind) -> void:
++	var key := String(id)
++	if _accounts.has(key):
++		return
++	var acc := Account.new()
++	acc.id = id
++	acc.kind = kind
++	acc.owner_id = &""
++	acc.balance = 0
++	acc.arrears = 0
++	acc.arrears_seasons = 0
++	_accounts[key] = acc
++	_init_season_stats(key)
++
++
++func _init_season_stats(key: String) -> void:
++	_season_stats[key] = _empty_stats()
++	var acc: Account = _accounts[key]
++	_season_stats[key][SeasonLedgerReport.KEY_OPENING] = acc.balance
++
++
++func _empty_stats() -> Dictionary:
++	return {
++		SeasonLedgerReport.KEY_OPENING: 0,
++		SeasonLedgerReport.KEY_SUM_CREDIT: 0,
++		SeasonLedgerReport.KEY_SUM_DEBIT: 0,
++		SeasonLedgerReport.KEY_CHARGES: 0,
++		SeasonLedgerReport.KEY_ARREARS_NEW: 0,
++		SeasonLedgerReport.KEY_CLOSING: 0,
++	}
++
++
++func _bump_season_stat(key: String, field: String, delta: int) -> void:
++	if not _season_stats.has(key):
++		_init_season_stats(key)
++	var row: Dictionary = _season_stats[key]
++	row[field] = int(row.get(field, 0)) + delta
++	_season_stats[key] = row
++
++
++func _reset_season_stats_opening() -> void:
++	for k in _accounts.keys():
++		_init_season_stats(String(k))
++
++
++func _clear_state() -> void:
++	_accounts = {}
++	_postings = []
++	_charges = []
++	_next_posting_id = 1
++	_day = DAY_PLACEHOLDER
++	_season_index = 0
++	_season_start_day = DAY_PLACEHOLDER
++	_season_stats = {}
++	_loaded = false
++	_quote_provider = null
++	_bankruptcy_referred_ids = {}
++	_last_apply_meta = []
++	_last_post_reason = &""
++	_clear_last_error()
++
++
++func _clear_last_error() -> void:
++	_last_error = {}
++
++
++func _fail(code: StringName, field: String, value: Variant, message: String) -> Error:
++	# r589／D290／R2-05: status fail → FAILED；ErrorInfo via last_error() only.
++	_record_error(code, field, value, message)
++	return FAILED
++
++
++func _record_error(code: StringName, field: String, value: Variant, message: String) -> void:
++	var info: Dictionary = _err(code, field, value, message)
++	_last_error = info
++	push_error("CashLedger: %s" % str(info))
++
++
++func _err(code: StringName, field: String, value: Variant, message: String) -> Dictionary:
++	# D-04 ErrorInfo = {code, sys, detail}; C-06 file/field/value live in detail.
++	return ErrorInfoUtil.make_validation(code, SYS_ID, SCRIPT_PATH, field, value, message)
++
++
++func _emit_errors(errors: Array) -> void:
++	for e in errors:
++		push_error("CashLedger: %s" % str(e))
+diff --git a/sim/callcount_ports/market_pricer_callcount.gd b/sim/callcount_ports/market_pricer_callcount.gd
+new file mode 100644
+index 0000000..702d6c5
+--- /dev/null
++++ b/sim/callcount_ports/market_pricer_callcount.gd
+@@ -0,0 +1,561 @@
++extends Node
++## Autoload: MarketPricer — SYS-04 pure pricing (TechSpec 3.5 / WP-06／WP-32).
++## _ready() only clears fields; load_and_validate() loads curve + FRM checks (2.2-01).
++## No signals; does not write ST-GOOD／ST-CASH.
++## WP-32／15.1: denominator from GoodsLedger.offtake_snapshot (previous-day); anchor = base_price_li.
++## D-01: money float→int only via AmountQuantize.quantize_amount then ceili／floori.
++## D-04: ErrorInfo {code,sys,detail} for validate Arrays／last_error(); no ERR→int.
++
++const CURVE_PATH := "res://data/market/price_curve.tres"
++const SCRIPT_PATH := "res://autoload/market_pricer.gd"
++const SYS_ID := &"SYS-04"
++
++const PRM_HALF_SPREAD := "PRM-SYS04-HALF_SPREAD"
++const PRM_IND_HI2 := "PRM-SYS04-IND_HI2"
++const PRM_IND_HI1 := "PRM-SYS04-IND_HI1"
++const PRM_IND_LO1 := "PRM-SYS04-IND_LO1"
++const PRM_IND_LO2 := "PRM-SYS04-IND_LO2"
++const PRM_MIN_CASH_UNIT := "PRM-SYS05-MIN_CASH_UNIT"
++
++## TechSpec 3.5 H: side BUY=0, SELL=1 (allowed 0／1 literals per C-03).
++const SIDE_BUY := 0
++const SIDE_SELL := 1
++
++## FRM-SYS04-10／D-08g: named band enum — 0 過低／1 偏低／2 均衡／3 偏高／4 過高（數字越大越貴）.
++## Call sites must use BAND_* names; never compare bare 0..4 (D-08g).
++enum Band {
++	VERY_LOW,
++	LOW,
++	EQUILIBRIUM,
++	HIGH,
++	VERY_HIGH,
++}
++
++const BAND_VERY_LOW := Band.VERY_LOW
++const BAND_LOW := Band.LOW
++const BAND_EQUILIBRIUM := Band.EQUILIBRIUM
++const BAND_HIGH := Band.HIGH
++const BAND_VERY_HIGH := Band.VERY_HIGH
++
++## FRM-SYS04-07: 斷點數 ≥ 2 (built from 0／1 only).
++const MIN_BREAKPOINTS := 2 ## EX-03: curve needs ≥2 breakpoints
++const TRAPEZOID_DENOM := 2.0 ## D-84f: trapezoid area divisor (was 1.0+1.0)
++
++const ERR_SYS04_01 := &"ERR-SYS04-01"
++const ERR_SYS04_02 := &"ERR-SYS04-02"
++const ERR_SYS04_03 := &"ERR-SYS04-03"
++const ERR_SYS04_04 := &"ERR-SYS04-04"
++const ERR_SYS04_05 := &"ERR-SYS04-05"
++const ERR_SYS04_06 := &"ERR-SYS04-06"
++## ERR-SYS04-07 retired (WP-32／15.1 附錄 F — transit anchor removed).
++const ERR_SYS04_08 := &"ERR-SYS04-08"
++
++const CODE_PARAMS_NOT_LOADED := &"PARAMS_NOT_LOADED"
++const CODE_CURVE_MISSING := &"CURVE_MISSING"
++const CODE_CURVE_TYPE := &"CURVE_TYPE"
++const CODE_GOODS_LEDGER := &"GoodsLedger"
++const CODE_UNKNOWN_GOOD := &"UNKNOWN_GOOD"
++## A21：未知港口（避免 make_market／get_qty 順帶登記容器，TD-17 延伸）
++const CODE_UNKNOWN_PORT := &"UNKNOWN_PORT"
++const CODE_BAD_OFFTAKE := &"BAD_OFFTAKE"
++const FIELD_PORT_ID := "port_id"
++
++const PRM_DAYS_PER_WEEK := "PRM-SYS04-DAYS_PER_WEEK"
++const FIELD_WINDOW_QTY := "window_qty"
++const FIELD_WINDOW_DAYS := "window_days"
++
++const KEY_TOTAL_LI := "total_li"
++const KEY_AVG_LI := "avg_li"
++const KEY_MID_AFTER := "mid_after"
++const KEY_BAND_AFTER := "band_after"
++const KEY_ERROR := "error"
++
++const FIELD_PARAMS := "Params"
++const FIELD_CURVE := "price_curve"
++const FIELD_WEEKS := "weeks"
++const FIELD_MULTS := "mults"
++const FIELD_ANCHOR := "anchor_price_li"
++const FIELD_IND := "IND_*"
++const FIELD_QTY := "qty"
++const FIELD_SIDE := "side"
++const FIELD_GOODS_LEDGER := "GoodsLedger"
++const FIELD_OFFTAKE := "offtake_snapshot"
++
++const EQ_MULT := 1.0 ## FRM-SYS04-10／r475: IND_LO1 ≤ 1 ≤ IND_HI1 (結構 1.0)
++
++var _curve: PriceCurve = null
++var _loaded: bool = false
++## D-04: last single-call ErrorInfo {code,sys,detail}; empty Dictionary when none.
++var _last_error: Dictionary = {}
++
++
++func _ready() -> void:
++	_clear_state()
++
++
++func load_and_validate(curve_path: String = CURVE_PATH) -> Array:
++	# 2.2-01／2.2-02: load curve + FRM-SYS04-07／08／10; no quotes; no writes.
++	var errors: Array = []
++	_curve = null
++	_loaded = false
++	_clear_last_error()
++
++	if not Params.is_loaded():
++		errors.append(_err(CODE_PARAMS_NOT_LOADED, SCRIPT_PATH, FIELD_PARAMS, null, "Params must load_and_validate before MarketPricer"))
++		_emit_errors(errors)
++		return errors
++
++	if not FileAccess.file_exists(curve_path):
++		errors.append(_err(CODE_CURVE_MISSING, curve_path, FIELD_CURVE, null, "price_curve.tres not found"))
++		_emit_errors(errors)
++		return errors
++
++	var res: Resource = ResourceLoader.load(curve_path, "", ResourceLoader.CACHE_MODE_IGNORE)
++	if res == null or not (res is PriceCurve):
++		errors.append(_err(CODE_CURVE_TYPE, curve_path, FIELD_CURVE, res, "expected PriceCurve Resource"))
++		_emit_errors(errors)
++		return errors
++
++	_curve = res as PriceCurve
++	errors.append_array(_validate_curve(_curve, curve_path))
++	errors.append_array(_validate_indicator_order())
++	errors.append_array(_validate_floor_anchors())
++
++	if errors.is_empty():
++		_loaded = true
++	else:
++		_loaded = false
++		_curve = null
++		_emit_errors(errors)
++	return errors
++
++
++func is_loaded() -> bool:
++	return _loaded
++
++
++func last_error() -> Dictionary:
++	# D-04: single-call failures (quote／mid_price) expose ErrorInfo here.
++	return _last_error.duplicate(true)
++
++
++func validate() -> Array:
++	# H: validate() -> Array — re-run FRM checks on current curve／params／anchors.
++	assert(_curve != null or not _loaded, "validate without curve")
++	var errors: Array = []
++	if not Params.is_loaded():
++		errors.append(_err(CODE_PARAMS_NOT_LOADED, SCRIPT_PATH, FIELD_PARAMS, null, "Params not loaded"))
++		return errors
++	if _curve == null:
++		errors.append(_err(CODE_CURVE_MISSING, CURVE_PATH, FIELD_CURVE, null, "no curve loaded"))
++		return errors
++	errors.append_array(_validate_curve(_curve, CURVE_PATH))
++	errors.append_array(_validate_indicator_order())
++	errors.append_array(_validate_floor_anchors())
++	return errors
++
++
++func mid_price(port_id: StringName, good_id: StringName) -> float:
++	# FRM-SYS04-03: mid = anchor × m(w); w via single weeks formula (D-34d／N-04).
++	assert(_loaded, "MarketPricer.mid_price before load_and_validate")
++	## 17-93 C CALLCOUNT: count only（no behaviour change）.
++	if M1bCallcount.is_active():
++		M1bCallcount.note_mid_price()
++	_clear_last_error()
++	var ctx: Dictionary = _resolve_context(port_id, good_id)
++	if ctx.has(KEY_ERROR):
++		_fail_from_ctx(ctx)
++		return 0.0
++	var anchor: int = int(ctx[FIELD_ANCHOR])
++	# stock／weekly_offtake written as int／float in _context（C-09: no float→int via int()）.
++	var stock_mid: int = ctx["stock"]
++	var weekly_mid: float = ctx["weekly_offtake"]
++	var w: Variant = _stock_weeks_raw(stock_mid, weekly_mid)
++	var m: float = _floor_mult() if w == null else _m_of_w(float(w))
++	return float(anchor) * m
++
++
++func quote(port_id: StringName, good_id: StringName, side: int, qty: int) -> Dictionary:
++	# FRM-SYS04-04／05 + D-01: batch area; quantize_amount then CEIL buy／FLOOR sell.
++	assert(_loaded, "MarketPricer.quote before load_and_validate")
++	## 17-93 C CALLCOUNT: count only（no behaviour change）.
++	if M1bCallcount.is_active():
++		M1bCallcount.note_quote()
++	_clear_last_error()
++	var out: Dictionary = {
++		KEY_TOTAL_LI: 0,
++		KEY_AVG_LI: 0.0,
++		KEY_MID_AFTER: 0.0,
++		KEY_BAND_AFTER: BAND_EQUILIBRIUM,
++	}
++
++	if side != SIDE_BUY and side != SIDE_SELL:
++		out[KEY_ERROR] = ERR_SYS04_06
++		_record_error(ERR_SYS04_06, FIELD_SIDE, side, "invalid side")
++		return out
++
++	# ERR-SYS04-06 — q ≤ 0 or buy qty > stock
++	if qty <= 0:
++		out[KEY_ERROR] = ERR_SYS04_06
++		_record_error(ERR_SYS04_06, FIELD_QTY, qty, "qty<=0")
++		return out
++
++	var ctx: Dictionary = _resolve_context(port_id, good_id)
++	if ctx.has(KEY_ERROR):
++		out[KEY_ERROR] = ctx[KEY_ERROR]
++		_fail_from_ctx(ctx)
++		return out
++
++	var anchor: int = int(ctx[FIELD_ANCHOR])
++	var stock: int = int(ctx["stock"])
++	var weekly_offtake: float = float(ctx["weekly_offtake"])
++
++	if side == SIDE_BUY and qty > stock:
++		out[KEY_ERROR] = ERR_SYS04_06
++		_record_error(ERR_SYS04_06, FIELD_QTY, qty, "buy qty>%s stock" % stock)
++		return out
++
++	var stock_after: int = stock - qty if side == SIDE_BUY else stock + qty
++	var area: float = batch_area(anchor, weekly_offtake, stock, stock_after)
++	var half: float = Params.get_float(PRM_HALF_SPREAD)
++	var total: int = 0
++	if side == SIDE_BUY:
++		# FRM-SYS04-05 + D-01: CEIL(quantize(Area × (1 + HALF_SPREAD)))
++		total = ceili(AmountQuantize.quantize_amount(area * (EQ_MULT + half)))
++	else:
++		# FRM-SYS04-05 + D-01: FLOOR(quantize(Area × (1 − HALF_SPREAD)))
++		total = floori(AmountQuantize.quantize_amount(area * (EQ_MULT - half)))
++
++	var w_after: Variant = _stock_weeks_raw(stock_after, weekly_offtake)
++	var mid_after: float = (
++		float(anchor) * _floor_mult() if w_after == null else float(anchor) * _m_of_w(float(w_after))
++	)
++	var ratio: float = mid_after / float(anchor) if anchor > 0 else 0.0
++	out[KEY_TOTAL_LI] = total
++	out[KEY_AVG_LI] = float(total) / float(qty)
++	out[KEY_MID_AFTER] = mid_after
++	out[KEY_BAND_AFTER] = indicator_band(ratio)
++	return out
++
++
++func stock_weeks(port_id: StringName, good_id: StringName) -> Variant:
++	## D-34d／FRM-SYS04-01: weeks = stock ÷ weekly_offtake；window_qty＝0 → null（不得填 0）.
++	assert(_loaded, "MarketPricer.stock_weeks before load_and_validate")
++	_clear_last_error()
++	var ctx: Dictionary = _resolve_context(port_id, good_id)
++	if ctx.has(KEY_ERROR):
++		_fail_from_ctx(ctx)
++		return null
++	var stock_sw: int = ctx["stock"]
++	var weekly_sw: float = ctx["weekly_offtake"]
++	return _stock_weeks_raw(stock_sw, weekly_sw)
++
++
++func indicator_band(ratio: float) -> int:
++	# FRM-SYS04-10／xlsx B457: r≥HI2 過高；r>HI1 偏高；r≥LO1 均衡；r>LO2 偏低；else 過低.
++	assert(_loaded or Params.is_loaded(), "MarketPricer.indicator_band without Params")
++	var hi2: float = Params.get_float(PRM_IND_HI2)
++	var hi1: float = Params.get_float(PRM_IND_HI1)
++	var lo1: float = Params.get_float(PRM_IND_LO1)
++	var lo2: float = Params.get_float(PRM_IND_LO2)
++	if ratio >= hi2:
++		return BAND_VERY_HIGH
++	if ratio > hi1:
++		return BAND_HIGH
++	if ratio >= lo1:
++		return BAND_EQUILIBRIUM
++	if ratio > lo2:
++		return BAND_LOW
++	return BAND_VERY_LOW
++
++
++func multiplier_at_weeks(w: float) -> float:
++	## Test／內部輔助：FRM-SYS04-02 m(w). Not in H; used by TST-SYS04-02／03 via mid_price path preferred.
++	assert(_loaded, "MarketPricer.multiplier_at_weeks before load")
++	return _m_of_w(w)
++
++
++func _resolve_context(port_id: StringName, good_id: StringName) -> Dictionary:
++	var port_s: String = String(port_id)
++	var good_s: String = String(good_id)
++
++	# A21：先驗港口存在，再碰 GoodsLedger.make_market（查詢會登記容器）.
++	if not PortRegistry.is_loaded():
++		return {
++			KEY_ERROR: CODE_UNKNOWN_PORT,
++			"field": FIELD_PORT_ID,
++			"value": port_s,
++			"message": "PortRegistry not loaded",
++		}
++	var port_def: PortDef = PortRegistry.get_port(port_s)
++	if port_def == null:
++		return {
++			KEY_ERROR: CODE_UNKNOWN_PORT,
++			"field": FIELD_PORT_ID,
++			"value": port_s,
++			"message": "unknown port_id",
++		}
++
++	if not GoodCatalog.is_loaded():
++		return {KEY_ERROR: CODE_UNKNOWN_GOOD, "field": "good_id", "value": good_s, "message": "GoodCatalog not loaded"}
++	var good_found := false
++	for id_variant in GoodCatalog.all_ids():
++		if String(id_variant) == good_s:
++			good_found = true
++			break
++	if not good_found:
++		return {KEY_ERROR: CODE_UNKNOWN_GOOD, "field": "good_id", "value": good_s, "message": "unknown good_id"}
++
++	var good: GoodDef = GoodCatalog.get_good(good_s)
++	# FRM-SYS04-11: anchor always GoodDef.base_price_li (all ports／goods).
++	var anchor: int = good.base_price_li
++
++	if not GoodsLedger.is_loaded():
++		return {
++			KEY_ERROR: CODE_GOODS_LEDGER,
++			"field": FIELD_GOODS_LEDGER,
++			"value": null,
++			"message": "GoodsLedger not loaded",
++		}
++
++	# FRM-SYS04-01（改）: previous-day offtake snapshot; empty → window_qty 0 (floor).
++	# A22／C-06：非空快照缺 window_days 或 <1 不得靜默補 1.
++	var snap: Dictionary = GoodsLedger.offtake_snapshot(port_id, good_id)
++	var window_qty: int = 0
++	var window_days: int = 1
++	if not snap.is_empty():
++		window_qty = int(snap.get(FIELD_WINDOW_QTY, 0))
++		if not snap.has(FIELD_WINDOW_DAYS):
++			return {
++				KEY_ERROR: CODE_BAD_OFFTAKE,
++				"field": FIELD_WINDOW_DAYS,
++				"value": null,
++				"message": "offtake snapshot missing window_days",
++			}
++		var wd_v: Variant = snap[FIELD_WINDOW_DAYS]
++		if typeof(wd_v) != TYPE_INT:
++			return {
++				KEY_ERROR: CODE_BAD_OFFTAKE,
++				"field": FIELD_WINDOW_DAYS,
++				"value": wd_v,
++				"message": "offtake window_days must be int",
++			}
++		window_days = int(wd_v)
++		if window_days < 1:
++			return {
++				KEY_ERROR: CODE_BAD_OFFTAKE,
++				"field": FIELD_WINDOW_DAYS,
++				"value": window_days,
++				"message": "offtake window_days must be >= 1",
++			}
++
++	var weekly_offtake: float = 0.0
++	if window_qty > 0:
++		# Cast to float only when computing weekly_offtake／w (15-03).
++		var days_pw: int = Params.get_int(PRM_DAYS_PER_WEEK)
++		weekly_offtake = float(window_qty) * float(days_pw) / float(window_days)
++
++	## D-96(a)／FRM-SYS04-01（改）：weekly_basis = MAX(週去化, 週潛在需求).
++	var potential_dan: int = 0
++	if DemandModel.has_potential_demand_provider() or DemandModel.is_loaded():
++		potential_dan = DemandModel.weekly_potential_demand(port_id, good_id)
++	var weekly_basis: float = weekly_offtake
++	if float(potential_dan) > weekly_basis:
++		weekly_basis = float(potential_dan)
++
++	var market: Dictionary = GoodsLedger.make_market(port_s)
++	var stock: int = GoodsLedger.get_qty(market, good_id)
++	return {
++		FIELD_ANCHOR: anchor,
++		"stock": stock,
++		"weekly_offtake": weekly_basis, ## key kept for callers; value is weekly_basis (D-96a)
++		"weekly_basis": weekly_basis,
++		"weekly_offtake_raw": weekly_offtake,
++		"weekly_potential": potential_dan,
++		FIELD_OFFTAKE: snap,
++	}
++
++
++func _stock_weeks_raw(stock: int, weekly_offtake: float) -> Variant:
++	## D-96(a)／FRM-SYS04-01（改）／09（改） single site (TST-SYS15-19／N-04):
++	## MARKET stock＝0 → w＝0（天花板）；stock>0 且 weekly_basis＝0 → null（地板）；
++	## else w＝stock÷weekly_basis.
++	if stock == 0:
++		return 0.0
++	if weekly_offtake <= 0.0:
++		return null
++	return float(stock) / weekly_offtake
++
++
++func _m_of_w(w: float) -> float:
++	# FRM-SYS04-02: linear interpolation on breakpoints; w ≥ W_n → M_n
++	var n: int = _curve.point_count()
++	var last_i: int = n - 1
++	if w >= _curve.weeks[last_i]:
++		return _curve.mults[last_i]
++	var i: int = 0
++	while i < last_i:
++		var w_i: float = _curve.weeks[i]
++		var w_j: float = _curve.weeks[i + 1]
++		if w_i <= w and w < w_j:
++			var m_i: float = _curve.mults[i]
++			var m_j: float = _curve.mults[i + 1]
++			return m_i + (m_j - m_i) * (w - w_i) / (w_j - w_i)
++		i = i + 1
++	return _curve.mults[0]
++
++
++func _floor_mult() -> float:
++	var last_i: int = _curve.point_count() - 1
++	return _curve.mults[last_i]
++
++
++func batch_area(anchor: int, weekly_offtake: float, stock_before: int, stock_after: int) -> float:
++	## F4③／D-120(b)④／C-14: public rename of _batch_area (signature unchanged).
++	## FRM-SYS04-04／09（改）: Area uses weekly_offtake; weeks via _stock_weeks_raw (N-04).
++	## Signature: batch_area(anchor: int, weekly_offtake: float, stock_before: int, stock_after: int) -> float
++	var q: int = stock_after - stock_before
++	if q < 0:
++		q = 0 - q
++	var w_before: Variant = _stock_weeks_raw(stock_before, weekly_offtake)
++	var w_after: Variant = _stock_weeks_raw(stock_after, weekly_offtake)
++	## R9-65 高-2／D-96(a)／FRM-SYS04-09（改）: null-w = floor.
++	## Do not float(null) and do not substitute 0 (C-06).
++	if w_before == null or w_after == null:
++		return float(anchor) * _floor_mult() * float(q)
++	var c_f: float = weekly_offtake
++	var delta_g: float = _G(float(w_after)) - _G(float(w_before))
++	if delta_g < 0.0:
++		delta_g = 0.0 - delta_g
++	return float(anchor) * c_f * delta_g
++
++
++func _G(x: float) -> float:
++	# FRM-SYS04-04: G(x) = ∫₀ˣ m(w) dw — piecewise trapezoid; beyond W_n = (x − W_n) × M_n
++	# Matches 03_Systems xlsx B460 array formula.
++	if x <= 0.0:
++		return 0.0
++	var n: int = _curve.point_count()
++	var last_i: int = n - 1
++	var total: float = 0.0
++	var i: int = 0
++	while i < last_i:
++		var w_a: float = _curve.weeks[i]
++		var w_b: float = _curve.weeks[i + 1]
++		var m_a: float = _curve.mults[i]
++		var m_b: float = _curve.mults[i + 1]
++		# Clamp integration end into [w_a, w_b]
++		var e: float = x
++		if e < w_a:
++			e = w_a
++		if e > w_b:
++			e = w_b
++		var m_e: float = m_a + (m_b - m_a) * (e - w_a) / (w_b - w_a)
++		total = total + (e - w_a) * (m_a + m_e) / TRAPEZOID_DENOM
++		i = i + 1
++	var w_n: float = _curve.weeks[last_i]
++	if x > w_n:
++		total = total + (x - w_n) * _curve.mults[last_i]
++	return total
++
++
++func _validate_curve(curve: PriceCurve, curve_path: String) -> Array:
++	# FRM-SYS04-07 → ERR-SYS04-01..04
++	var errors: Array = []
++	var n: int = curve.point_count()
++	if curve.weeks.size() != curve.mults.size():
++		errors.append(_err(ERR_SYS04_02, curve_path, FIELD_CURVE, null, "weeks/mults length mismatch"))
++		return errors
++	if n < MIN_BREAKPOINTS:
++		errors.append(_err(ERR_SYS04_02, curve_path, FIELD_CURVE, n, "breakpoint count below FRM-SYS04-07 minimum"))
++		return errors
++
++	# ERR-SYS04-01 — first weeks ≠ 0
++	if curve.weeks[0] != 0.0:
++		errors.append(_err(ERR_SYS04_01, curve_path, FIELD_WEEKS, curve.weeks[0], "W_1 must be 0"))
++
++	# ERR-SYS04-02 — weeks not strictly increasing
++	var i: int = 0
++	while i < n - 1:
++		if not (curve.weeks[i + 1] > curve.weeks[i]):
++			errors.append(_err(ERR_SYS04_02, curve_path, FIELD_WEEKS, curve.weeks[i + 1], "weeks not strictly increasing"))
++			break
++		i = i + 1
++
++	# ERR-SYS04-03 — mult increasing; ERR-SYS04-04 — mult ≤ 0
++	i = 0
++	while i < n:
++		if curve.mults[i] <= 0.0:
++			errors.append(_err(ERR_SYS04_04, curve_path, FIELD_MULTS, curve.mults[i], "mult <= 0"))
++		if i < n - 1 and curve.mults[i + 1] > curve.mults[i]:
++			errors.append(_err(ERR_SYS04_03, curve_path, FIELD_MULTS, curve.mults[i + 1], "mult increasing"))
++		i = i + 1
++	return errors
++
++
++func _validate_indicator_order() -> Array:
++	# FRM-SYS04-10: IND_LO2 < IND_LO1 ≤ 1 ≤ IND_HI1 < IND_HI2 → else ERR-SYS04-08
++	var errors: Array = []
++	var hi2: float = Params.get_float(PRM_IND_HI2)
++	var hi1: float = Params.get_float(PRM_IND_HI1)
++	var lo1: float = Params.get_float(PRM_IND_LO1)
++	var lo2: float = Params.get_float(PRM_IND_LO2)
++	var ok: bool = (lo2 < lo1) and (lo1 <= EQ_MULT) and (EQ_MULT <= hi1) and (hi1 < hi2)
++	if not ok:
++		errors.append(_err(ERR_SYS04_08, "res://data/params/params.json", FIELD_IND, {
++			"LO2": lo2, "LO1": lo1, "HI1": hi1, "HI2": hi2
++		}, "indicator cut points out of order"))
++	return errors
++
++
++func _validate_floor_anchors() -> Array:
++	# FRM-SYS04-08 + D-01: FLOOR(quantize(anchor × M_n × (1 − HALF_SPREAD))) ≥ MIN_CASH_UNIT
++	var errors: Array = []
++	if not GoodCatalog.is_loaded():
++		# Boot without catalog: skip goods scan (SimLoop order loads catalog first).
++		return errors
++	var half: float = Params.get_float(PRM_HALF_SPREAD)
++	var m_n: float = _floor_mult()
++	var min_li: int = Params.get_int(PRM_MIN_CASH_UNIT)
++	for id_variant in GoodCatalog.all_ids():
++		var gid: StringName = StringName(String(id_variant))
++		var def: GoodDef = GoodCatalog.get_good(gid)
++		var raw: float = float(def.base_price_li) * m_n * (EQ_MULT - half)
++		var floor_sell: int = floori(AmountQuantize.quantize_amount(raw))
++		if floor_sell < min_li:
++			errors.append(_err(ERR_SYS04_05, "res://data/goods/", FIELD_ANCHOR, def.base_price_li, "floor sell < 1 li"))
++	return errors
++
++
++func _clear_state() -> void:
++	_curve = null
++	_loaded = false
++	_clear_last_error()
++
++
++func _clear_last_error() -> void:
++	_last_error = {}
++
++
++func _fail_from_ctx(ctx: Dictionary) -> void:
++	var code: StringName = StringName(ctx[KEY_ERROR])
++	var field: String = String(ctx.get("field", KEY_ERROR))
++	var value: Variant = ctx.get("value", null)
++	var message: String = String(ctx.get("message", str(code)))
++	_record_error(code, field, value, message)
++
++
++func _record_error(code: StringName, field: String, value: Variant, message: String) -> void:
++	var info: Dictionary = _err(code, SCRIPT_PATH, field, value, message)
++	_last_error = info
++	push_error("MarketPricer: %s" % str(info))
++
++
++func _err(code: StringName, file_path: String, field: String, value: Variant, message: String) -> Dictionary:
++	# D-04 ErrorInfo = {code, sys, detail}; C-06 file/field/value live in detail.
++	return ErrorInfoUtil.make_validation(code, SYS_ID, file_path, field, value, message)
++
++
++func _emit_errors(errors: Array) -> void:
++	for e in errors:
++		push_error("MarketPricer: %s" % str(e))
+diff --git a/sim/callcount_ports/sim_engine_callcount.gd b/sim/callcount_ports/sim_engine_callcount.gd
+new file mode 100644
+index 0000000..51f7766
+--- /dev/null
++++ b/sim/callcount_ports/sim_engine_callcount.gd
+@@ -0,0 +1,490 @@
++class_name SimEngine
++extends RefCounted
++## SYS-23 runner core (WP-26 layer-1; WP-27 layer-2 RELOCATE). Does not touch autoload
++## private state; caller supplies session_reset Callable between combos (tests／CLI).
++
++
++const ERR_SYS23_03 := "ERR-SYS23-03"
++const ERR_SYS23_07 := "ERR-SYS23-07"
++const PRM_DAYS_PER_SEASON := "PRM-SYS00-DAYS_PER_SEASON"
++const PRM_SEASONS_PER_YEAR := "PRM-SYS00-SEASONS_PER_YEAR"
++const PRM_PPM_SCALE := "PRM-SYS06-PPM_SCALE"
++const PRM_ROUND_EPS := "PRM-SYS04-ROUND_EPS"
++const MERGED_PARAMS_DIR := "user://sim_merged/"
++
++## Boot path bundle (formal defaults; tests override with fixtures).
++var params_formal_path: String = SimParamsMerge.FORMAL_PARAMS_PATH
++var goods_dir: String = GoodCatalog.GOODS_DIR
++var ports_dir: String = PortRegistry.PORTS_DIR
++var curve_path: String = MarketPricer.CURVE_PATH
++var sea_nodes_dir: String = SeaLanes.NODES_DIR
++var sea_regions_dir: String = SeaLanes.REGIONS_DIR
++var sea_lanes_dir: String = SeaLanes.LANES_DIR
++var demand_tables_path: String = DemandModel.TABLES_PATH
++
++## Optional: called before each combo boot to clear Autoload session (must not live in sim/).
++var session_reset: Callable = Callable()
++## R9-54 Y5 formal inject (WP-59): optional hook (combo_index, day) before each tick_day.
++## Prefer set_before_day_hook／clear_before_day_hook over writing the field.
++## WP-58 Y1 still injects TradeDesk day errors into the buffer drained by public
++## take_day_errors (SimLoop step 6); do not reintroduce private _day_errors writes
++## when a public inject path exists.
++var _before_day: Callable = Callable()
++## 17-59／17-60 W5: print-only season progress (no state change; golden identical).
++var print_season_progress: bool = false
++## 17-85 B: print-only per-day progress (default off; no Time.*／sampler／ledger).
++var print_day_progress: bool = false
++## Wall-clock start for ETA lines (set at job start).
++var _progress_t0_msec: int = 0
++
++
++func set_before_day_hook(hook: Callable) -> void:
++	## R9-54 Y5: formal test／CLI inject before each day tick.
++	_before_day = hook
++
++
++func clear_before_day_hook() -> void:
++	_before_day = Callable()
++
++
++func run_scenario_dict(scenario: Dictionary) -> Dictionary:
++	## scenario must already be validated／normalized.
++	## Returns {ok, errors, summaries, combo_rows, sampler, out}.
++	var errors: PackedStringArray = PackedStringArray()
++
++	var seeds: Array = scenario[SimScenarioValidator.KEY_SEEDS]
++	var grid: Dictionary = scenario[SimScenarioValidator.KEY_GRID]
++	var overrides: Dictionary = scenario[SimScenarioValidator.KEY_OVERRIDES]
++	var jobs: Array = SimGridExpand.expand(grid, seeds)
++	## Print combo count (紅隊-42 visibility).
++	print(
++		"sim_engine: combos=%s seeds=%s jobs=%s"
++		% [str(_combo_count(grid)), str(seeds.size()), str(jobs.size())]
++	)
++
++	var summaries: Array = []
++	## Aggregate season samples across all runs into one sampler for CSV write.
++	var all_sampler := SimSampler.new()
++	all_sampler.acc = SimTransferAcc.new()
++	var daily_ports: Array = scenario[SimScenarioValidator.KEY_DAILY_PORTS]
++
++	for job_v in jobs:
++		var job: Dictionary = job_v
++		if session_reset.is_valid():
++			session_reset.call()
++		var one: Dictionary = _run_one_job(scenario, job, overrides, daily_ports)
++		if one.has("summary"):
++			summaries.append(one["summary"])
++		## Merge sampled rows into all_sampler for combined CSV.
++		if one.has("sampler"):
++			var sm: SimSampler = one["sampler"]
++			all_sampler.season_cells.append_array(sm.season_cells)
++			all_sampler.season_ports.append_array(sm.season_ports)
++			all_sampler.obs_ext_rows.append_array(sm.obs_ext_rows)
++			all_sampler.trader_summary_rows.append_array(sm.trader_summary_rows)
++			for pid_v in sm.daily_rows.keys():
++				var pid: String = String(pid_v)
++				if not all_sampler.daily_rows.has(pid):
++					all_sampler.daily_rows[pid] = []
++				(all_sampler.daily_rows[pid] as Array).append_array(sm.daily_rows[pid])
++
++	var combo_rows: Array = SimMetrics.aggregate_combos(summaries)
++	var sid: String = String(scenario[SimScenarioValidator.KEY_SCENARIO_ID])
++	var written: Dictionary = SimCsvOut.write_all(
++		sid, all_sampler, summaries, combo_rows, daily_ports
++	)
++	## A34: write failure → ok false (do not claim success with incomplete CSV).
++	var write_ok: bool = bool(written.get("ok", false))
++	if not write_ok:
++		errors.append("SimCsvOut.write_all failed: %s" % str(written.get("failed_paths", [])))
++	return {
++		"ok": write_ok,
++		"errors": errors,
++		"summaries": summaries,
++		"combo_rows": combo_rows,
++		"sampler": all_sampler,
++		"out": written,
++		"jobs": jobs,
++	}
++
++
++func run_one_job(
++	scenario: Dictionary, job: Dictionary, overrides: Dictionary, daily_ports: Array
++) -> Dictionary:
++	return _run_one_job(scenario, job, overrides, daily_ports)
++
++
++func _run_one_job(
++	scenario: Dictionary, job: Dictionary, overrides: Dictionary, daily_ports: Array
++) -> Dictionary:
++	## 乙：job 可能經 JSON roundtrip（CLI 子行程）→ floori 還原整數。
++	var run_id: int = _job_int(job["run_id"])
++	var combo_index: int = _job_int(job["combo_index"])
++	var seed: int = _job_int(job["seed"])
++	var combo: Dictionary = job["combo"]
++	var t0: int = Time.get_ticks_msec()
++
++	var merged_path: String = "%srun_%d.json" % [MERGED_PARAMS_DIR, run_id]
++	var merge_res: Dictionary = SimParamsMerge.merge_to_user(
++		params_formal_path, overrides, combo, merged_path
++	)
++	if not bool(merge_res["ok"]):
++		return {
++			"summary": _abort_summary(
++				run_id, combo_index, seed, combo, str(merge_res["errors"]), t0
++			)
++		}
++
++	var sampler := SimSampler.new()
++	var acc := SimTransferAcc.new()
++	sampler.acc = acc
++	acc.connect_ledger()
++	sampler.connect_unmet()
++	if not GoodsLedger.conservation_violated.is_connected(sampler.on_conservation):
++		GoodsLedger.conservation_violated.connect(sampler.on_conservation)
++
++	var layers: Dictionary = scenario.get("layers", {}) as Dictionary
++	var relocate_on: bool = bool(layers.get("RELOCATE", false))
++	var f_ppm: int = 0
++	## D-97(b): layers.RELOCATE is the only switch; no GoodsLedger enable API.
++
++	## F1／D-120(b)①: TRADERS／QUAL_OPEN before SimLoop.boot (TraderRegistry.load gates on is_enabled).
++	var traders_on: bool = bool(layers.get(SimScenarioValidator.KEY_TRADERS, false))
++	var qual_open: bool = bool(layers.get(SimScenarioValidator.KEY_QUAL_OPEN, false))
++	TraderRegistry.set_layers(traders_on, qual_open)
++	## F3／FRM-SYS23-03／FRM-SYS17-04: explore seed = scenario seed (no module-fixed seed).
++	TraderRegistry.set_rng_seed(seed)
++	## 17-63 Z2: gated diagnosis (env M1B_DIAG_Z=1); no behaviour change when off.
++	var diag_z := M1bDiagZ.new()
++	diag_z.begin_from_env()
++	TraderRegistry.set_diag_z(diag_z if diag_z.is_active() else null)
++	## 17-93 C: gated call counters (env M1B_CALLCOUNT=1); no behaviour change when off.
++	M1bCallcount.begin_from_env()
++
++	# D-60f／D-63b: sim expects successful boot → inject fixtures（not formal always-allow）.
++	# D-120(f): QUAL_OPEN＝1 → SimQualificationOpenFixture (sim/ only); else deny-all.
++	if not IntelLedger.has_broker_provider():
++		IntelLedger.set_broker_provider(SimBrokerFixture.new())
++	# Allow re-inject after a prior boot left TradeDesk._loaded true without providers.
++	if not TradeDesk.has_qualification_provider() or not TradeDesk.has_trade_observers():
++		TradeDesk.mark_unloaded()
++	var qual_fixture_name := "SimQualificationFixture"
++	if not TradeDesk.has_qualification_provider():
++		if qual_open:
++			TradeDesk.set_qualification_provider(SimQualificationOpenFixture.new())
++			qual_fixture_name = "SimQualificationOpenFixture"
++		else:
++			TradeDesk.set_qualification_provider(SimQualificationFixture.new())
++			qual_fixture_name = "SimQualificationFixture"
++	elif TradeDesk.has_qualification_provider():
++		## Already injected (tests); name best-effort from get_class if available.
++		qual_fixture_name = "preinjected"
++	diag_z.record_boot(traders_on, qual_open, qual_fixture_name)
++	if not TradeDesk.has_trade_observers():
++		TradeDesk.set_trade_observers([SimTradeObserverFixture.new()])
++	var boot_errors: Array = SimLoop.boot(
++		String(merge_res["path"]),
++		goods_dir,
++		ports_dir,
++		curve_path,
++		sea_nodes_dir,
++		sea_regions_dir,
++		sea_lanes_dir,
++		demand_tables_path
++	)
++	if not boot_errors.is_empty() or not SimLoop.is_booted():
++		diag_z.record_roster_after_boot()
++		diag_z.finish()
++		M1bCallcount.finish()
++		TraderRegistry.set_diag_z(null)
++		acc.disconnect_ledger()
++		sampler.disconnect_unmet()
++		var reason: String = "%s: boot failed: %s" % [ERR_SYS23_07, str(boot_errors)]
++		return {
++			"summary": _abort_summary(run_id, combo_index, seed, combo, reason, t0),
++			"sampler": sampler,
++		}
++	diag_z.record_roster_after_boot()
++
++	## D-115(a)／WP-68: layers.CITY_HOUSING → BuildingEconomy（default off）.
++	var city_housing: bool = bool(layers.get(SimScenarioValidator.KEY_CITY_HOUSING, false))
++	if BuildingEconomy.has_method("set_city_housing_layer"):
++		BuildingEconomy.set_city_housing_layer(city_housing)
++
++	if relocate_on:
++		var conv: Dictionary = SimRelocator.f_to_ppm(
++			float(scenario[SimScenarioValidator.KEY_RELOCATE_F]),
++			Params.get_int(PRM_PPM_SCALE),
++			Params.get_float(PRM_ROUND_EPS)
++		)
++		if not bool(conv.get("ok", false)):
++			diag_z.finish()
++			M1bCallcount.finish()
++			TraderRegistry.set_diag_z(null)
++			acc.disconnect_ledger()
++			sampler.disconnect_unmet()
++			return {
++				"summary": _abort_summary(
++					run_id, combo_index, seed, combo, String(conv.get("error", ERR_SYS23_03)), t0
++				),
++				"sampler": sampler,
++			}
++		f_ppm = SimJsonInt.as_int(conv["f_ppm"], "f_ppm")
++
++	PopulationModel.set_master_seed(seed)
++	Clock.set_paused(false)
++	## 17-93 C: fold boot-time counters into job totals only (no day-0 CSV row).
++	if M1bCallcount.is_active():
++		M1bCallcount.close_day(0)
++
++	var years: int = SimScenarioValidator.as_int(scenario[SimScenarioValidator.KEY_YEARS])
++	var days_per_season: int = Params.get_int(PRM_DAYS_PER_SEASON)
++	var seasons_y: int = Params.get_int(PRM_SEASONS_PER_YEAR)
++	var total_days: int = years * seasons_y * days_per_season
++	## 17-59 SmokeDays / --days: optional absolute day cap (metrics still use years).
++	if scenario.has("days_override"):
++		var d_ov: int = SimJsonInt.as_int(scenario["days_override"], "days_override")
++		if d_ov >= 1:
++			total_days = d_ov
++	var ppm_scale: int = Params.get_int(PRM_PPM_SCALE)
++	_progress_t0_msec = Time.get_ticks_msec()
++
++	## R9-65 B1／C-04／2.3-06: no Clock.day_ticked lambda for relocate.
++	## Daily step after SimLoop.tick_day (signals already flushed／emitted inside tick_day).
++	var run_state := {"aborted": false, "abort_reason": ""}
++	## FRM-SYS23-06: sample after season_cutoff is emitted (SimLoop step 6).
++	var on_cutoff := func(season_index: int) -> void:
++		sampler.sample_season(run_id, seed, season_index)
++		if print_season_progress:
++			_emit_season_progress(season_index, total_days, days_per_season, seasons_y, sampler)
++	if not Clock.season_cutoff.is_connected(on_cutoff):
++		Clock.season_cutoff.connect(on_cutoff)
++
++	for day_i in range(total_days):
++		var day_num: int = day_i + 1 ## first advance yields day=1
++		if _before_day.is_valid():
++			_before_day.call(combo_index, day_num)
++		## A31／H8／ERR-SYS23-07: collect tick_day errors; do not discard.
++		var day_errors: Array = SimLoop.tick_day()
++		if bool(run_state["aborted"]):
++			break
++		## Explicit SimEngine daily relocate step (after tick_day; R9-65 B1).
++		if relocate_on and not bool(run_state["aborted"]):
++			var rr: Dictionary = SimRelocator.run_day(f_ppm, ppm_scale, acc)
++			if not bool(rr.get("ok", false)):
++				run_state["aborted"] = true
++				run_state["abort_reason"] = String(rr.get("error", ERR_SYS23_07))
++				break
++		if sampler.conservation_hits > 0:
++			run_state["aborted"] = true
++			run_state["abort_reason"] = "%s: conservation violated" % ERR_SYS23_07
++			break
++		## G／ERR-SYS23-07: any system ERR aborts this combo (WRN does not).
++		var fatal: Array = _fatal_day_errors(day_errors)
++		if not fatal.is_empty():
++			run_state["aborted"] = true
++			run_state["abort_reason"] = "%s: day_errors: %s" % [
++				ERR_SYS23_07, _format_day_errors(fatal)
++			]
++			break
++		## Daily detail after day's writes／signals／relocate.
++		for pid_v in daily_ports:
++			sampler.sample_daily(run_id, seed, Clock.day, String(pid_v))
++		## 17-85 B: after day's writes／signals／relocate／sample_daily — day+total only.
++		if print_day_progress and not bool(run_state["aborted"]):
++			_emit_day_progress(int(Clock.day), total_days)
++		## 17-93 C: close per-day counters after day's writes（afford／quote done in tick_day）.
++		if M1bCallcount.is_active():
++			M1bCallcount.close_day(int(Clock.day))
++
++	if Clock.season_cutoff.is_connected(on_cutoff):
++		Clock.season_cutoff.disconnect(on_cutoff)
++	## SmokeDays < one season never hits season_cutoff — still emit one ASCII PROGRESS.
++	if print_season_progress:
++		var si_final: int = int(Clock.season_index) if Clock != null else 0
++		_emit_season_progress(si_final, total_days, days_per_season, seasons_y, sampler)
++	diag_z.finish()
++	M1bCallcount.finish()
++	TraderRegistry.set_diag_z(null)
++	acc.disconnect_ledger()
++	sampler.disconnect_unmet()
++	if GoodsLedger.conservation_violated.is_connected(sampler.on_conservation):
++		GoodsLedger.conservation_violated.disconnect(sampler.on_conservation)
++
++	var elapsed: int = Time.get_ticks_msec() - t0
++	var sid: String = String(scenario.get(SimScenarioValidator.KEY_SCENARIO_ID, ""))
++	var aborted: bool = bool(run_state["aborted"])
++	var abort_reason: String = String(run_state["abort_reason"])
++	var summary: Dictionary = SimMetrics.compute(
++		sampler,
++		SimScenarioValidator.as_int(scenario[SimScenarioValidator.KEY_WARMUP]),
++		years,
++		scenario[SimScenarioValidator.KEY_THRESHOLDS],
++		aborted,
++		abort_reason,
++		elapsed,
++		run_id,
++		combo_index,
++		seed,
++		combo,
++		sid
++	)
++	return {"summary": summary, "sampler": sampler}
++
++
++func _abort_summary(
++	run_id: int, combo_index: int, seed: int, combo: Dictionary, reason: String, t0: int
++) -> Dictionary:
++	## No-value MET → blank (not 0.0). MET-06 blank when no measured conservation hits.
++	return {
++		"run_id": run_id,
++		"combo_index": combo_index,
++		"seed": seed,
++		"combo": JSON.stringify(combo),
++		"aborted": 1,
++		"abort_reason": reason,
++		"MET-01": "",
++		"MET-01_pass": SimMetrics.PASS_NA,
++		"MET-02": "",
++		"MET-02_pass": SimMetrics.PASS_NA,
++		"MET-03": "",
++		"MET-03_pass": SimMetrics.PASS_NA,
++		"MET-04": "",
++		"MET-04_pass": SimMetrics.PASS_NA,
++		"MET-05a": "",
++		"MET-05a_pass": SimMetrics.PASS_NA,
++		"MET-05b": "",
++		"MET-05b_pass": SimMetrics.PASS_NA,
++		"MET-06": "",
++		"MET-06_pass": SimMetrics.PASS_NA,
++		"OBS-01": "",
++		"OBS-02": "",
++		"OBS-03": "",
++		"elapsed_ms": Time.get_ticks_msec() - t0,
++	}
++
++
++func _combo_count(grid: Dictionary) -> int:
++	if grid.is_empty():
++		return 1
++	var n: int = 1
++	for k_v in grid.keys():
++		n = n * (grid[k_v] as Array).size()
++	return n
++
++
++static func _job_int(v: Variant) -> int:
++	## C-06：JSON／Variant 整數還原；非整數報錯（不靜默 floori）。
++	return SimJsonInt.as_int(v, "job_int")
++
++
++static func _fatal_day_errors(day_errors: Array) -> Array:
++	## Severity gate (WP-58 A31): ERR-* aborts; empty／WRN-* continue.
++	var fatal: Array = []
++	for err_v in day_errors:
++		if typeof(err_v) != TYPE_DICTIONARY:
++			fatal.append(err_v)
++			continue
++		var err: Dictionary = err_v
++		var code: String = String(err.get(ErrorInfoUtil.KEY_CODE, err.get("code", "")))
++		if code.is_empty() or code.begins_with("ERR-"):
++			fatal.append(err)
++	return fatal
++
++
++static func _format_day_errors(fatal: Array) -> String:
++	## Compact abort_reason payload for summary.csv (ERR-SYS23-07).
++	var parts: PackedStringArray = PackedStringArray()
++	for err_v in fatal:
++		if typeof(err_v) != TYPE_DICTIONARY:
++			parts.append(str(err_v))
++			continue
++		var err: Dictionary = err_v
++		var code: String = String(err.get(ErrorInfoUtil.KEY_CODE, err.get("code", "")))
++		var detail: Variant = err.get(ErrorInfoUtil.KEY_DETAIL, err.get("detail", {}))
++		var msg: String = ""
++		if typeof(detail) == TYPE_DICTIONARY:
++			msg = String((detail as Dictionary).get(ErrorInfoUtil.DETAIL_MESSAGE, ""))
++		if msg.is_empty():
++			parts.append(code if not code.is_empty() else str(err))
++		else:
++			parts.append("%s (%s)" % [code, msg])
++	return "; ".join(parts)
++
++
++func _emit_day_progress(day: int, total_days: int) -> void:
++	## Print-only (17-85 B). ASCII for PS 5.1. day + total only — no Time.*／pop／ledger.
++	## Format: DAY_PROGRESS day=<n> total=<N>
++	print("DAY_PROGRESS day=%d total=%d" % [day, total_days])
++
++
++func _emit_season_progress(
++	season_index: int,
++	total_days: int,
++	days_per_season: int,
++	seasons_y: int,
++	sampler: SimSampler
++) -> void:
++	## Print-only (W5/H1). ASCII markers for PS 5.1 (no CJK in tools/*.ps1).
++	## Format: PROGRESS pct=<job%> all_pct=<%> group=<i>/<n> <name> y=<y> q=<q> elapsed=<h:mm> eta=<h:mm> pop=<n> sails_cum=<n>
++	var group_i: String = OS.get_environment("M1B_GROUP_I")
++	var group_n: String = OS.get_environment("M1B_GROUP_N")
++	var group_name: String = OS.get_environment("M1B_GROUP_NAME")
++	var all_pct_env: String = OS.get_environment("M1B_ALL_PCT")
++	if group_i.is_empty():
++		group_i = "1"
++	if group_n.is_empty():
++		group_n = "1"
++	if group_name.is_empty():
++		group_name = "job"
++	var y: int = int(season_index / seasons_y) + 1
++	var q: int = int(season_index % seasons_y) + 1
++	var days_done: int = (season_index + 1) * days_per_season
++	if days_done > total_days:
++		days_done = total_days
++	var pct_job: float = 100.0 * float(days_done) / float(maxi(total_days, 1))
++	var elapsed_ms: int = Time.get_ticks_msec() - _progress_t0_msec
++	var elapsed_s: int = int(elapsed_ms / 1000)
++	var eta_s: int = 0
++	if days_done > 0 and days_done < total_days:
++		eta_s = int(float(elapsed_s) * float(total_days - days_done) / float(days_done))
++	var pop: int = 0
++	for row_v in sampler.season_ports:
++		var row: Dictionary = row_v
++		if int(row.get("season_index", -1)) != season_index:
++			continue
++		pop += (
++			int(row.get("rich", 0))
++			+ int(row.get("citizen", 0))
++			+ int(row.get("poor", 0))
++			+ int(row.get("beggar", 0))
++		)
++	## Cumulative sails across seasons so far.
++	var sails_cum: int = 0
++	for row_v3 in sampler.trader_summary_rows:
++		sails_cum += int((row_v3 as Dictionary).get("sail_count", 0))
++	var all_pct: String = all_pct_env if not all_pct_env.is_empty() else ("%.0f" % pct_job)
++	var line: String = (
++		"PROGRESS pct=%.0f all_pct=%s group=%s/%s %s y=%d q=%d elapsed=%s eta=%s pop=%d sails_cum=%d"
++		% [
++			pct_job,
++			all_pct,
++			group_i,
++			group_n,
++			group_name,
++			y,
++			q,
++			_fmt_hmm(elapsed_s),
++			_fmt_hmm(eta_s),
++			pop,
++			sails_cum,
++		]
++	)
++	print(line)
++
++
++static func _fmt_hmm(total_s: int) -> String:
++	var s: int = maxi(0, total_s)
++	var h: int = int(s / 3600)
++	var m: int = int((s % 3600) / 60)
++	return "%d:%02d" % [h, m]
+diff --git a/sim/m1b_callcount.gd b/sim/m1b_callcount.gd
+new file mode 100644
+index 0000000..960363d
+--- /dev/null
++++ b/sim/m1b_callcount.gd
+@@ -0,0 +1,250 @@
++class_name M1bCallcount
++extends RefCounted
++## 17-93 C: gated call counters (env M1B_CALLCOUNT=1). No product behaviour change when off.
++## Classify afford from path outcome／known stock only — no extra quote／mid_price.
++
++
++const ENV_FLAG := "M1B_CALLCOUNT"
++const ENV_OUT := "M1B_CALLCOUNT_OUT"
++
++static var _active: bool = false
++static var _out_dir: String = ""
++static var _bootstrapped: bool = false
++
++## Job totals (all days, including day 0 boot if any).
++static var job_afford_total: int = 0
++static var job_afford_s0_stock0: int = 0
++static var job_afford_eq_stock: int = 0
++static var job_afford_r0_stock_ge1: int = 0
++static var job_afford_rest: int = 0
++static var job_fast_path: int = 0
++static var job_search_path: int = 0
++static var job_search_quotes: int = 0
++static var job_mid_price: int = 0
++static var job_quote: int = 0
++
++## Per-day deltas (reset on close_day).
++static var day_afford_total: int = 0
++static var day_afford_s0_stock0: int = 0
++static var day_afford_eq_stock: int = 0
++static var day_afford_r0_stock_ge1: int = 0
++static var day_afford_rest: int = 0
++static var day_fast_path: int = 0
++static var day_search_path: int = 0
++static var day_search_quotes: int = 0
++static var day_mid_price: int = 0
++static var day_quote: int = 0
++
++static var _day_rows: Array = [] ## Dictionary rows for days 1..60
++static var _finished: bool = false
++static var _last_closed_day: int = -1
++
++
++static func is_active() -> bool:
++	_bootstrap_if_needed()
++	return _active
++
++
++static func begin_from_env() -> void:
++	_bootstrapped = true
++	_active = OS.get_environment(ENV_FLAG) == "1"
++	_out_dir = String(OS.get_environment(ENV_OUT)).strip_edges()
++	_reset_all()
++	if _active:
++		print("CALLCOUNT: enabled out=%s" % (_out_dir if not _out_dir.is_empty() else "(stdout-only)"))
++
++
++static func _bootstrap_if_needed() -> void:
++	if _bootstrapped:
++		return
++	begin_from_env()
++
++
++static func _reset_all() -> void:
++	job_afford_total = 0
++	job_afford_s0_stock0 = 0
++	job_afford_eq_stock = 0
++	job_afford_r0_stock_ge1 = 0
++	job_afford_rest = 0
++	job_fast_path = 0
++	job_search_path = 0
++	job_search_quotes = 0
++	job_mid_price = 0
++	job_quote = 0
++	_reset_day_counters()
++	_day_rows.clear()
++	_finished = false
++	_last_closed_day = -1
++
++
++static func _reset_day_counters() -> void:
++	day_afford_total = 0
++	day_afford_s0_stock0 = 0
++	day_afford_eq_stock = 0
++	day_afford_r0_stock_ge1 = 0
++	day_afford_rest = 0
++	day_fast_path = 0
++	day_search_path = 0
++	day_search_quotes = 0
++	day_mid_price = 0
++	day_quote = 0
++
++
++static func close_day(d: int) -> void:
++	## Snapshot day_* as one CSV row (days 1..60 only). Day 0 boot → job totals only.
++	if not is_active():
++		return
++	if d == _last_closed_day:
++		return
++	if d >= 1 and d <= 60:
++		var row := {
++			"day": d,
++			"afford_total": day_afford_total,
++			"afford_s0_stock0": day_afford_s0_stock0,
++			"afford_eq_stock": day_afford_eq_stock,
++			"afford_r0_stock_ge1": day_afford_r0_stock_ge1,
++			"afford_rest": day_afford_rest,
++			"fast_path": day_fast_path,
++			"search_path": day_search_path,
++			"search_quotes": day_search_quotes,
++			"mid_price": day_mid_price,
++			"quote": day_quote,
++		}
++		_day_rows.append(row)
++		print(
++			"CALLCOUNT_DAY day=%d afford_total=%d s0_stock0=%d eq_stock=%d r0_stock_ge1=%d rest=%d fast=%d search=%d search_quotes=%d mid_price=%d quote=%d"
++			% [
++				d,
++				day_afford_total,
++				day_afford_s0_stock0,
++				day_afford_eq_stock,
++				day_afford_r0_stock_ge1,
++				day_afford_rest,
++				day_fast_path,
++				day_search_path,
++				day_search_quotes,
++				day_mid_price,
++				day_quote,
++			]
++		)
++	_reset_day_counters()
++	_last_closed_day = d
++
++
++static func note_afford(result: int, stock: int, fast_taken: bool, search_taken: bool, search_quotes: int) -> void:
++	if not is_active():
++		return
++	job_afford_total += 1
++	day_afford_total += 1
++	## Classify from result＋known stock only (stock < 0 → rest).
++	if stock == 0 and result == 0:
++		job_afford_s0_stock0 += 1
++		day_afford_s0_stock0 += 1
++	elif stock >= 1 and result == stock:
++		job_afford_eq_stock += 1
++		day_afford_eq_stock += 1
++	elif stock >= 1 and result == 0:
++		job_afford_r0_stock_ge1 += 1
++		day_afford_r0_stock_ge1 += 1
++	else:
++		job_afford_rest += 1
++		day_afford_rest += 1
++	if fast_taken:
++		job_fast_path += 1
++		day_fast_path += 1
++	if search_taken:
++		job_search_path += 1
++		day_search_path += 1
++		job_search_quotes += search_quotes
++		day_search_quotes += search_quotes
++
++
++static func note_mid_price() -> void:
++	if not is_active():
++		return
++	job_mid_price += 1
++	day_mid_price += 1
++
++
++static func note_quote() -> void:
++	if not is_active():
++		return
++	job_quote += 1
++	day_quote += 1
++
++
++static func finish() -> void:
++	if not _active or _finished:
++		return
++	_finished = true
++	## If sim ended mid-day without close_day, drop open day_* into CSV when 1..60.
++	if Clock != null:
++		var d: int = int(Clock.day)
++		if d != _last_closed_day:
++			close_day(d)
++	_print_job()
++	_write_files()
++
++
++static func _print_job() -> void:
++	print(
++		"CALLCOUNT_JOB afford_total=%d s0_stock0=%d eq_stock=%d r0_stock_ge1=%d rest=%d fast=%d search=%d search_quotes=%d mid_price=%d quote=%d"
++		% [
++			job_afford_total,
++			job_afford_s0_stock0,
++			job_afford_eq_stock,
++			job_afford_r0_stock_ge1,
++			job_afford_rest,
++			job_fast_path,
++			job_search_path,
++			job_search_quotes,
++			job_mid_price,
++			job_quote,
++		]
++	)
++
++
++static func _write_files() -> void:
++	if _out_dir.is_empty():
++		return
++	DirAccess.make_dir_recursive_absolute(_out_dir)
++	var csv_path := "%s/callcount_perday.csv" % _out_dir
++	var job_path := "%s/callcount_job.txt" % _out_dir
++	var f := FileAccess.open(csv_path, FileAccess.WRITE)
++	if f != null:
++		f.store_line(
++			"day,afford_total,afford_s0_stock0,afford_eq_stock,afford_r0_stock_ge1,afford_rest,fast_path,search_path,search_quotes,mid_price,quote"
++		)
++		for row_v in _day_rows:
++			var row: Dictionary = row_v
++			f.store_line(
++				"%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d"
++				% [
++					int(row["day"]),
++					int(row["afford_total"]),
++					int(row["afford_s0_stock0"]),
++					int(row["afford_eq_stock"]),
++					int(row["afford_r0_stock_ge1"]),
++					int(row["afford_rest"]),
++					int(row["fast_path"]),
++					int(row["search_path"]),
++					int(row["search_quotes"]),
++					int(row["mid_price"]),
++					int(row["quote"]),
++				]
++			)
++		f.close()
++	var jf := FileAccess.open(job_path, FileAccess.WRITE)
++	if jf != null:
++		jf.store_line("afford_total=%d" % job_afford_total)
++		jf.store_line("s0_stock0=%d" % job_afford_s0_stock0)
++		jf.store_line("eq_stock=%d" % job_afford_eq_stock)
++		jf.store_line("r0_stock_ge1=%d" % job_afford_r0_stock_ge1)
++		jf.store_line("rest=%d" % job_afford_rest)
++		jf.store_line("fast_path=%d" % job_fast_path)
++		jf.store_line("search_path=%d" % job_search_path)
++		jf.store_line("search_quotes=%d" % job_search_quotes)
++		jf.store_line("mid_price=%d" % job_mid_price)
++		jf.store_line("quote=%d" % job_quote)
++		jf.close()
++	print("CALLCOUNT: wrote %s and %s" % [csv_path, job_path])
+diff --git a/sim/m1b_callcount.gd.uid b/sim/m1b_callcount.gd.uid
+new file mode 100644
+index 0000000..c625b35
+--- /dev/null
++++ b/sim/m1b_callcount.gd.uid
+@@ -0,0 +1 @@
++uid://cm1bcallcount1793c
+diff --git a/sim/sim_engine.gd b/sim/sim_engine.gd
+index 72ae877..51f7766 100644
+--- a/sim/sim_engine.gd
++++ b/sim/sim_engine.gd
+@@ -158,6 +158,8 @@ func _run_one_job(
+ 	var diag_z := M1bDiagZ.new()
+ 	diag_z.begin_from_env()
+ 	TraderRegistry.set_diag_z(diag_z if diag_z.is_active() else null)
++	## 17-93 C: gated call counters (env M1B_CALLCOUNT=1); no behaviour change when off.
++	M1bCallcount.begin_from_env()
+ 
+ 	# D-60f／D-63b: sim expects successful boot → inject fixtures（not formal always-allow）.
+ 	# D-120(f): QUAL_OPEN＝1 → SimQualificationOpenFixture (sim/ only); else deny-all.
+@@ -193,6 +195,7 @@ func _run_one_job(
+ 	if not boot_errors.is_empty() or not SimLoop.is_booted():
+ 		diag_z.record_roster_after_boot()
+ 		diag_z.finish()
++		M1bCallcount.finish()
+ 		TraderRegistry.set_diag_z(null)
+ 		acc.disconnect_ledger()
+ 		sampler.disconnect_unmet()
+@@ -216,6 +219,7 @@ func _run_one_job(
+ 		)
+ 		if not bool(conv.get("ok", false)):
+ 			diag_z.finish()
++			M1bCallcount.finish()
+ 			TraderRegistry.set_diag_z(null)
+ 			acc.disconnect_ledger()
+ 			sampler.disconnect_unmet()
+@@ -229,6 +233,9 @@ func _run_one_job(
+ 
+ 	PopulationModel.set_master_seed(seed)
+ 	Clock.set_paused(false)
++	## 17-93 C: fold boot-time counters into job totals only (no day-0 CSV row).
++	if M1bCallcount.is_active():
++		M1bCallcount.close_day(0)
+ 
+ 	var years: int = SimScenarioValidator.as_int(scenario[SimScenarioValidator.KEY_YEARS])
+ 	var days_per_season: int = Params.get_int(PRM_DAYS_PER_SEASON)
+@@ -286,6 +293,9 @@ func _run_one_job(
+ 		## 17-85 B: after day's writes／signals／relocate／sample_daily — day+total only.
+ 		if print_day_progress and not bool(run_state["aborted"]):
+ 			_emit_day_progress(int(Clock.day), total_days)
++		## 17-93 C: close per-day counters after day's writes（afford／quote done in tick_day）.
++		if M1bCallcount.is_active():
++			M1bCallcount.close_day(int(Clock.day))
+ 
+ 	if Clock.season_cutoff.is_connected(on_cutoff):
+ 		Clock.season_cutoff.disconnect(on_cutoff)
+@@ -294,6 +304,7 @@ func _run_one_job(
+ 		var si_final: int = int(Clock.season_index) if Clock != null else 0
+ 		_emit_season_progress(si_final, total_days, days_per_season, seasons_y, sampler)
+ 	diag_z.finish()
++	M1bCallcount.finish()
+ 	TraderRegistry.set_diag_z(null)
+ 	acc.disconnect_ledger()
+ 	sampler.disconnect_unmet()
