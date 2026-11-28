@@ -1,3 +1,7 @@
 verify-branch-deleted.txt
 BRANCH=explore-gap-1792
-PENDING_DELETE=yes
+DELETED=yes
+=== git ls-remote origin explore-gap-1792 ===
+(empty above = deleted)
+TRIAL_SHA_WAS=b59368dcf4970821eaf4e5e26ac09872494ba90f
+PRODUCT_BASE=25a398492fa568a223fb4802adbb4f15bc40bcbb

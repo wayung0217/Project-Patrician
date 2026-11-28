@@ -1,0 +1,9 @@
+orphan_push.log
+branch=review/overnight-17-92-P
+sha=01b9bd3708f98bab1753a4dc57bd6dae22c858a2
+date_utc=2026-11-28T15:15:05Z
+content_sha=d65413cf62b71e28aebbc0545554a8582a80c1d6
+note=sha= tip equals orphan_sha.txt; content_sha=d65413cf62b71e28aebbc0545554a8582a80c1d6 is first content commit
+=== git ls-remote origin explore-gap-1792 ===
+=== git ls-remote origin review/overnight-17-92-P ===
+01b9bd3708f98bab1753a4dc57bd6dae22c858a2	refs/heads/review/overnight-17-92-P
