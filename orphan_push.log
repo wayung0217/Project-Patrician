@@ -1,2 +1,9 @@
 orphan_push.log
-PENDING
+=== orphan push review/overnight-17-93-L 2026-11-29 00:53:59 Asia/Hong_Kong ===
+orphan_sha.txt=c7ac83db0872ba1b512841fc6b77eb4a218908db
+branch_tip=c94de86942d4254b4dd1fef2c89200a08b731601
+c94de86942d4254b4dd1fef2c89200a08b731601	refs/heads/review/overnight-17-93-L
+FILES_TOTAL=69
+NO_PR=yes
+NO_MERGE=yes
+NOTE=B-8: orphan_sha.txt=c7ac83db0872ba1b512841fc6b77eb4a218908db. Prior broken tip deleted; fresh orphan re-pushed (not force-push).
