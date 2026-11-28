@@ -1,8 +1,8 @@
 orphan_push.log
 === orphan push review/overnight-17-93-L 2026-11-29 00:54:46 Asia/Hong_Kong ===
 orphan_sha.txt=c7ac83db0872ba1b512841fc6b77eb4a218908db
-branch_tip=d67e920ce61d4abec0d10935edd8f00b89b1788f
-b1e050c4341cad5b840a977ba1f4ae47212f3905	refs/heads/review/overnight-17-93-L
+branch_tip=e78edd263628916afaf315f841e35f8cf116bfde
+e78edd263628916afaf315f841e35f8cf116bfde	refs/heads/review/overnight-17-93-L
 FILES_TOTAL=69
 === paths ===
 artifacts/_scenarios/Za_G0_A0_d3600_s1.json
@@ -79,4 +79,4 @@ NO_MERGE=yes
 LONG_1793_L_DELETED_SHA=fa90634f70c5da286adf8f5b560ed45a9f63fe52
 LONG_1793_L_DELETED_TREE=c2e830e48dcb4d40f88600c267e604218a7a4925
 LONG_1793_L_LS_REMOTE_AFTER=(empty)
-NOTE=B-8/B-9: orphan_sha.txt=c7ac83db0872ba1b512841fc6b77eb4a218908db. branch_tip updated after this commit.
+NOTE=B-8: orphan_sha.txt=c7ac83db0872ba1b512841fc6b77eb4a218908db. branch_tip=e78edd263628916afaf315f841e35f8cf116bfde.
