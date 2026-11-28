@@ -137,8 +137,96 @@ N/A（無 .gd 變更）。
 - failed-runs.txt, verify-branch-deleted.txt, orphan_sha.txt, orphan_push.log
 - artifacts/（per-run progress_timed、day_epochs、CSVs、lscpu、run_index、shas、scenario）
 
-ORPHAN=`review/overnight-17-93-T`（見 orphan_sha.txt）
+ORPHAN=`review/overnight-17-93-T` @ `d76260ff6b2324b6b7ac02a765eab5ce674eeb0b` (B-13 orphan_sha.txt)
 
 ## FILES_TOTAL
 
-FILES_TOTAL=PLACEHOLDER
+FILES_TOTAL=87
+
+- `artifacts/analyze_timing_1793_t.py.txt`
+- `artifacts/branch_meta_before_delete.txt`
+- `artifacts/branch_sha_before_delete.txt`
+- `artifacts/branch_tree_before_delete.txt`
+- `artifacts/jia_r1/commit_sha.txt`
+- `artifacts/jia_r1/day_epochs.txt`
+- `artifacts/jia_r1/meta.txt`
+- `artifacts/jia_r1/obs_ext.csv`
+- `artifacts/jia_r1/progress_timed.txt`
+- `artifacts/jia_r1/season_cells.csv`
+- `artifacts/jia_r1/season_ports.csv`
+- `artifacts/jia_r1/summary.csv`
+- `artifacts/jia_r1/summary_no_elapsed.csv`
+- `artifacts/jia_r1/timing.txt`
+- `artifacts/jia_r1/trader_summary.csv`
+- `artifacts/jia_r2/commit_sha.txt`
+- `artifacts/jia_r2/day_epochs.txt`
+- `artifacts/jia_r2/meta.txt`
+- `artifacts/jia_r2/obs_ext.csv`
+- `artifacts/jia_r2/progress_timed.txt`
+- `artifacts/jia_r2/season_cells.csv`
+- `artifacts/jia_r2/season_ports.csv`
+- `artifacts/jia_r2/summary.csv`
+- `artifacts/jia_r2/summary_no_elapsed.csv`
+- `artifacts/jia_r2/timing.txt`
+- `artifacts/jia_r2/trader_summary.csv`
+- `artifacts/jia_r3/commit_sha.txt`
+- `artifacts/jia_r3/day_epochs.txt`
+- `artifacts/jia_r3/meta.txt`
+- `artifacts/jia_r3/obs_ext.csv`
+- `artifacts/jia_r3/progress_timed.txt`
+- `artifacts/jia_r3/season_cells.csv`
+- `artifacts/jia_r3/season_ports.csv`
+- `artifacts/jia_r3/summary.csv`
+- `artifacts/jia_r3/summary_no_elapsed.csv`
+- `artifacts/jia_r3/timing.txt`
+- `artifacts/jia_r3/trader_summary.csv`
+- `artifacts/lscpu_end.txt`
+- `artifacts/lscpu_start.txt`
+- `artifacts/run_index.txt`
+- `artifacts/scenario.json`
+- `artifacts/shas.txt`
+- `artifacts/timing-1793-t.yml.txt`
+- `artifacts/yi_r1/commit_sha.txt`
+- `artifacts/yi_r1/day_epochs.txt`
+- `artifacts/yi_r1/meta.txt`
+- `artifacts/yi_r1/obs_ext.csv`
+- `artifacts/yi_r1/progress_timed.txt`
+- `artifacts/yi_r1/season_cells.csv`
+- `artifacts/yi_r1/season_ports.csv`
+- `artifacts/yi_r1/summary.csv`
+- `artifacts/yi_r1/summary_no_elapsed.csv`
+- `artifacts/yi_r1/timing.txt`
+- `artifacts/yi_r1/trader_summary.csv`
+- `artifacts/yi_r2/commit_sha.txt`
+- `artifacts/yi_r2/day_epochs.txt`
+- `artifacts/yi_r2/meta.txt`
+- `artifacts/yi_r2/obs_ext.csv`
+- `artifacts/yi_r2/progress_timed.txt`
+- `artifacts/yi_r2/season_cells.csv`
+- `artifacts/yi_r2/season_ports.csv`
+- `artifacts/yi_r2/summary.csv`
+- `artifacts/yi_r2/summary_no_elapsed.csv`
+- `artifacts/yi_r2/timing.txt`
+- `artifacts/yi_r2/trader_summary.csv`
+- `artifacts/yi_r3/commit_sha.txt`
+- `artifacts/yi_r3/day_epochs.txt`
+- `artifacts/yi_r3/meta.txt`
+- `artifacts/yi_r3/obs_ext.csv`
+- `artifacts/yi_r3/progress_timed.txt`
+- `artifacts/yi_r3/season_cells.csv`
+- `artifacts/yi_r3/season_ports.csv`
+- `artifacts/yi_r3/summary.csv`
+- `artifacts/yi_r3/summary_no_elapsed.csv`
+- `artifacts/yi_r3/timing.txt`
+- `artifacts/yi_r3/trader_summary.csv`
+- `failed-runs.txt`
+- `lane.txt`
+- `ls-tree.txt`
+- `orphan_push.log`
+- `orphan_sha.txt`
+- `report.md`
+- `t-env.txt`
+- `t-output-hash.txt`
+- `t-per-run.txt`
+- `t-ratios.txt`
+- `verify-branch-deleted.txt`
