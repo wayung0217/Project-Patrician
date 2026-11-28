@@ -72,7 +72,7 @@ MATCH=yes
 ## Orphan (S9d)
 
 - Branch: `review/overnight-17-92-Q`
-- Full SHA (orphan_sha.txt): `orphan_sha.txt`
+- Full SHA (orphan_sha.txt): `b99ce615c6559545a4f6e5df3defc919dc79e845`
 - Branch tip: see `orphan_push.log` / `git ls-remote`
 - URL: https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-92-Q
 
