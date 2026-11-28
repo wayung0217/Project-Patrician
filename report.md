@@ -74,7 +74,7 @@ MATCH=yes
 ## Orphan (S9d)
 
 - Branch: `review/overnight-17-93-Q`
-- Full SHA (orphan_sha.txt): PLACEHOLDER
+- Full SHA (orphan_sha.txt): `f36873a45f4bf424c4fec02ecce060fa2aafa59f`
 - Branch tip: see `orphan_push.log` / `git ls-remote`
 - URL: https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-93-Q
 
