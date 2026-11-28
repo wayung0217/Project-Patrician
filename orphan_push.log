@@ -1,10 +1,13 @@
 branch=review/overnight-17-93-C
-sha=182dc36efe38c29a662e0f136aa79198b697bb5e
-date_utc=2026-11-28T15:17:20Z
+sha=08b921874abfc92c0a31ae26b703eb05b85b6e19
+date_utc=2026-11-28T15:17:42Z
 content_sha=dc6e33cddf654049c2ab495117999e645f632bae
-note=sha= equals pushed tip (orphan_sha.txt). In-commit orphan_sha.txt may lag by amend; authoritative=ls-remote.
+note=sha= equals pushed tip (orphan_sha.txt / ls-remote). content_sha= root pack commit.
 === git ls-remote origin count-1793-c ===
 (empty = deleted)
+=== git ls-remote origin review/overnight-17-93-C ===
+08b921874abfc92c0a31ae26b703eb05b85b6e19
+=== paths in tip ===
 artifacts/aa098a8_ported/ancestors.txt
 artifacts/aa098a8_ported/callcount_env.txt
 artifacts/aa098a8_ported/callcount_lines.txt
