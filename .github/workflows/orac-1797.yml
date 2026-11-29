@@ -1,0 +1,436 @@
+# 17-97 Lane ORAC: C6 gate + Tier-1 O1/O2/O3/O3u × seeds 1–8 × 360d.
+# Paths filter → this file only. No secrets. No PR. No force-push. Keep exp-1797-orac.
+# Max 1 retry → new filename. Max-parallel 3.
+name: M1b-ORAC-1797
+
+on:
+  push:
+    branches:
+      - exp-1797-orac
+    paths:
+      - ".github/workflows/orac-1797.yml"
+
+jobs:
+  c6-int-ref:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      LANE: ORAC
+      PRODUCT_BASE_SHA: 25a398492fa568a223fb4802adbb4f15bc40bcbb
+      INT_TREE: ad2b684e9ab705f19c1670b68259dcfbd1196397
+      PROBE_SHA: 795000a5d395420d09bce6633d922d1da0680a24
+      M1B_DAYS: "90"
+      M1B_SEED: "1"
+      M1B_FLOW_1796: "1"
+    steps:
+      - name: Checkout probe-only INT
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ env.PROBE_SHA }}
+
+      - name: Download Godot 4.7.2-stable
+        run: |
+          set -euo pipefail
+          curl -fsSL -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          chmod +x Godot_v4.7.2-stable_linux.x86_64
+          mv Godot_v4.7.2-stable_linux.x86_64 godot
+          ./godot --version
+
+      - name: Import project
+        run: ./godot --headless --path . --import
+
+      - name: Run C6 INT-ref seed1 days90
+        timeout-minutes: 100
+        env:
+          M1B_GROUP_NAME: Za_G0_A0
+          M1B_FLOW_1796: "1"
+          M1B_FLOW_1796_OUT: out/orac_c6/int_ref/probe
+        run: |
+          set -euo pipefail
+          OUT=out/orac_c6/int_ref
+          mkdir -p "$OUT" out/orac_c6/_scenarios "$OUT/probe"
+          python3 tools/m1b_prepare_scenario.py --group Za_G0_A0 --out out/orac_c6/_scenarios/int_ref.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("out/orac_c6/_scenarios/int_ref.json")
+          obj = json.loads(p.read_text(encoding="utf-8"))
+          obj["seeds"] = [1]
+          p.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          PY
+          cp out/orac_c6/_scenarios/int_ref.json "$OUT/scenario.json"
+          echo "$PROBE_SHA" > "$OUT/commit_sha.txt"
+          git rev-parse HEAD^{tree} > "$OUT/tree_sha.txt"
+          {
+            echo "lane=ORAC job=c6-int-ref"
+            echo "commit=$(git rev-parse HEAD)"
+            echo "cpu_model=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')"
+            lscpu || true
+          } | tee "$OUT/runner_specs.txt"
+          START_EPOCH=$(date -u +%s)
+          set +e
+          ./godot --headless --path . -s res://sim/sim_runner.gd -- \
+            --scenario "$(pwd)/out/orac_c6/_scenarios/int_ref.json" \
+            --inline --season-progress --day-progress --days 90 \
+            --out-dir "$(pwd)/$OUT" \
+            2>&1 | tee "$OUT/sim_runner.log"
+          RC=${PIPESTATUS[0]}
+          set -e
+          END_EPOCH=$(date -u +%s)
+          {
+            echo "duration_s=$((END_EPOCH-START_EPOCH))"
+            echo "exit_code=$RC"
+            echo "status=$([[ $RC -eq 0 ]] && echo ok || echo fail)"
+            echo "cpu_model=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')"
+          } | tee "$OUT/timing.txt"
+          test -f "$OUT/summary.csv"
+          exit "$RC"
+
+      - name: Upload int-ref
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: orac-c6-int-ref
+          path: out/orac_c6/int_ref/
+          retention-days: 14
+
+  c6-orac-off:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      LANE: ORAC
+      M1B_DAYS: "90"
+      M1B_SEED: "1"
+      M1B_FLOW_1796: "1"
+      # M1B_ORAC_1797 intentionally unset (OFF)
+    steps:
+      - name: Checkout HEAD
+        uses: actions/checkout@v7
+
+      - name: Download Godot 4.7.2-stable
+        run: |
+          set -euo pipefail
+          curl -fsSL -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          chmod +x Godot_v4.7.2-stable_linux.x86_64
+          mv Godot_v4.7.2-stable_linux.x86_64 godot
+          ./godot --version
+
+      - name: Import project
+        run: ./godot --headless --path . --import
+
+      - name: Run C6 ORAC-off seed1 days90
+        timeout-minutes: 100
+        env:
+          M1B_GROUP_NAME: Za_G0_A0
+          M1B_FLOW_1796: "1"
+          M1B_FLOW_1796_OUT: out/orac_c6/orac_off/probe
+        run: |
+          set -euo pipefail
+          OUT=out/orac_c6/orac_off
+          mkdir -p "$OUT" out/orac_c6/_scenarios "$OUT/probe"
+          python3 tools/m1b_prepare_scenario.py --group Za_G0_A0 --out out/orac_c6/_scenarios/orac_off.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("out/orac_c6/_scenarios/orac_off.json")
+          obj = json.loads(p.read_text(encoding="utf-8"))
+          obj["seeds"] = [1]
+          p.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          PY
+          cp out/orac_c6/_scenarios/orac_off.json "$OUT/scenario.json"
+          git rev-parse HEAD > "$OUT/commit_sha.txt"
+          git rev-parse HEAD^{tree} > "$OUT/tree_sha.txt"
+          echo "ORAC_ENV=${M1B_ORAC_1797-}" > "$OUT/orac_env.txt"
+          {
+            echo "lane=ORAC job=c6-orac-off"
+            echo "commit=$(git rev-parse HEAD)"
+            echo "cpu_model=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')"
+            lscpu || true
+          } | tee "$OUT/runner_specs.txt"
+          START_EPOCH=$(date -u +%s)
+          set +e
+          ./godot --headless --path . -s res://sim/sim_runner.gd -- \
+            --scenario "$(pwd)/out/orac_c6/_scenarios/orac_off.json" \
+            --inline --season-progress --day-progress --days 90 \
+            --out-dir "$(pwd)/$OUT" \
+            2>&1 | tee "$OUT/sim_runner.log"
+          RC=${PIPESTATUS[0]}
+          set -e
+          END_EPOCH=$(date -u +%s)
+          {
+            echo "duration_s=$((END_EPOCH-START_EPOCH))"
+            echo "exit_code=$RC"
+            echo "status=$([[ $RC -eq 0 ]] && echo ok || echo fail)"
+            echo "cpu_model=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')"
+          } | tee "$OUT/timing.txt"
+          test -f "$OUT/summary.csv"
+          exit "$RC"
+
+      - name: Upload orac-off
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: orac-c6-orac-off
+          path: out/orac_c6/orac_off/
+          retention-days: 14
+
+  c6-compare:
+    needs: [c6-int-ref, c6-orac-off]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download both
+        uses: actions/download-artifact@v7
+        with:
+          path: arts
+
+      - name: Byte-compare drop elapsed_ms
+        run: |
+          set -euo pipefail
+          python3 <<'PY'
+          import hashlib, re
+          from pathlib import Path
+
+          def norm_bytes(p: Path) -> bytes:
+              text = p.read_text(encoding="utf-8", errors="replace")
+              lines = []
+              for line in text.splitlines(True):
+                  # drop elapsed_ms fields / columns
+                  if "elapsed_ms" in line.lower():
+                      # CSV header or key=value lines
+                      if "," in line and line.lower().lstrip().startswith("elapsed") or "elapsed_ms" in line.split(",")[0:1]:
+                          pass
+                      parts = []
+                      for cell in line.rstrip("\n").split(","):
+                          if cell.strip().lower().startswith("elapsed_ms") or (parts and False):
+                              continue
+                          # drop column by header position handled below for body via header map
+                          parts.append(cell)
+                      # simpler: regex remove elapsed_ms=<num> and CSV column
+                      line2 = re.sub(r"elapsed_ms=\d+", "", line)
+                      line2 = re.sub(r",?elapsed_ms", "", line2, flags=re.I)
+                      # remove trailing empty from double commas
+                      line2 = re.sub(r",,", ",", line2)
+                      line2 = re.sub(r",\n", "\n", line2)
+                      lines.append(line2)
+                  else:
+                      lines.append(line)
+              return "".join(lines).encode()
+
+          def sha(p: Path) -> str:
+              return hashlib.sha256(norm_bytes(p)).hexdigest()
+
+          ref = Path("arts/orac-c6-int-ref")
+          off = Path("arts/orac-c6-orac-off")
+          keys = ["summary.csv", "season_ports.csv", "season_cells.csv", "trader_summary.csv", "obs_ext.csv"]
+          rows = ["file,int_ref_sha256,orac_off_sha256,equal"]
+          all_eq = True
+          for k in keys:
+              a = ref / k
+              b = off / k
+              if not a.exists() or not b.exists():
+                  rows.append(f"{k},缺,缺,false")
+                  all_eq = False
+                  continue
+              sa, sb = sha(a), sha(b)
+              eq = sa == sb
+              all_eq = all_eq and eq
+              rows.append(f"{k},{sa},{sb},{str(eq).lower()}")
+          out = Path("c6_compare.csv")
+          out.write_text("\n".join(rows) + "\n", encoding="utf-8")
+          print(out.read_text())
+          # conservation y-replay presence
+          for label, root in [("int_ref", ref), ("orac_off", off)]:
+              yp = root / "probe" / "y-replay.csv"
+              print(f"{label}_y_replay_exists={yp.exists()}")
+              if yp.exists():
+                  bad = [ln for ln in yp.read_text(encoding="utf-8", errors="replace").splitlines() if "equal=no" in ln]
+                  print(f"{label}_y_replay_equal_no_lines={len(bad)}")
+                  if bad:
+                      all_eq = False
+          Path("c6_result.txt").write_text("PASS\n" if all_eq else "FAIL\n", encoding="utf-8")
+          if not all_eq:
+              raise SystemExit("C6 mismatch or conservation fail")
+          PY
+
+      - name: Upload compare
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: orac-c6-compare
+          path: |
+            c6_compare.csv
+            c6_result.txt
+          retention-days: 14
+
+  tier1:
+    needs: [c6-compare]
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        arm: [O1, O2, O3, O3u]
+        seed: [1, 2, 3, 4, 5, 6, 7, 8]
+    env:
+      LANE: ORAC
+      PRODUCT_BASE_SHA: 25a398492fa568a223fb4802adbb4f15bc40bcbb
+      INT_TREE: ad2b684e9ab705f19c1670b68259dcfbd1196397
+      X_SHA: e84ba7c3ca061f630ccce7eb14ab32a1731d28fb
+      M1B_DAYS: "360"
+      M1B_SEED: ${{ matrix.seed }}
+      M1B_ORAC_1797: ${{ matrix.arm }}
+      M1B_FLOW_1796: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Record runner specs
+        run: |
+          set -euo pipefail
+          OUT="out/orac_t1/${{ matrix.arm }}_d360_s${{ matrix.seed }}"
+          mkdir -p "$OUT"
+          {
+            echo "=== runner specs START ==="
+            echo "os=$(uname -s) $(uname -r) $(uname -m)"
+            echo "pretty=$(. /etc/os-release 2>/dev/null && echo "$PRETTY_NAME" || true)"
+            echo "nproc=$(nproc)"
+            echo "cpu_model=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')"
+            echo "mem_total_kb=$(awk '/MemTotal/ {print $2}' /proc/meminfo)"
+            echo "lane=ORAC"
+            echo "arm=${{ matrix.arm }}"
+            echo "days=360"
+            echo "seed=${{ matrix.seed }}"
+            echo "product_base_sha=${PRODUCT_BASE_SHA}"
+            echo "int_tree=${INT_TREE}"
+            echo "x_sha=${X_SHA}"
+            echo "workflow_head_sha=$(git rev-parse HEAD)"
+            echo "product_tree_sha=$(git rev-parse HEAD^{tree})"
+            free -h || true
+            lscpu || true
+          } | tee "$OUT/runner_specs.txt"
+
+      - name: Download Godot 4.7.2-stable
+        run: |
+          set -euo pipefail
+          curl -fsSL -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          chmod +x Godot_v4.7.2-stable_linux.x86_64
+          mv Godot_v4.7.2-stable_linux.x86_64 godot
+          ./godot --version
+
+      - name: Import project
+        run: ./godot --headless --path . --import
+
+      - name: Run ${{ matrix.arm }} seed${{ matrix.seed }} days360
+        timeout-minutes: 345
+        env:
+          M1B_GROUP_NAME: Za_G0_A0
+          M1B_ORAC_1797: ${{ matrix.arm }}
+          M1B_FLOW_1796: "1"
+          M1B_FLOW_1796_OUT: out/orac_t1/${{ matrix.arm }}_d360_s${{ matrix.seed }}/probe
+        run: |
+          set -euo pipefail
+          ARM="${{ matrix.arm }}"
+          SEED="${{ matrix.seed }}"
+          DAYS=360
+          OUT="out/orac_t1/${ARM}_d${DAYS}_s${SEED}"
+          mkdir -p "$OUT/probe" out/orac_t1/_scenarios
+          SCEN="out/orac_t1/_scenarios/${ARM}_d${DAYS}_s${SEED}.json"
+          python3 tools/m1b_prepare_scenario.py --group Za_G0_A0 --out "$SCEN"
+          python3 - <<PY
+          import json
+          from pathlib import Path
+          p = Path("$SCEN")
+          obj = json.loads(p.read_text(encoding="utf-8"))
+          obj["seeds"] = [int("$SEED")]
+          arm = "$ARM"
+          ov = obj.setdefault("overrides", {})
+          layers = obj.setdefault("layers", {})
+          if arm == "O2":
+              cur = int(ov.get("PRM-SYS17-START_CASH", 1000000))
+              ov["PRM-SYS17-START_CASH"] = cur * 10
+              ov["PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT"] = 999999
+          if arm in ("O3", "O3u"):
+              layers["TRADERS"] = False
+              layers["RELOCATE"] = False
+          p.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          print("arm", arm, "seeds", obj["seeds"], "START_CASH", ov.get("PRM-SYS17-START_CASH"), "TRADERS", layers.get("TRADERS"))
+          PY
+          cp "$SCEN" "$OUT/scenario.json"
+          echo "$ARM" > "$OUT/arm.txt"
+          git rev-parse HEAD > "$OUT/commit_sha.txt"
+          git rev-parse HEAD^{tree} > "$OUT/product_tree_sha.txt"
+          echo "$PRODUCT_BASE_SHA" > "$OUT/product_base_sha.txt"
+          echo "$INT_TREE" > "$OUT/int_tree.txt"
+          START_EPOCH=$(date -u +%s)
+          START=$(date -u -d "@${START_EPOCH}" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -r "${START_EPOCH}" +%Y-%m-%dT%H:%M:%SZ)
+          {
+            echo "progress_timed.txt"
+            echo "START utc=$START epoch=$START_EPOCH arm=$ARM days=$DAYS seed=$SEED"
+          } > "$OUT/progress_timed.txt"
+          set +e
+          ./godot --headless --path . -s res://sim/sim_runner.gd -- \
+            --scenario "$(pwd)/$SCEN" \
+            --inline --season-progress --day-progress --days "$DAYS" \
+            --out-dir "$(pwd)/$OUT" \
+            2>&1 | tee "$OUT/sim_runner.log" | while IFS= read -r l; do
+              printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$l"
+            done >> "$OUT/progress_timed.txt"
+          RC=${PIPESTATUS[0]}
+          set -e
+          END_EPOCH=$(date -u +%s)
+          END=$(date -u -d "@${END_EPOCH}" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -r "${END_EPOCH}" +%Y-%m-%dT%H:%M:%SZ)
+          DUR_S=$((END_EPOCH - START_EPOCH))
+          STATUS=ok
+          if [[ "$RC" -ne 0 ]]; then STATUS=fail; fi
+          CPU=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')
+          {
+            echo "commit_sha=$(cat "$OUT/commit_sha.txt")"
+            echo "arm=$ARM"
+            echo "start=$START"
+            echo "end=$END"
+            echo "duration_s=${DUR_S}"
+            echo "status=$STATUS"
+            echo "exit_code=$RC"
+            echo "days=$DAYS"
+            echo "seed=$SEED"
+            echo "cpu_model=$CPU"
+          } | tee "$OUT/timing.txt"
+          {
+            echo "=== lscpu END ==="
+            echo "cpu_model=$CPU"
+            lscpu || true
+          } | tee "$OUT/lscpu_end.txt"
+          grep -E '^PROGRESS ' "$OUT/sim_runner.log" | tee "$OUT/progress_snip.log" || true
+          grep -E '^DAY_PROGRESS ' "$OUT/sim_runner.log" | tail -n 5 | tee "$OUT/day_progress_tail.log" || true
+          # conservation gate
+          if [[ -f "$OUT/probe/y-replay.csv" ]]; then
+            if grep -q 'equal=no' "$OUT/probe/y-replay.csv"; then
+              echo "::error::conservation y-replay equal=no arm=$ARM seed=$SEED"
+              exit 2
+            fi
+          else
+            echo "WARN: y-replay missing"
+          fi
+          test -f "$OUT/summary.csv"
+          test -f "$OUT/season_ports.csv"
+          test -f "$OUT/trader_summary.csv"
+          if [[ "$STATUS" != "ok" ]]; then
+            echo "::error::ORAC arm=$ARM seed=$SEED failed exit=$RC"
+            exit "$RC"
+          fi
+
+      - name: Upload tier1 artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: orac-t1-${{ matrix.arm }}-d360-s${{ matrix.seed }}
+          path: out/orac_t1/${{ matrix.arm }}_d360_s${{ matrix.seed }}/
+          retention-days: 14
