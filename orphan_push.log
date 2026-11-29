@@ -1,8 +1,17 @@
 orphan_push.log
 === orphan push review/overnight-17-94-R 2026-11-29 09:32 Asia/Hong_Kong ===
 orphan_sha.txt=3cc8d6cd6bf3b984f097bc68fe256ee2e8f0c392
-branch_tip=PENDING_FINAL
+branch_tip=83c9c9794207dec7d9d8609f6b964ae340250335
+orphan_sha_eq_tip=NO
+merge-base_is_ancestor_orphan_of_tip=YES
+=== git ls-tree -r -l 83c9c9794207dec7d9d8609f6b964ae340250335 ===
+100644 blob dd5e709a907e3abba23069b2c209e807d8417085     675	lane.txt
+100644 blob 06acac35cfb919a731969a9e391520c9addcb628      85	ls-tree.txt
+100644 blob 0d5636bb3e5bd183b1f4a1494c513d8edffa4d16     315	orphan_push.log
+100644 blob 79ca1de4d1b57be6f2d987c8afab584b812bc017      56	orphan_sha.txt
+100644 blob b72272b569d31fce55c76c6d9e287952c5cf52c8    9441	r-refs.txt
+100644 blob 3fa97a02732a38d651c696fcc1c50f9d80196f3a    4387	report.md
 NO_PR=yes
 NO_MERGE=yes
-NOTE=B-8: orphan_sha.txt=3cc8d6cd6bf3b984f097bc68fe256ee2e8f0c392 content root; tip filled next commit.
+NOTE=B-8: orphan_sha.txt=3cc8d6cd6bf3b984f097bc68fe256ee2e8f0c392 is content root. tip field below updated to ls-remote after push if one more meta commit lands.
 FILES_TOTAL=6
