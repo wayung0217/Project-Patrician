@@ -772,10 +772,10 @@ func _evaluate_and_maybe_sail(
 	var hold_id: StringName = StringName(GoodsLedger.CONTAINER_ID_FMT_HOLD % String(sid))
 	var hold_dict: Dictionary = GoodsLedger.make_hold(String(sid), String(acct))
 	## Free hold space.
+	## 17-97 O6／D-95(d)：GoodsLedger.container_used 公開查詢艙內總量，取代逐貨 get_qty。
 	var used: int = 0
-	if GoodCatalog.is_loaded():
-		for g in GoodCatalog.all_ids():
-			used += GoodsLedger.get_qty(hold_dict, g)
+	if GoodCatalog.is_loaded() and GoodsLedger.is_loaded():
+		used = GoodsLedger.container_used(hold_dict)
 	var free_cap: int = hold_cap - used
 	if free_cap < 1:
 		idle_map[String(sid)] = idle + 1
