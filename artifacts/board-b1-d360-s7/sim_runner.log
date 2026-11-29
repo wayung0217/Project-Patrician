@@ -1,0 +1,736 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+sim_runner: scenario_id=Za_G0_A0 jobs=1 inline=true
+sim_runner_inline_job: user://sim_jobs/job_0.json
+FLOW_1796: enabled out=out/m1b_board/board-b1-d360-s7/probe
+BOARD_1797: enabled arm=1 out=out/m1b_board/board-b1-d360-s7/board
+BOARD_1797 day=1 arm=1 rebuilds=1 msec_rebuild=98 evals=191 msec_eval=1 cpu=job
+DAY_PROGRESS day=1 total=360
+BOARD_1797 day=2 arm=1 rebuilds=0 msec_rebuild=0 evals=148 msec_eval=1 cpu=job
+DAY_PROGRESS day=2 total=360
+BOARD_1797 day=3 arm=1 rebuilds=0 msec_rebuild=0 evals=134 msec_eval=0 cpu=job
+DAY_PROGRESS day=3 total=360
+BOARD_1797 day=4 arm=1 rebuilds=0 msec_rebuild=0 evals=147 msec_eval=0 cpu=job
+DAY_PROGRESS day=4 total=360
+BOARD_1797 day=5 arm=1 rebuilds=0 msec_rebuild=0 evals=137 msec_eval=0 cpu=job
+DAY_PROGRESS day=5 total=360
+BOARD_1797 day=6 arm=1 rebuilds=0 msec_rebuild=0 evals=147 msec_eval=0 cpu=job
+DAY_PROGRESS day=6 total=360
+BOARD_1797 day=7 arm=1 rebuilds=0 msec_rebuild=0 evals=116 msec_eval=0 cpu=job
+DAY_PROGRESS day=7 total=360
+BOARD_1797 day=8 arm=1 rebuilds=1 msec_rebuild=166 evals=130 msec_eval=253 cpu=job
+DAY_PROGRESS day=8 total=360
+BOARD_1797 day=9 arm=1 rebuilds=0 msec_rebuild=0 evals=117 msec_eval=145 cpu=job
+DAY_PROGRESS day=9 total=360
+BOARD_1797 day=10 arm=1 rebuilds=0 msec_rebuild=0 evals=111 msec_eval=199 cpu=job
+DAY_PROGRESS day=10 total=360
+BOARD_1797 day=11 arm=1 rebuilds=0 msec_rebuild=0 evals=113 msec_eval=222 cpu=job
+DAY_PROGRESS day=11 total=360
+BOARD_1797 day=12 arm=1 rebuilds=0 msec_rebuild=0 evals=108 msec_eval=184 cpu=job
+DAY_PROGRESS day=12 total=360
+BOARD_1797 day=13 arm=1 rebuilds=0 msec_rebuild=0 evals=123 msec_eval=171 cpu=job
+DAY_PROGRESS day=13 total=360
+BOARD_1797 day=14 arm=1 rebuilds=0 msec_rebuild=0 evals=121 msec_eval=184 cpu=job
+DAY_PROGRESS day=14 total=360
+BOARD_1797 day=15 arm=1 rebuilds=1 msec_rebuild=201 evals=129 msec_eval=628 cpu=job
+DAY_PROGRESS day=15 total=360
+BOARD_1797 day=16 arm=1 rebuilds=0 msec_rebuild=0 evals=128 msec_eval=518 cpu=job
+DAY_PROGRESS day=16 total=360
+BOARD_1797 day=17 arm=1 rebuilds=0 msec_rebuild=0 evals=137 msec_eval=635 cpu=job
+DAY_PROGRESS day=17 total=360
+BOARD_1797 day=18 arm=1 rebuilds=0 msec_rebuild=0 evals=140 msec_eval=729 cpu=job
+DAY_PROGRESS day=18 total=360
+BOARD_1797 day=19 arm=1 rebuilds=0 msec_rebuild=0 evals=145 msec_eval=650 cpu=job
+DAY_PROGRESS day=19 total=360
+BOARD_1797 day=20 arm=1 rebuilds=0 msec_rebuild=0 evals=136 msec_eval=275 cpu=job
+DAY_PROGRESS day=20 total=360
+BOARD_1797 day=21 arm=1 rebuilds=0 msec_rebuild=0 evals=147 msec_eval=328 cpu=job
+DAY_PROGRESS day=21 total=360
+BOARD_1797 day=22 arm=1 rebuilds=1 msec_rebuild=255 evals=152 msec_eval=328 cpu=job
+DAY_PROGRESS day=22 total=360
+BOARD_1797 day=23 arm=1 rebuilds=0 msec_rebuild=0 evals=148 msec_eval=320 cpu=job
+DAY_PROGRESS day=23 total=360
+BOARD_1797 day=24 arm=1 rebuilds=0 msec_rebuild=0 evals=150 msec_eval=259 cpu=job
+DAY_PROGRESS day=24 total=360
+BOARD_1797 day=25 arm=1 rebuilds=0 msec_rebuild=0 evals=154 msec_eval=393 cpu=job
+DAY_PROGRESS day=25 total=360
+BOARD_1797 day=26 arm=1 rebuilds=0 msec_rebuild=0 evals=165 msec_eval=401 cpu=job
+DAY_PROGRESS day=26 total=360
+BOARD_1797 day=27 arm=1 rebuilds=0 msec_rebuild=0 evals=161 msec_eval=542 cpu=job
+DAY_PROGRESS day=27 total=360
+BOARD_1797 day=28 arm=1 rebuilds=0 msec_rebuild=0 evals=165 msec_eval=523 cpu=job
+DAY_PROGRESS day=28 total=360
+BOARD_1797 day=29 arm=1 rebuilds=1 msec_rebuild=218 evals=161 msec_eval=295 cpu=job
+DAY_PROGRESS day=29 total=360
+BOARD_1797 day=30 arm=1 rebuilds=0 msec_rebuild=0 evals=142 msec_eval=185 cpu=job
+DAY_PROGRESS day=30 total=360
+BOARD_1797 day=31 arm=1 rebuilds=0 msec_rebuild=0 evals=145 msec_eval=206 cpu=job
+DAY_PROGRESS day=31 total=360
+BOARD_1797 day=32 arm=1 rebuilds=0 msec_rebuild=0 evals=143 msec_eval=298 cpu=job
+DAY_PROGRESS day=32 total=360
+BOARD_1797 day=33 arm=1 rebuilds=0 msec_rebuild=0 evals=139 msec_eval=235 cpu=job
+DAY_PROGRESS day=33 total=360
+BOARD_1797 day=34 arm=1 rebuilds=0 msec_rebuild=0 evals=131 msec_eval=219 cpu=job
+DAY_PROGRESS day=34 total=360
+BOARD_1797 day=35 arm=1 rebuilds=0 msec_rebuild=0 evals=130 msec_eval=201 cpu=job
+DAY_PROGRESS day=35 total=360
+BOARD_1797 day=36 arm=1 rebuilds=1 msec_rebuild=187 evals=127 msec_eval=385 cpu=job
+DAY_PROGRESS day=36 total=360
+BOARD_1797 day=37 arm=1 rebuilds=0 msec_rebuild=0 evals=134 msec_eval=398 cpu=job
+DAY_PROGRESS day=37 total=360
+BOARD_1797 day=38 arm=1 rebuilds=0 msec_rebuild=0 evals=132 msec_eval=367 cpu=job
+DAY_PROGRESS day=38 total=360
+BOARD_1797 day=39 arm=1 rebuilds=0 msec_rebuild=0 evals=129 msec_eval=362 cpu=job
+DAY_PROGRESS day=39 total=360
+BOARD_1797 day=40 arm=1 rebuilds=0 msec_rebuild=0 evals=129 msec_eval=386 cpu=job
+DAY_PROGRESS day=40 total=360
+BOARD_1797 day=41 arm=1 rebuilds=0 msec_rebuild=0 evals=123 msec_eval=373 cpu=job
+DAY_PROGRESS day=41 total=360
+BOARD_1797 day=42 arm=1 rebuilds=0 msec_rebuild=0 evals=127 msec_eval=397 cpu=job
+DAY_PROGRESS day=42 total=360
+BOARD_1797 day=43 arm=1 rebuilds=1 msec_rebuild=197 evals=124 msec_eval=239 cpu=job
+DAY_PROGRESS day=43 total=360
+BOARD_1797 day=44 arm=1 rebuilds=0 msec_rebuild=0 evals=97 msec_eval=142 cpu=job
+DAY_PROGRESS day=44 total=360
+BOARD_1797 day=45 arm=1 rebuilds=0 msec_rebuild=0 evals=103 msec_eval=162 cpu=job
+DAY_PROGRESS day=45 total=360
+BOARD_1797 day=46 arm=1 rebuilds=0 msec_rebuild=0 evals=104 msec_eval=166 cpu=job
+DAY_PROGRESS day=46 total=360
+BOARD_1797 day=47 arm=1 rebuilds=0 msec_rebuild=0 evals=112 msec_eval=205 cpu=job
+DAY_PROGRESS day=47 total=360
+BOARD_1797 day=48 arm=1 rebuilds=0 msec_rebuild=0 evals=101 msec_eval=171 cpu=job
+DAY_PROGRESS day=48 total=360
+BOARD_1797 day=49 arm=1 rebuilds=0 msec_rebuild=0 evals=102 msec_eval=178 cpu=job
+DAY_PROGRESS day=49 total=360
+BOARD_1797 day=50 arm=1 rebuilds=1 msec_rebuild=196 evals=112 msec_eval=433 cpu=job
+DAY_PROGRESS day=50 total=360
+BOARD_1797 day=51 arm=1 rebuilds=0 msec_rebuild=0 evals=96 msec_eval=361 cpu=job
+DAY_PROGRESS day=51 total=360
+BOARD_1797 day=52 arm=1 rebuilds=0 msec_rebuild=0 evals=100 msec_eval=351 cpu=job
+DAY_PROGRESS day=52 total=360
+BOARD_1797 day=53 arm=1 rebuilds=0 msec_rebuild=0 evals=99 msec_eval=316 cpu=job
+DAY_PROGRESS day=53 total=360
+BOARD_1797 day=54 arm=1 rebuilds=0 msec_rebuild=0 evals=95 msec_eval=332 cpu=job
+DAY_PROGRESS day=54 total=360
+BOARD_1797 day=55 arm=1 rebuilds=0 msec_rebuild=0 evals=98 msec_eval=308 cpu=job
+DAY_PROGRESS day=55 total=360
+BOARD_1797 day=56 arm=1 rebuilds=0 msec_rebuild=0 evals=105 msec_eval=279 cpu=job
+DAY_PROGRESS day=56 total=360
+BOARD_1797 day=57 arm=1 rebuilds=1 msec_rebuild=210 evals=104 msec_eval=415 cpu=job
+DAY_PROGRESS day=57 total=360
+BOARD_1797 day=58 arm=1 rebuilds=0 msec_rebuild=0 evals=91 msec_eval=374 cpu=job
+DAY_PROGRESS day=58 total=360
+BOARD_1797 day=59 arm=1 rebuilds=0 msec_rebuild=0 evals=102 msec_eval=353 cpu=job
+DAY_PROGRESS day=59 total=360
+BOARD_1797 day=60 arm=1 rebuilds=0 msec_rebuild=0 evals=114 msec_eval=358 cpu=job
+DAY_PROGRESS day=60 total=360
+BOARD_1797 day=61 arm=1 rebuilds=0 msec_rebuild=0 evals=108 msec_eval=351 cpu=job
+DAY_PROGRESS day=61 total=360
+BOARD_1797 day=62 arm=1 rebuilds=0 msec_rebuild=0 evals=110 msec_eval=337 cpu=job
+DAY_PROGRESS day=62 total=360
+BOARD_1797 day=63 arm=1 rebuilds=0 msec_rebuild=0 evals=111 msec_eval=403 cpu=job
+DAY_PROGRESS day=63 total=360
+BOARD_1797 day=64 arm=1 rebuilds=1 msec_rebuild=241 evals=116 msec_eval=340 cpu=job
+DAY_PROGRESS day=64 total=360
+BOARD_1797 day=65 arm=1 rebuilds=0 msec_rebuild=0 evals=99 msec_eval=304 cpu=job
+DAY_PROGRESS day=65 total=360
+BOARD_1797 day=66 arm=1 rebuilds=0 msec_rebuild=0 evals=108 msec_eval=397 cpu=job
+DAY_PROGRESS day=66 total=360
+BOARD_1797 day=67 arm=1 rebuilds=0 msec_rebuild=0 evals=109 msec_eval=347 cpu=job
+DAY_PROGRESS day=67 total=360
+BOARD_1797 day=68 arm=1 rebuilds=0 msec_rebuild=0 evals=110 msec_eval=324 cpu=job
+DAY_PROGRESS day=68 total=360
+BOARD_1797 day=69 arm=1 rebuilds=0 msec_rebuild=0 evals=105 msec_eval=300 cpu=job
+DAY_PROGRESS day=69 total=360
+BOARD_1797 day=70 arm=1 rebuilds=0 msec_rebuild=0 evals=109 msec_eval=387 cpu=job
+DAY_PROGRESS day=70 total=360
+BOARD_1797 day=71 arm=1 rebuilds=1 msec_rebuild=237 evals=114 msec_eval=446 cpu=job
+DAY_PROGRESS day=71 total=360
+BOARD_1797 day=72 arm=1 rebuilds=0 msec_rebuild=0 evals=85 msec_eval=260 cpu=job
+DAY_PROGRESS day=72 total=360
+BOARD_1797 day=73 arm=1 rebuilds=0 msec_rebuild=0 evals=101 msec_eval=306 cpu=job
+DAY_PROGRESS day=73 total=360
+BOARD_1797 day=74 arm=1 rebuilds=0 msec_rebuild=0 evals=106 msec_eval=353 cpu=job
+DAY_PROGRESS day=74 total=360
+BOARD_1797 day=75 arm=1 rebuilds=0 msec_rebuild=0 evals=112 msec_eval=404 cpu=job
+DAY_PROGRESS day=75 total=360
+BOARD_1797 day=76 arm=1 rebuilds=0 msec_rebuild=0 evals=113 msec_eval=395 cpu=job
+DAY_PROGRESS day=76 total=360
+BOARD_1797 day=77 arm=1 rebuilds=0 msec_rebuild=0 evals=119 msec_eval=414 cpu=job
+DAY_PROGRESS day=77 total=360
+BOARD_1797 day=78 arm=1 rebuilds=1 msec_rebuild=248 evals=116 msec_eval=407 cpu=job
+DAY_PROGRESS day=78 total=360
+BOARD_1797 day=79 arm=1 rebuilds=0 msec_rebuild=0 evals=93 msec_eval=262 cpu=job
+DAY_PROGRESS day=79 total=360
+BOARD_1797 day=80 arm=1 rebuilds=0 msec_rebuild=0 evals=109 msec_eval=315 cpu=job
+DAY_PROGRESS day=80 total=360
+BOARD_1797 day=81 arm=1 rebuilds=0 msec_rebuild=0 evals=112 msec_eval=330 cpu=job
+DAY_PROGRESS day=81 total=360
+BOARD_1797 day=82 arm=1 rebuilds=0 msec_rebuild=0 evals=109 msec_eval=355 cpu=job
+DAY_PROGRESS day=82 total=360
+BOARD_1797 day=83 arm=1 rebuilds=0 msec_rebuild=0 evals=120 msec_eval=433 cpu=job
+DAY_PROGRESS day=83 total=360
+BOARD_1797 day=84 arm=1 rebuilds=0 msec_rebuild=0 evals=112 msec_eval=423 cpu=job
+DAY_PROGRESS day=84 total=360
+BOARD_1797 day=85 arm=1 rebuilds=1 msec_rebuild=256 evals=121 msec_eval=380 cpu=job
+DAY_PROGRESS day=85 total=360
+BOARD_1797 day=86 arm=1 rebuilds=0 msec_rebuild=0 evals=96 msec_eval=250 cpu=job
+DAY_PROGRESS day=86 total=360
+BOARD_1797 day=87 arm=1 rebuilds=0 msec_rebuild=0 evals=109 msec_eval=244 cpu=job
+DAY_PROGRESS day=87 total=360
+BOARD_1797 day=88 arm=1 rebuilds=0 msec_rebuild=0 evals=125 msec_eval=318 cpu=job
+DAY_PROGRESS day=88 total=360
+BOARD_1797 day=89 arm=1 rebuilds=0 msec_rebuild=0 evals=119 msec_eval=272 cpu=job
+DAY_PROGRESS day=89 total=360
+BOARD_1797 day=90 arm=1 rebuilds=0 msec_rebuild=0 evals=104 msec_eval=228 cpu=job
+PROGRESS pct=25 all_pct=25 group=1/1 Za_G0_A0 y=1 q=1 elapsed=0:09 eta=0:27 pop=34451 sails_cum=1920
+DAY_PROGRESS day=90 total=360
+BOARD_1797 day=91 arm=1 rebuilds=0 msec_rebuild=0 evals=113 msec_eval=286 cpu=job
+DAY_PROGRESS day=91 total=360
+BOARD_1797 day=92 arm=1 rebuilds=1 msec_rebuild=249 evals=113 msec_eval=305 cpu=job
+DAY_PROGRESS day=92 total=360
+BOARD_1797 day=93 arm=1 rebuilds=0 msec_rebuild=0 evals=106 msec_eval=274 cpu=job
+DAY_PROGRESS day=93 total=360
+BOARD_1797 day=94 arm=1 rebuilds=0 msec_rebuild=0 evals=114 msec_eval=323 cpu=job
+DAY_PROGRESS day=94 total=360
+BOARD_1797 day=95 arm=1 rebuilds=0 msec_rebuild=0 evals=111 msec_eval=323 cpu=job
+DAY_PROGRESS day=95 total=360
+BOARD_1797 day=96 arm=1 rebuilds=0 msec_rebuild=0 evals=109 msec_eval=326 cpu=job
+DAY_PROGRESS day=96 total=360
+BOARD_1797 day=97 arm=1 rebuilds=0 msec_rebuild=0 evals=112 msec_eval=355 cpu=job
+DAY_PROGRESS day=97 total=360
+BOARD_1797 day=98 arm=1 rebuilds=0 msec_rebuild=0 evals=114 msec_eval=326 cpu=job
+DAY_PROGRESS day=98 total=360
+BOARD_1797 day=99 arm=1 rebuilds=1 msec_rebuild=274 evals=121 msec_eval=392 cpu=job
+DAY_PROGRESS day=99 total=360
+BOARD_1797 day=100 arm=1 rebuilds=0 msec_rebuild=0 evals=108 msec_eval=307 cpu=job
+DAY_PROGRESS day=100 total=360
+BOARD_1797 day=101 arm=1 rebuilds=0 msec_rebuild=0 evals=111 msec_eval=365 cpu=job
+DAY_PROGRESS day=101 total=360
+BOARD_1797 day=102 arm=1 rebuilds=0 msec_rebuild=0 evals=118 msec_eval=388 cpu=job
+DAY_PROGRESS day=102 total=360
+BOARD_1797 day=103 arm=1 rebuilds=0 msec_rebuild=0 evals=116 msec_eval=411 cpu=job
+DAY_PROGRESS day=103 total=360
+BOARD_1797 day=104 arm=1 rebuilds=0 msec_rebuild=0 evals=120 msec_eval=386 cpu=job
+DAY_PROGRESS day=104 total=360
+BOARD_1797 day=105 arm=1 rebuilds=0 msec_rebuild=0 evals=128 msec_eval=456 cpu=job
+DAY_PROGRESS day=105 total=360
+BOARD_1797 day=106 arm=1 rebuilds=1 msec_rebuild=290 evals=114 msec_eval=475 cpu=job
+DAY_PROGRESS day=106 total=360
+BOARD_1797 day=107 arm=1 rebuilds=0 msec_rebuild=0 evals=105 msec_eval=395 cpu=job
+DAY_PROGRESS day=107 total=360
+BOARD_1797 day=108 arm=1 rebuilds=0 msec_rebuild=0 evals=111 msec_eval=433 cpu=job
+DAY_PROGRESS day=108 total=360
+BOARD_1797 day=109 arm=1 rebuilds=0 msec_rebuild=0 evals=120 msec_eval=509 cpu=job
+DAY_PROGRESS day=109 total=360
+BOARD_1797 day=110 arm=1 rebuilds=0 msec_rebuild=0 evals=120 msec_eval=501 cpu=job
+DAY_PROGRESS day=110 total=360
+BOARD_1797 day=111 arm=1 rebuilds=0 msec_rebuild=0 evals=122 msec_eval=435 cpu=job
+DAY_PROGRESS day=111 total=360
+BOARD_1797 day=112 arm=1 rebuilds=0 msec_rebuild=0 evals=121 msec_eval=472 cpu=job
+DAY_PROGRESS day=112 total=360
+BOARD_1797 day=113 arm=1 rebuilds=1 msec_rebuild=289 evals=110 msec_eval=466 cpu=job
+DAY_PROGRESS day=113 total=360
+BOARD_1797 day=114 arm=1 rebuilds=0 msec_rebuild=0 evals=101 msec_eval=367 cpu=job
+DAY_PROGRESS day=114 total=360
+BOARD_1797 day=115 arm=1 rebuilds=0 msec_rebuild=0 evals=114 msec_eval=378 cpu=job
+DAY_PROGRESS day=115 total=360
+BOARD_1797 day=116 arm=1 rebuilds=0 msec_rebuild=0 evals=119 msec_eval=405 cpu=job
+DAY_PROGRESS day=116 total=360
+BOARD_1797 day=117 arm=1 rebuilds=0 msec_rebuild=0 evals=126 msec_eval=455 cpu=job
+DAY_PROGRESS day=117 total=360
+BOARD_1797 day=118 arm=1 rebuilds=0 msec_rebuild=0 evals=123 msec_eval=405 cpu=job
+DAY_PROGRESS day=118 total=360
+BOARD_1797 day=119 arm=1 rebuilds=0 msec_rebuild=0 evals=120 msec_eval=396 cpu=job
+DAY_PROGRESS day=119 total=360
+BOARD_1797 day=120 arm=1 rebuilds=1 msec_rebuild=307 evals=136 msec_eval=518 cpu=job
+DAY_PROGRESS day=120 total=360
+BOARD_1797 day=121 arm=1 rebuilds=0 msec_rebuild=0 evals=119 msec_eval=421 cpu=job
+DAY_PROGRESS day=121 total=360
+BOARD_1797 day=122 arm=1 rebuilds=0 msec_rebuild=0 evals=121 msec_eval=407 cpu=job
+DAY_PROGRESS day=122 total=360
+BOARD_1797 day=123 arm=1 rebuilds=0 msec_rebuild=0 evals=129 msec_eval=456 cpu=job
+DAY_PROGRESS day=123 total=360
+BOARD_1797 day=124 arm=1 rebuilds=0 msec_rebuild=0 evals=131 msec_eval=388 cpu=job
+DAY_PROGRESS day=124 total=360
+BOARD_1797 day=125 arm=1 rebuilds=0 msec_rebuild=0 evals=128 msec_eval=366 cpu=job
+DAY_PROGRESS day=125 total=360
+BOARD_1797 day=126 arm=1 rebuilds=0 msec_rebuild=0 evals=123 msec_eval=376 cpu=job
+DAY_PROGRESS day=126 total=360
+BOARD_1797 day=127 arm=1 rebuilds=1 msec_rebuild=282 evals=130 msec_eval=502 cpu=job
+DAY_PROGRESS day=127 total=360
+BOARD_1797 day=128 arm=1 rebuilds=0 msec_rebuild=0 evals=95 msec_eval=364 cpu=job
+DAY_PROGRESS day=128 total=360
+BOARD_1797 day=129 arm=1 rebuilds=0 msec_rebuild=0 evals=95 msec_eval=326 cpu=job
+DAY_PROGRESS day=129 total=360
+BOARD_1797 day=130 arm=1 rebuilds=0 msec_rebuild=0 evals=105 msec_eval=339 cpu=job
+DAY_PROGRESS day=130 total=360
+BOARD_1797 day=131 arm=1 rebuilds=0 msec_rebuild=0 evals=108 msec_eval=372 cpu=job
+DAY_PROGRESS day=131 total=360
+BOARD_1797 day=132 arm=1 rebuilds=0 msec_rebuild=0 evals=101 msec_eval=340 cpu=job
+DAY_PROGRESS day=132 total=360
+BOARD_1797 day=133 arm=1 rebuilds=0 msec_rebuild=0 evals=103 msec_eval=340 cpu=job
+DAY_PROGRESS day=133 total=360
+BOARD_1797 day=134 arm=1 rebuilds=1 msec_rebuild=264 evals=108 msec_eval=448 cpu=job
+DAY_PROGRESS day=134 total=360
+BOARD_1797 day=135 arm=1 rebuilds=0 msec_rebuild=0 evals=100 msec_eval=361 cpu=job
+DAY_PROGRESS day=135 total=360
+BOARD_1797 day=136 arm=1 rebuilds=0 msec_rebuild=0 evals=87 msec_eval=328 cpu=job
+DAY_PROGRESS day=136 total=360
+BOARD_1797 day=137 arm=1 rebuilds=0 msec_rebuild=0 evals=88 msec_eval=378 cpu=job
+DAY_PROGRESS day=137 total=360
+BOARD_1797 day=138 arm=1 rebuilds=0 msec_rebuild=0 evals=87 msec_eval=356 cpu=job
+DAY_PROGRESS day=138 total=360
+BOARD_1797 day=139 arm=1 rebuilds=0 msec_rebuild=0 evals=89 msec_eval=329 cpu=job
+DAY_PROGRESS day=139 total=360
+BOARD_1797 day=140 arm=1 rebuilds=0 msec_rebuild=0 evals=89 msec_eval=369 cpu=job
+DAY_PROGRESS day=140 total=360
+BOARD_1797 day=141 arm=1 rebuilds=1 msec_rebuild=256 evals=97 msec_eval=407 cpu=job
+DAY_PROGRESS day=141 total=360
+BOARD_1797 day=142 arm=1 rebuilds=0 msec_rebuild=0 evals=78 msec_eval=294 cpu=job
+DAY_PROGRESS day=142 total=360
+BOARD_1797 day=143 arm=1 rebuilds=0 msec_rebuild=0 evals=84 msec_eval=329 cpu=job
+DAY_PROGRESS day=143 total=360
+BOARD_1797 day=144 arm=1 rebuilds=0 msec_rebuild=0 evals=81 msec_eval=246 cpu=job
+DAY_PROGRESS day=144 total=360
+BOARD_1797 day=145 arm=1 rebuilds=0 msec_rebuild=0 evals=100 msec_eval=411 cpu=job
+DAY_PROGRESS day=145 total=360
+BOARD_1797 day=146 arm=1 rebuilds=0 msec_rebuild=0 evals=96 msec_eval=395 cpu=job
+DAY_PROGRESS day=146 total=360
+BOARD_1797 day=147 arm=1 rebuilds=0 msec_rebuild=0 evals=106 msec_eval=458 cpu=job
+DAY_PROGRESS day=147 total=360
+BOARD_1797 day=148 arm=1 rebuilds=1 msec_rebuild=266 evals=112 msec_eval=437 cpu=job
+DAY_PROGRESS day=148 total=360
+BOARD_1797 day=149 arm=1 rebuilds=0 msec_rebuild=0 evals=85 msec_eval=268 cpu=job
+DAY_PROGRESS day=149 total=360
+BOARD_1797 day=150 arm=1 rebuilds=0 msec_rebuild=0 evals=100 msec_eval=219 cpu=job
+DAY_PROGRESS day=150 total=360
+BOARD_1797 day=151 arm=1 rebuilds=0 msec_rebuild=0 evals=103 msec_eval=366 cpu=job
+DAY_PROGRESS day=151 total=360
+BOARD_1797 day=152 arm=1 rebuilds=0 msec_rebuild=0 evals=113 msec_eval=388 cpu=job
+DAY_PROGRESS day=152 total=360
+BOARD_1797 day=153 arm=1 rebuilds=0 msec_rebuild=0 evals=108 msec_eval=369 cpu=job
+DAY_PROGRESS day=153 total=360
+BOARD_1797 day=154 arm=1 rebuilds=0 msec_rebuild=0 evals=106 msec_eval=399 cpu=job
+DAY_PROGRESS day=154 total=360
+BOARD_1797 day=155 arm=1 rebuilds=1 msec_rebuild=299 evals=124 msec_eval=477 cpu=job
+DAY_PROGRESS day=155 total=360
+BOARD_1797 day=156 arm=1 rebuilds=0 msec_rebuild=0 evals=105 msec_eval=338 cpu=job
+DAY_PROGRESS day=156 total=360
+BOARD_1797 day=157 arm=1 rebuilds=0 msec_rebuild=0 evals=114 msec_eval=372 cpu=job
+DAY_PROGRESS day=157 total=360
+BOARD_1797 day=158 arm=1 rebuilds=0 msec_rebuild=0 evals=116 msec_eval=448 cpu=job
+DAY_PROGRESS day=158 total=360
+BOARD_1797 day=159 arm=1 rebuilds=0 msec_rebuild=0 evals=120 msec_eval=453 cpu=job
+DAY_PROGRESS day=159 total=360
+BOARD_1797 day=160 arm=1 rebuilds=0 msec_rebuild=0 evals=114 msec_eval=489 cpu=job
+DAY_PROGRESS day=160 total=360
+BOARD_1797 day=161 arm=1 rebuilds=0 msec_rebuild=0 evals=110 msec_eval=462 cpu=job
+DAY_PROGRESS day=161 total=360
+BOARD_1797 day=162 arm=1 rebuilds=1 msec_rebuild=301 evals=108 msec_eval=488 cpu=job
+DAY_PROGRESS day=162 total=360
+BOARD_1797 day=163 arm=1 rebuilds=0 msec_rebuild=0 evals=103 msec_eval=455 cpu=job
+DAY_PROGRESS day=163 total=360
+BOARD_1797 day=164 arm=1 rebuilds=0 msec_rebuild=0 evals=108 msec_eval=434 cpu=job
+DAY_PROGRESS day=164 total=360
+BOARD_1797 day=165 arm=1 rebuilds=0 msec_rebuild=0 evals=112 msec_eval=582 cpu=job
+DAY_PROGRESS day=165 total=360
+BOARD_1797 day=166 arm=1 rebuilds=0 msec_rebuild=0 evals=112 msec_eval=626 cpu=job
+DAY_PROGRESS day=166 total=360
+BOARD_1797 day=167 arm=1 rebuilds=0 msec_rebuild=0 evals=115 msec_eval=584 cpu=job
+DAY_PROGRESS day=167 total=360
+BOARD_1797 day=168 arm=1 rebuilds=0 msec_rebuild=0 evals=110 msec_eval=491 cpu=job
+DAY_PROGRESS day=168 total=360
+BOARD_1797 day=169 arm=1 rebuilds=1 msec_rebuild=291 evals=111 msec_eval=361 cpu=job
+DAY_PROGRESS day=169 total=360
+BOARD_1797 day=170 arm=1 rebuilds=0 msec_rebuild=0 evals=84 msec_eval=228 cpu=job
+DAY_PROGRESS day=170 total=360
+BOARD_1797 day=171 arm=1 rebuilds=0 msec_rebuild=0 evals=94 msec_eval=258 cpu=job
+DAY_PROGRESS day=171 total=360
+BOARD_1797 day=172 arm=1 rebuilds=0 msec_rebuild=0 evals=93 msec_eval=323 cpu=job
+DAY_PROGRESS day=172 total=360
+BOARD_1797 day=173 arm=1 rebuilds=0 msec_rebuild=0 evals=91 msec_eval=290 cpu=job
+DAY_PROGRESS day=173 total=360
+BOARD_1797 day=174 arm=1 rebuilds=0 msec_rebuild=0 evals=84 msec_eval=247 cpu=job
+DAY_PROGRESS day=174 total=360
+BOARD_1797 day=175 arm=1 rebuilds=0 msec_rebuild=0 evals=98 msec_eval=304 cpu=job
+DAY_PROGRESS day=175 total=360
+BOARD_1797 day=176 arm=1 rebuilds=1 msec_rebuild=277 evals=103 msec_eval=455 cpu=job
+DAY_PROGRESS day=176 total=360
+BOARD_1797 day=177 arm=1 rebuilds=0 msec_rebuild=0 evals=76 msec_eval=318 cpu=job
+DAY_PROGRESS day=177 total=360
+BOARD_1797 day=178 arm=1 rebuilds=0 msec_rebuild=0 evals=94 msec_eval=393 cpu=job
+DAY_PROGRESS day=178 total=360
+BOARD_1797 day=179 arm=1 rebuilds=0 msec_rebuild=0 evals=99 msec_eval=439 cpu=job
+DAY_PROGRESS day=179 total=360
+BOARD_1797 day=180 arm=1 rebuilds=0 msec_rebuild=0 evals=86 msec_eval=345 cpu=job
+PROGRESS pct=50 all_pct=50 group=1/1 Za_G0_A0 y=1 q=2 elapsed=0:14 eta=0:14 pop=34465 sails_cum=4174
+DAY_PROGRESS day=180 total=360
+BOARD_1797 day=181 arm=1 rebuilds=0 msec_rebuild=0 evals=94 msec_eval=354 cpu=job
+DAY_PROGRESS day=181 total=360
+BOARD_1797 day=182 arm=1 rebuilds=0 msec_rebuild=0 evals=94 msec_eval=342 cpu=job
+DAY_PROGRESS day=182 total=360
+BOARD_1797 day=183 arm=1 rebuilds=1 msec_rebuild=268 evals=107 msec_eval=469 cpu=job
+DAY_PROGRESS day=183 total=360
+BOARD_1797 day=184 arm=1 rebuilds=0 msec_rebuild=0 evals=90 msec_eval=380 cpu=job
+DAY_PROGRESS day=184 total=360
+BOARD_1797 day=185 arm=1 rebuilds=0 msec_rebuild=0 evals=90 msec_eval=324 cpu=job
+DAY_PROGRESS day=185 total=360
+BOARD_1797 day=186 arm=1 rebuilds=0 msec_rebuild=0 evals=99 msec_eval=330 cpu=job
+DAY_PROGRESS day=186 total=360
+BOARD_1797 day=187 arm=1 rebuilds=0 msec_rebuild=0 evals=93 msec_eval=333 cpu=job
+DAY_PROGRESS day=187 total=360
+BOARD_1797 day=188 arm=1 rebuilds=0 msec_rebuild=0 evals=91 msec_eval=295 cpu=job
+DAY_PROGRESS day=188 total=360
+BOARD_1797 day=189 arm=1 rebuilds=0 msec_rebuild=0 evals=96 msec_eval=324 cpu=job
+DAY_PROGRESS day=189 total=360
+BOARD_1797 day=190 arm=1 rebuilds=1 msec_rebuild=283 evals=93 msec_eval=459 cpu=job
+DAY_PROGRESS day=190 total=360
+BOARD_1797 day=191 arm=1 rebuilds=0 msec_rebuild=0 evals=86 msec_eval=364 cpu=job
+DAY_PROGRESS day=191 total=360
+BOARD_1797 day=192 arm=1 rebuilds=0 msec_rebuild=0 evals=84 msec_eval=329 cpu=job
+DAY_PROGRESS day=192 total=360
+BOARD_1797 day=193 arm=1 rebuilds=0 msec_rebuild=0 evals=96 msec_eval=446 cpu=job
+DAY_PROGRESS day=193 total=360
+BOARD_1797 day=194 arm=1 rebuilds=0 msec_rebuild=0 evals=101 msec_eval=456 cpu=job
+DAY_PROGRESS day=194 total=360
+BOARD_1797 day=195 arm=1 rebuilds=0 msec_rebuild=0 evals=93 msec_eval=395 cpu=job
+DAY_PROGRESS day=195 total=360
+BOARD_1797 day=196 arm=1 rebuilds=0 msec_rebuild=0 evals=115 msec_eval=446 cpu=job
+DAY_PROGRESS day=196 total=360
+BOARD_1797 day=197 arm=1 rebuilds=1 msec_rebuild=286 evals=106 msec_eval=419 cpu=job
+DAY_PROGRESS day=197 total=360
+BOARD_1797 day=198 arm=1 rebuilds=0 msec_rebuild=0 evals=90 msec_eval=311 cpu=job
+DAY_PROGRESS day=198 total=360
+BOARD_1797 day=199 arm=1 rebuilds=0 msec_rebuild=0 evals=91 msec_eval=330 cpu=job
+DAY_PROGRESS day=199 total=360
+BOARD_1797 day=200 arm=1 rebuilds=0 msec_rebuild=0 evals=93 msec_eval=333 cpu=job
+DAY_PROGRESS day=200 total=360
+BOARD_1797 day=201 arm=1 rebuilds=0 msec_rebuild=0 evals=100 msec_eval=326 cpu=job
+DAY_PROGRESS day=201 total=360
+BOARD_1797 day=202 arm=1 rebuilds=0 msec_rebuild=0 evals=100 msec_eval=310 cpu=job
+DAY_PROGRESS day=202 total=360
+BOARD_1797 day=203 arm=1 rebuilds=0 msec_rebuild=0 evals=95 msec_eval=323 cpu=job
+DAY_PROGRESS day=203 total=360
+BOARD_1797 day=204 arm=1 rebuilds=1 msec_rebuild=298 evals=96 msec_eval=376 cpu=job
+DAY_PROGRESS day=204 total=360
+BOARD_1797 day=205 arm=1 rebuilds=0 msec_rebuild=0 evals=107 msec_eval=424 cpu=job
+DAY_PROGRESS day=205 total=360
+BOARD_1797 day=206 arm=1 rebuilds=0 msec_rebuild=0 evals=114 msec_eval=440 cpu=job
+DAY_PROGRESS day=206 total=360
+BOARD_1797 day=207 arm=1 rebuilds=0 msec_rebuild=0 evals=105 msec_eval=412 cpu=job
+DAY_PROGRESS day=207 total=360
+BOARD_1797 day=208 arm=1 rebuilds=0 msec_rebuild=0 evals=110 msec_eval=434 cpu=job
+DAY_PROGRESS day=208 total=360
+BOARD_1797 day=209 arm=1 rebuilds=0 msec_rebuild=0 evals=106 msec_eval=458 cpu=job
+DAY_PROGRESS day=209 total=360
+BOARD_1797 day=210 arm=1 rebuilds=0 msec_rebuild=0 evals=108 msec_eval=455 cpu=job
+DAY_PROGRESS day=210 total=360
+BOARD_1797 day=211 arm=1 rebuilds=1 msec_rebuild=324 evals=113 msec_eval=533 cpu=job
+DAY_PROGRESS day=211 total=360
+BOARD_1797 day=212 arm=1 rebuilds=0 msec_rebuild=0 evals=93 msec_eval=361 cpu=job
+DAY_PROGRESS day=212 total=360
+BOARD_1797 day=213 arm=1 rebuilds=0 msec_rebuild=0 evals=102 msec_eval=406 cpu=job
+DAY_PROGRESS day=213 total=360
+BOARD_1797 day=214 arm=1 rebuilds=0 msec_rebuild=0 evals=107 msec_eval=443 cpu=job
+DAY_PROGRESS day=214 total=360
+BOARD_1797 day=215 arm=1 rebuilds=0 msec_rebuild=0 evals=110 msec_eval=414 cpu=job
+DAY_PROGRESS day=215 total=360
+BOARD_1797 day=216 arm=1 rebuilds=0 msec_rebuild=0 evals=117 msec_eval=416 cpu=job
+DAY_PROGRESS day=216 total=360
+BOARD_1797 day=217 arm=1 rebuilds=0 msec_rebuild=0 evals=120 msec_eval=447 cpu=job
+DAY_PROGRESS day=217 total=360
+BOARD_1797 day=218 arm=1 rebuilds=1 msec_rebuild=316 evals=119 msec_eval=487 cpu=job
+DAY_PROGRESS day=218 total=360
+BOARD_1797 day=219 arm=1 rebuilds=0 msec_rebuild=0 evals=96 msec_eval=375 cpu=job
+DAY_PROGRESS day=219 total=360
+BOARD_1797 day=220 arm=1 rebuilds=0 msec_rebuild=0 evals=104 msec_eval=433 cpu=job
+DAY_PROGRESS day=220 total=360
+BOARD_1797 day=221 arm=1 rebuilds=0 msec_rebuild=0 evals=100 msec_eval=422 cpu=job
+DAY_PROGRESS day=221 total=360
+BOARD_1797 day=222 arm=1 rebuilds=0 msec_rebuild=0 evals=98 msec_eval=437 cpu=job
+DAY_PROGRESS day=222 total=360
+BOARD_1797 day=223 arm=1 rebuilds=0 msec_rebuild=0 evals=109 msec_eval=481 cpu=job
+DAY_PROGRESS day=223 total=360
+BOARD_1797 day=224 arm=1 rebuilds=0 msec_rebuild=0 evals=106 msec_eval=489 cpu=job
+DAY_PROGRESS day=224 total=360
+BOARD_1797 day=225 arm=1 rebuilds=1 msec_rebuild=311 evals=105 msec_eval=434 cpu=job
+DAY_PROGRESS day=225 total=360
+BOARD_1797 day=226 arm=1 rebuilds=0 msec_rebuild=0 evals=87 msec_eval=276 cpu=job
+DAY_PROGRESS day=226 total=360
+BOARD_1797 day=227 arm=1 rebuilds=0 msec_rebuild=0 evals=96 msec_eval=298 cpu=job
+DAY_PROGRESS day=227 total=360
+BOARD_1797 day=228 arm=1 rebuilds=0 msec_rebuild=0 evals=100 msec_eval=321 cpu=job
+DAY_PROGRESS day=228 total=360
+BOARD_1797 day=229 arm=1 rebuilds=0 msec_rebuild=0 evals=109 msec_eval=364 cpu=job
+DAY_PROGRESS day=229 total=360
+BOARD_1797 day=230 arm=1 rebuilds=0 msec_rebuild=0 evals=99 msec_eval=390 cpu=job
+DAY_PROGRESS day=230 total=360
+BOARD_1797 day=231 arm=1 rebuilds=0 msec_rebuild=0 evals=104 msec_eval=404 cpu=job
+DAY_PROGRESS day=231 total=360
+BOARD_1797 day=232 arm=1 rebuilds=1 msec_rebuild=337 evals=108 msec_eval=529 cpu=job
+DAY_PROGRESS day=232 total=360
+BOARD_1797 day=233 arm=1 rebuilds=0 msec_rebuild=0 evals=101 msec_eval=462 cpu=job
+DAY_PROGRESS day=233 total=360
+BOARD_1797 day=234 arm=1 rebuilds=0 msec_rebuild=0 evals=108 msec_eval=484 cpu=job
+DAY_PROGRESS day=234 total=360
+BOARD_1797 day=235 arm=1 rebuilds=0 msec_rebuild=0 evals=110 msec_eval=467 cpu=job
+DAY_PROGRESS day=235 total=360
+BOARD_1797 day=236 arm=1 rebuilds=0 msec_rebuild=0 evals=108 msec_eval=458 cpu=job
+DAY_PROGRESS day=236 total=360
+BOARD_1797 day=237 arm=1 rebuilds=0 msec_rebuild=0 evals=110 msec_eval=457 cpu=job
+DAY_PROGRESS day=237 total=360
+BOARD_1797 day=238 arm=1 rebuilds=0 msec_rebuild=0 evals=105 msec_eval=422 cpu=job
+DAY_PROGRESS day=238 total=360
+BOARD_1797 day=239 arm=1 rebuilds=1 msec_rebuild=305 evals=101 msec_eval=422 cpu=job
+DAY_PROGRESS day=239 total=360
+BOARD_1797 day=240 arm=1 rebuilds=0 msec_rebuild=0 evals=82 msec_eval=270 cpu=job
+DAY_PROGRESS day=240 total=360
+BOARD_1797 day=241 arm=1 rebuilds=0 msec_rebuild=0 evals=96 msec_eval=369 cpu=job
+DAY_PROGRESS day=241 total=360
+BOARD_1797 day=242 arm=1 rebuilds=0 msec_rebuild=0 evals=105 msec_eval=391 cpu=job
+DAY_PROGRESS day=242 total=360
+BOARD_1797 day=243 arm=1 rebuilds=0 msec_rebuild=0 evals=108 msec_eval=450 cpu=job
+DAY_PROGRESS day=243 total=360
+BOARD_1797 day=244 arm=1 rebuilds=0 msec_rebuild=0 evals=93 msec_eval=382 cpu=job
+DAY_PROGRESS day=244 total=360
+BOARD_1797 day=245 arm=1 rebuilds=0 msec_rebuild=0 evals=103 msec_eval=450 cpu=job
+DAY_PROGRESS day=245 total=360
+BOARD_1797 day=246 arm=1 rebuilds=1 msec_rebuild=324 evals=105 msec_eval=502 cpu=job
+DAY_PROGRESS day=246 total=360
+BOARD_1797 day=247 arm=1 rebuilds=0 msec_rebuild=0 evals=87 msec_eval=399 cpu=job
+DAY_PROGRESS day=247 total=360
+BOARD_1797 day=248 arm=1 rebuilds=0 msec_rebuild=0 evals=86 msec_eval=418 cpu=job
+DAY_PROGRESS day=248 total=360
+BOARD_1797 day=249 arm=1 rebuilds=0 msec_rebuild=0 evals=94 msec_eval=396 cpu=job
+DAY_PROGRESS day=249 total=360
+BOARD_1797 day=250 arm=1 rebuilds=0 msec_rebuild=0 evals=89 msec_eval=322 cpu=job
+DAY_PROGRESS day=250 total=360
+BOARD_1797 day=251 arm=1 rebuilds=0 msec_rebuild=0 evals=91 msec_eval=365 cpu=job
+DAY_PROGRESS day=251 total=360
+BOARD_1797 day=252 arm=1 rebuilds=0 msec_rebuild=0 evals=105 msec_eval=419 cpu=job
+DAY_PROGRESS day=252 total=360
+BOARD_1797 day=253 arm=1 rebuilds=1 msec_rebuild=320 evals=97 msec_eval=434 cpu=job
+DAY_PROGRESS day=253 total=360
+BOARD_1797 day=254 arm=1 rebuilds=0 msec_rebuild=0 evals=88 msec_eval=341 cpu=job
+DAY_PROGRESS day=254 total=360
+BOARD_1797 day=255 arm=1 rebuilds=0 msec_rebuild=0 evals=106 msec_eval=420 cpu=job
+DAY_PROGRESS day=255 total=360
+BOARD_1797 day=256 arm=1 rebuilds=0 msec_rebuild=0 evals=107 msec_eval=375 cpu=job
+DAY_PROGRESS day=256 total=360
+BOARD_1797 day=257 arm=1 rebuilds=0 msec_rebuild=0 evals=100 msec_eval=383 cpu=job
+DAY_PROGRESS day=257 total=360
+BOARD_1797 day=258 arm=1 rebuilds=0 msec_rebuild=0 evals=104 msec_eval=341 cpu=job
+DAY_PROGRESS day=258 total=360
+BOARD_1797 day=259 arm=1 rebuilds=0 msec_rebuild=0 evals=97 msec_eval=356 cpu=job
+DAY_PROGRESS day=259 total=360
+BOARD_1797 day=260 arm=1 rebuilds=1 msec_rebuild=333 evals=93 msec_eval=412 cpu=job
+DAY_PROGRESS day=260 total=360
+BOARD_1797 day=261 arm=1 rebuilds=0 msec_rebuild=0 evals=85 msec_eval=382 cpu=job
+DAY_PROGRESS day=261 total=360
+BOARD_1797 day=262 arm=1 rebuilds=0 msec_rebuild=0 evals=100 msec_eval=424 cpu=job
+DAY_PROGRESS day=262 total=360
+BOARD_1797 day=263 arm=1 rebuilds=0 msec_rebuild=0 evals=104 msec_eval=461 cpu=job
+DAY_PROGRESS day=263 total=360
+BOARD_1797 day=264 arm=1 rebuilds=0 msec_rebuild=0 evals=105 msec_eval=455 cpu=job
+DAY_PROGRESS day=264 total=360
+BOARD_1797 day=265 arm=1 rebuilds=0 msec_rebuild=0 evals=99 msec_eval=367 cpu=job
+DAY_PROGRESS day=265 total=360
+BOARD_1797 day=266 arm=1 rebuilds=0 msec_rebuild=0 evals=104 msec_eval=375 cpu=job
+DAY_PROGRESS day=266 total=360
+BOARD_1797 day=267 arm=1 rebuilds=1 msec_rebuild=347 evals=100 msec_eval=500 cpu=job
+DAY_PROGRESS day=267 total=360
+BOARD_1797 day=268 arm=1 rebuilds=0 msec_rebuild=0 evals=85 msec_eval=370 cpu=job
+DAY_PROGRESS day=268 total=360
+BOARD_1797 day=269 arm=1 rebuilds=0 msec_rebuild=0 evals=89 msec_eval=293 cpu=job
+DAY_PROGRESS day=269 total=360
+BOARD_1797 day=270 arm=1 rebuilds=0 msec_rebuild=0 evals=86 msec_eval=301 cpu=job
+PROGRESS pct=75 all_pct=75 group=1/1 Za_G0_A0 y=1 q=3 elapsed=0:20 eta=0:06 pop=34093 sails_cum=6983
+DAY_PROGRESS day=270 total=360
+BOARD_1797 day=271 arm=1 rebuilds=0 msec_rebuild=0 evals=96 msec_eval=326 cpu=job
+DAY_PROGRESS day=271 total=360
+BOARD_1797 day=272 arm=1 rebuilds=0 msec_rebuild=0 evals=96 msec_eval=321 cpu=job
+DAY_PROGRESS day=272 total=360
+BOARD_1797 day=273 arm=1 rebuilds=0 msec_rebuild=0 evals=102 msec_eval=349 cpu=job
+DAY_PROGRESS day=273 total=360
+BOARD_1797 day=274 arm=1 rebuilds=1 msec_rebuild=351 evals=102 msec_eval=478 cpu=job
+DAY_PROGRESS day=274 total=360
+BOARD_1797 day=275 arm=1 rebuilds=0 msec_rebuild=0 evals=83 msec_eval=247 cpu=job
+DAY_PROGRESS day=275 total=360
+BOARD_1797 day=276 arm=1 rebuilds=0 msec_rebuild=0 evals=101 msec_eval=359 cpu=job
+DAY_PROGRESS day=276 total=360
+BOARD_1797 day=277 arm=1 rebuilds=0 msec_rebuild=0 evals=87 msec_eval=295 cpu=job
+DAY_PROGRESS day=277 total=360
+BOARD_1797 day=278 arm=1 rebuilds=0 msec_rebuild=0 evals=98 msec_eval=373 cpu=job
+DAY_PROGRESS day=278 total=360
+BOARD_1797 day=279 arm=1 rebuilds=0 msec_rebuild=0 evals=86 msec_eval=345 cpu=job
+DAY_PROGRESS day=279 total=360
+BOARD_1797 day=280 arm=1 rebuilds=0 msec_rebuild=0 evals=91 msec_eval=331 cpu=job
+DAY_PROGRESS day=280 total=360
+BOARD_1797 day=281 arm=1 rebuilds=1 msec_rebuild=379 evals=91 msec_eval=361 cpu=job
+DAY_PROGRESS day=281 total=360
+BOARD_1797 day=282 arm=1 rebuilds=0 msec_rebuild=0 evals=84 msec_eval=353 cpu=job
+DAY_PROGRESS day=282 total=360
+BOARD_1797 day=283 arm=1 rebuilds=0 msec_rebuild=0 evals=95 msec_eval=413 cpu=job
+DAY_PROGRESS day=283 total=360
+BOARD_1797 day=284 arm=1 rebuilds=0 msec_rebuild=0 evals=89 msec_eval=355 cpu=job
+DAY_PROGRESS day=284 total=360
+BOARD_1797 day=285 arm=1 rebuilds=0 msec_rebuild=0 evals=86 msec_eval=399 cpu=job
+DAY_PROGRESS day=285 total=360
+BOARD_1797 day=286 arm=1 rebuilds=0 msec_rebuild=0 evals=89 msec_eval=386 cpu=job
+DAY_PROGRESS day=286 total=360
+BOARD_1797 day=287 arm=1 rebuilds=0 msec_rebuild=0 evals=92 msec_eval=382 cpu=job
+DAY_PROGRESS day=287 total=360
+BOARD_1797 day=288 arm=1 rebuilds=1 msec_rebuild=378 evals=93 msec_eval=350 cpu=job
+DAY_PROGRESS day=288 total=360
+BOARD_1797 day=289 arm=1 rebuilds=0 msec_rebuild=0 evals=78 msec_eval=250 cpu=job
+DAY_PROGRESS day=289 total=360
+BOARD_1797 day=290 arm=1 rebuilds=0 msec_rebuild=0 evals=101 msec_eval=342 cpu=job
+DAY_PROGRESS day=290 total=360
+BOARD_1797 day=291 arm=1 rebuilds=0 msec_rebuild=0 evals=105 msec_eval=367 cpu=job
+DAY_PROGRESS day=291 total=360
+BOARD_1797 day=292 arm=1 rebuilds=0 msec_rebuild=0 evals=116 msec_eval=432 cpu=job
+DAY_PROGRESS day=292 total=360
+BOARD_1797 day=293 arm=1 rebuilds=0 msec_rebuild=0 evals=97 msec_eval=404 cpu=job
+DAY_PROGRESS day=293 total=360
+BOARD_1797 day=294 arm=1 rebuilds=0 msec_rebuild=0 evals=103 msec_eval=478 cpu=job
+DAY_PROGRESS day=294 total=360
+BOARD_1797 day=295 arm=1 rebuilds=1 msec_rebuild=373 evals=107 msec_eval=516 cpu=job
+DAY_PROGRESS day=295 total=360
+BOARD_1797 day=296 arm=1 rebuilds=0 msec_rebuild=0 evals=85 msec_eval=356 cpu=job
+DAY_PROGRESS day=296 total=360
+BOARD_1797 day=297 arm=1 rebuilds=0 msec_rebuild=0 evals=92 msec_eval=376 cpu=job
+DAY_PROGRESS day=297 total=360
+BOARD_1797 day=298 arm=1 rebuilds=0 msec_rebuild=0 evals=97 msec_eval=481 cpu=job
+DAY_PROGRESS day=298 total=360
+BOARD_1797 day=299 arm=1 rebuilds=0 msec_rebuild=0 evals=91 msec_eval=429 cpu=job
+DAY_PROGRESS day=299 total=360
+BOARD_1797 day=300 arm=1 rebuilds=0 msec_rebuild=0 evals=99 msec_eval=464 cpu=job
+DAY_PROGRESS day=300 total=360
+BOARD_1797 day=301 arm=1 rebuilds=0 msec_rebuild=0 evals=97 msec_eval=397 cpu=job
+DAY_PROGRESS day=301 total=360
+BOARD_1797 day=302 arm=1 rebuilds=1 msec_rebuild=379 evals=102 msec_eval=477 cpu=job
+DAY_PROGRESS day=302 total=360
+BOARD_1797 day=303 arm=1 rebuilds=0 msec_rebuild=0 evals=94 msec_eval=420 cpu=job
+DAY_PROGRESS day=303 total=360
+BOARD_1797 day=304 arm=1 rebuilds=0 msec_rebuild=0 evals=107 msec_eval=446 cpu=job
+DAY_PROGRESS day=304 total=360
+BOARD_1797 day=305 arm=1 rebuilds=0 msec_rebuild=0 evals=100 msec_eval=469 cpu=job
+DAY_PROGRESS day=305 total=360
+BOARD_1797 day=306 arm=1 rebuilds=0 msec_rebuild=0 evals=96 msec_eval=422 cpu=job
+DAY_PROGRESS day=306 total=360
+BOARD_1797 day=307 arm=1 rebuilds=0 msec_rebuild=0 evals=85 msec_eval=319 cpu=job
+DAY_PROGRESS day=307 total=360
+BOARD_1797 day=308 arm=1 rebuilds=0 msec_rebuild=0 evals=98 msec_eval=393 cpu=job
+DAY_PROGRESS day=308 total=360
+BOARD_1797 day=309 arm=1 rebuilds=1 msec_rebuild=380 evals=103 msec_eval=510 cpu=job
+DAY_PROGRESS day=309 total=360
+BOARD_1797 day=310 arm=1 rebuilds=0 msec_rebuild=0 evals=87 msec_eval=352 cpu=job
+DAY_PROGRESS day=310 total=360
+BOARD_1797 day=311 arm=1 rebuilds=0 msec_rebuild=0 evals=104 msec_eval=424 cpu=job
+DAY_PROGRESS day=311 total=360
+BOARD_1797 day=312 arm=1 rebuilds=0 msec_rebuild=0 evals=94 msec_eval=370 cpu=job
+DAY_PROGRESS day=312 total=360
+BOARD_1797 day=313 arm=1 rebuilds=0 msec_rebuild=0 evals=93 msec_eval=350 cpu=job
+DAY_PROGRESS day=313 total=360
+BOARD_1797 day=314 arm=1 rebuilds=0 msec_rebuild=0 evals=109 msec_eval=485 cpu=job
+DAY_PROGRESS day=314 total=360
+BOARD_1797 day=315 arm=1 rebuilds=0 msec_rebuild=0 evals=96 msec_eval=440 cpu=job
+DAY_PROGRESS day=315 total=360
+BOARD_1797 day=316 arm=1 rebuilds=1 msec_rebuild=388 evals=110 msec_eval=598 cpu=job
+DAY_PROGRESS day=316 total=360
+BOARD_1797 day=317 arm=1 rebuilds=0 msec_rebuild=0 evals=89 msec_eval=465 cpu=job
+DAY_PROGRESS day=317 total=360
+BOARD_1797 day=318 arm=1 rebuilds=0 msec_rebuild=0 evals=89 msec_eval=421 cpu=job
+DAY_PROGRESS day=318 total=360
+BOARD_1797 day=319 arm=1 rebuilds=0 msec_rebuild=0 evals=107 msec_eval=544 cpu=job
+DAY_PROGRESS day=319 total=360
+BOARD_1797 day=320 arm=1 rebuilds=0 msec_rebuild=0 evals=98 msec_eval=496 cpu=job
+DAY_PROGRESS day=320 total=360
+BOARD_1797 day=321 arm=1 rebuilds=0 msec_rebuild=0 evals=101 msec_eval=467 cpu=job
+DAY_PROGRESS day=321 total=360
+BOARD_1797 day=322 arm=1 rebuilds=0 msec_rebuild=0 evals=98 msec_eval=466 cpu=job
+DAY_PROGRESS day=322 total=360
+BOARD_1797 day=323 arm=1 rebuilds=1 msec_rebuild=365 evals=93 msec_eval=445 cpu=job
+DAY_PROGRESS day=323 total=360
+BOARD_1797 day=324 arm=1 rebuilds=0 msec_rebuild=0 evals=82 msec_eval=387 cpu=job
+DAY_PROGRESS day=324 total=360
+BOARD_1797 day=325 arm=1 rebuilds=0 msec_rebuild=0 evals=108 msec_eval=447 cpu=job
+DAY_PROGRESS day=325 total=360
+BOARD_1797 day=326 arm=1 rebuilds=0 msec_rebuild=0 evals=117 msec_eval=488 cpu=job
+DAY_PROGRESS day=326 total=360
+BOARD_1797 day=327 arm=1 rebuilds=0 msec_rebuild=0 evals=118 msec_eval=529 cpu=job
+DAY_PROGRESS day=327 total=360
+BOARD_1797 day=328 arm=1 rebuilds=0 msec_rebuild=0 evals=112 msec_eval=581 cpu=job
+DAY_PROGRESS day=328 total=360
+BOARD_1797 day=329 arm=1 rebuilds=0 msec_rebuild=0 evals=126 msec_eval=626 cpu=job
+DAY_PROGRESS day=329 total=360
+BOARD_1797 day=330 arm=1 rebuilds=1 msec_rebuild=358 evals=123 msec_eval=620 cpu=job
+DAY_PROGRESS day=330 total=360
+BOARD_1797 day=331 arm=1 rebuilds=0 msec_rebuild=0 evals=96 msec_eval=461 cpu=job
+DAY_PROGRESS day=331 total=360
+BOARD_1797 day=332 arm=1 rebuilds=0 msec_rebuild=0 evals=110 msec_eval=399 cpu=job
+DAY_PROGRESS day=332 total=360
+BOARD_1797 day=333 arm=1 rebuilds=0 msec_rebuild=0 evals=117 msec_eval=483 cpu=job
+DAY_PROGRESS day=333 total=360
+BOARD_1797 day=334 arm=1 rebuilds=0 msec_rebuild=0 evals=115 msec_eval=477 cpu=job
+DAY_PROGRESS day=334 total=360
+BOARD_1797 day=335 arm=1 rebuilds=0 msec_rebuild=0 evals=116 msec_eval=503 cpu=job
+DAY_PROGRESS day=335 total=360
+BOARD_1797 day=336 arm=1 rebuilds=0 msec_rebuild=0 evals=114 msec_eval=492 cpu=job
+DAY_PROGRESS day=336 total=360
+BOARD_1797 day=337 arm=1 rebuilds=1 msec_rebuild=310 evals=118 msec_eval=405 cpu=job
+DAY_PROGRESS day=337 total=360
+BOARD_1797 day=338 arm=1 rebuilds=0 msec_rebuild=0 evals=91 msec_eval=246 cpu=job
+DAY_PROGRESS day=338 total=360
+BOARD_1797 day=339 arm=1 rebuilds=0 msec_rebuild=0 evals=104 msec_eval=356 cpu=job
+DAY_PROGRESS day=339 total=360
+BOARD_1797 day=340 arm=1 rebuilds=0 msec_rebuild=0 evals=101 msec_eval=317 cpu=job
+DAY_PROGRESS day=340 total=360
+BOARD_1797 day=341 arm=1 rebuilds=0 msec_rebuild=0 evals=106 msec_eval=359 cpu=job
+DAY_PROGRESS day=341 total=360
+BOARD_1797 day=342 arm=1 rebuilds=0 msec_rebuild=0 evals=99 msec_eval=326 cpu=job
+DAY_PROGRESS day=342 total=360
+BOARD_1797 day=343 arm=1 rebuilds=0 msec_rebuild=0 evals=102 msec_eval=372 cpu=job
+DAY_PROGRESS day=343 total=360
+BOARD_1797 day=344 arm=1 rebuilds=1 msec_rebuild=289 evals=101 msec_eval=491 cpu=job
+DAY_PROGRESS day=344 total=360
+BOARD_1797 day=345 arm=1 rebuilds=0 msec_rebuild=0 evals=92 msec_eval=394 cpu=job
+DAY_PROGRESS day=345 total=360
+BOARD_1797 day=346 arm=1 rebuilds=0 msec_rebuild=0 evals=94 msec_eval=347 cpu=job
+DAY_PROGRESS day=346 total=360
+BOARD_1797 day=347 arm=1 rebuilds=0 msec_rebuild=0 evals=99 msec_eval=332 cpu=job
+DAY_PROGRESS day=347 total=360
+BOARD_1797 day=348 arm=1 rebuilds=0 msec_rebuild=0 evals=113 msec_eval=370 cpu=job
+DAY_PROGRESS day=348 total=360
+BOARD_1797 day=349 arm=1 rebuilds=0 msec_rebuild=0 evals=98 msec_eval=371 cpu=job
+DAY_PROGRESS day=349 total=360
+BOARD_1797 day=350 arm=1 rebuilds=0 msec_rebuild=0 evals=100 msec_eval=347 cpu=job
+DAY_PROGRESS day=350 total=360
+BOARD_1797 day=351 arm=1 rebuilds=1 msec_rebuild=313 evals=100 msec_eval=464 cpu=job
+DAY_PROGRESS day=351 total=360
+BOARD_1797 day=352 arm=1 rebuilds=0 msec_rebuild=0 evals=88 msec_eval=323 cpu=job
+DAY_PROGRESS day=352 total=360
+BOARD_1797 day=353 arm=1 rebuilds=0 msec_rebuild=0 evals=89 msec_eval=326 cpu=job
+DAY_PROGRESS day=353 total=360
+BOARD_1797 day=354 arm=1 rebuilds=0 msec_rebuild=0 evals=86 msec_eval=245 cpu=job
+DAY_PROGRESS day=354 total=360
+BOARD_1797 day=355 arm=1 rebuilds=0 msec_rebuild=0 evals=93 msec_eval=317 cpu=job
+DAY_PROGRESS day=355 total=360
+BOARD_1797 day=356 arm=1 rebuilds=0 msec_rebuild=0 evals=100 msec_eval=350 cpu=job
+DAY_PROGRESS day=356 total=360
+BOARD_1797 day=357 arm=1 rebuilds=0 msec_rebuild=0 evals=100 msec_eval=349 cpu=job
+DAY_PROGRESS day=357 total=360
+BOARD_1797 day=358 arm=1 rebuilds=1 msec_rebuild=316 evals=114 msec_eval=456 cpu=job
+DAY_PROGRESS day=358 total=360
+BOARD_1797 day=359 arm=1 rebuilds=0 msec_rebuild=0 evals=89 msec_eval=292 cpu=job
+DAY_PROGRESS day=359 total=360
+BOARD_1797 day=360 arm=1 rebuilds=0 msec_rebuild=0 evals=95 msec_eval=400 cpu=job
+PROGRESS pct=100 all_pct=100 group=1/1 Za_G0_A0 y=1 q=4 elapsed=0:25 eta=0:00 pop=33666 sails_cum=9929
+DAY_PROGRESS day=360 total=360
+PROGRESS pct=100 all_pct=100 group=1/1 Za_G0_A0 y=1 q=4 elapsed=0:25 eta=0:00 pop=33666 sails_cum=9929
+FLOW_1796: writing probe files seasons=4 cash_reasons=20 goods_reasons=408 post_ok=22487 post_fail=0
+FLOW_1796: wrote under /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_board/board-b1-d360-s7/probe
+BOARD_1797: wrote board-eval.csv rows=360 under /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_board/board-b1-d360-s7/board
+sim_runner: wrote outputs under user://sim_out/Za_G0_A0/
+sim_runner: copied outputs to /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_board/board-b1-d360-s7

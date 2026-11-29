@@ -1,0 +1,13 @@
+board-budget.txt
+PACK=17-97 BOARD
+MAX_PARALLEL=2
+TIMEOUT_MIN=345
+TIER1_JOBS=16 (B1×8 + B2×8) 360d
+C6_JOBS=2 (off HEAD + INT 90d s1)
+TIER1_WAVE_EST=9 waves if ~90 min/360d job → wall ~13.5h
+TIER2=seeds 1,2 days 1800 after Tier-1 complete; cut to 1080 if est>345 min
+CUT_POLICY=budget overrun cuts tail seeds and Tier-2, never an arm
+CPU=recorded per job in timing.txt / lscpu (B-11 no cross-CPU compare)
+COMMAND=./godot --headless --path . -s res://sim/sim_runner.gd -- --scenario <json> --inline --season-progress --day-progress --days <N> --out-dir <out>
+SCENARIO=Za_G0_A0
+ASOF_HKT=2026-11-29 22:52:30 Asia/Hong_Kong

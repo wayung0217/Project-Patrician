@@ -1,0 +1,15 @@
+c6-result.txt
+ASOF_HKT=2026-11-30 04:21 Asia/Hong_Kong
+RUN=46275218127
+SEED=1
+DAYS=90
+COMPARE=board-c6-off-d90-s1 vs board-c6-int-d90-s1
+season_ports.csv: EQ sha256_int=6f1ec8a62a9fcad27cde8288a593369eb36d20d8f9167ef0709f711cef026b15 sha256_off=6f1ec8a62a9fcad27cde8288a593369eb36d20d8f9167ef0709f711cef026b15
+season_cells.csv: EQ sha256_int=8b87e8ba6ad71a8e26863e41ef81e7d5c9dd91c39a5abdd831780df8930729ae sha256_off=8b87e8ba6ad71a8e26863e41ef81e7d5c9dd91c39a5abdd831780df8930729ae
+trader_summary.csv: EQ sha256_int=d032570be1e088b4f5728947fbaa01182bb7ba80e48d974fc65cbdd83bbb0d56 sha256_off=d032570be1e088b4f5728947fbaa01182bb7ba80e48d974fc65cbdd83bbb0d56
+obs_ext.csv: EQ sha256_int=03fe2f27fc38c62c16911064754a47774bddf80b5e1d1321c392e5a339ab852b sha256_off=03fe2f27fc38c62c16911064754a47774bddf80b5e1d1321c392e5a339ab852b
+summary_sans_elapsed_ms: EQ elapsed_ms_int=722449 elapsed_ms_off=638847
+y-replay_int: 缺
+y-replay_off: 缺
+RESULT=PASS
+probe_note=C6 jobs have no probe/ dir in artifact (Y probe not attached on C6 matrix jobs); Tier-1 B1/B2 all cash_delta_all=0

@@ -1,0 +1,82 @@
+board-design.txt
+PACK=17-97
+LANE=BOARD
+BRANCH=exp-1797-board
+ARM=B1,B2
+C5=this file committed before any BOARD Actions run; not edited after seeing results
+MEASURE_ONLY=yes
+NOT_A_RECOMMENDATION=B2 20% subsidy is experiment value
+
+== BD1 weekly shortage (day_in_week=1) ==
+day_in_week = ((Clock.day - 1) mod PRM-SYS04-DAYS_PER_WEEK) + 1
+Rebuild when day_in_week=1 (days 1,8,15,...).
+Per dest d, good g:
+  weekly = DemandModel.weekly_potential_demand(d,g)  (consumption; skip if <1)
+  I1 merged ship reports of origin=d, good=g (IntelLedger.i1_merged_board)
+    - union of every port's board samples
+    - PUBLIC_DELAY still applied (no broker skip)
+    - WINDOW_DAYS expiry still applied
+    - dedup by ship_id + origin + tick_taken + day_taken (no new information)
+  inferred_stock = floor(consensus_weeks_x * weekly / WEEKS_SCALE) if weeks_x present else 0
+    (stock_weeks = stock / weekly ⇒ stock = weeks_x/scale * weekly)
+  shortage_raw = max(0, 3*weekly - inferred_stock)
+  shortage_net = max(0, shortage_raw - in_transit_claims[d,g])
+Not real dest inventory.
+
+== BD2 per-origin ranking ==
+For origin P, good g: real MARKET stock at P must be > 6 * weekly_potential_demand(P,g)
+  (traders already see local stock).
+For each dest d != P with waypoints(P,d)>=1 and shortage_net>0:
+  score = shortage_net / waypoints  (integer: compare a.net*b.wp vs b.net*a.wp)
+Keep top 5.
+Tie-break (deterministic): dest_id ascending, then good_id ascending.
+
+== BD3 idle ships ==
+Idle docked ships (PHASE_NONE) at P read P's top 5 in rank order (already sorted).
+Process (trader_id, ship_id) ascending — same as current daily_step.
+For each listing, first feasible of:
+  enter / draft (current _draft_ok) / can_trade / remaining_shortage>=1 /
+  cash max_affordable_qty / free hold / market qty /
+  expected daily_marginal_profit >= PRM-SYS17-PROFIT_MIN_LI
+qty = min(afford, free_cap, market_qty, remaining_shortage)
+Intel for profit estimate = I1 merged board mid/weeks; if none, catalog base_price_li
+  (same stand-in as A1 explore; documented).
+First feasible: buy + sail + write claim(dest,good,qty).
+None feasible: fall back to current _evaluate_and_maybe_sail including A1 explore (D-150).
+On successful dest sell: release_claim(dest,good,sold_qty).
+
+== BD4 arms ==
+B1 = BD1-BD3. Env M1B_BOARD_1797=1
+B2 = B1 + city freight subsidy. Env M1B_BOARD_1797=2
+Subsidy (experiment 20%, not a recommendation):
+  At delivery, BEFORE the dest sell changes stock:
+    dest REAL indicator_band(mid/base) == BAND_VERY_HIGH (enum 4 過高)
+    AND dest REAL stock_weeks < 1
+  After successful sell: city CITY-<port> pays trader
+    pay = min(floor(base_price_li * qty * 20 / 100), city_balance)
+    if city_balance==0 skip; if short pay remainder.
+  Requester SYS-17-BOARD-1797 added to CashLedger.AUTHORIZED_REQUESTERS on this
+    experiment branch only (must not enter a PR).
+  Reason BOARD_FREIGHT_SUBSIDY_1797.
+
+== BD5 ==
+Per day: rebuild_calls/msec (week starts only) and per-idle-ship eval_calls/msec.
+Printed BOARD_1797 lines; board-eval.csv under M1B_BOARD_1797_OUT.
+CPU labelled on runner timing.txt / lscpu (not inside sim product CSVs).
+
+== C5 / C6 ==
+C5: this design committed before runs; not rewritten to match results.
+C6: M1B_BOARD_1797 unset or 0 → no rebuild, no board path, no subsidy, no extra posts.
+    seed 1 --days 90, drop elapsed_ms, byte-identical to INT tree ad2b684e.
+
+== Y probe ==
+M1B_FLOW_1796=1 from review/overnight-17-96-Y. sim_engine hook does not conflict.
+Off when C6 (so C6 vs INT is not entangled with probe files on INT).
+
+== Gaps (facts) ==
+- Owner SC1-SC9 column list was not in lane brief; scorecard uses MET-01..06,
+  sail_sum, frozen_sum, aborted, elapsed_ms, board evals. Missing Owner names=缺.
+- weekly consumption uses DemandModel (not a ship-report field). Inventory of dest
+  is from reports; origin surplus gate uses real local stock as specified.
+- Voyage days in profit use SH-03 TPW matrix (same as TraderRegistry._voyage_days).
+- Opening reports with no weeks_x ⇒ inferred dest stock 0.

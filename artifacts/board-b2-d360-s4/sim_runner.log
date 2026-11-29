@@ -1,0 +1,2142 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+sim_runner: scenario_id=Za_G0_A0 jobs=1 inline=true
+sim_runner_inline_job: user://sim_jobs/job_0.json
+FLOW_1796: enabled out=out/m1b_board/board-b2-d360-s4/probe
+BOARD_1797: enabled arm=2 out=out/m1b_board/board-b2-d360-s4/board
+BOARD_1797 day=1 arm=2 rebuilds=1 msec_rebuild=112 evals=191 msec_eval=2 cpu=job
+DAY_PROGRESS day=1 total=360
+BOARD_1797 day=2 arm=2 rebuilds=0 msec_rebuild=0 evals=148 msec_eval=1 cpu=job
+DAY_PROGRESS day=2 total=360
+BOARD_1797 day=3 arm=2 rebuilds=0 msec_rebuild=0 evals=133 msec_eval=0 cpu=job
+DAY_PROGRESS day=3 total=360
+BOARD_1797 day=4 arm=2 rebuilds=0 msec_rebuild=0 evals=148 msec_eval=1 cpu=job
+DAY_PROGRESS day=4 total=360
+BOARD_1797 day=5 arm=2 rebuilds=0 msec_rebuild=0 evals=139 msec_eval=0 cpu=job
+DAY_PROGRESS day=5 total=360
+BOARD_1797 day=6 arm=2 rebuilds=0 msec_rebuild=0 evals=150 msec_eval=2 cpu=job
+DAY_PROGRESS day=6 total=360
+BOARD_1797 day=7 arm=2 rebuilds=0 msec_rebuild=0 evals=147 msec_eval=0 cpu=job
+DAY_PROGRESS day=7 total=360
+BOARD_1797 day=8 arm=2 rebuilds=1 msec_rebuild=192 evals=127 msec_eval=378 cpu=job
+DAY_PROGRESS day=8 total=360
+BOARD_1797 day=9 arm=2 rebuilds=0 msec_rebuild=0 evals=134 msec_eval=317 cpu=job
+DAY_PROGRESS day=9 total=360
+BOARD_1797 day=10 arm=2 rebuilds=0 msec_rebuild=0 evals=131 msec_eval=390 cpu=job
+DAY_PROGRESS day=10 total=360
+BOARD_1797 day=11 arm=2 rebuilds=0 msec_rebuild=0 evals=132 msec_eval=386 cpu=job
+DAY_PROGRESS day=11 total=360
+BOARD_1797 day=12 arm=2 rebuilds=0 msec_rebuild=0 evals=131 msec_eval=405 cpu=job
+DAY_PROGRESS day=12 total=360
+BOARD_1797 day=13 arm=2 rebuilds=0 msec_rebuild=0 evals=127 msec_eval=361 cpu=job
+DAY_PROGRESS day=13 total=360
+BOARD_1797 day=14 arm=2 rebuilds=0 msec_rebuild=0 evals=134 msec_eval=333 cpu=job
+DAY_PROGRESS day=14 total=360
+BOARD_1797 day=15 arm=2 rebuilds=1 msec_rebuild=234 evals=137 msec_eval=564 cpu=job
+DAY_PROGRESS day=15 total=360
+BOARD_1797 day=16 arm=2 rebuilds=0 msec_rebuild=0 evals=131 msec_eval=439 cpu=job
+DAY_PROGRESS day=16 total=360
+BOARD_1797 day=17 arm=2 rebuilds=0 msec_rebuild=0 evals=141 msec_eval=537 cpu=job
+DAY_PROGRESS day=17 total=360
+BOARD_1797 day=18 arm=2 rebuilds=0 msec_rebuild=0 evals=146 msec_eval=521 cpu=job
+DAY_PROGRESS day=18 total=360
+BOARD_1797 day=19 arm=2 rebuilds=0 msec_rebuild=0 evals=139 msec_eval=435 cpu=job
+DAY_PROGRESS day=19 total=360
+BOARD_1797 day=20 arm=2 rebuilds=0 msec_rebuild=0 evals=144 msec_eval=462 cpu=job
+DAY_PROGRESS day=20 total=360
+BOARD_1797 day=21 arm=2 rebuilds=0 msec_rebuild=0 evals=141 msec_eval=447 cpu=job
+DAY_PROGRESS day=21 total=360
+BOARD_1797 day=22 arm=2 rebuilds=1 msec_rebuild=303 evals=142 msec_eval=401 cpu=job
+DAY_PROGRESS day=22 total=360
+BOARD_1797 day=23 arm=2 rebuilds=0 msec_rebuild=0 evals=133 msec_eval=305 cpu=job
+DAY_PROGRESS day=23 total=360
+BOARD_1797 day=24 arm=2 rebuilds=0 msec_rebuild=0 evals=140 msec_eval=525 cpu=job
+DAY_PROGRESS day=24 total=360
+BOARD_1797 day=25 arm=2 rebuilds=0 msec_rebuild=0 evals=142 msec_eval=556 cpu=job
+DAY_PROGRESS day=25 total=360
+BOARD_1797 day=26 arm=2 rebuilds=0 msec_rebuild=0 evals=142 msec_eval=627 cpu=job
+DAY_PROGRESS day=26 total=360
+BOARD_1797 day=27 arm=2 rebuilds=0 msec_rebuild=0 evals=143 msec_eval=734 cpu=job
+DAY_PROGRESS day=27 total=360
+BOARD_1797 day=28 arm=2 rebuilds=0 msec_rebuild=0 evals=147 msec_eval=739 cpu=job
+DAY_PROGRESS day=28 total=360
+BOARD_1797 day=29 arm=2 rebuilds=1 msec_rebuild=245 evals=140 msec_eval=387 cpu=job
+DAY_PROGRESS day=29 total=360
+BOARD_1797 day=30 arm=2 rebuilds=0 msec_rebuild=0 evals=119 msec_eval=209 cpu=job
+DAY_PROGRESS day=30 total=360
+BOARD_1797 day=31 arm=2 rebuilds=0 msec_rebuild=0 evals=123 msec_eval=318 cpu=job
+DAY_PROGRESS day=31 total=360
+BOARD_1797 day=32 arm=2 rebuilds=0 msec_rebuild=0 evals=118 msec_eval=399 cpu=job
+DAY_PROGRESS day=32 total=360
+BOARD_1797 day=33 arm=2 rebuilds=0 msec_rebuild=0 evals=127 msec_eval=430 cpu=job
+DAY_PROGRESS day=33 total=360
+BOARD_1797 day=34 arm=2 rebuilds=0 msec_rebuild=0 evals=121 msec_eval=406 cpu=job
+DAY_PROGRESS day=34 total=360
+BOARD_1797 day=35 arm=2 rebuilds=0 msec_rebuild=0 evals=122 msec_eval=462 cpu=job
+DAY_PROGRESS day=35 total=360
+BOARD_1797 day=36 arm=2 rebuilds=1 msec_rebuild=199 evals=119 msec_eval=315 cpu=job
+DAY_PROGRESS day=36 total=360
+BOARD_1797 day=37 arm=2 rebuilds=0 msec_rebuild=0 evals=106 msec_eval=228 cpu=job
+DAY_PROGRESS day=37 total=360
+BOARD_1797 day=38 arm=2 rebuilds=0 msec_rebuild=0 evals=118 msec_eval=205 cpu=job
+DAY_PROGRESS day=38 total=360
+BOARD_1797 day=39 arm=2 rebuilds=0 msec_rebuild=0 evals=115 msec_eval=191 cpu=job
+DAY_PROGRESS day=39 total=360
+BOARD_1797 day=40 arm=2 rebuilds=0 msec_rebuild=0 evals=110 msec_eval=171 cpu=job
+DAY_PROGRESS day=40 total=360
+BOARD_1797 day=41 arm=2 rebuilds=0 msec_rebuild=0 evals=99 msec_eval=114 cpu=job
+DAY_PROGRESS day=41 total=360
+BOARD_1797 day=42 arm=2 rebuilds=0 msec_rebuild=0 evals=110 msec_eval=416 cpu=job
+DAY_PROGRESS day=42 total=360
+BOARD_1797 day=43 arm=2 rebuilds=1 msec_rebuild=251 evals=104 msec_eval=354 cpu=job
+DAY_PROGRESS day=43 total=360
+BOARD_1797 day=44 arm=2 rebuilds=0 msec_rebuild=0 evals=86 msec_eval=256 cpu=job
+DAY_PROGRESS day=44 total=360
+BOARD_1797 day=45 arm=2 rebuilds=0 msec_rebuild=0 evals=95 msec_eval=249 cpu=job
+DAY_PROGRESS day=45 total=360
+BOARD_1797 day=46 arm=2 rebuilds=0 msec_rebuild=0 evals=105 msec_eval=334 cpu=job
+DAY_PROGRESS day=46 total=360
+BOARD_1797 day=47 arm=2 rebuilds=0 msec_rebuild=0 evals=104 msec_eval=375 cpu=job
+DAY_PROGRESS day=47 total=360
+BOARD_1797 day=48 arm=2 rebuilds=0 msec_rebuild=0 evals=99 msec_eval=335 cpu=job
+DAY_PROGRESS day=48 total=360
+BOARD_1797 day=49 arm=2 rebuilds=0 msec_rebuild=0 evals=103 msec_eval=347 cpu=job
+DAY_PROGRESS day=49 total=360
+BOARD_1797 day=50 arm=2 rebuilds=1 msec_rebuild=259 evals=106 msec_eval=541 cpu=job
+DAY_PROGRESS day=50 total=360
+BOARD_1797 day=51 arm=2 rebuilds=0 msec_rebuild=0 evals=84 msec_eval=377 cpu=job
+DAY_PROGRESS day=51 total=360
+BOARD_1797 day=52 arm=2 rebuilds=0 msec_rebuild=0 evals=90 msec_eval=380 cpu=job
+DAY_PROGRESS day=52 total=360
+BOARD_1797 day=53 arm=2 rebuilds=0 msec_rebuild=0 evals=90 msec_eval=370 cpu=job
+DAY_PROGRESS day=53 total=360
+BOARD_1797 day=54 arm=2 rebuilds=0 msec_rebuild=0 evals=89 msec_eval=371 cpu=job
+DAY_PROGRESS day=54 total=360
+BOARD_1797 day=55 arm=2 rebuilds=0 msec_rebuild=0 evals=90 msec_eval=340 cpu=job
+DAY_PROGRESS day=55 total=360
+BOARD_1797 day=56 arm=2 rebuilds=0 msec_rebuild=0 evals=100 msec_eval=453 cpu=job
+DAY_PROGRESS day=56 total=360
+BOARD_1797 day=57 arm=2 rebuilds=1 msec_rebuild=289 evals=101 msec_eval=629 cpu=job
+DAY_PROGRESS day=57 total=360
+BOARD_1797 day=58 arm=2 rebuilds=0 msec_rebuild=0 evals=83 msec_eval=419 cpu=job
+DAY_PROGRESS day=58 total=360
+BOARD_1797 day=59 arm=2 rebuilds=0 msec_rebuild=0 evals=107 msec_eval=499 cpu=job
+DAY_PROGRESS day=59 total=360
+BOARD_1797 day=60 arm=2 rebuilds=0 msec_rebuild=0 evals=108 msec_eval=526 cpu=job
+DAY_PROGRESS day=60 total=360
+BOARD_1797 day=61 arm=2 rebuilds=0 msec_rebuild=0 evals=100 msec_eval=626 cpu=job
+DAY_PROGRESS day=61 total=360
+BOARD_1797 day=62 arm=2 rebuilds=0 msec_rebuild=0 evals=103 msec_eval=534 cpu=job
+DAY_PROGRESS day=62 total=360
+BOARD_1797 day=63 arm=2 rebuilds=0 msec_rebuild=0 evals=104 msec_eval=567 cpu=job
+DAY_PROGRESS day=63 total=360
+BOARD_1797 day=64 arm=2 rebuilds=1 msec_rebuild=306 evals=114 msec_eval=694 cpu=job
+DAY_PROGRESS day=64 total=360
+BOARD_1797 day=65 arm=2 rebuilds=0 msec_rebuild=0 evals=95 msec_eval=558 cpu=job
+DAY_PROGRESS day=65 total=360
+BOARD_1797 day=66 arm=2 rebuilds=0 msec_rebuild=0 evals=98 msec_eval=539 cpu=job
+DAY_PROGRESS day=66 total=360
+BOARD_1797 day=67 arm=2 rebuilds=0 msec_rebuild=0 evals=98 msec_eval=539 cpu=job
+DAY_PROGRESS day=67 total=360
+BOARD_1797 day=68 arm=2 rebuilds=0 msec_rebuild=0 evals=102 msec_eval=465 cpu=job
+DAY_PROGRESS day=68 total=360
+BOARD_1797 day=69 arm=2 rebuilds=0 msec_rebuild=0 evals=102 msec_eval=530 cpu=job
+DAY_PROGRESS day=69 total=360
+BOARD_1797 day=70 arm=2 rebuilds=0 msec_rebuild=0 evals=102 msec_eval=528 cpu=job
+DAY_PROGRESS day=70 total=360
+BOARD_1797 day=71 arm=2 rebuilds=1 msec_rebuild=282 evals=109 msec_eval=724 cpu=job
+DAY_PROGRESS day=71 total=360
+BOARD_1797 day=72 arm=2 rebuilds=0 msec_rebuild=0 evals=103 msec_eval=661 cpu=job
+DAY_PROGRESS day=72 total=360
+BOARD_1797 day=73 arm=2 rebuilds=0 msec_rebuild=0 evals=109 msec_eval=693 cpu=job
+DAY_PROGRESS day=73 total=360
+BOARD_1797 day=74 arm=2 rebuilds=0 msec_rebuild=0 evals=111 msec_eval=722 cpu=job
+DAY_PROGRESS day=74 total=360
+BOARD_1797 day=75 arm=2 rebuilds=0 msec_rebuild=0 evals=115 msec_eval=674 cpu=job
+DAY_PROGRESS day=75 total=360
+BOARD_1797 day=76 arm=2 rebuilds=0 msec_rebuild=0 evals=119 msec_eval=749 cpu=job
+DAY_PROGRESS day=76 total=360
+BOARD_1797 day=77 arm=2 rebuilds=0 msec_rebuild=0 evals=120 msec_eval=732 cpu=job
+DAY_PROGRESS day=77 total=360
+BOARD_1797 day=78 arm=2 rebuilds=1 msec_rebuild=269 evals=118 msec_eval=741 cpu=job
+DAY_PROGRESS day=78 total=360
+BOARD_1797 day=79 arm=2 rebuilds=0 msec_rebuild=0 evals=107 msec_eval=553 cpu=job
+DAY_PROGRESS day=79 total=360
+BOARD_1797 day=80 arm=2 rebuilds=0 msec_rebuild=0 evals=115 msec_eval=565 cpu=job
+DAY_PROGRESS day=80 total=360
+BOARD_1797 day=81 arm=2 rebuilds=0 msec_rebuild=0 evals=114 msec_eval=575 cpu=job
+DAY_PROGRESS day=81 total=360
+BOARD_1797 day=82 arm=2 rebuilds=0 msec_rebuild=0 evals=119 msec_eval=524 cpu=job
+DAY_PROGRESS day=82 total=360
+BOARD_1797 day=83 arm=2 rebuilds=0 msec_rebuild=0 evals=117 msec_eval=526 cpu=job
+DAY_PROGRESS day=83 total=360
+BOARD_1797 day=84 arm=2 rebuilds=0 msec_rebuild=0 evals=122 msec_eval=531 cpu=job
+DAY_PROGRESS day=84 total=360
+BOARD_1797 day=85 arm=2 rebuilds=1 msec_rebuild=256 evals=109 msec_eval=480 cpu=job
+DAY_PROGRESS day=85 total=360
+BOARD_1797 day=86 arm=2 rebuilds=0 msec_rebuild=0 evals=101 msec_eval=398 cpu=job
+DAY_PROGRESS day=86 total=360
+BOARD_1797 day=87 arm=2 rebuilds=0 msec_rebuild=0 evals=117 msec_eval=470 cpu=job
+DAY_PROGRESS day=87 total=360
+BOARD_1797 day=88 arm=2 rebuilds=0 msec_rebuild=0 evals=110 msec_eval=436 cpu=job
+DAY_PROGRESS day=88 total=360
+BOARD_1797 day=89 arm=2 rebuilds=0 msec_rebuild=0 evals=115 msec_eval=443 cpu=job
+DAY_PROGRESS day=89 total=360
+BOARD_1797 day=90 arm=2 rebuilds=0 msec_rebuild=0 evals=111 msec_eval=512 cpu=job
+PROGRESS pct=25 all_pct=25 group=1/1 Za_G0_A0 y=1 q=1 elapsed=0:10 eta=0:32 pop=34451 sails_cum=1870
+DAY_PROGRESS day=90 total=360
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-011 qty=21 paid=33600
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=250 paid=50000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-018 qty=150 paid=105000
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-014 qty=112 paid=44800
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-011 qty=75 paid=120000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-022 qty=47 paid=112800
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-015 qty=127 paid=58420
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-004 qty=150 paid=18000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-002 qty=150 paid=36000
+BOARD_1797 day=91 arm=2 rebuilds=0 msec_rebuild=0 evals=105 msec_eval=525 cpu=job
+DAY_PROGRESS day=91 total=360
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-004 qty=150 paid=18000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-021 qty=50 paid=105000
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-002 qty=250 paid=60000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-021 qty=150 paid=315000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-022 qty=70 paid=168000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=111 paid=17760
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-006 qty=250 paid=55000
+BOARD_1797 day=92 arm=2 rebuilds=1 msec_rebuild=267 evals=104 msec_eval=345 cpu=job
+DAY_PROGRESS day=92 total=360
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=150 paid=24000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=106 paid=16960
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-001 qty=150 paid=30000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-001 qty=150 paid=30000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-004 qty=189 paid=22680
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=250 paid=100000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=150 paid=24000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-001 qty=250 paid=50000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-021 qty=90 paid=189000
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-022 qty=50 paid=120000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-001 qty=250 paid=50000
+BOARD_1797 day=93 arm=2 rebuilds=0 msec_rebuild=0 evals=93 msec_eval=368 cpu=job
+DAY_PROGRESS day=93 total=360
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-004 qty=150 paid=18000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-019 qty=150 paid=120000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-024 qty=25 paid=100000
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-005 qty=3 paid=900
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=250 paid=40000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-024 qty=50 paid=200000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-004 qty=150 paid=18000
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-004 qty=150 paid=18000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-015 qty=250 paid=115000
+BOARD_1797 day=94 arm=2 rebuilds=0 msec_rebuild=0 evals=105 msec_eval=517 cpu=job
+DAY_PROGRESS day=94 total=360
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-005 qty=6 paid=1800
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-018 qty=50 paid=35000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=75 paid=16500
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=93 paid=14880
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-019 qty=45 paid=36000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=22 paid=8800
+BOARD_1797 day=95 arm=2 rebuilds=0 msec_rebuild=0 evals=105 msec_eval=557 cpu=job
+DAY_PROGRESS day=95 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-004 qty=150 paid=18000
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-005 qty=3 paid=900
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-018 qty=150 paid=105000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-022 qty=250 paid=600000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-006 qty=250 paid=55000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-004 qty=48 paid=5760
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-019 qty=114 paid=91200
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-004 qty=150 paid=18000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-019 qty=36 paid=28800
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=3 paid=480
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-025 qty=23 paid=552000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-024 qty=66 paid=264000
+BOARD_1797 day=96 arm=2 rebuilds=0 msec_rebuild=0 evals=112 msec_eval=630 cpu=job
+DAY_PROGRESS day=96 total=360
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-013 qty=50 paid=3795
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=50 paid=11000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-020 qty=150 paid=104985
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-022 qty=151 paid=362400
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-019 qty=114 paid=91200
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-022 qty=8 paid=19200
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-002 qty=150 paid=36000
+BOARD_1797 day=97 arm=2 rebuilds=0 msec_rebuild=0 evals=112 msec_eval=563 cpu=job
+DAY_PROGRESS day=97 total=360
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=100 paid=20000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-018 qty=129 paid=90300
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-015 qty=150 paid=69000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-024 qty=49 paid=196000
+BOARD_1797 day=98 arm=2 rebuilds=0 msec_rebuild=0 evals=102 msec_eval=518 cpu=job
+DAY_PROGRESS day=98 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-011 qty=78 paid=124800
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-003 qty=150 paid=8848
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-019 qty=50 paid=40000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-014 qty=150 paid=60000
+BOARD_1797 day=99 arm=2 rebuilds=1 msec_rebuild=295 evals=110 msec_eval=640 cpu=job
+DAY_PROGRESS day=99 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-014 qty=140 paid=56000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-018 qty=150 paid=105000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-005 qty=15 paid=4500
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=150 paid=30000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-018 qty=129 paid=90300
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-016 qty=36 paid=18000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-015 qty=100 paid=46000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-022 qty=59 paid=141600
+BOARD_1797 day=100 arm=2 rebuilds=0 msec_rebuild=0 evals=106 msec_eval=628 cpu=job
+DAY_PROGRESS day=100 total=360
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-024 qty=6 paid=19929
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-019 qty=94 paid=75200
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-013 qty=250 paid=100000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-005 qty=18 paid=5400
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-019 qty=129 paid=90916
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=35 paid=7700
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-002 qty=153 paid=36720
+BOARD_1797 day=101 arm=2 rebuilds=0 msec_rebuild=0 evals=115 msec_eval=576 cpu=job
+DAY_PROGRESS day=101 total=360
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-011 qty=250 paid=285154
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=10 paid=1600
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-016 qty=150 paid=75000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-013 qty=12 paid=4800
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-014 qty=150 paid=60000
+BOARD_1797 day=102 arm=2 rebuilds=0 msec_rebuild=0 evals=125 msec_eval=613 cpu=job
+DAY_PROGRESS day=102 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-019 qty=40 paid=32000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=50 paid=6000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-005 qty=7 paid=2100
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-018 qty=49 paid=34300
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=50 paid=6000
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-015 qty=150 paid=47711
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-007 qty=150 paid=90000
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-022 qty=50 paid=120000
+BOARD_1797 day=103 arm=2 rebuilds=0 msec_rebuild=0 evals=119 msec_eval=528 cpu=job
+DAY_PROGRESS day=103 total=360
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-005 qty=7 paid=2100
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-014 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-025 qty=2 paid=48000
+BOARD_1797 day=104 arm=2 rebuilds=0 msec_rebuild=0 evals=107 msec_eval=510 cpu=job
+DAY_PROGRESS day=104 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-003 qty=117 paid=18720
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=10 paid=1600
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=50 paid=6000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-021 qty=30 paid=63000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-004 qty=1 paid=120
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-004 qty=1 paid=120
+BOARD_1797 day=105 arm=2 rebuilds=0 msec_rebuild=0 evals=117 msec_eval=626 cpu=job
+DAY_PROGRESS day=105 total=360
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=250 paid=40000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-015 qty=150 paid=69000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-022 qty=32 paid=76800
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=150 paid=30000
+BOARD_1797 day=106 arm=2 rebuilds=1 msec_rebuild=308 evals=122 msec_eval=744 cpu=job
+DAY_PROGRESS day=106 total=360
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=150 paid=30000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=50 paid=6000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=50 paid=6000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=50 paid=6000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-018 qty=129 paid=90300
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-024 qty=41 paid=164000
+BOARD_1797 day=107 arm=2 rebuilds=0 msec_rebuild=0 evals=110 msec_eval=672 cpu=job
+DAY_PROGRESS day=107 total=360
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-016 qty=80 paid=40000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-025 qty=48 paid=1152000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-015 qty=150 paid=69000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-015 qty=150 paid=69000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-022 qty=179 paid=429600
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=10 paid=1600
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-004 qty=150 paid=18000
+BOARD_1797 day=108 arm=2 rebuilds=0 msec_rebuild=0 evals=117 msec_eval=627 cpu=job
+DAY_PROGRESS day=108 total=360
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-014 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-020 qty=50 paid=70000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-018 qty=127 paid=88900
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-003 qty=150 paid=24000
+BOARD_1797 day=109 arm=2 rebuilds=0 msec_rebuild=0 evals=121 msec_eval=736 cpu=job
+DAY_PROGRESS day=109 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-028 qty=17 paid=748000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-018 qty=143 paid=100100
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-011 qty=150 paid=23494
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-007 qty=50 paid=30000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-020 qty=70 paid=98000
+BOARD_1797 day=110 arm=2 rebuilds=0 msec_rebuild=0 evals=116 msec_eval=693 cpu=job
+DAY_PROGRESS day=110 total=360
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-025 qty=35 paid=840000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=113 paid=22600
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-027 qty=50 paid=450000
+BOARD_1797 day=111 arm=2 rebuilds=0 msec_rebuild=0 evals=119 msec_eval=729 cpu=job
+DAY_PROGRESS day=111 total=360
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-027 qty=17 paid=153000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-002 qty=250 paid=60000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=126 paid=50400
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-002 qty=2 paid=480
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-019 qty=250 paid=200000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-027 qty=45 paid=405000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-014 qty=12 paid=4800
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-016 qty=50 paid=25000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-016 qty=50 paid=25000
+BOARD_1797 day=112 arm=2 rebuilds=0 msec_rebuild=0 evals=115 msec_eval=662 cpu=job
+DAY_PROGRESS day=112 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-024 qty=50 paid=200000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-011 qty=50 paid=80000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-027 qty=93 paid=837000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-007 qty=63 paid=37800
+BOARD_1797 day=113 arm=2 rebuilds=1 msec_rebuild=348 evals=116 msec_eval=645 cpu=job
+DAY_PROGRESS day=113 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-021 qty=150 paid=315000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=50 paid=6000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-015 qty=150 paid=69000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-027 qty=9 paid=81000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-016 qty=50 paid=25000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=50 paid=6000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-004 qty=1 paid=120
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-024 qty=31 paid=124000
+BOARD_1797 day=114 arm=2 rebuilds=0 msec_rebuild=0 evals=110 msec_eval=553 cpu=job
+DAY_PROGRESS day=114 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=68 paid=14960
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-016 qty=150 paid=75000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-014 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-021 qty=45 paid=94500
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-018 qty=117 paid=43571
+BOARD_1797 day=115 arm=2 rebuilds=0 msec_rebuild=0 evals=115 msec_eval=552 cpu=job
+DAY_PROGRESS day=115 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-021 qty=49 paid=102900
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-002 qty=250 paid=60000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-021 qty=150 paid=315000
+BOARD_1797 day=116 arm=2 rebuilds=0 msec_rebuild=0 evals=111 msec_eval=514 cpu=job
+DAY_PROGRESS day=116 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-020 qty=50 paid=70000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-020 qty=50 paid=70000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-019 qty=150 paid=120000
+BOARD_1797 day=117 arm=2 rebuilds=0 msec_rebuild=0 evals=113 msec_eval=493 cpu=job
+DAY_PROGRESS day=117 total=360
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-015 qty=139 paid=63940
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-003 qty=245 paid=39200
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-020 qty=150 paid=210000
+BOARD_1797 day=118 arm=2 rebuilds=0 msec_rebuild=0 evals=119 msec_eval=503 cpu=job
+DAY_PROGRESS day=118 total=360
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-018 qty=150 paid=105000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-021 qty=17 paid=35700
+BOARD_1797 day=119 arm=2 rebuilds=0 msec_rebuild=0 evals=108 msec_eval=429 cpu=job
+DAY_PROGRESS day=119 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-018 qty=119 paid=83300
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-015 qty=150 paid=69000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-015 qty=150 paid=69000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=169 paid=27040
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=91 paid=14560
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-021 qty=150 paid=315000
+BOARD_1797 day=120 arm=2 rebuilds=1 msec_rebuild=330 evals=110 msec_eval=695 cpu=job
+DAY_PROGRESS day=120 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-019 qty=150 paid=120000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-016 qty=141 paid=70500
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-028 qty=26 paid=1144000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-011 qty=50 paid=80000
+BOARD_1797 day=121 arm=2 rebuilds=0 msec_rebuild=0 evals=86 msec_eval=493 cpu=job
+DAY_PROGRESS day=121 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-005 qty=50 paid=15000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-016 qty=150 paid=75000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-002 qty=150 paid=36000
+BOARD_1797 day=122 arm=2 rebuilds=0 msec_rebuild=0 evals=96 msec_eval=540 cpu=job
+DAY_PROGRESS day=122 total=360
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=250 paid=50000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-019 qty=150 paid=120000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-013 qty=250 paid=100000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-018 qty=141 paid=98700
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-016 qty=150 paid=75000
+BOARD_1797 day=123 arm=2 rebuilds=0 msec_rebuild=0 evals=110 msec_eval=582 cpu=job
+DAY_PROGRESS day=123 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-024 qty=50 paid=200000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-011 qty=50 paid=80000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=145 paid=31900
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-027 qty=37 paid=245695
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-021 qty=150 paid=315000
+BOARD_1797 day=124 arm=2 rebuilds=0 msec_rebuild=0 evals=105 msec_eval=526 cpu=job
+DAY_PROGRESS day=124 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-027 qty=26 paid=234000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-020 qty=50 paid=70000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-007 qty=150 paid=90000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-002 qty=50 paid=12000
+BOARD_1797 day=125 arm=2 rebuilds=0 msec_rebuild=0 evals=105 msec_eval=506 cpu=job
+DAY_PROGRESS day=125 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-011 qty=125 paid=200000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-028 qty=8 paid=352000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-002 qty=250 paid=60000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-016 qty=150 paid=75000
+BOARD_1797 day=126 arm=2 rebuilds=0 msec_rebuild=0 evals=103 msec_eval=503 cpu=job
+DAY_PROGRESS day=126 total=360
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-002 qty=250 paid=60000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-014 qty=50 paid=20000
+BOARD_1797 day=127 arm=2 rebuilds=1 msec_rebuild=297 evals=116 msec_eval=432 cpu=job
+DAY_PROGRESS day=127 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-021 qty=150 paid=173817
+BOARD_1797 day=128 arm=2 rebuilds=0 msec_rebuild=0 evals=92 msec_eval=244 cpu=job
+DAY_PROGRESS day=128 total=360
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-015 qty=150 paid=69000
+BOARD_1797 day=129 arm=2 rebuilds=0 msec_rebuild=0 evals=90 msec_eval=263 cpu=job
+DAY_PROGRESS day=129 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-021 qty=150 paid=315000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-019 qty=150 paid=120000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=68 paid=14960
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-014 qty=150 paid=60000
+BOARD_1797 day=130 arm=2 rebuilds=0 msec_rebuild=0 evals=103 msec_eval=310 cpu=job
+DAY_PROGRESS day=130 total=360
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-007 qty=111 paid=66600
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-015 qty=250 paid=115000
+BOARD_1797 day=131 arm=2 rebuilds=0 msec_rebuild=0 evals=102 msec_eval=333 cpu=job
+DAY_PROGRESS day=131 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-007 qty=144 paid=86400
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-018 qty=250 paid=175000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-027 qty=23 paid=207000
+BOARD_1797 day=132 arm=2 rebuilds=0 msec_rebuild=0 evals=107 msec_eval=333 cpu=job
+DAY_PROGRESS day=132 total=360
+BOARD_1797 day=133 arm=2 rebuilds=0 msec_rebuild=0 evals=104 msec_eval=339 cpu=job
+DAY_PROGRESS day=133 total=360
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-027 qty=28 paid=252000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=250 paid=40000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=17 paid=2720
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-006 qty=145 paid=31900
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-021 qty=150 paid=315000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=145 paid=31900
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-015 qty=150 paid=69000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-015 qty=43 paid=19780
+BOARD_1797 day=134 arm=2 rebuilds=1 msec_rebuild=288 evals=112 msec_eval=420 cpu=job
+DAY_PROGRESS day=134 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-014 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-021 qty=150 paid=315000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-022 qty=50 paid=120000
+BOARD_1797 day=135 arm=2 rebuilds=0 msec_rebuild=0 evals=81 msec_eval=222 cpu=job
+DAY_PROGRESS day=135 total=360
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-002 qty=158 paid=37920
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-007 qty=150 paid=90000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-010 qty=250 paid=74585
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-011 qty=150 paid=240000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-014 qty=150 paid=60000
+BOARD_1797 day=136 arm=2 rebuilds=0 msec_rebuild=0 evals=101 msec_eval=346 cpu=job
+DAY_PROGRESS day=136 total=360
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-025 qty=14 paid=336000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-015 qty=50 paid=23000
+BOARD_1797 day=137 arm=2 rebuilds=0 msec_rebuild=0 evals=109 msec_eval=308 cpu=job
+DAY_PROGRESS day=137 total=360
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-014 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=147 paid=32340
+BOARD_1797 day=138 arm=2 rebuilds=0 msec_rebuild=0 evals=107 msec_eval=376 cpu=job
+DAY_PROGRESS day=138 total=360
+BOARD_1797 day=139 arm=2 rebuilds=0 msec_rebuild=0 evals=97 msec_eval=393 cpu=job
+DAY_PROGRESS day=139 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-011 qty=50 paid=80000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-015 qty=12 paid=5520
+BOARD_1797 day=140 arm=2 rebuilds=0 msec_rebuild=0 evals=102 msec_eval=357 cpu=job
+DAY_PROGRESS day=140 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-015 qty=50 paid=23000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=50 paid=11000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-014 qty=150 paid=60000
+BOARD_1797 day=141 arm=2 rebuilds=1 msec_rebuild=292 evals=113 msec_eval=513 cpu=job
+DAY_PROGRESS day=141 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-010 qty=50 paid=60000
+BOARD_1797 day=142 arm=2 rebuilds=0 msec_rebuild=0 evals=91 msec_eval=338 cpu=job
+DAY_PROGRESS day=142 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-002 qty=125 paid=30000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-019 qty=50 paid=40000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-022 qty=139 paid=333600
+BOARD_1797 day=143 arm=2 rebuilds=0 msec_rebuild=0 evals=109 msec_eval=407 cpu=job
+DAY_PROGRESS day=143 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=76 paid=16720
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-016 qty=105 paid=52500
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=145 paid=31900
+BOARD_1797 day=144 arm=2 rebuilds=0 msec_rebuild=0 evals=100 msec_eval=383 cpu=job
+DAY_PROGRESS day=144 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-002 qty=125 paid=30000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-022 qty=150 paid=360000
+BOARD_1797 day=145 arm=2 rebuilds=0 msec_rebuild=0 evals=95 msec_eval=438 cpu=job
+DAY_PROGRESS day=145 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-005 qty=16 paid=4800
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-022 qty=50 paid=120000
+BOARD_1797 day=146 arm=2 rebuilds=0 msec_rebuild=0 evals=101 msec_eval=486 cpu=job
+DAY_PROGRESS day=146 total=360
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-022 qty=50 paid=49169
+BOARD_1797 day=147 arm=2 rebuilds=0 msec_rebuild=0 evals=100 msec_eval=429 cpu=job
+DAY_PROGRESS day=147 total=360
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-014 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=147 paid=32340
+BOARD_1797 day=148 arm=2 rebuilds=1 msec_rebuild=323 evals=110 msec_eval=684 cpu=job
+DAY_PROGRESS day=148 total=360
+BOARD_1797 day=149 arm=2 rebuilds=0 msec_rebuild=0 evals=93 msec_eval=575 cpu=job
+DAY_PROGRESS day=149 total=360
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-011 qty=67 paid=107200
+BOARD_1797 day=150 arm=2 rebuilds=0 msec_rebuild=0 evals=98 msec_eval=589 cpu=job
+DAY_PROGRESS day=150 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-019 qty=150 paid=120000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-015 qty=150 paid=69000
+BOARD_1797 day=151 arm=2 rebuilds=0 msec_rebuild=0 evals=101 msec_eval=689 cpu=job
+DAY_PROGRESS day=151 total=360
+BOARD_1797 day=152 arm=2 rebuilds=0 msec_rebuild=0 evals=101 msec_eval=631 cpu=job
+DAY_PROGRESS day=152 total=360
+BOARD_1797 day=153 arm=2 rebuilds=0 msec_rebuild=0 evals=98 msec_eval=618 cpu=job
+DAY_PROGRESS day=153 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-018 qty=150 paid=7328
+BOARD_1797 day=154 arm=2 rebuilds=0 msec_rebuild=0 evals=112 msec_eval=664 cpu=job
+DAY_PROGRESS day=154 total=360
+BOARD_1797 day=155 arm=2 rebuilds=1 msec_rebuild=349 evals=110 msec_eval=579 cpu=job
+DAY_PROGRESS day=155 total=360
+BOARD_1797 day=156 arm=2 rebuilds=0 msec_rebuild=0 evals=102 msec_eval=494 cpu=job
+DAY_PROGRESS day=156 total=360
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-011 qty=165 paid=264000
+BOARD_1797 day=157 arm=2 rebuilds=0 msec_rebuild=0 evals=112 msec_eval=536 cpu=job
+DAY_PROGRESS day=157 total=360
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=150 paid=33000
+BOARD_1797 day=158 arm=2 rebuilds=0 msec_rebuild=0 evals=117 msec_eval=574 cpu=job
+DAY_PROGRESS day=158 total=360
+BOARD_1797 day=159 arm=2 rebuilds=0 msec_rebuild=0 evals=117 msec_eval=712 cpu=job
+DAY_PROGRESS day=159 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-011 qty=34 paid=54400
+BOARD_1797 day=160 arm=2 rebuilds=0 msec_rebuild=0 evals=118 msec_eval=649 cpu=job
+DAY_PROGRESS day=160 total=360
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-006 qty=136 paid=29920
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-005 qty=150 paid=45000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-004 qty=50 paid=6000
+BOARD_1797 day=161 arm=2 rebuilds=0 msec_rebuild=0 evals=123 msec_eval=691 cpu=job
+DAY_PROGRESS day=161 total=360
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-015 qty=250 paid=115000
+BOARD_1797 day=162 arm=2 rebuilds=1 msec_rebuild=356 evals=127 msec_eval=707 cpu=job
+DAY_PROGRESS day=162 total=360
+BOARD_1797 day=163 arm=2 rebuilds=0 msec_rebuild=0 evals=95 msec_eval=445 cpu=job
+DAY_PROGRESS day=163 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-015 qty=250 paid=115000
+BOARD_1797 day=164 arm=2 rebuilds=0 msec_rebuild=0 evals=105 msec_eval=471 cpu=job
+DAY_PROGRESS day=164 total=360
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-007 qty=118 paid=70800
+BOARD_1797 day=165 arm=2 rebuilds=0 msec_rebuild=0 evals=98 msec_eval=441 cpu=job
+DAY_PROGRESS day=165 total=360
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-015 qty=150 paid=69000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-022 qty=150 paid=360000
+BOARD_1797 day=166 arm=2 rebuilds=0 msec_rebuild=0 evals=102 msec_eval=477 cpu=job
+DAY_PROGRESS day=166 total=360
+BOARD_1797 day=167 arm=2 rebuilds=0 msec_rebuild=0 evals=102 msec_eval=514 cpu=job
+DAY_PROGRESS day=167 total=360
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-007 qty=118 paid=36318
+BOARD_1797 day=168 arm=2 rebuilds=0 msec_rebuild=0 evals=113 msec_eval=557 cpu=job
+DAY_PROGRESS day=168 total=360
+BOARD_1797 day=169 arm=2 rebuilds=1 msec_rebuild=348 evals=114 msec_eval=674 cpu=job
+DAY_PROGRESS day=169 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-024 qty=50 paid=200000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-010 qty=50 paid=60000
+BOARD_1797 day=170 arm=2 rebuilds=0 msec_rebuild=0 evals=103 msec_eval=430 cpu=job
+DAY_PROGRESS day=170 total=360
+BOARD_1797 day=171 arm=2 rebuilds=0 msec_rebuild=0 evals=114 msec_eval=544 cpu=job
+DAY_PROGRESS day=171 total=360
+BOARD_1797 day=172 arm=2 rebuilds=0 msec_rebuild=0 evals=117 msec_eval=661 cpu=job
+DAY_PROGRESS day=172 total=360
+BOARD_1797 day=173 arm=2 rebuilds=0 msec_rebuild=0 evals=115 msec_eval=617 cpu=job
+DAY_PROGRESS day=173 total=360
+BOARD_1797 day=174 arm=2 rebuilds=0 msec_rebuild=0 evals=115 msec_eval=652 cpu=job
+DAY_PROGRESS day=174 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-002 qty=250 paid=60000
+BOARD_1797 day=175 arm=2 rebuilds=0 msec_rebuild=0 evals=116 msec_eval=670 cpu=job
+DAY_PROGRESS day=175 total=360
+BOARD_1797 day=176 arm=2 rebuilds=1 msec_rebuild=314 evals=120 msec_eval=649 cpu=job
+DAY_PROGRESS day=176 total=360
+BOARD_1797 day=177 arm=2 rebuilds=0 msec_rebuild=0 evals=102 msec_eval=533 cpu=job
+DAY_PROGRESS day=177 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-011 qty=116 paid=185600
+BOARD_1797 day=178 arm=2 rebuilds=0 msec_rebuild=0 evals=108 msec_eval=568 cpu=job
+DAY_PROGRESS day=178 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-022 qty=50 paid=120000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-016 qty=50 paid=25000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-016 qty=150 paid=75000
+BOARD_1797 day=179 arm=2 rebuilds=0 msec_rebuild=0 evals=121 msec_eval=532 cpu=job
+DAY_PROGRESS day=179 total=360
+BOARD_1797 day=180 arm=2 rebuilds=0 msec_rebuild=0 evals=117 msec_eval=474 cpu=job
+PROGRESS pct=50 all_pct=50 group=1/1 Za_G0_A0 y=1 q=2 elapsed=0:17 eta=0:17 pop=34461 sails_cum=4021
+DAY_PROGRESS day=180 total=360
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-005 qty=6 paid=1800
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=81 paid=12960
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-014 qty=186 paid=74400
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=23 paid=5060
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-006 qty=59 paid=12980
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-027 qty=43 paid=387000
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-020 qty=14 paid=19600
+BOARD_1797 day=181 arm=2 rebuilds=0 msec_rebuild=0 evals=116 msec_eval=623 cpu=job
+DAY_PROGRESS day=181 total=360
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-011 qty=150 paid=240000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-014 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-003 qty=162 paid=25920
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-010 qty=96 paid=115200
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-014 qty=111 paid=44400
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-006 qty=59 paid=12980
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-002 qty=50 paid=12000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-027 qty=25 paid=225000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-024 qty=9 paid=36000
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-019 qty=7 paid=5600
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=19 paid=3040
+BOARD_1797 day=182 arm=2 rebuilds=0 msec_rebuild=0 evals=121 msec_eval=637 cpu=job
+DAY_PROGRESS day=182 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-018 qty=150 paid=105000
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-021 qty=90 paid=189000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=250 paid=40000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-024 qty=42 paid=168000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-002 qty=4 paid=960
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-010 qty=39 paid=46800
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-027 qty=25 paid=225000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-027 qty=2 paid=18000
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-013 qty=50 paid=20000
+BOARD_1797 day=183 arm=2 rebuilds=1 msec_rebuild=325 evals=130 msec_eval=720 cpu=job
+DAY_PROGRESS day=183 total=360
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-021 qty=150 paid=315000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-002 qty=118 paid=28320
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-002 qty=250 paid=60000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=29 paid=4640
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=1 paid=160
+BOARD_1797 day=184 arm=2 rebuilds=0 msec_rebuild=0 evals=109 msec_eval=599 cpu=job
+DAY_PROGRESS day=184 total=360
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-011 qty=24 paid=38400
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=81 paid=12960
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-001 qty=150 paid=30000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-018 qty=150 paid=105000
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-020 qty=50 paid=70000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=30 paid=4800
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-020 qty=50 paid=70000
+BOARD_1797 day=185 arm=2 rebuilds=0 msec_rebuild=0 evals=117 msec_eval=734 cpu=job
+DAY_PROGRESS day=185 total=360
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-021 qty=84 paid=176400
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-020 qty=50 paid=70000
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-016 qty=1 paid=500
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-005 qty=3 paid=900
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-005 qty=150 paid=45000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-018 qty=150 paid=105000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-011 qty=1 paid=1600
+BOARD_1797 day=186 arm=2 rebuilds=0 msec_rebuild=0 evals=122 msec_eval=723 cpu=job
+DAY_PROGRESS day=186 total=360
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-011 qty=46 paid=73600
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-013 qty=145 paid=58000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-006 qty=9 paid=1980
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-013 qty=50 paid=20000
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-005 qty=150 paid=45000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-027 qty=12 paid=108000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-018 qty=122 paid=85400
+BOARD_1797 day=187 arm=2 rebuilds=0 msec_rebuild=0 evals=120 msec_eval=748 cpu=job
+DAY_PROGRESS day=187 total=360
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-020 qty=50 paid=70000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=150 paid=24000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-002 qty=3 paid=720
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-020 qty=50 paid=70000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-027 qty=14 paid=126000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-011 qty=5 paid=8000
+BOARD_1797 day=188 arm=2 rebuilds=0 msec_rebuild=0 evals=121 msec_eval=692 cpu=job
+DAY_PROGRESS day=188 total=360
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-019 qty=150 paid=120000
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-013 qty=250 paid=100000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-022 qty=50 paid=120000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-006 qty=50 paid=11000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-022 qty=54 paid=129600
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=4 paid=640
+BOARD_1797 day=189 arm=2 rebuilds=0 msec_rebuild=0 evals=121 msec_eval=745 cpu=job
+DAY_PROGRESS day=189 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-005 qty=13 paid=3900
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-015 qty=102 paid=46920
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-005 qty=50 paid=15000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=107 paid=17120
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-016 qty=3 paid=1500
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-027 qty=15 paid=135000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-027 qty=10 paid=90000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=4 paid=640
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-022 qty=64 paid=153600
+BOARD_1797 day=190 arm=2 rebuilds=1 msec_rebuild=305 evals=122 msec_eval=661 cpu=job
+DAY_PROGRESS day=190 total=360
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-002 qty=107 paid=25680
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-018 qty=126 paid=88200
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-007 qty=54 paid=32400
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-020 qty=250 paid=350000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-011 qty=53 paid=84800
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-025 qty=14 paid=336000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-019 qty=50 paid=40000
+BOARD_1797 day=191 arm=2 rebuilds=0 msec_rebuild=0 evals=101 msec_eval=607 cpu=job
+DAY_PROGRESS day=191 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-015 qty=150 paid=69000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-016 qty=250 paid=125000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-021 qty=150 paid=315000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-011 qty=150 paid=240000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-002 qty=115 paid=27600
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-018 qty=13 paid=9100
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-002 qty=15 paid=3600
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=150 paid=30000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-027 qty=50 paid=450000
+BOARD_1797 day=192 arm=2 rebuilds=0 msec_rebuild=0 evals=117 msec_eval=805 cpu=job
+DAY_PROGRESS day=192 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-014 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-013 qty=81 paid=32400
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-025 qty=25 paid=600000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-022 qty=47 paid=112800
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-014 qty=28 paid=11200
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-019 qty=50 paid=40000
+BOARD_1797 day=193 arm=2 rebuilds=0 msec_rebuild=0 evals=104 msec_eval=750 cpu=job
+DAY_PROGRESS day=193 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-002 qty=137 paid=32880
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-018 qty=125 paid=87500
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-007 qty=54 paid=32400
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-022 qty=27 paid=64800
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-016 qty=150 paid=75000
+BOARD_1797 day=194 arm=2 rebuilds=0 msec_rebuild=0 evals=109 msec_eval=798 cpu=job
+DAY_PROGRESS day=194 total=360
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-014 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-019 qty=50 paid=40000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-011 qty=53 paid=84800
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-027 qty=3 paid=27000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-011 qty=50 paid=80000
+BOARD_1797 day=195 arm=2 rebuilds=0 msec_rebuild=0 evals=99 msec_eval=672 cpu=job
+DAY_PROGRESS day=195 total=360
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-018 qty=69 paid=48300
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-025 qty=25 paid=600000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=38 paid=8360
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-006 qty=8 paid=1760
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-013 qty=29 paid=11600
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-025 qty=14 paid=336000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-005 qty=150 paid=45000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-020 qty=150 paid=210000
+BOARD_1797 day=196 arm=2 rebuilds=0 msec_rebuild=0 evals=109 msec_eval=784 cpu=job
+DAY_PROGRESS day=196 total=360
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-016 qty=123 paid=61500
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-013 qty=250 paid=100000
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-019 qty=150 paid=36588
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-007 qty=150 paid=90000
+BOARD_1797 day=197 arm=2 rebuilds=1 msec_rebuild=304 evals=106 msec_eval=685 cpu=job
+DAY_PROGRESS day=197 total=360
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=132 paid=21120
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-002 qty=134 paid=32160
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-021 qty=55 paid=115500
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=5 paid=1100
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-011 qty=1 paid=1600
+BOARD_1797 day=198 arm=2 rebuilds=0 msec_rebuild=0 evals=91 msec_eval=482 cpu=job
+DAY_PROGRESS day=198 total=360
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-006 qty=139 paid=30580
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-016 qty=150 paid=75000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=250 paid=40000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-014 qty=129 paid=51600
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=21 paid=3360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-007 qty=150 paid=90000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=150 paid=30000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=16 paid=2560
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=116 paid=18560
+BOARD_1797 day=199 arm=2 rebuilds=0 msec_rebuild=0 evals=95 msec_eval=525 cpu=job
+DAY_PROGRESS day=199 total=360
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-022 qty=24 paid=57600
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-003 qty=243 paid=38880
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-021 qty=4 paid=8400
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-018 qty=150 paid=105000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-021 qty=6 paid=12600
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-002 qty=150 paid=36000
+BOARD_1797 day=200 arm=2 rebuilds=0 msec_rebuild=0 evals=98 msec_eval=580 cpu=job
+DAY_PROGRESS day=200 total=360
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-003 qty=150 paid=24000
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-014 qty=135 paid=54000
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-002 qty=134 paid=32160
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=152 paid=60800
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-015 qty=50 paid=23000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=1 paid=160
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-025 qty=13 paid=312000
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-022 qty=52 paid=124800
+BOARD_1797 day=201 arm=2 rebuilds=0 msec_rebuild=0 evals=89 msec_eval=587 cpu=job
+DAY_PROGRESS day=201 total=360
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-007 qty=55 paid=33000
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-013 qty=165 paid=66000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-022 qty=18 paid=43200
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-007 qty=244 paid=146400
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-025 qty=4 paid=96000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-022 qty=50 paid=120000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=33 paid=5280
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=99 paid=15840
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-011 qty=97 paid=155200
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-014 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-014 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-015 qty=50 paid=23000
+BOARD_1797 day=202 arm=2 rebuilds=0 msec_rebuild=0 evals=84 msec_eval=489 cpu=job
+DAY_PROGRESS day=202 total=360
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-010 qty=87 paid=104400
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=50 paid=10000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-021 qty=107 paid=224700
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=50 paid=10000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=5 paid=1100
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-006 qty=11 paid=2420
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=3 paid=480
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-006 qty=125 paid=27500
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-018 qty=250 paid=175000
+BOARD_1797 day=203 arm=2 rebuilds=0 msec_rebuild=0 evals=87 msec_eval=373 cpu=job
+DAY_PROGRESS day=203 total=360
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-006 qty=92 paid=20240
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-003 qty=52 paid=8320
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-007 qty=55 paid=33000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=77 paid=12320
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=52 paid=8320
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-002 qty=17 paid=4080
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-007 qty=50 paid=30000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=50 paid=10000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=50 paid=10000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-007 qty=50 paid=30000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-013 qty=150 paid=60000
+BOARD_1797 day=204 arm=2 rebuilds=1 msec_rebuild=293 evals=96 msec_eval=607 cpu=job
+DAY_PROGRESS day=204 total=360
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-018 qty=50 paid=35000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=218 paid=87200
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-020 qty=41 paid=57400
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-024 qty=50 paid=200000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-015 qty=50 paid=23000
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-021 qty=50 paid=105000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-019 qty=23 paid=18400
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-019 qty=24 paid=19200
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-019 qty=31 paid=24800
+BOARD_1797 day=205 arm=2 rebuilds=0 msec_rebuild=0 evals=83 msec_eval=501 cpu=job
+DAY_PROGRESS day=205 total=360
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-011 qty=22 paid=35200
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-013 qty=250 paid=100000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-016 qty=250 paid=125000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=250 paid=100000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-021 qty=84 paid=176400
+BOARD_1797 day=206 arm=2 rebuilds=0 msec_rebuild=0 evals=97 msec_eval=663 cpu=job
+DAY_PROGRESS day=206 total=360
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-019 qty=78 paid=62400
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-003 qty=67 paid=10720
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=21 paid=3360
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=150 paid=30000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-007 qty=150 paid=90000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=50 paid=10000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-018 qty=150 paid=105000
+BOARD_1797 day=207 arm=2 rebuilds=0 msec_rebuild=0 evals=81 msec_eval=500 cpu=job
+DAY_PROGRESS day=207 total=360
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-005 qty=1 paid=300
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-006 qty=1 paid=220
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-002 qty=250 paid=60000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-020 qty=50 paid=70000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-014 qty=150 paid=60000
+BOARD_1797 day=208 arm=2 rebuilds=0 msec_rebuild=0 evals=86 msec_eval=563 cpu=job
+DAY_PROGRESS day=208 total=360
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=138 paid=27600
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=150 paid=24000
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-016 qty=166 paid=83000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-007 qty=77 paid=46200
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-025 qty=54 paid=1296000
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-002 qty=2 paid=480
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=150 paid=30000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=53 paid=11660
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-002 qty=1 paid=240
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-028 qty=28 paid=1232000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-004 qty=7 paid=840
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-004 qty=150 paid=18000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-014 qty=150 paid=60000
+BOARD_1797 day=209 arm=2 rebuilds=0 msec_rebuild=0 evals=101 msec_eval=588 cpu=job
+DAY_PROGRESS day=209 total=360
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-002 qty=139 paid=33360
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-006 qty=69 paid=15180
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-002 qty=50 paid=12000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-013 qty=244 paid=97600
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-003 qty=12 paid=1920
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-019 qty=1 paid=800
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-022 qty=35 paid=84000
+BOARD_1797 day=210 arm=2 rebuilds=0 msec_rebuild=0 evals=96 msec_eval=523 cpu=job
+DAY_PROGRESS day=210 total=360
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-002 qty=4 paid=960
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-010 qty=1 paid=1200
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-002 qty=132 paid=31680
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-002 qty=50 paid=12000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=250 paid=40000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=50 paid=10000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=50 paid=10000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-004 qty=12 paid=1440
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-024 qty=50 paid=64555
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-007 qty=97 paid=58200
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-005 qty=6 paid=1800
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-022 qty=35 paid=84000
+BOARD_1797 day=211 arm=2 rebuilds=1 msec_rebuild=334 evals=105 msec_eval=668 cpu=job
+DAY_PROGRESS day=211 total=360
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-015 qty=136 paid=62560
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-005 qty=8 paid=2400
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-001 qty=141 paid=28200
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=67 paid=10720
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=60 paid=9600
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-004 qty=12 paid=1440
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-011 qty=58 paid=92800
+BOARD_1797 day=212 arm=2 rebuilds=0 msec_rebuild=0 evals=84 msec_eval=539 cpu=job
+DAY_PROGRESS day=212 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-015 qty=150 paid=69000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-015 qty=150 paid=69000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-006 qty=143 paid=31460
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-013 qty=217 paid=86800
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=5 paid=1100
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-020 qty=20 paid=28000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=2 paid=320
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-027 qty=60 paid=540000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-006 qty=130 paid=28600
+BOARD_1797 day=213 arm=2 rebuilds=0 msec_rebuild=0 evals=89 msec_eval=568 cpu=job
+DAY_PROGRESS day=213 total=360
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-011 qty=46 paid=73600
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-019 qty=50 paid=40000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-006 qty=130 paid=28600
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-011 qty=4 paid=6400
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-004 qty=12 paid=1440
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-007 qty=150 paid=90000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-020 qty=15 paid=21000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-006 qty=138 paid=30360
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-021 qty=34 paid=71400
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-020 qty=10 paid=14000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-014 qty=150 paid=60000
+BOARD_1797 day=214 arm=2 rebuilds=0 msec_rebuild=0 evals=99 msec_eval=588 cpu=job
+DAY_PROGRESS day=214 total=360
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-004 qty=135 paid=16200
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-004 qty=129 paid=15480
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=236 paid=94400
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-022 qty=250 paid=600000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-015 qty=250 paid=115000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-014 qty=89 paid=35600
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-013 qty=217 paid=86800
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-018 qty=150 paid=105000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-022 qty=250 paid=600000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=12 paid=1920
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=138 paid=30360
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-020 qty=250 paid=350000
+BOARD_1797 day=215 arm=2 rebuilds=0 msec_rebuild=0 evals=96 msec_eval=554 cpu=job
+DAY_PROGRESS day=215 total=360
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-021 qty=31 paid=65100
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-004 qty=38 paid=4560
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=21 paid=3360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-019 qty=150 paid=120000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-016 qty=150 paid=75000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-027 qty=9 paid=81000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-014 qty=70 paid=28000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-006 qty=111 paid=24420
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-018 qty=150 paid=105000
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-016 qty=150 paid=75000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-006 qty=128 paid=28160
+BOARD_1797 day=216 arm=2 rebuilds=0 msec_rebuild=0 evals=96 msec_eval=507 cpu=job
+DAY_PROGRESS day=216 total=360
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-014 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-016 qty=128 paid=64000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-005 qty=1 paid=300
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-015 qty=127 paid=23624
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-014 qty=28 paid=11200
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-011 qty=90 paid=144000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=57 paid=9120
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-024 qty=50 paid=124797
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=70 paid=11200
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-004 qty=1 paid=120
+BOARD_1797 day=217 arm=2 rebuilds=0 msec_rebuild=0 evals=84 msec_eval=472 cpu=job
+DAY_PROGRESS day=217 total=360
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-002 qty=174 paid=41760
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-004 qty=250 paid=30000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-013 qty=217 paid=86800
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-015 qty=127 paid=58420
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-020 qty=87 paid=121800
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=1 paid=160
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=1 paid=160
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-006 qty=150 paid=33000
+BOARD_1797 day=218 arm=2 rebuilds=1 msec_rebuild=313 evals=98 msec_eval=651 cpu=job
+DAY_PROGRESS day=218 total=360
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-020 qty=150 paid=124830
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-002 qty=185 paid=44400
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-004 qty=50 paid=6000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=1 paid=120
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-019 qty=235 paid=188000
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-013 qty=50 paid=20000
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-016 qty=50 paid=25000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-020 qty=250 paid=72139
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=1 paid=220
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-015 qty=30 paid=13800
+BOARD_1797 day=219 arm=2 rebuilds=0 msec_rebuild=0 evals=95 msec_eval=514 cpu=job
+DAY_PROGRESS day=219 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-019 qty=150 paid=120000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-002 qty=193 paid=46320
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-003 qty=68 paid=10880
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-007 qty=122 paid=54164
+BOARD_1797 day=220 arm=2 rebuilds=0 msec_rebuild=0 evals=86 msec_eval=551 cpu=job
+DAY_PROGRESS day=220 total=360
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-019 qty=50 paid=40000
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-004 qty=50 paid=6000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-007 qty=250 paid=150000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-014 qty=150 paid=43972
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-006 qty=75 paid=16500
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-022 qty=150 paid=360000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-018 qty=150 paid=105000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-011 qty=60 paid=96000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-010 qty=150 paid=180000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-016 qty=51 paid=25500
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-003 qty=150 paid=24000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-020 qty=250 paid=350000
+BOARD_1797 day=221 arm=2 rebuilds=0 msec_rebuild=0 evals=103 msec_eval=613 cpu=job
+DAY_PROGRESS day=221 total=360
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-016 qty=50 paid=25000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-022 qty=250 paid=600000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-018 qty=150 paid=105000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-024 qty=62 paid=248000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-015 qty=250 paid=115000
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-004 qty=78 paid=9360
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-014 qty=61 paid=24400
+BOARD_1797 day=222 arm=2 rebuilds=0 msec_rebuild=0 evals=96 msec_eval=522 cpu=job
+DAY_PROGRESS day=222 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=59 paid=12980
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-021 qty=50 paid=105000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-018 qty=147 paid=102900
+BOARD_1797 day=223 arm=2 rebuilds=0 msec_rebuild=0 evals=95 msec_eval=479 cpu=job
+DAY_PROGRESS day=223 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=5 paid=1100
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-027 qty=20 paid=180000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-014 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-011 qty=74 paid=118400
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-003 qty=68 paid=10880
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-021 qty=50 paid=105000
+BOARD_1797 day=224 arm=2 rebuilds=0 msec_rebuild=0 evals=108 msec_eval=643 cpu=job
+DAY_PROGRESS day=224 total=360
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-020 qty=114 paid=159600
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=50 paid=6000
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-002 qty=53 paid=12720
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=50 paid=6000
+BOARD_1797 day=225 arm=2 rebuilds=1 msec_rebuild=357 evals=109 msec_eval=702 cpu=job
+DAY_PROGRESS day=225 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=138 paid=30360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-015 qty=66 paid=30360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-015 qty=11 paid=5060
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-015 qty=150 paid=69000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-003 qty=68 paid=10880
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-028 qty=10 paid=440000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=150 paid=24000
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-014 qty=50 paid=20000
+BOARD_1797 day=226 arm=2 rebuilds=0 msec_rebuild=0 evals=98 msec_eval=531 cpu=job
+DAY_PROGRESS day=226 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-021 qty=150 paid=315000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-006 qty=79 paid=17380
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-007 qty=150 paid=90000
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-024 qty=50 paid=200000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=50 paid=6000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=50 paid=6000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-020 qty=150 paid=210000
+BOARD_1797 day=227 arm=2 rebuilds=0 msec_rebuild=0 evals=112 msec_eval=615 cpu=job
+DAY_PROGRESS day=227 total=360
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-004 qty=53 paid=6360
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=122 paid=19520
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-002 qty=138 paid=33120
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-015 qty=150 paid=2831
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-015 qty=250 paid=115000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-013 qty=150 paid=60000
+BOARD_1797 day=228 arm=2 rebuilds=0 msec_rebuild=0 evals=117 msec_eval=614 cpu=job
+DAY_PROGRESS day=228 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-021 qty=95 paid=199500
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-020 qty=50 paid=70000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-003 qty=150 paid=24000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-004 qty=50 paid=6000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-006 qty=79 paid=17380
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-021 qty=150 paid=315000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-020 qty=150 paid=210000
+BOARD_1797 day=229 arm=2 rebuilds=0 msec_rebuild=0 evals=115 msec_eval=618 cpu=job
+DAY_PROGRESS day=229 total=360
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-007 qty=150 paid=90000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-024 qty=50 paid=200000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-006 qty=150 paid=33000
+BOARD_1797 day=230 arm=2 rebuilds=0 msec_rebuild=0 evals=112 msec_eval=576 cpu=job
+DAY_PROGRESS day=230 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-011 qty=150 paid=240000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-024 qty=43 paid=172000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-007 qty=150 paid=90000
+BOARD_1797 day=231 arm=2 rebuilds=0 msec_rebuild=0 evals=117 msec_eval=694 cpu=job
+DAY_PROGRESS day=231 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-020 qty=150 paid=210000
+BOARD_1797 day=232 arm=2 rebuilds=1 msec_rebuild=357 evals=105 msec_eval=614 cpu=job
+DAY_PROGRESS day=232 total=360
+BOARD_1797 day=233 arm=2 rebuilds=0 msec_rebuild=0 evals=85 msec_eval=440 cpu=job
+DAY_PROGRESS day=233 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-014 qty=26 paid=10400
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-011 qty=62 paid=99200
+BOARD_1797 day=234 arm=2 rebuilds=0 msec_rebuild=0 evals=93 msec_eval=463 cpu=job
+DAY_PROGRESS day=234 total=360
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=6 paid=720
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-015 qty=150 paid=69000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-016 qty=141 paid=70500
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-014 qty=104 paid=41600
+BOARD_1797 day=235 arm=2 rebuilds=0 msec_rebuild=0 evals=104 msec_eval=506 cpu=job
+DAY_PROGRESS day=235 total=360
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-022 qty=18 paid=43200
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-025 qty=31 paid=744000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-002 qty=250 paid=60000
+BOARD_1797 day=236 arm=2 rebuilds=0 msec_rebuild=0 evals=107 msec_eval=660 cpu=job
+DAY_PROGRESS day=236 total=360
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-025 qty=36 paid=620811
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-011 qty=37 paid=59200
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-021 qty=137 paid=287700
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-010 qty=150 paid=180000
+BOARD_1797 day=237 arm=2 rebuilds=0 msec_rebuild=0 evals=101 msec_eval=586 cpu=job
+DAY_PROGRESS day=237 total=360
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-020 qty=50 paid=70000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-018 qty=50 paid=35000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-018 qty=50 paid=35000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-016 qty=141 paid=70500
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=6 paid=720
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=28 paid=4480
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-014 qty=2 paid=800
+BOARD_1797 day=238 arm=2 rebuilds=0 msec_rebuild=0 evals=113 msec_eval=663 cpu=job
+DAY_PROGRESS day=238 total=360
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=150 paid=24000
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-011 qty=50 paid=17357
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=124 paid=19840
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-002 qty=45 paid=10800
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-011 qty=8 paid=12800
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-021 qty=49 paid=102900
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-006 qty=59 paid=12980
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-014 qty=150 paid=60000
+BOARD_1797 day=239 arm=2 rebuilds=1 msec_rebuild=393 evals=125 msec_eval=667 cpu=job
+DAY_PROGRESS day=239 total=360
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-025 qty=20 paid=480000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-025 qty=1 paid=24000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-019 qty=144 paid=115200
+BOARD_1797 day=240 arm=2 rebuilds=0 msec_rebuild=0 evals=103 msec_eval=552 cpu=job
+DAY_PROGRESS day=240 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-002 qty=107 paid=25680
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=6 paid=720
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=2 paid=240
+BOARD_1797 day=241 arm=2 rebuilds=0 msec_rebuild=0 evals=113 msec_eval=656 cpu=job
+DAY_PROGRESS day=241 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-016 qty=150 paid=75000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-020 qty=49 paid=68600
+BOARD_1797 day=242 arm=2 rebuilds=0 msec_rebuild=0 evals=117 msec_eval=608 cpu=job
+DAY_PROGRESS day=242 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-016 qty=158 paid=79000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=47 paid=10340
+BOARD_1797 day=243 arm=2 rebuilds=0 msec_rebuild=0 evals=124 msec_eval=660 cpu=job
+DAY_PROGRESS day=243 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-019 qty=50 paid=40000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-002 qty=50 paid=12000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-004 qty=1 paid=120
+BOARD_1797 day=244 arm=2 rebuilds=0 msec_rebuild=0 evals=119 msec_eval=703 cpu=job
+DAY_PROGRESS day=244 total=360
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-018 qty=140 paid=98000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-019 qty=116 paid=92800
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=28 paid=4480
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-002 qty=50 paid=12000
+BOARD_1797 day=245 arm=2 rebuilds=0 msec_rebuild=0 evals=121 msec_eval=658 cpu=job
+DAY_PROGRESS day=245 total=360
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=250 paid=30000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=250 paid=30000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-021 qty=60 paid=126000
+BOARD_1797 day=246 arm=2 rebuilds=1 msec_rebuild=409 evals=120 msec_eval=717 cpu=job
+DAY_PROGRESS day=246 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-014 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-025 qty=20 paid=223135
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-002 qty=50 paid=12000
+BOARD_1797 day=247 arm=2 rebuilds=0 msec_rebuild=0 evals=113 msec_eval=687 cpu=job
+DAY_PROGRESS day=247 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-014 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-011 qty=150 paid=240000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-027 qty=50 paid=450000
+BOARD_1797 day=248 arm=2 rebuilds=0 msec_rebuild=0 evals=117 msec_eval=684 cpu=job
+DAY_PROGRESS day=248 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-004 qty=9 paid=1080
+BOARD_1797 day=249 arm=2 rebuilds=0 msec_rebuild=0 evals=106 msec_eval=637 cpu=job
+DAY_PROGRESS day=249 total=360
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=26 paid=4160
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-002 qty=50 paid=12000
+BOARD_1797 day=250 arm=2 rebuilds=0 msec_rebuild=0 evals=110 msec_eval=651 cpu=job
+DAY_PROGRESS day=250 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-015 qty=150 paid=69000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-024 qty=89 paid=80238
+BOARD_1797 day=251 arm=2 rebuilds=0 msec_rebuild=0 evals=92 msec_eval=602 cpu=job
+DAY_PROGRESS day=251 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-002 qty=250 paid=60000
+BOARD_1797 day=252 arm=2 rebuilds=0 msec_rebuild=0 evals=93 msec_eval=523 cpu=job
+DAY_PROGRESS day=252 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-019 qty=68 paid=54400
+BOARD_1797 day=253 arm=2 rebuilds=1 msec_rebuild=396 evals=105 msec_eval=701 cpu=job
+DAY_PROGRESS day=253 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-014 qty=150 paid=60000
+BOARD_1797 day=254 arm=2 rebuilds=0 msec_rebuild=0 evals=90 msec_eval=559 cpu=job
+DAY_PROGRESS day=254 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-016 qty=250 paid=125000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-019 qty=35 paid=28000
+BOARD_1797 day=255 arm=2 rebuilds=0 msec_rebuild=0 evals=95 msec_eval=575 cpu=job
+DAY_PROGRESS day=255 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-013 qty=250 paid=100000
+BOARD_1797 day=256 arm=2 rebuilds=0 msec_rebuild=0 evals=90 msec_eval=526 cpu=job
+DAY_PROGRESS day=256 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-020 qty=150 paid=210000
+BOARD_1797 day=257 arm=2 rebuilds=0 msec_rebuild=0 evals=91 msec_eval=553 cpu=job
+DAY_PROGRESS day=257 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-025 qty=36 paid=469223
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-019 qty=150 paid=120000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-007 qty=71 paid=42600
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-007 qty=61 paid=36600
+BOARD_1797 day=258 arm=2 rebuilds=0 msec_rebuild=0 evals=99 msec_eval=557 cpu=job
+DAY_PROGRESS day=258 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-016 qty=68 paid=34000
+BOARD_1797 day=259 arm=2 rebuilds=0 msec_rebuild=0 evals=89 msec_eval=466 cpu=job
+DAY_PROGRESS day=259 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-016 qty=150 paid=75000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-007 qty=70 paid=42000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-015 qty=150 paid=69000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-014 qty=50 paid=20000
+BOARD_1797 day=260 arm=2 rebuilds=1 msec_rebuild=356 evals=94 msec_eval=615 cpu=job
+DAY_PROGRESS day=260 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-014 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-014 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-014 qty=47 paid=18800
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-007 qty=150 paid=90000
+BOARD_1797 day=261 arm=2 rebuilds=0 msec_rebuild=0 evals=80 msec_eval=424 cpu=job
+DAY_PROGRESS day=261 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-015 qty=150 paid=69000
+BOARD_1797 day=262 arm=2 rebuilds=0 msec_rebuild=0 evals=93 msec_eval=448 cpu=job
+DAY_PROGRESS day=262 total=360
+BOARD_1797 day=263 arm=2 rebuilds=0 msec_rebuild=0 evals=96 msec_eval=526 cpu=job
+DAY_PROGRESS day=263 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-003 qty=129 paid=20640
+BOARD_1797 day=264 arm=2 rebuilds=0 msec_rebuild=0 evals=99 msec_eval=421 cpu=job
+DAY_PROGRESS day=264 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-018 qty=150 paid=105000
+BOARD_1797 day=265 arm=2 rebuilds=0 msec_rebuild=0 evals=102 msec_eval=463 cpu=job
+DAY_PROGRESS day=265 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-013 qty=150 paid=60000
+BOARD_1797 day=266 arm=2 rebuilds=0 msec_rebuild=0 evals=100 msec_eval=434 cpu=job
+DAY_PROGRESS day=266 total=360
+BOARD_1797 day=267 arm=2 rebuilds=1 msec_rebuild=340 evals=104 msec_eval=674 cpu=job
+DAY_PROGRESS day=267 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-005 qty=15 paid=4500
+BOARD_1797 day=268 arm=2 rebuilds=0 msec_rebuild=0 evals=91 msec_eval=625 cpu=job
+DAY_PROGRESS day=268 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-013 qty=250 paid=100000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-005 qty=18 paid=5400
+BOARD_1797 day=269 arm=2 rebuilds=0 msec_rebuild=0 evals=100 msec_eval=701 cpu=job
+DAY_PROGRESS day=269 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-011 qty=28 paid=44800
+BOARD_1797 day=270 arm=2 rebuilds=0 msec_rebuild=0 evals=113 msec_eval=743 cpu=job
+PROGRESS pct=75 all_pct=75 group=1/1 Za_G0_A0 y=1 q=3 elapsed=0:25 eta=0:08 pop=34084 sails_cum=6182
+DAY_PROGRESS day=270 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-003 qty=142 paid=22720
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-014 qty=123 paid=49200
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-015 qty=50 paid=23000
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-011 qty=150 paid=240000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-014 qty=237 paid=94800
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-014 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=59 paid=12980
+BOARD_1797 day=271 arm=2 rebuilds=0 msec_rebuild=0 evals=107 msec_eval=820 cpu=job
+DAY_PROGRESS day=271 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-016 qty=150 paid=75000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-006 qty=18 paid=3960
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-007 qty=50 paid=30000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-007 qty=150 paid=90000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-002 qty=91 paid=21840
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-006 qty=250 paid=55000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-013 qty=81 paid=32400
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-007 qty=50 paid=30000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-015 qty=243 paid=111780
+BOARD_1797 day=272 arm=2 rebuilds=0 msec_rebuild=0 evals=121 msec_eval=767 cpu=job
+DAY_PROGRESS day=272 total=360
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-014 qty=70 paid=28000
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-011 qty=250 paid=400000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=150 paid=24000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-014 qty=70 paid=28000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-018 qty=157 paid=109900
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-015 qty=243 paid=111780
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=24 paid=5280
+BOARD_1797 day=273 arm=2 rebuilds=0 msec_rebuild=0 evals=128 msec_eval=883 cpu=job
+DAY_PROGRESS day=273 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-006 qty=18 paid=3960
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-007 qty=150 paid=90000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-027 qty=11 paid=99000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-010 qty=87 paid=104400
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=150 paid=30000
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-020 qty=69 paid=96600
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-019 qty=69 paid=55200
+BOARD_1797 day=274 arm=2 rebuilds=1 msec_rebuild=325 evals=128 msec_eval=817 cpu=job
+DAY_PROGRESS day=274 total=360
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=123 paid=19680
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-022 qty=50 paid=120000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-011 qty=23 paid=36800
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-005 qty=1 paid=300
+BOARD_1797 day=275 arm=2 rebuilds=0 msec_rebuild=0 evals=110 msec_eval=684 cpu=job
+DAY_PROGRESS day=275 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-006 qty=74 paid=16280
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-015 qty=150 paid=69000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-019 qty=127 paid=101600
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-015 qty=150 paid=69000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-002 qty=227 paid=54480
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-006 qty=98 paid=21560
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-020 qty=103 paid=144200
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-019 qty=50 paid=40000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-019 qty=50 paid=40000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=9 paid=1440
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-007 qty=116 paid=69600
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-011 qty=104 paid=166400
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=99 paid=19800
+BOARD_1797 day=276 arm=2 rebuilds=0 msec_rebuild=0 evals=114 msec_eval=704 cpu=job
+DAY_PROGRESS day=276 total=360
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-016 qty=92 paid=46000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=44 paid=8800
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-015 qty=150 paid=69000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-002 qty=121 paid=29040
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-007 qty=50 paid=30000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-019 qty=150 paid=120000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-020 qty=103 paid=144200
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-007 qty=150 paid=90000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=3 paid=480
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-022 qty=80 paid=192000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-016 qty=145 paid=72500
+BOARD_1797 day=277 arm=2 rebuilds=0 msec_rebuild=0 evals=107 msec_eval=629 cpu=job
+DAY_PROGRESS day=277 total=360
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-018 qty=150 paid=105000
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-013 qty=250 paid=100000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-016 qty=87 paid=43500
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=77 paid=30800
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=150 paid=24000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-018 qty=150 paid=105000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=11 paid=1760
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-005 qty=21 paid=6300
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-016 qty=138 paid=69000
+BOARD_1797 day=278 arm=2 rebuilds=0 msec_rebuild=0 evals=113 msec_eval=655 cpu=job
+DAY_PROGRESS day=278 total=360
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-011 qty=60 paid=96000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-016 qty=92 paid=46000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-021 qty=150 paid=315000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-010 qty=47 paid=56400
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-011 qty=36 paid=57600
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-018 qty=150 paid=105000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-022 qty=64 paid=153600
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-019 qty=131 paid=104800
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-006 qty=72 paid=15840
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-007 qty=116 paid=69600
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-003 qty=50 paid=8000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=13 paid=2080
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-002 qty=2 paid=480
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-024 qty=12 paid=48000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=99 paid=15840
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-007 qty=42 paid=25200
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-025 qty=3 paid=72000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-011 qty=32 paid=51200
+BOARD_1797 day=279 arm=2 rebuilds=0 msec_rebuild=0 evals=106 msec_eval=762 cpu=job
+DAY_PROGRESS day=279 total=360
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-011 qty=60 paid=96000
+BOARD_1797_SUBSIDY dest=PT-02 good=GD-027 qty=150 paid=1139821
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-007 qty=50 paid=30000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=50 paid=11000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-016 qty=150 paid=75000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=31 paid=6820
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-027 qty=3 paid=27000
+BOARD_1797 day=280 arm=2 rebuilds=0 msec_rebuild=0 evals=110 msec_eval=605 cpu=job
+DAY_PROGRESS day=280 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-011 qty=103 paid=164800
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-004 qty=150 paid=18000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-014 qty=250 paid=100000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=18 paid=2880
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-002 qty=2 paid=480
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-015 qty=150 paid=69000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=81 paid=12960
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=11 paid=1760
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=77 paid=30800
+BOARD_1797 day=281 arm=2 rebuilds=1 msec_rebuild=338 evals=106 msec_eval=722 cpu=job
+DAY_PROGRESS day=281 total=360
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-027 qty=150 paid=1350000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-027 qty=57 paid=513000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-010 qty=16 paid=19200
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-003 qty=145 paid=23200
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-007 qty=50 paid=30000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=13 paid=2080
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-013 qty=107 paid=42800
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-020 qty=42 paid=58800
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-001 qty=204 paid=40800
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-007 qty=111 paid=66600
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-015 qty=150 paid=69000
+BOARD_1797 day=282 arm=2 rebuilds=0 msec_rebuild=0 evals=93 msec_eval=595 cpu=job
+DAY_PROGRESS day=282 total=360
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-018 qty=50 paid=35000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-006 qty=137 paid=30140
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-002 qty=141 paid=33840
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=250 paid=40000
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-024 qty=33 paid=132000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=26 paid=4160
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-015 qty=150 paid=69000
+BOARD_1797 day=283 arm=2 rebuilds=0 msec_rebuild=0 evals=97 msec_eval=568 cpu=job
+DAY_PROGRESS day=283 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=69 paid=15180
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-022 qty=50 paid=120000
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-005 qty=3 paid=900
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-025 qty=20 paid=480000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-006 qty=97 paid=21340
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-002 qty=73 paid=17520
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-006 qty=72 paid=15840
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-025 qty=16 paid=384000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-002 qty=2 paid=480
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-014 qty=186 paid=74400
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-019 qty=150 paid=120000
+BOARD_1797 day=284 arm=2 rebuilds=0 msec_rebuild=0 evals=107 msec_eval=622 cpu=job
+DAY_PROGRESS day=284 total=360
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-019 qty=250 paid=200000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-018 qty=250 paid=175000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-024 qty=71 paid=284000
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-013 qty=169 paid=67600
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-022 qty=59 paid=141600
+BOARD_1797 day=285 arm=2 rebuilds=0 msec_rebuild=0 evals=104 msec_eval=644 cpu=job
+DAY_PROGRESS day=285 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-015 qty=250 paid=115000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-015 qty=50 paid=23000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-018 qty=140 paid=98000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-015 qty=107 paid=49220
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-018 qty=50 paid=35000
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-020 qty=60 paid=84000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-010 qty=47 paid=56400
+BOARD_1797 day=286 arm=2 rebuilds=0 msec_rebuild=0 evals=107 msec_eval=659 cpu=job
+DAY_PROGRESS day=286 total=360
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-013 qty=209 paid=83600
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-003 qty=60 paid=9600
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-002 qty=73 paid=17520
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-011 qty=32 paid=51200
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=150 paid=24000
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-021 qty=59 paid=123900
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-002 qty=1 paid=240
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=50 paid=6000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=50 paid=6000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-020 qty=150 paid=210000
+BOARD_1797 day=287 arm=2 rebuilds=0 msec_rebuild=0 evals=118 msec_eval=817 cpu=job
+DAY_PROGRESS day=287 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-011 qty=35 paid=56000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-002 qty=18 paid=4320
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-003 qty=60 paid=9600
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-002 qty=250 paid=60000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-007 qty=40 paid=24000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=10 paid=4000
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-013 qty=1 paid=400
+BOARD_1797 day=288 arm=2 rebuilds=1 msec_rebuild=361 evals=121 msec_eval=783 cpu=job
+DAY_PROGRESS day=288 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-011 qty=58 paid=92800
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-015 qty=94 paid=43240
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-005 qty=3 paid=900
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-019 qty=42 paid=33600
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-028 qty=18 paid=792000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-019 qty=44 paid=35200
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-002 qty=6 paid=1440
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-002 qty=75 paid=18000
+BOARD_1797 day=289 arm=2 rebuilds=0 msec_rebuild=0 evals=96 msec_eval=584 cpu=job
+DAY_PROGRESS day=289 total=360
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-014 qty=184 paid=73600
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-021 qty=150 paid=315000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=127 paid=20320
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-015 qty=150 paid=69000
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-013 qty=5 paid=2000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-027 qty=79 paid=711000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=4 paid=880
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-011 qty=56 paid=89600
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-011 qty=2 paid=3200
+BOARD_1797 day=290 arm=2 rebuilds=0 msec_rebuild=0 evals=109 msec_eval=755 cpu=job
+DAY_PROGRESS day=290 total=360
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=150 paid=30000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-002 qty=75 paid=18000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-019 qty=3 paid=2400
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=124 paid=19840
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=6 paid=720
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-018 qty=150 paid=105000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=4 paid=1600
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-027 qty=5 paid=45000
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-002 qty=1 paid=240
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-002 qty=14 paid=3360
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=10 paid=4000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-018 qty=250 paid=175000
+BOARD_1797 day=291 arm=2 rebuilds=0 msec_rebuild=0 evals=111 msec_eval=729 cpu=job
+DAY_PROGRESS day=291 total=360
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-019 qty=26 paid=20800
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-004 qty=130 paid=15600
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-005 qty=3 paid=900
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-005 qty=11 paid=3300
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-024 qty=22 paid=88000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-027 qty=61 paid=549000
+BOARD_1797 day=292 arm=2 rebuilds=0 msec_rebuild=0 evals=113 msec_eval=723 cpu=job
+DAY_PROGRESS day=292 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-007 qty=150 paid=90000
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-004 qty=29 paid=3480
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-015 qty=150 paid=69000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-014 qty=50 paid=20000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-018 qty=150 paid=105000
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-004 qty=3 paid=360
+BOARD_1797 day=293 arm=2 rebuilds=0 msec_rebuild=0 evals=106 msec_eval=828 cpu=job
+DAY_PROGRESS day=293 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-014 qty=250 paid=100000
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-002 qty=149 paid=35760
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-005 qty=3 paid=900
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=6 paid=720
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-022 qty=50 paid=120000
+BOARD_1797 day=294 arm=2 rebuilds=0 msec_rebuild=0 evals=103 msec_eval=750 cpu=job
+DAY_PROGRESS day=294 total=360
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-027 qty=55 paid=495000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=150 paid=24000
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-021 qty=50 paid=105000
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-019 qty=50 paid=40000
+BOARD_1797 day=295 arm=2 rebuilds=1 msec_rebuild=368 evals=104 msec_eval=719 cpu=job
+DAY_PROGRESS day=295 total=360
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-002 qty=50 paid=12000
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-004 qty=130 paid=15600
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-021 qty=99 paid=207900
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-006 qty=36 paid=7920
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=1 paid=160
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-013 qty=150 paid=60000
+BOARD_1797 day=296 arm=2 rebuilds=0 msec_rebuild=0 evals=87 msec_eval=559 cpu=job
+DAY_PROGRESS day=296 total=360
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=127 paid=20320
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-014 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-006 qty=50 paid=11000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=50 paid=10000
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-011 qty=3 paid=4800
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-006 qty=36 paid=7920
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-027 qty=2 paid=18000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=1 paid=160
+BOARD_1797 day=297 arm=2 rebuilds=0 msec_rebuild=0 evals=90 msec_eval=670 cpu=job
+DAY_PROGRESS day=297 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=71 paid=15620
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=124 paid=19840
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-007 qty=150 paid=90000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-005 qty=9 paid=2700
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-021 qty=93 paid=195300
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-027 qty=7 paid=63000
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-006 qty=36 paid=7920
+BOARD_1797 day=298 arm=2 rebuilds=0 msec_rebuild=0 evals=95 msec_eval=785 cpu=job
+DAY_PROGRESS day=298 total=360
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=150 paid=24000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-006 qty=113 paid=24860
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-020 qty=67 paid=93800
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-004 qty=29 paid=3480
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-022 qty=50 paid=120000
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-021 qty=5 paid=10500
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-025 qty=22 paid=528000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-003 qty=36 paid=5760
+BOARD_1797 day=299 arm=2 rebuilds=0 msec_rebuild=0 evals=92 msec_eval=752 cpu=job
+DAY_PROGRESS day=299 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-007 qty=150 paid=90000
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-002 qty=50 paid=12000
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-016 qty=150 paid=75000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-021 qty=1 paid=2100
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-003 qty=18 paid=2880
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-004 qty=6 paid=720
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=8 paid=1280
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-006 qty=36 paid=7920
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=120 paid=19200
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-010 qty=50 paid=60000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-014 qty=150 paid=60000
+BOARD_1797 day=300 arm=2 rebuilds=0 msec_rebuild=0 evals=104 msec_eval=764 cpu=job
+DAY_PROGRESS day=300 total=360
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=150 paid=30000
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-016 qty=150 paid=75000
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-014 qty=50 paid=20000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-021 qty=2 paid=4200
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=108 paid=17280
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-010 qty=1 paid=1200
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=4 paid=880
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-021 qty=9 paid=18900
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-002 qty=50 paid=12000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-006 qty=98 paid=21560
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-020 qty=128 paid=179200
+BOARD_1797 day=301 arm=2 rebuilds=0 msec_rebuild=0 evals=101 msec_eval=770 cpu=job
+DAY_PROGRESS day=301 total=360
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-019 qty=131 paid=104800
+BOARD_1797_SUBSIDY dest=PT-06 good=GD-006 qty=36 paid=950
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-021 qty=50 paid=105000
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-022 qty=50 paid=120000
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-011 qty=50 paid=80000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-015 qty=116 paid=53360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-019 qty=150 paid=120000
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-024 qty=31 paid=124000
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-018 qty=50 paid=35000
+BOARD_1797 day=302 arm=2 rebuilds=1 msec_rebuild=388 evals=106 msec_eval=844 cpu=job
+DAY_PROGRESS day=302 total=360
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-011 qty=137 paid=219200
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-024 qty=31 paid=124000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-011 qty=171 paid=273600
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=2 paid=240
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=2 paid=320
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=84 paid=18480
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-016 qty=150 paid=75000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-010 qty=58 paid=69600
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-002 qty=97 paid=23280
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-018 qty=18 paid=12600
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-018 qty=32 paid=22400
+BOARD_1797 day=303 arm=2 rebuilds=0 msec_rebuild=0 evals=85 msec_eval=509 cpu=job
+DAY_PROGRESS day=303 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-011 qty=150 paid=240000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=150 paid=30000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-005 qty=6 paid=1800
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-015 qty=250 paid=115000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-014 qty=250 paid=100000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-005 qty=141 paid=42300
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-011 qty=50 paid=80000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-006 qty=99 paid=21780
+BOARD_1797 day=304 arm=2 rebuilds=0 msec_rebuild=0 evals=98 msec_eval=586 cpu=job
+DAY_PROGRESS day=304 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-016 qty=150 paid=75000
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-024 qty=50 paid=200000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-016 qty=144 paid=72000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-022 qty=50 paid=120000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=250 paid=30000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-004 qty=250 paid=30000
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-015 qty=250 paid=115000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-010 qty=86 paid=103200
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-011 qty=60 paid=96000
+BOARD_1797 day=305 arm=2 rebuilds=0 msec_rebuild=0 evals=101 msec_eval=584 cpu=job
+DAY_PROGRESS day=305 total=360
+BOARD_1797_SUBSIDY dest=PT-10 good=GD-024 qty=21 paid=64584
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-016 qty=250 paid=125000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-015 qty=83 paid=38180
+BOARD_1797 day=306 arm=2 rebuilds=0 msec_rebuild=0 evals=109 msec_eval=658 cpu=job
+DAY_PROGRESS day=306 total=360
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=150 paid=30000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-007 qty=142 paid=85200
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-011 qty=50 paid=80000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-025 qty=7 paid=168000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=7 paid=1120
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-025 qty=4 paid=96000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-028 qty=10 paid=440000
+BOARD_1797 day=307 arm=2 rebuilds=0 msec_rebuild=0 evals=95 msec_eval=472 cpu=job
+DAY_PROGRESS day=307 total=360
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-011 qty=17 paid=27200
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-019 qty=150 paid=120000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-025 qty=3 paid=72000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-018 qty=150 paid=105000
+BOARD_1797 day=308 arm=2 rebuilds=0 msec_rebuild=0 evals=99 msec_eval=576 cpu=job
+DAY_PROGRESS day=308 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-016 qty=250 paid=125000
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-001 qty=50 paid=10000
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-001 qty=50 paid=10000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=250 paid=40000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=27 paid=4320
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-003 qty=99 paid=15840
+BOARD_1797 day=309 arm=2 rebuilds=1 msec_rebuild=382 evals=108 msec_eval=697 cpu=job
+DAY_PROGRESS day=309 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-007 qty=150 paid=90000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-011 qty=50 paid=80000
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-022 qty=124 paid=297600
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-022 qty=2 paid=4800
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-014 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-022 qty=150 paid=360000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-018 qty=83 paid=58100
+BOARD_1797 day=310 arm=2 rebuilds=0 msec_rebuild=0 evals=83 msec_eval=465 cpu=job
+DAY_PROGRESS day=310 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-014 qty=50 paid=20000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-014 qty=50 paid=20000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-005 qty=14 paid=4200
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-016 qty=150 paid=75000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-025 qty=2 paid=48000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-019 qty=41 paid=32800
+BOARD_1797_SUBSIDY dest=PT-08 good=GD-022 qty=76 paid=35156
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-007 qty=72 paid=43200
+BOARD_1797 day=311 arm=2 rebuilds=0 msec_rebuild=0 evals=90 msec_eval=429 cpu=job
+DAY_PROGRESS day=311 total=360
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-003 qty=81 paid=12960
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-003 qty=127 paid=20320
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-014 qty=64 paid=25600
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-018 qty=150 paid=105000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-016 qty=150 paid=75000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-018 qty=38 paid=26600
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=9 paid=1800
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-014 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-010 qty=50 paid=60000
+BOARD_1797 day=312 arm=2 rebuilds=0 msec_rebuild=0 evals=96 msec_eval=546 cpu=job
+DAY_PROGRESS day=312 total=360
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-016 qty=246 paid=123000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-014 qty=250 paid=100000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=250 paid=50000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-007 qty=150 paid=90000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-018 qty=18 paid=12600
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-021 qty=124 paid=260400
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-010 qty=110 paid=132000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-014 qty=93 paid=37200
+BOARD_1797 day=313 arm=2 rebuilds=0 msec_rebuild=0 evals=95 msec_eval=593 cpu=job
+DAY_PROGRESS day=313 total=360
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-003 qty=94 paid=15040
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-010 qty=36 paid=43200
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=74 paid=16280
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-011 qty=26 paid=41600
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-007 qty=96 paid=57600
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-019 qty=138 paid=110400
+BOARD_1797 day=314 arm=2 rebuilds=0 msec_rebuild=0 evals=104 msec_eval=633 cpu=job
+DAY_PROGRESS day=314 total=360
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-028 qty=36 paid=1584000
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=7 paid=1120
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-003 qty=81 paid=12960
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-014 qty=50 paid=20000
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-016 qty=250 paid=125000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-027 qty=43 paid=387000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-021 qty=51 paid=107100
+BOARD_1797 day=315 arm=2 rebuilds=0 msec_rebuild=0 evals=116 msec_eval=673 cpu=job
+DAY_PROGRESS day=315 total=360
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-019 qty=1 paid=800
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-013 qty=1 paid=400
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-015 qty=143 paid=65780
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-013 qty=119 paid=47600
+BOARD_1797 day=316 arm=2 rebuilds=1 msec_rebuild=397 evals=119 msec_eval=810 cpu=job
+DAY_PROGRESS day=316 total=360
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-003 qty=96 paid=15360
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-007 qty=14 paid=8400
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-021 qty=63 paid=132300
+BOARD_1797 day=317 arm=2 rebuilds=0 msec_rebuild=0 evals=101 msec_eval=606 cpu=job
+DAY_PROGRESS day=317 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-005 qty=11 paid=3300
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-013 qty=109 paid=43600
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-010 qty=81 paid=97200
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-004 qty=35 paid=4200
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-016 qty=150 paid=75000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-016 qty=150 paid=75000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-006 qty=141 paid=31020
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-015 qty=150 paid=69000
+BOARD_1797_SUBSIDY dest=PT-13 good=GD-019 qty=150 paid=95135
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-007 qty=188 paid=112800
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-002 qty=7 paid=1680
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-004 qty=52 paid=6240
+BOARD_1797 day=318 arm=2 rebuilds=0 msec_rebuild=0 evals=118 msec_eval=731 cpu=job
+DAY_PROGRESS day=318 total=360
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-016 qty=150 paid=75000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-016 qty=250 paid=125000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-007 qty=150 paid=90000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-027 qty=6 paid=54000
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-007 qty=29 paid=17400
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-007 qty=14 paid=8400
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=128 paid=20480
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-019 qty=150 paid=120000
+BOARD_1797 day=319 arm=2 rebuilds=0 msec_rebuild=0 evals=124 msec_eval=736 cpu=job
+DAY_PROGRESS day=319 total=360
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-014 qty=50 paid=20000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=127 paid=27940
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-027 qty=147 paid=1323000
+BOARD_1797 day=320 arm=2 rebuilds=0 msec_rebuild=0 evals=116 msec_eval=718 cpu=job
+DAY_PROGRESS day=320 total=360
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-002 qty=141 paid=33840
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-019 qty=50 paid=40000
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-019 qty=50 paid=40000
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-019 qty=43 paid=34400
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-014 qty=10 paid=4000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-019 qty=150 paid=120000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-016 qty=250 paid=125000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-002 qty=73 paid=17520
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-013 qty=150 paid=60000
+BOARD_1797 day=321 arm=2 rebuilds=0 msec_rebuild=0 evals=123 msec_eval=763 cpu=job
+DAY_PROGRESS day=321 total=360
+BOARD_1797 day=322 arm=2 rebuilds=0 msec_rebuild=0 evals=116 msec_eval=720 cpu=job
+DAY_PROGRESS day=322 total=360
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-002 qty=103 paid=24720
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-019 qty=50 paid=40000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-019 qty=50 paid=40000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-002 qty=160 paid=38400
+BOARD_1797_SUBSIDY dest=PT-03 good=GD-003 qty=150 paid=18194
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-027 qty=39 paid=351000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-002 qty=73 paid=17520
+BOARD_1797 day=323 arm=2 rebuilds=1 msec_rebuild=398 evals=121 msec_eval=753 cpu=job
+DAY_PROGRESS day=323 total=360
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=27 paid=10800
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-011 qty=15 paid=24000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-022 qty=50 paid=120000
+BOARD_1797 day=324 arm=2 rebuilds=0 msec_rebuild=0 evals=88 msec_eval=589 cpu=job
+DAY_PROGRESS day=324 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-006 qty=77 paid=16940
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=1 paid=220
+BOARD_1797 day=325 arm=2 rebuilds=0 msec_rebuild=0 evals=99 msec_eval=668 cpu=job
+DAY_PROGRESS day=325 total=360
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-007 qty=150 paid=90000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=83 paid=18260
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-011 qty=3 paid=4800
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-007 qty=150 paid=90000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-011 qty=16 paid=25600
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-007 qty=136 paid=81600
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=50 paid=11000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=50 paid=11000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-014 qty=20 paid=8000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-006 qty=123 paid=27060
+BOARD_1797 day=326 arm=2 rebuilds=0 msec_rebuild=0 evals=116 msec_eval=848 cpu=job
+DAY_PROGRESS day=326 total=360
+BOARD_1797_SUBSIDY dest=PT-09 good=GD-013 qty=173 paid=27492
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-011 qty=23 paid=36800
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-011 qty=109 paid=174400
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-019 qty=150 paid=120000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-006 qty=77 paid=16940
+BOARD_1797 day=327 arm=2 rebuilds=0 msec_rebuild=0 evals=99 msec_eval=669 cpu=job
+DAY_PROGRESS day=327 total=360
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-022 qty=40 paid=96000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-020 qty=150 paid=210000
+BOARD_1797 day=328 arm=2 rebuilds=0 msec_rebuild=0 evals=102 msec_eval=679 cpu=job
+DAY_PROGRESS day=328 total=360
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-006 qty=50 paid=11000
+BOARD_1797_SUBSIDY dest=PT-16 good=GD-027 qty=39 paid=53433
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-027 qty=23 paid=207000
+BOARD_1797 day=329 arm=2 rebuilds=0 msec_rebuild=0 evals=105 msec_eval=696 cpu=job
+DAY_PROGRESS day=329 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=127 paid=27940
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-025 qty=13 paid=312000
+BOARD_1797 day=330 arm=2 rebuilds=1 msec_rebuild=376 evals=101 msec_eval=793 cpu=job
+DAY_PROGRESS day=330 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-013 qty=250 paid=100000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-002 qty=86 paid=20640
+BOARD_1797 day=331 arm=2 rebuilds=0 msec_rebuild=0 evals=87 msec_eval=648 cpu=job
+DAY_PROGRESS day=331 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-015 qty=141 paid=64860
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-018 qty=250 paid=175000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-002 qty=86 paid=20640
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-014 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-015 qty=150 paid=69000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-006 qty=126 paid=27720
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-014 qty=54 paid=21600
+BOARD_1797 day=332 arm=2 rebuilds=0 msec_rebuild=0 evals=105 msec_eval=738 cpu=job
+DAY_PROGRESS day=332 total=360
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-014 qty=84 paid=33600
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-018 qty=150 paid=105000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=91 paid=36400
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-013 qty=250 paid=100000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-003 qty=94 paid=15040
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-018 qty=8 paid=5600
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-002 qty=149 paid=35760
+BOARD_1797 day=333 arm=2 rebuilds=0 msec_rebuild=0 evals=105 msec_eval=768 cpu=job
+DAY_PROGRESS day=333 total=360
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=150 paid=30000
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-016 qty=150 paid=75000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=123 paid=24600
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-025 qty=18 paid=432000
+BOARD_1797 day=334 arm=2 rebuilds=0 msec_rebuild=0 evals=104 msec_eval=640 cpu=job
+DAY_PROGRESS day=334 total=360
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-013 qty=250 paid=100000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-015 qty=95 paid=43700
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-015 qty=50 paid=23000
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-019 qty=150 paid=120000
+BOARD_1797 day=335 arm=2 rebuilds=0 msec_rebuild=0 evals=96 msec_eval=541 cpu=job
+DAY_PROGRESS day=335 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-003 qty=94 paid=15040
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-018 qty=250 paid=175000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-015 qty=50 paid=23000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-010 qty=50 paid=60000
+BOARD_1797 day=336 arm=2 rebuilds=0 msec_rebuild=0 evals=99 msec_eval=524 cpu=job
+DAY_PROGRESS day=336 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-015 qty=50 paid=23000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-002 qty=150 paid=36000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=1 paid=200
+BOARD_1797 day=337 arm=2 rebuilds=1 msec_rebuild=326 evals=102 msec_eval=549 cpu=job
+DAY_PROGRESS day=337 total=360
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-005 qty=4 paid=1200
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-011 qty=119 paid=190400
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-002 qty=50 paid=12000
+BOARD_1797_SUBSIDY dest=PT-12 good=GD-022 qty=45 paid=31677
+BOARD_1797 day=338 arm=2 rebuilds=0 msec_rebuild=0 evals=90 msec_eval=551 cpu=job
+DAY_PROGRESS day=338 total=360
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-016 qty=153 paid=76500
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-025 qty=17 paid=408000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-002 qty=50 paid=12000
+BOARD_1797 day=339 arm=2 rebuilds=0 msec_rebuild=0 evals=93 msec_eval=453 cpu=job
+DAY_PROGRESS day=339 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-002 qty=150 paid=36000
+BOARD_1797 day=340 arm=2 rebuilds=0 msec_rebuild=0 evals=94 msec_eval=516 cpu=job
+DAY_PROGRESS day=340 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-015 qty=50 paid=23000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-015 qty=206 paid=94760
+BOARD_1797 day=341 arm=2 rebuilds=0 msec_rebuild=0 evals=101 msec_eval=539 cpu=job
+DAY_PROGRESS day=341 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-002 qty=4 paid=960
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=70 paid=15400
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-011 qty=150 paid=240000
+BOARD_1797_SUBSIDY dest=PT-01 good=GD-028 qty=12 paid=369513
+BOARD_1797 day=342 arm=2 rebuilds=0 msec_rebuild=0 evals=109 msec_eval=594 cpu=job
+DAY_PROGRESS day=342 total=360
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-013 qty=66 paid=26400
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-014 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-015 qty=50 paid=23000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-015 qty=50 paid=23000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-004 qty=1 paid=120
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-016 qty=150 paid=75000
+BOARD_1797 day=343 arm=2 rebuilds=0 msec_rebuild=0 evals=102 msec_eval=682 cpu=job
+DAY_PROGRESS day=343 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-015 qty=50 paid=23000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=150 paid=30000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=55 paid=11000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-004 qty=50 paid=6000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-018 qty=250 paid=175000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-007 qty=99 paid=59400
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-001 qty=1 paid=200
+BOARD_1797 day=344 arm=2 rebuilds=1 msec_rebuild=361 evals=116 msec_eval=676 cpu=job
+DAY_PROGRESS day=344 total=360
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-015 qty=128 paid=58880
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-005 qty=13 paid=3900
+BOARD_1797_SUBSIDY dest=PT-07 good=GD-011 qty=168 paid=125604
+BOARD_1797 day=345 arm=2 rebuilds=0 msec_rebuild=0 evals=104 msec_eval=676 cpu=job
+DAY_PROGRESS day=345 total=360
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-022 qty=50 paid=120000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-015 qty=150 paid=69000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-005 qty=15 paid=4500
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-002 qty=9 paid=2160
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-018 qty=150 paid=105000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-018 qty=250 paid=175000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-007 qty=42 paid=25200
+BOARD_1797 day=346 arm=2 rebuilds=0 msec_rebuild=0 evals=103 msec_eval=629 cpu=job
+DAY_PROGRESS day=346 total=360
+BOARD_1797 day=347 arm=2 rebuilds=0 msec_rebuild=0 evals=102 msec_eval=572 cpu=job
+DAY_PROGRESS day=347 total=360
+BOARD_1797 day=348 arm=2 rebuilds=0 msec_rebuild=0 evals=102 msec_eval=550 cpu=job
+DAY_PROGRESS day=348 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-007 qty=150 paid=90000
+BOARD_1797 day=349 arm=2 rebuilds=0 msec_rebuild=0 evals=105 msec_eval=588 cpu=job
+DAY_PROGRESS day=349 total=360
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-011 qty=50 paid=80000
+BOARD_1797 day=350 arm=2 rebuilds=0 msec_rebuild=0 evals=108 msec_eval=651 cpu=job
+DAY_PROGRESS day=350 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-002 qty=9 paid=2160
+BOARD_1797_SUBSIDY dest=PT-15 good=GD-020 qty=150 paid=120293
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-002 qty=2 paid=480
+BOARD_1797 day=351 arm=2 rebuilds=1 msec_rebuild=376 evals=105 msec_eval=566 cpu=job
+DAY_PROGRESS day=351 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-002 qty=132 paid=31680
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-002 qty=250 paid=60000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-018 qty=150 paid=105000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-019 qty=150 paid=120000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-020 qty=250 paid=350000
+BOARD_1797 day=352 arm=2 rebuilds=0 msec_rebuild=0 evals=91 msec_eval=491 cpu=job
+DAY_PROGRESS day=352 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-016 qty=150 paid=75000
+BOARD_1797_SUBSIDY dest=PT-04 good=GD-014 qty=150 paid=28815
+BOARD_1797 day=353 arm=2 rebuilds=0 msec_rebuild=0 evals=102 msec_eval=561 cpu=job
+DAY_PROGRESS day=353 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=150 paid=33000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-006 qty=59 paid=12980
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-011 qty=150 paid=240000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-016 qty=150 paid=75000
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-016 qty=199 paid=99500
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-013 qty=150 paid=60000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-006 qty=101 paid=22220
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-011 qty=50 paid=80000
+BOARD_1797 day=354 arm=2 rebuilds=0 msec_rebuild=0 evals=111 msec_eval=574 cpu=job
+DAY_PROGRESS day=354 total=360
+BOARD_1797_SUBSIDY dest=PT-14 good=GD-019 qty=150 paid=120000
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-020 qty=150 paid=210000
+BOARD_1797_SUBSIDY dest=PT-11 good=GD-022 qty=50 paid=72771
+BOARD_1797 day=355 arm=2 rebuilds=0 msec_rebuild=0 evals=109 msec_eval=650 cpu=job
+DAY_PROGRESS day=355 total=360
+BOARD_1797 day=356 arm=2 rebuilds=0 msec_rebuild=0 evals=110 msec_eval=579 cpu=job
+DAY_PROGRESS day=356 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-019 qty=78 paid=62400
+BOARD_1797 day=357 arm=2 rebuilds=0 msec_rebuild=0 evals=110 msec_eval=611 cpu=job
+DAY_PROGRESS day=357 total=360
+BOARD_1797 day=358 arm=2 rebuilds=1 msec_rebuild=351 evals=115 msec_eval=605 cpu=job
+DAY_PROGRESS day=358 total=360
+BOARD_1797 day=359 arm=2 rebuilds=0 msec_rebuild=0 evals=88 msec_eval=363 cpu=job
+DAY_PROGRESS day=359 total=360
+BOARD_1797_SUBSIDY dest=PT-05 good=GD-005 qty=18 paid=5400
+BOARD_1797 day=360 arm=2 rebuilds=0 msec_rebuild=0 evals=94 msec_eval=414 cpu=job
+PROGRESS pct=100 all_pct=100 group=1/1 Za_G0_A0 y=1 q=4 elapsed=0:32 eta=0:00 pop=33664 sails_cum=8502
+DAY_PROGRESS day=360 total=360
+PROGRESS pct=100 all_pct=100 group=1/1 Za_G0_A0 y=1 q=4 elapsed=0:32 eta=0:00 pop=33664 sails_cum=8502
+FLOW_1796: writing probe files seasons=4 cash_reasons=23 goods_reasons=411 post_ok=21282 post_fail=0
+FLOW_1796: wrote under /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_board/board-b2-d360-s4/probe
+BOARD_1797: wrote board-eval.csv rows=360 under /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_board/board-b2-d360-s4/board
+sim_runner: wrote outputs under user://sim_out/Za_G0_A0/
+sim_runner: copied outputs to /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_board/board-b2-d360-s4
