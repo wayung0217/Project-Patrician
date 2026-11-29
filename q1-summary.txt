@@ -1,0 +1,19 @@
+q1-summary.txt
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+DOCS_SPEC_COMMIT=e3f84aa7597bf7f7335ef7cdd587f0c76bfae320
+B9=v6.99.350
+03_Systems=/tmp/qa-trace-1795/docs/docs/spec/03_Systems.csv
+PRODUCT_DIRS=autoload,core,sim,ui
+PRODUCT_GD_FILES=82
+TEST_GD_FILES=61
+ID_TOTAL=604
+FRM_N=233
+ERR_WRN_N=183
+ERR_N=178
+WRN_N=5
+PRM_N=188
+FRM: ids=233 in_code=100 in_test=33 in_frm_examples=12 unmatched_all_zero=131
+ERR+WRN: ids=183 in_code=90 in_test=53 in_frm_examples=3 unmatched_all_zero=92
+PRM: ids=188 in_code=128 in_test=92 in_frm_examples=2 unmatched_all_zero=54
+UNMATCHED_ALL_ZERO_TOTAL=277
+IDS_WITH_ZERO_CODE_HITS=286

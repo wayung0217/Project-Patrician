@@ -1,0 +1,53 @@
+q-method.txt
+PACK=17-95
+LANE=Q
+ROLE=QA-TRACE
+ASOF_HKT=2026-11-29 11:35:22 Asia/Hong_Kong
+
+## Scope
+- Product code / data / tests: git archive tree of 25a398492fa568a223fb4802adbb4f15bc40bcbb (read-only).
+- docs/spec (03_Systems.csv, frm_examples.csv, scenario_*.json, AI_README B9): git archive of e3f84aa7597bf7f7335ef7cdd587f0c76bfae320 (B9=v6.99.350).
+- Pin 25a3984 docs/spec B9=v6.99.293 — not used for Q1–Q2 ID inventory; gap noted in report/lane.
+- No product branch, no PR, no merge, no sim, no judgments on C-03 (literals listed as facts only).
+- Did not touch 17-94 branches or overnight-17-94-*.
+
+## ID extraction (Q1)
+- Regex: \b((?:FRM|ERR|WRN|PRM)-[A-Z0-9]+(?:-[A-Za-z0-9_]+)+)\b over every cell/line of docs/spec/03_Systems.csv @e3f84aa.
+- Drop tokens containing '*'. Keep placeholder tails such as ERR-SYS01-xx.
+- WRN includes WRN-SYS* and WRN-TRADE-OBSERVER-FAIL; WRN rows live in q1-err.csv (kind=WRN).
+- Product hit corpus: autoload/**/*.gd + core/**/*.gd + sim/**/*.gd + ui/**/*.gd @25a3984.
+- Test hit corpus: tests/**/*.gd @25a3984.
+- frm_examples: docs/spec/frm_examples.csv @e3f84aa; map frm_id→example_id plus any ID token appearing in the row.
+- code_sites_le5 / test_sites_le5 / frm_ex_sites_le5: first ≤5 path:line hits; code_hit_n is full count.
+- unmatched = ID with zero product + zero test + zero frm_examples hits.
+
+## PRM diff (Q2)
+- params.json keys: data/params/params.json @25a3984.
+- scenario PRM keys: all string keys starting with PRM- under docs/spec/scenario_*.json @e3f84aa (formal scenarios only; not tests/fixtures).
+- code-read set: PRM-* string tokens appearing in product .gd corpus above.
+- Categories in q2-prm-diff.csv:
+  - params_not_in_03_Systems
+  - scenario_not_in_03_Systems
+  - 03_Systems_prm_not_read_in_product_code
+  - SUMMARY
+
+## Literals (Q3)
+- Files: autoload/**/*.gd + core/**/*.gd @25a3984 only.
+- Strip "..." / '...' strings and # comments; scan remaining for numeric tokens via (0xHEX | digits.digits | digits).
+- Exclude literals exactly 0, 1, 0.0, 1.0.
+- Exclude any line matching \bEX-0[1-6](?:-\d+)*\b (brief「排…EX-01..06」).
+- No C-03 pass/fail labeling.
+
+## Misc (Q4)
+- TODO|FIXME|HACK word matches in product .gd (autoload+core+sim+ui).
+- push_error(...) statements whose gathered call text (line + continuation ≤8 lines to balance parens) contains no ERR-* / WRN-* token → category push_error_no_ERR_WRN.
+
+## Tests census (Q5)
+- tests/unit/**/*.gd @25a3984.
+- FILE_COUNT = number of .gd files; FUNC_COUNT = lines matching ^\s*(static\s+)?func\s+NAME\.
+- 「名稱無TST/WP/紅隊」= function NAME lacking regex (TST|WP|紅隊|red[_-]?team) case-insensitive.
+- Full nomark name list split into q5-tests-nomark-a.txt + q5-tests-nomark-b.txt (≤40KB each); q5-tests.txt holds counts + file list + pointer.
+
+## Tooling
+- Scanner script used only in /tmp (not committed): /tmp/qa-trace-1795/scan_qa_trace.py
+- Working trees: /tmp/qa-trace-1795/pin (25a3984), /tmp/qa-trace-1795/docs (e3f84aa docs/spec).

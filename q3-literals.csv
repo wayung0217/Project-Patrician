@@ -1,0 +1,69 @@
+q3-literals.csv
+path,line,literal,context
+autoload/building_economy.gd,77,0x7fffffff,const FEAS_UNBOUNDED := 0x7fffffff
+autoload/building_economy.gd,81,999999,const RING_SENTINEL_UNSET := 999999
+autoload/cash_ledger.gd,90,2,const INT_DIV_MID_DENOM := 2
+autoload/intel_ledger.gd,25,2,const CONTACT_LEVEL_KONTOR := 2
+autoload/intel_ledger.gd,27,2,const MIN_SAMPLES_FOR_TREND := 2
+autoload/market_pricer.gd,42,2.0,const TRAPEZOID_DENOM := 2.0 ## D-84f: trapezoid area divisor (was 1.0+1.0)
+autoload/population_model.gd,36,1000,const ACADEMY_MULT_UNIT := 1000
+autoload/population_model.gd,38,9,const RING_WEIGHT_FLOOR := 1.0e-9
+autoload/population_model.gd,39,9,const U_UNIT_FLOOR := 1.0e-9
+autoload/population_model.gd,43,2,const WORKSHOP_TIER_CITIZEN := 2
+autoload/population_model.gd,44,3,const WORKSHOP_TIER_RICH := 3
+autoload/port_registry.gd,24,2,"TRANSIT = 2,"
+autoload/port_registry.gd,25,3,"TERMINAL = 3,"
+autoload/ship_registry.gd,47,30,const DIST_UNREACHABLE := 1 << 30
+autoload/ship_registry.gd,74,2,const DRAFT_DEEP := 2
+autoload/ship_registry.gd,738,2,if ends.size() != 2:
+autoload/ship_registry.gd,836,2,"ship_departed.emit(args[0], args[1], args[2], args[3], args[4])"
+autoload/ship_registry.gd,836,3,"ship_departed.emit(args[0], args[1], args[2], args[3], args[4])"
+autoload/ship_registry.gd,836,4,"ship_departed.emit(args[0], args[1], args[2], args[3], args[4])"
+autoload/ship_registry.gd,838,2,"ship_rerouted.emit(args[0], args[1], args[2])"
+autoload/ship_registry.gd,840,2,"ship_arrived.emit(args[0], args[1], args[2], args[3])"
+autoload/ship_registry.gd,840,3,"ship_arrived.emit(args[0], args[1], args[2], args[3])"
+autoload/trader_registry.gd,429,2,"trader_plan_set.emit(args[0], args[1], args[2])"
+autoload/trader_registry.gd,651,9,var n_pick: int = int(floor(float(ids.size()) * rate + 1e-9))
+core/rng.gd,8,3750763034362895579,const FNV_OFFSET := -3750763034362895579
+core/rng.gd,10,1099511628211,const FNV_PRIME := 1099511628211
+core/rng.gd,12,7046029254386353131,const SPLITMIX_INC := -7046029254386353131
+core/rng.gd,13,4658895280553007687,const SPLITMIX_M1 := -4658895280553007687
+core/rng.gd,14,7723592293110705685,const SPLITMIX_M2 := -7723592293110705685
+core/rng.gd,16,0x1f,const FIELD_SEP := 0x1f
+core/rng.gd,62,30,"z = _mul_u64(z ^ _ushr64(z, 30), SPLITMIX_M1)"
+core/rng.gd,63,27,"z = _mul_u64(z ^ _ushr64(z, 27), SPLITMIX_M2)"
+core/rng.gd,64,31,"var out: int = z ^ _ushr64(z, 31)"
+core/rng.gd,72,64,return (x >> n) & ((1 << (64 - n)) - 1)
+core/rng.gd,77,0xffffffff,var a_lo: int = a & 0xffffffff
+core/rng.gd,78,0xffffffff,var b_lo: int = b & 0xffffffff
+core/rng.gd,80,32,"var carry: int = _ushr64(lo_sum, 32)"
+core/rng.gd,81,0xffffffff,var lo: int = lo_sum & 0xffffffff
+core/rng.gd,82,32,"var a_hi: int = _ushr64(a, 32)"
+core/rng.gd,83,32,"var b_hi: int = _ushr64(b, 32)"
+core/rng.gd,84,0xffffffff,var hi: int = (a_hi + b_hi + carry) & 0xffffffff
+core/rng.gd,85,32,return lo | (hi << 32)
+core/rng.gd,90,0xffff,var a0: int = a & 0xffff
+core/rng.gd,91,16,"var a1: int = _ushr64(a, 16) & 0xffff"
+core/rng.gd,91,0xffff,"var a1: int = _ushr64(a, 16) & 0xffff"
+core/rng.gd,92,32,"var a2: int = _ushr64(a, 32) & 0xffff"
+core/rng.gd,92,0xffff,"var a2: int = _ushr64(a, 32) & 0xffff"
+core/rng.gd,93,48,"var a3: int = _ushr64(a, 48) & 0xffff"
+core/rng.gd,93,0xffff,"var a3: int = _ushr64(a, 48) & 0xffff"
+core/rng.gd,94,0xffff,var b0: int = b & 0xffff
+core/rng.gd,95,16,"var b1: int = _ushr64(b, 16) & 0xffff"
+core/rng.gd,95,0xffff,"var b1: int = _ushr64(b, 16) & 0xffff"
+core/rng.gd,96,32,"var b2: int = _ushr64(b, 32) & 0xffff"
+core/rng.gd,96,0xffff,"var b2: int = _ushr64(b, 32) & 0xffff"
+core/rng.gd,97,48,"var b3: int = _ushr64(b, 48) & 0xffff"
+core/rng.gd,97,0xffff,"var b3: int = _ushr64(b, 48) & 0xffff"
+core/rng.gd,113,16,"r1 += _ushr64(r0, 16)"
+core/rng.gd,114,0xffff,r0 = r0 & 0xffff
+core/rng.gd,115,16,"r2 += _ushr64(r1, 16)"
+core/rng.gd,116,0xffff,r1 = r1 & 0xffff
+core/rng.gd,117,16,"r3 += _ushr64(r2, 16)"
+core/rng.gd,118,0xffff,r2 = r2 & 0xffff
+core/rng.gd,119,0xffff,r3 = r3 & 0xffff
+core/rng.gd,120,16,return r0 | (r1 << 16) | (r2 << 32) | (r3 << 48)
+core/rng.gd,120,32,return r0 | (r1 << 16) | (r2 << 32) | (r3 << 48)
+core/rng.gd,120,48,return r0 | (r1 << 16) | (r2 << 32) | (r3 << 48)
+core/trade_evaluator.gd,103,9223372036854775807,return -9223372036854775807
