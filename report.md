@@ -1,7 +1,7 @@
 report.md
 # 17-94 Lane Q QA-READONLY-8 report
 
-ASOF_HKT=2026-11-29 09:27:19 Asia/Hong_Kong  
+ASOF_HKT=2026-11-29 09:29:36 Asia/Hong_Kong  
 main tip claimed `25a398492fa568a223fb4802adbb4f15bc40bcbb` — **actual** `25a398492fa568a223fb4802adbb4f15bc40bcbb` (match=yes)  
 ONELINE=`25a3984 Merge pull request #106 from wayung0217/perf-afford-1788`  
 docs/spec B9=v6.99.293 tree `cb4e2c04da3db42696644474f6c0d27c6b862c22`  
@@ -65,11 +65,10 @@ LOG_25a3984_to_origin_main=(empty)
 
 ## Orphan (S9d)
 
-- Branch: 
-- Full SHA (orphan_sha.txt / payload): 
-- Branch tip (ls-remote): 
+- Branch: `review/overnight-17-94-Q`
+- Full SHA (orphan_sha.txt / payload): `a73e4afbdfafebb245d9de07376cdd5ca3bff923`
+- Branch tip (ls-remote): `25d80845352fbccd8d00da63a899536ac9fe6b4b`
 - URL: https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-94-Q
-
 
 ## FILES_TOTAL
 

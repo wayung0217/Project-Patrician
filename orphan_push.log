@@ -1,7 +1,7 @@
 orphan_push.log
 === orphan push review/overnight-17-94-Q 2026-11-29 09:29:36 Asia/Hong_Kong ===
 orphan_sha.txt=a73e4afbdfafebb245d9de07376cdd5ca3bff923
-branch_tip=610b420f35d600818c7a5de2e49e55d070a86f5e
+branch_tip=25d80845352fbccd8d00da63a899536ac9fe6b4b
 === git ls-tree -r -l ===
 100644 blob 321766e573c20fab9887c963779573d30a16e5cf     473	lane.txt
 100644 blob 1f6f559b98c0e78294577ebffd5ec4c70d26a4e4     747	ls-tree.txt
@@ -15,6 +15,6 @@ branch_tip=610b420f35d600818c7a5de2e49e55d070a86f5e
 100644 blob fe8734519c8c81703b14301e52f41426ee35dcd6    3100	report.md
 NO_PR=yes
 NO_MERGE=yes
-NOTE=B-6: orphan_sha.txt=a73e4afbdfafebb245d9de07376cdd5ca3bff923 matches orphan_sha.txt. FILES_TOTAL=10.
+NOTE=B-6: orphan_sha.txt=a73e4afbdfafebb245d9de07376cdd5ca3bff923 matches orphan_sha.txt. FILES_TOTAL=10. tip after store-sync push=25d80845352fbccd8d00da63a899536ac9fe6b4b.
 === ls-remote after push ===
-610b420f35d600818c7a5de2e49e55d070a86f5e	refs/heads/review/overnight-17-94-Q
+25d80845352fbccd8d00da63a899536ac9fe6b4b	refs/heads/review/overnight-17-94-Q
