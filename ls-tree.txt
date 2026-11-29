@@ -1,10 +1,12 @@
-=== git ls-tree -r -l HEAD ===
 100644 blob 873a1feb8b41678166d426042fcbe9194eb2ff70    3832	d-changes-table.txt
 100644 blob aed5a879f2e97e8d3096bdb5c655089b6819542e    1821	d-ci.txt
 100644 blob e67950ba4dcddcb8f583aebf9e8bb808ac4de19e   20847	d-diff.txt
 100644 blob b9b6ef1b453d3d7481889df177810465b53b7988   21991	d-grep.txt
-100644 blob b04b7914dc5fd46e13dbb7e4783f3b8ea4108fb3     664	lane.txt
+100644 blob 79083edb10e82bbeefedf13fe4548d8987e3f40e     697	lane.txt
+100644 blob 24676ed37fc272b0358b82ee1e938d9b865f4efb     626	ls-tree.txt
+100644 blob 608fb055c3d44dd5be43ddc5fea7bef8380f9d1e    1150	orphan_push.log
 100644 blob 4fd53f8a2952a92f1cfe647dab66997b04728ac0      41	orphan_sha.txt
+100644 blob c9c9d6ccd010ebbb44fb9f7feb7f149fb3a02699      41	orphan_tip.txt
 100644 blob 6555566d0b2bf1ef2573b40927106fd61c402aa6     300	pin.txt
 100644 blob dc8966f9178e220dea3d7c6fd23e85c84bac250d    3936	report.md
-FILES_TOTAL=8
+FILES_TOTAL=11
