@@ -1,0 +1,89 @@
+solv-design.txt
+# 17-97 SOLV design (C5 — committed before runs; do not edit for looks after)
+
+LANE=SOLV
+BRANCH=exp-1797-solv
+INT_PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+INT_MERGES=#107 abcce0e0ad0e6bbe08236012226d5f8a7f8d4510 → #109 de2ab9bc310a8f58bcc70db0e9c65ec35b78ad99 → #108 e84ba7c3ca061f630ccce7eb14ab32a1731d28fb
+INT_TREE=ad2b684e9ab705f19c1670b68259dcfbd1196397
+SCENARIO=Za_G0_A0 (tools/m1b_prepare_scenario.py ← docs/spec/scenario_M1b_G0.json)
+COMMAND=./godot --headless --path . -s res://sim/sim_runner.gd -- --scenario <json> --inline --season-progress --day-progress --days <N> --out-dir <out>
+Y_PROBE=M1B_FLOW_1796=1 (review/overnight-17-96-Y y-probe-diff)
+ENV_SWITCH=M1B_SOLV_ARM (empty/unset = off = INT behaviour for C6)
+
+## Za_G0_A0 override baselines (from scenario_M1b_G0.json after prepare)
+PRM-SYS13-CREW_WAGE_WK=2500
+PRM-SYS17-START_CASH=1000000
+PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT=4
+PRM-SYS17-MERCHANT_COUNT_MAX=48
+PRM-SYS00-DAYS_PER_SEASON=90 (params.json)
+PRM-SYS00-SEASONS_PER_YEAR=4
+PRM-SYS04-CURVE_W5=缺 (not in params.json / scenario overrides; SC3 threshold uses literal 10 per brief)
+
+## Arms (env M1B_SOLV_ARM)
+
+### S0 — probe v2 baseline (no param change)
+- Probe only; overrides unchanged.
+- Outputs: solv-cashflow.csv, solv-trader-season.csv under M1B_SOLV_OUT (default alongside Y probe dir).
+- Also emit solv-alive-curve.csv: season,trader_alive,frozen_sum.
+
+### S1 — CREW_WAGE_WK=0
+- Override PRM-SYS13-CREW_WAGE_WK: 2500 → 0 (env inject into scenario overrides before params merge).
+
+### S2 — START_CASH ×3
+- Override PRM-SYS17-START_CASH: 1000000 → 3000000.
+
+### S3 — ARREARS never trips in 1800d
+- 1800d / 90d/season = 20 seasons max continuous arrears if every season arrears>0.
+- Override PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT: 4 → 99999 (≫20; never trips in Tier-1/2 window).
+
+### S4 — 17.1 replacement (補位) — minimum assumptions
+Spec phrase used: 03_Systems S17-04 / draft FRM-SYS17-05「退場後依參數補入新散商」.
+Formal FRM-SYS17-08 currently says 不補位; this arm is experiment-only on exp-1797-solv (not for PR / not for 03_Systems).
+Current product: SYS-22 absent; D-109(d) freezes on arrears_seasons ≥ lim (no retire). Experiment treats first freeze of ACT-TR-* as 退場 trigger for 補位.
+
+Assumptions (each minimal):
+1. Trigger: CashLedger.bankruptcy_referred(id) for id matching ACT-TR-* (same threshold as freeze). One respawn per referral (idempotent on account).
+2. New trader_id / account: next unused TR-%03d / ACT-TR-%03d with index = max existing numeric suffix + 1 (starts at 049 after opening 001–048).
+3. Ship count: equal to frozen source trader's ship_count_planned (fallback: current ship_ids.size(), min 1).
+4. Ship type: SH-01 for every replacement ship (smallest shallow type already in SHIP_MIX / D-150④).
+5. Start port: source trader home_port if set; else first PortRegistry port_id ascending.
+6. Tier: copy source trader qualifications.tier; else 1.
+7. START_CASH: PRM-SYS17-START_CASH × ship_count posted {SOURCE:−cash, new ACT-TR: +cash} reason=GENESIS_CASH requester=TRADER_GENESIS_GRANT (existing D-23c exception; does not call grant_genesis_cash()).
+8. Timing: synchronously inside bankruptcy_referred handler before returning (same day/season as referral).
+9. Cap: while count of non-frozen and non-retired traders ≥ PRM-SYS17-MERCHANT_COUNT_MAX, skip spawn (1:1 headcount of active traders).
+10. Frozen source remains frozen with its ships/cash untouched (no SYS-22 liquidation). Replacement is additive under the active-count cap.
+11. Crew: PRM-SYS13-CREW[SH-01]; spawn via ShipRegistry.spawn_docked_ship (opening-crew rule: no beggar deduction not re-checked mid-run — gap noted).
+12. No RESPAWN_RULE PRM (absent); cap above is the only limit.
+
+## Probe v2 (S0+)
+Public signals/queries only; must not change decisions/RNG/standard CSVs when recording.
+
+solv-cashflow.csv columns:
+season,account,reason,direction,count,sum_amount
+- account: ACT-TR-* only
+- direction: in (delta>0) / out (delta<0) / zero (delta==0)
+- sum_amount: sum of |delta| for that bucket? → sum of signed delta (paste); count=events
+
+solv-trader-season.csv columns:
+season,account,opening_cash,closing_cash,arrears,arrears_seasons,sail_count,ship_count,idle_ship_days,frozen
+- opening/closing from season_ledger_closed report when present
+- arrears/arrears_seasons: CashLedger.arrears / arrears_seasons at season close
+- sail_count: counted via before_day hook observing ShipRegistry.ship_info state DOCKED→SAILING transitions for ships owned by account (public)
+- ship_count: ShipRegistry.ship_ids(account).size()
+- idle_ship_days: sum over ships of days where state==DOCKED and no sail that day (before_day sample)
+- frozen: 1 if TraderRegistry.is_frozen(account) else 0
+
+solv-alive-curve.csv:
+season,trader_alive,frozen_sum
+- trader_alive: count ACT-TR-* with CashLedger.balance>0 at season close (SC6)
+- frozen_sum: sum of trader_summary frozen_traders over ports that season (SC6 unit 待定義 — raw sum)
+
+## C6
+M1B_SOLV_ARM unset; seed1 --days 90; strip elapsed_ms; sha256 vs INT (same Y probe on) must match.
+
+## Scorecard SC1–SC9
+Per brief-17-97-full.md; paired.csv = arm − BASE same seed.
+
+## Non-determinism
+None intentionally introduced beyond existing RNG seed paths; S4 spawn order is deterministic (account id order of referrals).

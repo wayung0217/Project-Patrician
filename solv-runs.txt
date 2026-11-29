@@ -1,0 +1,55 @@
+solv-runs.txt
+ASOF_HKT=2026-11-30 07:30 Asia/Hong_Kong
+RUN=46274883379
+URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46274883379
+HEAD=83d1bc1f15ddbd54d1d7d71ea7e4dc3f9f19a7b4
+STATUS=ALL_SUCCESS 43/43
+C6_PASS=True
+TIMEOUT_MIN=345
+MAX_PARALLEL=3
+RETRIES=0
+BASE_ORPHAN_TIP_NOTE=73a8c89 (Tier-1); store tip later b04930f after T2
+BASE_SCORECARD=overnight-17-97-BASE/scorecard-INT.csv
+
+| arm | days | seed | status | duration_s | cpu_model | total_sails | trader_alive | y_post_fail |
+|---|---:|---:|---|---:|---|---:|---:|---:|
+| S0 | 360 | 1 | ok | 1879 | Intel(R) Xeon(R) 6975P-C | 6631 | 47 | 0 |
+| S0 | 360 | 2 | ok | 1743 | AMD EPYC 9V45 96-Core Processor | 7776 | 38 | 0 |
+| S0 | 360 | 3 | ok | 1882 | Intel(R) Xeon(R) 6975P-C | 7194 | 37 | 0 |
+| S0 | 360 | 4 | ok | 2575 | AMD EPYC 7763 64-Core Processor | 6972 | 42 | 0 |
+| S0 | 360 | 5 | ok | 1926 | AMD EPYC 9V74 80-Core Processor | 6863 | 46 | 0 |
+| S0 | 360 | 6 | ok | 1873 | Intel(R) Xeon(R) 6975P-C | 6938 | 41 | 0 |
+| S0 | 360 | 7 | ok | 2410 | AMD EPYC 9V74 80-Core Processor | 7185 | 40 | 0 |
+| S0 | 360 | 8 | ok | 1667 | AMD EPYC 9V45 96-Core Processor | 7048 | 37 | 0 |
+| S1 | 360 | 1 | ok | 1747 | Intel(R) Xeon(R) 6973P-C | 5647 | 48 | 0 |
+| S1 | 360 | 2 | ok | 2456 | AMD EPYC 7763 64-Core Processor | 6197 | 48 | 0 |
+| S1 | 360 | 3 | ok | 1780 | Intel(R) Xeon(R) 6975P-C | 5995 | 45 | 0 |
+| S1 | 360 | 4 | ok | 2367 | AMD EPYC 7763 64-Core Processor | 5840 | 48 | 0 |
+| S1 | 360 | 5 | ok | 2445 | AMD EPYC 7763 64-Core Processor | 5891 | 48 | 0 |
+| S1 | 360 | 6 | ok | 1730 | Intel(R) Xeon(R) 6975P-C | 5638 | 47 | 0 |
+| S1 | 360 | 7 | ok | 2374 | INTEL(R) XEON(R) PLATINUM 8573C | 6024 | 47 | 0 |
+| S1 | 360 | 8 | ok | 1747 | AMD EPYC 9V74 80-Core Processor | 5802 | 48 | 0 |
+| S2 | 360 | 1 | ok | 2180 | AMD EPYC 7763 64-Core Processor | 5488 | 47 | 0 |
+| S2 | 360 | 2 | ok | 2237 | AMD EPYC 7763 64-Core Processor | 5482 | 48 | 0 |
+| S2 | 360 | 3 | ok | 1560 | AMD EPYC 9V74 80-Core Processor | 5414 | 48 | 0 |
+| S2 | 360 | 4 | ok | 1661 | Intel(R) Xeon(R) 6975P-C | 5478 | 48 | 0 |
+| S2 | 360 | 5 | ok | 2049 | INTEL(R) XEON(R) PLATINUM 8573C | 5396 | 47 | 0 |
+| S2 | 360 | 6 | ok | 2142 | INTEL(R) XEON(R) PLATINUM 8573C | 5270 | 48 | 0 |
+| S2 | 360 | 7 | ok | 1644 | Intel(R) Xeon(R) 6975P-C | 5644 | 47 | 0 |
+| S2 | 360 | 8 | ok | 1612 | AMD EPYC 9V74 80-Core Processor | 5394 | 47 | 0 |
+| S3 | 360 | 1 | ok | 2359 | AMD EPYC 9V74 80-Core Processor | 6631 | 47 | 0 |
+| S3 | 360 | 2 | ok | 2663 | INTEL(R) XEON(R) PLATINUM 8573C | 7776 | 38 | 0 |
+| S3 | 360 | 3 | ok | 2608 | AMD EPYC 7763 64-Core Processor | 7194 | 37 | 0 |
+| S3 | 360 | 4 | ok | 1822 | AMD EPYC 9V74 80-Core Processor | 6972 | 42 | 0 |
+| S3 | 360 | 5 | ok | 1880 | Intel(R) Xeon(R) 6975P-C | 6863 | 46 | 0 |
+| S3 | 360 | 6 | ok | 1854 | Intel(R) Xeon(R) 6975P-C | 6938 | 41 | 0 |
+| S3 | 360 | 7 | ok | 2615 | AMD EPYC 7763 64-Core Processor | 7185 | 40 | 0 |
+| S3 | 360 | 8 | ok | 2524 | AMD EPYC 7763 64-Core Processor | 7048 | 37 | 0 |
+| S4 | 360 | 1 | ok | 2531 | INTEL(R) XEON(R) PLATINUM 8573C | 6631 | 47 | 0 |
+| S4 | 360 | 2 | ok | 1908 | Intel(R) Xeon(R) 6975P-C | 7776 | 38 | 0 |
+| S4 | 360 | 3 | ok | 1542 | AMD EPYC 9V45 96-Core Processor | 7194 | 37 | 0 |
+| S4 | 360 | 4 | ok | 2559 | AMD EPYC 7763 64-Core Processor | 6972 | 42 | 0 |
+| S4 | 360 | 5 | ok | 1934 | AMD EPYC 9V74 80-Core Processor | 6863 | 46 | 0 |
+| S4 | 360 | 6 | ok | 1849 | Intel(R) Xeon(R) 6975P-C | 6938 | 41 | 0 |
+| S4 | 360 | 7 | ok | 1697 | AMD EPYC 9V45 96-Core Processor | 7185 | 40 | 0 |
+| S4 | 360 | 8 | ok | 2550 | AMD EPYC 7763 64-Core Processor | 7048 | 37 | 0 |
