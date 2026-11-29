@@ -1,0 +1,21 @@
+m-tests.txt
+ASOF_HKT=2026-11-29 10:06:52 Asia/Hong_Kong
+HEAD=de2ab9bc310a8f58bcc70db0e9c65ec35b78ad99
+BASE=25a398492fa568a223fb4802adbb4f15bc40bcbb
+NOTE=GUT via GitHub CI only (D-121(f))
+AUTHORITATIVE_RUN=46212530758 TOTAL_PASSING=628 BASELINE=555 REMOVED=無
+
+=== NEW (9) ===
+35:func test_M2_ceili_sequence_S_600000() -> void:
+45:func test_M2_ceili_sequence_S_1000000() -> void:
+53:func test_M2_ship_type_for_index_integer_only_no_rng() -> void:
+64:func test_M2_missing_shallow_share_refuses_trader_load() -> void:
+76:func test_M2_oob_shallow_share_refuses_trader_load() -> void:
+86:func test_M2_oob_above_max_refuses() -> void:
+96:func test_M2_traders_scenarios_have_prm_and_fleet_191() -> void:
+112:func test_M2_sixteen_ports_have_enterable_trader_type() -> void:
+138:func test_M2_assign_ships_uses_ceili_types() -> void:
+
+ADDED=9 DELETED=0
+COUNT_CHECK: prior tip main gate 619 (overnight-17-89-M) + 9 = 628 = TOTAL_PASSING
+R2-11: REMOVED_NAMES=無

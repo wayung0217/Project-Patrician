@@ -1,0 +1,405 @@
+m-diff.txt
+ASOF_HKT=2026-11-29 10:06:52 Asia/Hong_Kong
+BASE=25a398492fa568a223fb4802adbb4f15bc40bcbb
+HEAD=de2ab9bc310a8f58bcc70db0e9c65ec35b78ad99
+
+ autoload/trader_registry.gd            |  63 +++++++++--
+ data/params/params_schema.json         |   5 +
+ docs/spec/scenario_L1_baseline.json    |   3 +-
+ docs/spec/scenario_L2_f005.json        |   3 +-
+ docs/spec/scenario_L2_f010.json        |   3 +-
+ docs/spec/scenario_L2_f020.json        |   3 +-
+ docs/spec/scenario_M1b_G0.json         |  99 ++++++++---------
+ docs/spec/scenario_M1b_G0H.json        |  99 ++++++++---------
+ docs/spec/scenario_M1b_G1.json         |  99 ++++++++---------
+ docs/spec/scenario_M1b_G2.json         |  99 ++++++++---------
+ tests/fixtures/params_all_keys.json    |   1 +
+ tests/unit/test_ship_mix_1794_m.gd     | 191 +++++++++++++++++++++++++++++++++
+ tests/unit/test_ship_mix_1794_m.gd.uid |   1 +
+ 13 files changed, 462 insertions(+), 207 deletions(-)
+
+M	autoload/trader_registry.gd
+M	data/params/params_schema.json
+M	docs/spec/scenario_L1_baseline.json
+M	docs/spec/scenario_L2_f005.json
+M	docs/spec/scenario_L2_f010.json
+M	docs/spec/scenario_L2_f020.json
+M	docs/spec/scenario_M1b_G0.json
+M	docs/spec/scenario_M1b_G0H.json
+M	docs/spec/scenario_M1b_G1.json
+M	docs/spec/scenario_M1b_G2.json
+M	tests/fixtures/params_all_keys.json
+A	tests/unit/test_ship_mix_1794_m.gd
+A	tests/unit/test_ship_mix_1794_m.gd.uid
+
+=== autoload/trader_registry.gd (full) ===
+diff --git a/autoload/trader_registry.gd b/autoload/trader_registry.gd
+index bdb1601..db33ed8 100644
+--- a/autoload/trader_registry.gd
++++ b/autoload/trader_registry.gd
+@@ -28,6 +28,7 @@ const PRM_EXPLORE_QTY := "PRM-SYS17-EXPLORE_QTY"
+ const PRM_PROFIT_MIN := "PRM-SYS17-PROFIT_MIN_LI"
+ const PRM_IDLE_MAX := "PRM-SYS17-IDLE_DAYS_MAX"
+ const PRM_LOSS_TOL := "PRM-SYS17-LOSS_TOL_PPM"
++const PRM_SHALLOW_SHARE := "PRM-SYS17-SHALLOW_SHARE_PPM" ## D-150④
+ const PRM_PPM := "PRM-SYS06-PPM_SCALE"
+ const PRM_TICKS_PER_DAY := "PRM-SYS00-TICKS_PER_DAY"
+ const PRM_ARREARS_LIM := "PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT"
+@@ -39,12 +40,16 @@ const MODE_IDLE := &"IDLE"
+ const MODE_SAILING := &"SAILING"
+ const MODE_RETIRED := &"RETIRED"
+ 
+-const SHIP_TYPE := &"SH-03" ## D-104(c)／D-94 third type (250 擔)
++const SHIP_TYPE := &"SH-03" ## D-104(c)／D-94 third type (250 擔); non-shallow slot
++const SHIP_TYPE_SHALLOW := &"SH-01" ## D-150④ 沙船 slot
+ const TRADER_ID_FMT := "TR-%03d"
+ const ACCOUNT_TOKEN_FMT := "TR-%03d"
+ const PURPOSE_EXPLORE := "EXPLORE"
+ const TAX_LI := 0 ## D-109(b) until WP-39
+ const PRM_TOP_N := "PRM-SYS17-TOP_N_PRECISE"
++## D-150④ Owner range for PRM-SYS17-SHALLOW_SHARE_PPM (ppm).
++const SHALLOW_SHARE_PPM_MIN := 600000
++const SHALLOW_SHARE_PPM_MAX := 1000000
+ 
+ ## CashLedger second genesis exception (D-23c); AUTHORIZED_REQUESTERS unchanged.
+ 
+@@ -235,7 +240,8 @@ func load_and_validate() -> Array:
+ 		return errors
+ 	for key in [
+ 		PRM_COUNT, PRM_START_CASH, PRM_SHIP_MIX, PRM_TIER_MIX, PRM_EXPLORE_RATE,
+-		PRM_EXPLORE_QTY, PRM_PROFIT_MIN, PRM_IDLE_MAX, PRM_LOSS_TOL, PRM_PPM, PRM_TOP_N
++		PRM_EXPLORE_QTY, PRM_PROFIT_MIN, PRM_IDLE_MAX, PRM_LOSS_TOL, PRM_PPM, PRM_TOP_N,
++		PRM_SHALLOW_SHARE
+ 	]:
+ 		if not Params.has_prm(StringName(key)):
+ 			errors.append(_err(ERR_SYS17_01, key, null, "missing PRM (ERR-SYS17-01)"))
+@@ -248,6 +254,17 @@ func load_and_validate() -> Array:
+ 	var top_n: int = Params.get_int(StringName(PRM_TOP_N))
+ 	if top_n < 1:
+ 		errors.append(_err(ERR_SYS17_01, PRM_TOP_N, top_n, "TOP_N_PRECISE must be ≥ 1"))
++	## D-150④: SHALLOW_SHARE_PPM in [600000, 1000000]; no silent default.
++	var shallow_s: int = Params.get_int(StringName(PRM_SHALLOW_SHARE))
++	if shallow_s < SHALLOW_SHARE_PPM_MIN or shallow_s > SHALLOW_SHARE_PPM_MAX:
++		errors.append(
++			_err(
++				ERR_SYS17_01,
++				PRM_SHALLOW_SHARE,
++				shallow_s,
++				"SHALLOW_SHARE_PPM out of range (ERR-SYS17-01)"
++			)
++		)
+ 	var mix: Variant = Params.get_value(StringName(PRM_SHIP_MIX))
+ 	if typeof(mix) != TYPE_ARRAY and not (mix is PackedInt32Array) and not (mix is PackedInt64Array):
+ 		errors.append(_err(ERR_SYS17_01, PRM_SHIP_MIX, mix, "SHIP_MIX must be int array"))
+@@ -486,10 +503,13 @@ func _step_assign_ships() -> Array:
+ 	var port_order: Array = port_slots.keys()
+ 	port_order.sort()
+ 	var crew_map: Dictionary = Params.get_value(StringName(PRM_CREW))
+-	var crew_n: int = int(crew_map.get(String(SHIP_TYPE), 0))
+-	if crew_n < 1:
+-		errors.append(_err(ERR_SYS17_04, PRM_CREW, crew_n, "CREW[SH-03] required"))
++	## D-150④: global ship index k (trader id asc, ship seq asc from 0); SH-01／SH-03 by ceili share.
++	var shallow_s: int = Params.get_int(StringName(PRM_SHALLOW_SHARE))
++	var ppm: int = Params.get_int(StringName(PRM_PPM))
++	if ppm < 1:
++		errors.append(_err(ERR_SYS17_01, PRM_PPM, ppm, "PPM_SCALE must be ≥ 1"))
+ 		return errors
++	var k_global: int = 0
+ 	for tid in all_trader_ids():
+ 		var t: Dictionary = _traders[String(tid)]
+ 		var need: int = int(t["ship_count_planned"])
+@@ -513,15 +533,25 @@ func _step_assign_ships() -> Array:
+ 		if PopulationModel.is_loaded():
+ 			beggars_before = PopulationModel.beggars(chosen)
+ 		for _s in range(need):
++			var ship_type: StringName = _ship_type_for_index(k_global, shallow_s, ppm)
++			var crew_n: int = int(crew_map.get(String(ship_type), 0))
++			if crew_n < 1:
++				errors.append(
++					_err(ERR_SYS17_04, PRM_CREW, crew_n, "CREW[%s] required" % String(ship_type))
++				)
++				k_global += 1
++				continue
+ 			var sid: StringName = ShipRegistry.spawn_docked_ship(
+-				SHIP_TYPE, t["account_id"], chosen, crew_n
++				ship_type, t["account_id"], chosen, crew_n
+ 			)
+ 			if sid == &"":
+ 				errors.append(_err(ERR_SYS17_04, "spawn", tid, "ship spawn failed"))
++				k_global += 1
+ 				continue
+ 			(t["ship_ids"] as Array).append(sid)
+ 			(t["plans"] as Dictionary)[String(sid)] = TradeEvaluator.empty_plan()
+ 			(t["idle_days"] as Dictionary)[String(sid)] = 0
++			k_global += 1
+ 		if PopulationModel.is_loaded():
+ 			var beggars_after: int = PopulationModel.beggars(chosen)
+ 			if beggars_after < beggars_before:
+@@ -727,7 +757,9 @@ func _evaluate_and_maybe_sail(
+ 	var idle_map: Dictionary = t["idle_days"]
+ 	var idle: int = int(idle_map.get(String(sid), 0))
+ 	var cap_map: Dictionary = Params.get_value(StringName(PRM_CAPACITY))
+-	var hold_cap: int = int(cap_map.get(String(SHIP_TYPE), 0))
++	## D-150④: capacity follows spawned type (SH-01／SH-03), not a fixed SHIP_TYPE.
++	var type_s: String = String(info.get("type", String(SHIP_TYPE)))
++	var hold_cap: int = int(cap_map.get(type_s, 0))
+ 	var hold_id: StringName = StringName(GoodsLedger.CONTAINER_ID_FMT_HOLD % String(sid))
+ 	var hold_dict: Dictionary = GoodsLedger.make_hold(String(sid), String(acct))
+ 	## Free hold space.
+@@ -1166,6 +1198,23 @@ func _array_len(v: Variant) -> int:
+ 	return 0
+ 
+ 
++func _ceili_mul_div(numer_a: int, numer_b: int, denom: int) -> int:
++	## Integer ceili((a×b)÷denom) for non-negative ints (D-150④／C-09; no float).
++	assert(denom > 0)
++	assert(numer_a >= 0 and numer_b >= 0)
++	var prod: int = numer_a * numer_b
++	return (prod + denom - 1) / denom
++
++
++func _ship_type_for_index(k: int, shallow_share_ppm: int, ppm_scale: int) -> StringName:
++	## D-150④: SH-01 iff ceili((k+1)×S÷ppm)−ceili(k×S÷ppm)=1 else SH-03.
++	var cur: int = _ceili_mul_div(k + 1, shallow_share_ppm, ppm_scale)
++	var prev: int = _ceili_mul_div(k, shallow_share_ppm, ppm_scale)
++	if cur - prev == 1:
++		return SHIP_TYPE_SHALLOW
++	return SHIP_TYPE
++
++
+ func _to_int_array(v: Variant) -> Array:
+ 	var out: Array = []
+ 	if v is Array:
+
+=== schema + fixture + tests ===
+diff --git a/data/params/params_schema.json b/data/params/params_schema.json
+index 2185687..d14b655 100644
+--- a/data/params/params_schema.json
++++ b/data/params/params_schema.json
+@@ -659,5 +659,10 @@
+   "PRM-SYS17-TOP_N_PRECISE": {
+     "type": "int",
+     "min": 1
++  },
++  "PRM-SYS17-SHALLOW_SHARE_PPM": {
++    "type": "int",
++    "min": 600000,
++    "max": 1000000
+   }
+ }
+diff --git a/tests/fixtures/params_all_keys.json b/tests/fixtures/params_all_keys.json
+index 0f26143..f31905a 100644
+--- a/tests/fixtures/params_all_keys.json
++++ b/tests/fixtures/params_all_keys.json
+@@ -380,6 +380,7 @@
+   "PRM-SYS17-IDLE_DAYS_MAX": 5,
+   "PRM-SYS17-LOSS_TOL_PPM": 50000,
+   "PRM-SYS17-TOP_N_PRECISE": 3,
++  "PRM-SYS17-SHALLOW_SHARE_PPM": 600000,
+   "PRM-SYS08-ZONE_USED_MIN_PPM": 700000,
+   "PRM-SYS08-CITY_HOUSING_RESERVE_MULT": 2,
+   "PRM-SYS08-CITY_HOUSING_MAX_PER_SEASON": 1
+diff --git a/tests/unit/test_ship_mix_1794_m.gd b/tests/unit/test_ship_mix_1794_m.gd
+new file mode 100644
+index 0000000..003f58e
+--- /dev/null
++++ b/tests/unit/test_ship_mix_1794_m.gd
+@@ -0,0 +1,191 @@
++extends GutTest
++## 17-94 Lane M／D-150④: SHALLOW_SHARE_PPM + ceili ship-type assignment (SHIP-MIX).
++
++const PARAMS_FIXTURE := "res://tests/fixtures/params_all_keys.json"
++const SCENARIOS_TRADERS := [
++	"res://docs/spec/scenario_M1b_G0.json",
++	"res://docs/spec/scenario_M1b_G1.json",
++	"res://docs/spec/scenario_M1b_G2.json",
++	"res://docs/spec/scenario_M1b_G0H.json",
++]
++const PORT_A := "PT-01"
++## D-150④ Owner range bounds (named; C-03).
++const S_MIN := 600000
++const S_MAX := 1000000
++const PPM := 1000000
++## Expected Za_G0_A0 fleet after M1(c) (N=48, T=36250).
++const EXPECT_N_SHIPS := 191
++const EXPECT_N_SH01 := 115
++const EXPECT_N_SH03 := 76
++
++
++func before_each() -> void:
++	TraderRegistry.set_layers(false, false)
++	TraderRegistry._clear_runtime()
++	## Isolate from prior shard tests that leave PopulationModel loaded.
++	PopulationModel._loaded = false
++
++
++func after_each() -> void:
++	TraderRegistry.set_layers(false, false)
++	TraderRegistry._clear_runtime()
++	PopulationModel._loaded = false
++
++
++func test_M2_ceili_sequence_S_600000() -> void:
++	## SH-01 iff ceili((k+1)×S÷ppm)−ceili(k×S÷ppm)=1; count = ceili(N×S÷ppm).
++	var s: int = S_MIN
++	for n in [1, 5, 10, 48, 83, 131, EXPECT_N_SHIPS]:
++		var got: int = _count_shallow(n, s, PPM)
++		var expect: int = TraderRegistry._ceili_mul_div(n, s, PPM)
++		assert_eq(got, expect, "S=%d N=%d" % [s, n])
++	assert_eq(_count_shallow(EXPECT_N_SHIPS, s, PPM), EXPECT_N_SH01)
++
++
++func test_M2_ceili_sequence_S_1000000() -> void:
++	## S=ppm → every slot is SH-01.
++	var s: int = S_MAX
++	for n in [1, 5, 10, 48, EXPECT_N_SHIPS]:
++		assert_eq(_count_shallow(n, s, PPM), n, "S=1e6 N=%d" % n)
++		assert_eq(TraderRegistry._ceili_mul_div(n, s, PPM), n)
++
++
++func test_M2_ship_type_for_index_integer_only_no_rng() -> void:
++	## Deterministic; no rand; integer path.
++	var body: String = FileAccess.get_file_as_string("res://autoload/trader_registry.gd")
++	assert_false(body.contains("randi"), "no randi in trader_registry")
++	assert_false(body.contains("randf"), "no randf in trader_registry")
++	var a: StringName = TraderRegistry._ship_type_for_index(0, S_MIN, PPM)
++	var b: StringName = TraderRegistry._ship_type_for_index(0, S_MIN, PPM)
++	assert_eq(a, b)
++	assert_eq(a, TraderRegistry.SHIP_TYPE_SHALLOW)
++
++
++func test_M2_missing_shallow_share_refuses_trader_load() -> void:
++	assert_eq(Params.load_and_validate(PARAMS_FIXTURE).size(), 0)
++	assert_true(Params.has_prm(StringName(TraderRegistry.PRM_SHALLOW_SHARE)))
++	Params._values.erase(String(TraderRegistry.PRM_SHALLOW_SHARE))
++	assert_false(Params.has_prm(StringName(TraderRegistry.PRM_SHALLOW_SHARE)))
++	TraderRegistry.set_layers(true, true)
++	var errs: Array = TraderRegistry.load_and_validate()
++	assert_gt(errs.size(), 0)
++	assert_false(TraderRegistry.is_loaded())
++	assert_push_error("missing PRM")
++
++
++func test_M2_oob_shallow_share_refuses_trader_load() -> void:
++	assert_eq(Params.load_and_validate(PARAMS_FIXTURE).size(), 0)
++	Params._values[String(TraderRegistry.PRM_SHALLOW_SHARE)] = S_MIN - 1
++	TraderRegistry.set_layers(true, true)
++	var errs: Array = TraderRegistry.load_and_validate()
++	assert_gt(errs.size(), 0)
++	assert_false(TraderRegistry.is_loaded())
++	assert_push_error("SHALLOW_SHARE_PPM out of range")
++
++
++func test_M2_oob_above_max_refuses() -> void:
++	assert_eq(Params.load_and_validate(PARAMS_FIXTURE).size(), 0)
++	Params._values[String(TraderRegistry.PRM_SHALLOW_SHARE)] = S_MAX + 1
++	TraderRegistry.set_layers(true, true)
++	var errs: Array = TraderRegistry.load_and_validate()
++	assert_gt(errs.size(), 0)
++	assert_false(TraderRegistry.is_loaded())
++	assert_push_error("SHALLOW_SHARE_PPM out of range")
++
++
++func test_M2_traders_scenarios_have_prm_and_fleet_191() -> void:
++	for path in SCENARIOS_TRADERS:
++		var raw: String = FileAccess.get_file_as_string(path)
++		var parsed: Variant = JSON.parse_string(raw)
++		assert_true(typeof(parsed) == TYPE_DICTIONARY, path)
++		var ov: Dictionary = (parsed as Dictionary).get("overrides", {})
++		assert_eq(int(ov.get("PRM-SYS17-SHALLOW_SHARE_PPM", -1)), S_MIN, path)
++		var mix: Array = ov.get("PRM-SYS17-SHIP_MIX", [])
++		var total: int = 0
++		for v in mix:
++			total += int(v)
++		assert_eq(total, EXPECT_N_SHIPS, path)
++		assert_eq(_count_shallow(total, S_MIN, PPM), EXPECT_N_SH01, path)
++		assert_eq(total - EXPECT_N_SH01, EXPECT_N_SH03, path)
++
++
++func test_M2_sixteen_ports_have_enterable_trader_type() -> void:
++	## SH-01 (shallow) or SH-03 (medium) — at least one type enters each of 16 ports.
++	## GoodCatalog must precede PortRegistry (role_cells). Draft from PortDef base class.
++	assert_eq(Params.load_and_validate(PARAMS_FIXTURE).size(), 0)
++	assert_eq(GoodCatalog.load_and_validate(GoodCatalog.GOODS_DIR).size(), 0)
++	assert_eq(PortRegistry.load_and_validate(PortRegistry.PORTS_DIR).size(), 0)
++	var ids: Array = []
++	for p in PortRegistry.all_ids():
++		ids.append(String(p))
++	ids.sort()
++	assert_eq(ids.size(), 16)
++	var sh01_draft: int = int(ShipRegistry.SHIP_DRAFT["SH-01"])
++	var sh03_draft: int = int(ShipRegistry.SHIP_DRAFT["SH-03"])
++	for pid in ids:
++		var port: PortDef = PortRegistry.get_port(pid)
++		assert_true(port != null, pid)
++		var draft: int = int(port.draft_limit_class)
++		## sail: ship_draft ≤ port_draft；SH-01=淺 always ≤ any port class.
++		var sh01_ok: bool = sh01_draft <= draft
++		var sh03_ok: bool = sh03_draft <= draft
++		assert_true(
++			sh01_ok or sh03_ok,
++			"%s draft=%d enterable by SH-01 or SH-03" % [pid, draft]
++		)
++
++
++func test_M2_assign_ships_uses_ceili_types() -> void:
++	## Tiny 2-trader×1-ship boot: global k=0,1 with S=600000 → both SH-01 (first slots).
++	_boot_two_traders_via_assign()
++	var types: Array = []
++	for tid in TraderRegistry.all_trader_ids():
++		var t: Dictionary = TraderRegistry.get_trader(tid)
++		for sid_v in t["ship_ids"]:
++			var info: Dictionary = ShipRegistry.ship_info(sid_v)
++			types.append(String(info.get("type", "")))
++	assert_eq(types.size(), 2)
++	assert_eq(String(types[0]), "SH-01")
++	assert_eq(String(types[1]), "SH-01")
++
++
++# --- helpers ---
++
++
++func _count_shallow(n: int, s: int, ppm: int) -> int:
++	var c: int = 0
++	for k in range(n):
++		if TraderRegistry._ship_type_for_index(k, s, ppm) == TraderRegistry.SHIP_TYPE_SHALLOW:
++			c += 1
++	return c
++
++
++func _boot_two_traders_via_assign() -> void:
++	assert_eq(Params.load_and_validate(PARAMS_FIXTURE).size(), 0)
++	assert_eq(GoodCatalog.load_and_validate(GoodCatalog.GOODS_DIR).size(), 0)
++	assert_eq(PortRegistry.load_and_validate(PortRegistry.PORTS_DIR).size(), 0)
++	assert_eq(SeaLanes.load_and_validate().size(), 0)
++	assert_eq(GoodsLedger.load_and_validate().size(), 0)
++	assert_eq(CashLedger.load_and_validate().size(), 0)
++	PopulationModel._loaded = false
++	if not ShipRegistry.has_sailor_pool_provider():
++		ShipRegistry.set_sailor_pool_provider(_DummySailors.new())
++	assert_eq(ShipRegistry.load_and_validate().size(), 0)
++	## Patch SHIP_MIX to 2 traders × 1 ship for a short assign path.
++	Params._values["PRM-SYS17-MERCHANT_COUNT_MAX"] = 2
++	Params._values["PRM-SYS17-SHIP_MIX"] = [1, 1]
++	Params._values["PRM-SYS17-TIER_MIX"] = [1, 1]
++	Params._values[String(TraderRegistry.PRM_SHALLOW_SHARE)] = S_MIN
++	TraderRegistry.set_layers(true, true)
++	TraderRegistry.set_rng_seed(1)
++	var errs: Array = TraderRegistry.apply_boot_steps()
++	assert_eq(errs.size(), 0, str(errs))
++	assert_eq(TraderRegistry.all_trader_ids().size(), 2)
++
++
++class _DummySailors extends SailorPoolProvider:
++	func hire_sailors(_port_id: StringName, n: int) -> int:
++		return n
++
++	func release_sailors(_port_id: StringName, n: int) -> int:
++		return n
+diff --git a/tests/unit/test_ship_mix_1794_m.gd.uid b/tests/unit/test_ship_mix_1794_m.gd.uid
+new file mode 100644
+index 0000000..718c027
+--- /dev/null
++++ b/tests/unit/test_ship_mix_1794_m.gd.uid
+@@ -0,0 +1 @@
++uid://cbwd587leym4z60

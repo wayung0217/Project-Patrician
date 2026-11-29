@@ -1,0 +1,66 @@
+s9a-e-scans.txt
+HEAD=de2ab9bc310a8f58bcc70db0e9c65ec35b78ad99
+
+=== E(1) non-0/1 numeric literals in product .gd diff hunks (autoload/trader_registry.gd) ===
++const PRM_SHALLOW_SHARE := "PRM-SYS17-SHALLOW_SHARE_PPM" ## D-150④
++const SHIP_TYPE := &"SH-03" ## D-104(c)／D-94 third type (250 擔); non-shallow slot
++const SHIP_TYPE_SHALLOW := &"SH-01" ## D-150④ 沙船 slot
++## D-150④ Owner range for PRM-SYS17-SHALLOW_SHARE_PPM (ppm).
++const SHALLOW_SHARE_PPM_MIN := 600000
++const SHALLOW_SHARE_PPM_MAX := 1000000
++	## D-150④: SHALLOW_SHARE_PPM in [600000, 1000000]; no silent default.
++				ERR_SYS17_01,
++				"SHALLOW_SHARE_PPM out of range (ERR-SYS17-01)"
++	## D-150④: global ship index k (trader id asc, ship seq asc from 0); SH-01／SH-03 by ceili share.
++		errors.append(_err(ERR_SYS17_01, PRM_PPM, ppm, "PPM_SCALE must be ≥ 1"))
++					_err(ERR_SYS17_04, PRM_CREW, crew_n, "CREW[%s] required" % String(ship_type))
++	## D-150④: capacity follows spawned type (SH-01／SH-03), not a fixed SHIP_TYPE.
++	## Integer ceili((a×b)÷denom) for non-negative ints (D-150④／C-09; no float).
++	## D-150④: SH-01 iff ceili((k+1)×S÷ppm)−ceili(k×S÷ppm)=1 else SH-03.
+
+=== named consts ===
+31:const PRM_SHALLOW_SHARE := "PRM-SYS17-SHALLOW_SHARE_PPM" ## D-150④
+44:const SHIP_TYPE_SHALLOW := &"SH-01" ## D-150④ 沙船 slot
+51:const SHALLOW_SHARE_PPM_MIN := 600000
+52:const SHALLOW_SHARE_PPM_MAX := 1000000
+244:		PRM_SHALLOW_SHARE
+257:	## D-150④: SHALLOW_SHARE_PPM in [600000, 1000000]; no silent default.
+258:	var shallow_s: int = Params.get_int(StringName(PRM_SHALLOW_SHARE))
+259:	if shallow_s < SHALLOW_SHARE_PPM_MIN or shallow_s > SHALLOW_SHARE_PPM_MAX:
+263:				PRM_SHALLOW_SHARE,
+507:	var shallow_s: int = Params.get_int(StringName(PRM_SHALLOW_SHARE))
+1214:		return SHIP_TYPE_SHALLOW
+
+=== E(2) cross-module _ member access in product diff ===
+無
+
+=== E(3) int(/round(/roundi( in product diff ===
++			var crew_n: int = int(crew_map.get(String(ship_type), 0))
++	var hold_cap: int = int(cap_map.get(type_s, 0))
+
+=== E(4) await/Timer/rand/Time/OS.get_ticks/call_deferred/process_priority ===
+無
+
+=== E(5) Dictionary iteration in product diff ===
+無新增 Dictionary 遍歷（沿用既有 all_trader_ids／port_order.sort）
+
+=== E(6) FRM/ERR/PRM ID comments on new symbols ===
+data/params/params_schema.json:663:  "PRM-SYS17-SHALLOW_SHARE_PPM": {
+autoload/trader_registry.gd:14:const ERR_SYS17_01 := &"ERR-SYS17-01"
+autoload/trader_registry.gd:31:const PRM_SHALLOW_SHARE := "PRM-SYS17-SHALLOW_SHARE_PPM" ## D-150④
+autoload/trader_registry.gd:44:const SHIP_TYPE_SHALLOW := &"SH-01" ## D-150④ 沙船 slot
+autoload/trader_registry.gd:50:## D-150④ Owner range for PRM-SYS17-SHALLOW_SHARE_PPM (ppm).
+autoload/trader_registry.gd:51:const SHALLOW_SHARE_PPM_MIN := 600000
+autoload/trader_registry.gd:52:const SHALLOW_SHARE_PPM_MAX := 1000000
+autoload/trader_registry.gd:244:		PRM_SHALLOW_SHARE
+autoload/trader_registry.gd:247:			errors.append(_err(ERR_SYS17_01, key, null, "missing PRM (ERR-SYS17-01)"))
+autoload/trader_registry.gd:257:	## D-150④: SHALLOW_SHARE_PPM in [600000, 1000000]; no silent default.
+autoload/trader_registry.gd:258:	var shallow_s: int = Params.get_int(StringName(PRM_SHALLOW_SHARE))
+autoload/trader_registry.gd:259:	if shallow_s < SHALLOW_SHARE_PPM_MIN or shallow_s > SHALLOW_SHARE_PPM_MAX:
+autoload/trader_registry.gd:263:				PRM_SHALLOW_SHARE,
+autoload/trader_registry.gd:265:				"SHALLOW_SHARE_PPM out of range (ERR-SYS17-01)"
+autoload/trader_registry.gd:506:	## D-150④: global ship index k (trader id asc, ship seq asc from 0); SH-01／SH-03 by ceili share.
+autoload/trader_registry.gd:507:	var shallow_s: int = Params.get_int(StringName(PRM_SHALLOW_SHARE))
+autoload/trader_registry.gd:760:	## D-150④: capacity follows spawned type (SH-01／SH-03), not a fixed SHIP_TYPE.
+autoload/trader_registry.gd:1202:	## Integer ceili((a×b)÷denom) for non-negative ints (D-150④／C-09; no float).
+autoload/trader_registry.gd:1210:	## D-150④: SH-01 iff ceili((k+1)×S÷ppm)−ceili(k×S÷ppm)=1 else SH-03.

@@ -1,0 +1,19 @@
+m-ci.txt
+ASOF_HKT=2026-11-29 10:06:52 Asia/Hong_Kong
+PR=https://github.com/wayung0217/Project-Patrician/pull/109
+BRANCH=ship-mix-1794-m
+TIP=de2ab9bc310a8f58bcc70db0e9c65ec35b78ad99
+AUTHORITATIVE_RUN=46212530758
+URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46212530758
+CONCLUSION=success
+CHECKS=gut-unit 0/1/2/3 success; gut-ui success; gut-unit-gate success; golden-30d-compare success; golden-30d-baseline/m1b-h4/m1b-w4 skipped
+TOTAL_PASSING=628
+BASELINE_COUNT=555
+REMOVED_NAMES=無
+GUT_UNIT_PROPERTY_BASELINE_NAMES_OK=1
+ADDED_M2=test_M2_assign_ships_uses_ceili_types test_M2_ceili_sequence_S_1000000 test_M2_ceili_sequence_S_600000 test_M2_missing_shallow_share_refuses_trader_load test_M2_oob_above_max_refuses test_M2_oob_shallow_share_refuses_trader_load test_M2_ship_type_for_index_integer_only_no_rng test_M2_sixteen_ports_have_enterable_trader_type test_M2_traders_scenarios_have_prm_and_fleet_191
+
+=== prior tip1 (superseded) ===
+TIP1=e87a2a361b91f71197c4f9f1d704cf4422b87a28
+RUN1=46211442758 cancelled_after_gut-unit(3)_FAIL (3 M2 tests); see failed-runs.txt
+GOLDEN_M1d=列需刷新（M1b SHIP_MIX 83→191 + SH-01 mix）；本 PR 未刷；tip2 golden-30d-compare=success（路徑未出 DIFF）

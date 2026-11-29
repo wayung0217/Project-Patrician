@@ -1,0 +1,8 @@
+failed-runs.txt
+ASOF_HKT=2026-11-29 10:06:52 Asia/Hong_Kong
+RUN1=46211442758 tip=e87a2a3
+  gut-unit(3) FAIL: test_M2_oob_above_max_refuses / test_M2_sixteen_ports_have_enterable_trader_type / test_M2_assign_ships_uses_ceili_types
+  cause: missing assert_push_error; PortRegistry before GoodCatalog; PopulationModel leftover
+  fix: de2ab9b; run superseded→cancelled after push
+RUN2=46212530758 tip=de2ab9b SUCCESS (authoritative)
+RETRIES=1 (new tip; same workflow filename path via PR push)

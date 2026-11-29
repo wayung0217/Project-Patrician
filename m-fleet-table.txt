@@ -1,0 +1,20 @@
+m-fleet-table.txt
+ASOF_HKT=2026-11-29 10:09:28 Asia/Hong_Kong
+D-150④／D-127丙 capacity target
+
+N=48
+T_calc=SH-03×121 + SH-04×10 = 30250+6000 = 36250
+起算=4×10 + 3×15 + 2×23 = 131 ships (D-127丙 count structure; 福船 only in T baseline, not in new fleet)
+
+scenario|note|old_SHIP_MIX_sum|new_SHIP_MIX_sum|old_types|new_types|old_cap_dan|new_cap_dan|N|起算_sum|福船数_new|T算式
+----------------------------------------------------------------------------------------------------------------
+scenario_M1b_G0.json|Za_G0_* / TRADERS=true|83|191|SH-03×83|SH-01×115+SH-03×76|20750|36250|48|131|0|121×250+10×600=36250
+scenario_M1b_G0H.json|Zc_G0H / TRADERS=true|83|191|SH-03×83|SH-01×115+SH-03×76|20750|36250|48|131|0|121×250+10×600=36250
+scenario_M1b_G1.json|Za_G1_* / TRADERS=true|83|191|SH-03×83|SH-01×115+SH-03×76|20750|36250|48|131|0|121×250+10×600=36250
+scenario_M1b_G2.json|Za_G2_* / TRADERS=true|83|191|SH-03×83|SH-01×115+SH-03×76|20750|36250|48|131|0|121×250+10×600=36250
+
+new_SHIP_MIX= [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3]
+verify ceili(191×600000/1e6)= 115 expect 115
+capacity= 36250 expect 36250
+
+L1/L2 scenarios: TRADERS layer absent — PRM-SYS17-SHALLOW_SHARE_PPM=600000 added for Params merge; SHIP_MIX left at 83 (Owner: 凡含TRADERS only for mix recompute).

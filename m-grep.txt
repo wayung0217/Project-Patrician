@@ -1,0 +1,61 @@
+m-grep.txt
+ASOF_HKT=2026-11-29 10:06:52 Asia/Hong_Kong
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+HEAD=de2ab9bc310a8f58bcc70db0e9c65ec35b78ad99
+
+=== rg PRM-SYS17-SHALLOW_SHARE_PPM / ceili helpers ===
+docs/spec/scenario_M1b_G2.json:375:    "PRM-SYS17-SHALLOW_SHARE_PPM": 600000
+docs/spec/scenario_L2_f020.json:371:    "PRM-SYS17-SHALLOW_SHARE_PPM": 600000
+tests/unit/test_ship_mix_1794_m.gd:2:## 17-94 Lane M／D-150④: SHALLOW_SHARE_PPM + ceili ship-type assignment (SHIP-MIX).
+tests/unit/test_ship_mix_1794_m.gd:40:		var expect: int = TraderRegistry._ceili_mul_div(n, s, PPM)
+tests/unit/test_ship_mix_1794_m.gd:50:		assert_eq(TraderRegistry._ceili_mul_div(n, s, PPM), n)
+tests/unit/test_ship_mix_1794_m.gd:53:func test_M2_ship_type_for_index_integer_only_no_rng() -> void:
+tests/unit/test_ship_mix_1794_m.gd:58:	var a: StringName = TraderRegistry._ship_type_for_index(0, S_MIN, PPM)
+tests/unit/test_ship_mix_1794_m.gd:59:	var b: StringName = TraderRegistry._ship_type_for_index(0, S_MIN, PPM)
+tests/unit/test_ship_mix_1794_m.gd:61:	assert_eq(a, TraderRegistry.SHIP_TYPE_SHALLOW)
+tests/unit/test_ship_mix_1794_m.gd:66:	assert_true(Params.has_prm(StringName(TraderRegistry.PRM_SHALLOW_SHARE)))
+tests/unit/test_ship_mix_1794_m.gd:67:	Params._values.erase(String(TraderRegistry.PRM_SHALLOW_SHARE))
+tests/unit/test_ship_mix_1794_m.gd:68:	assert_false(Params.has_prm(StringName(TraderRegistry.PRM_SHALLOW_SHARE)))
+tests/unit/test_ship_mix_1794_m.gd:78:	Params._values[String(TraderRegistry.PRM_SHALLOW_SHARE)] = S_MIN - 1
+tests/unit/test_ship_mix_1794_m.gd:83:	assert_push_error("SHALLOW_SHARE_PPM out of range")
+tests/unit/test_ship_mix_1794_m.gd:88:	Params._values[String(TraderRegistry.PRM_SHALLOW_SHARE)] = S_MAX + 1
+tests/unit/test_ship_mix_1794_m.gd:93:	assert_push_error("SHALLOW_SHARE_PPM out of range")
+tests/unit/test_ship_mix_1794_m.gd:102:		assert_eq(int(ov.get("PRM-SYS17-SHALLOW_SHARE_PPM", -1)), S_MIN, path)
+tests/unit/test_ship_mix_1794_m.gd:158:		if TraderRegistry._ship_type_for_index(k, s, ppm) == TraderRegistry.SHIP_TYPE_SHALLOW:
+tests/unit/test_ship_mix_1794_m.gd:178:	Params._values[String(TraderRegistry.PRM_SHALLOW_SHARE)] = S_MIN
+docs/spec/scenario_L2_f010.json:371:    "PRM-SYS17-SHALLOW_SHARE_PPM": 600000
+docs/spec/scenario_L1_baseline.json:372:    "PRM-SYS17-SHALLOW_SHARE_PPM": 600000
+docs/spec/scenario_L2_f005.json:371:    "PRM-SYS17-SHALLOW_SHARE_PPM": 600000
+docs/spec/scenario_M1b_G1.json:375:    "PRM-SYS17-SHALLOW_SHARE_PPM": 600000
+docs/spec/scenario_M1b_G0.json:375:    "PRM-SYS17-SHALLOW_SHARE_PPM": 600000
+autoload/trader_registry.gd:31:const PRM_SHALLOW_SHARE := "PRM-SYS17-SHALLOW_SHARE_PPM" ## D-150④
+autoload/trader_registry.gd:44:const SHIP_TYPE_SHALLOW := &"SH-01" ## D-150④ 沙船 slot
+autoload/trader_registry.gd:50:## D-150④ Owner range for PRM-SYS17-SHALLOW_SHARE_PPM (ppm).
+autoload/trader_registry.gd:51:const SHALLOW_SHARE_PPM_MIN := 600000
+autoload/trader_registry.gd:52:const SHALLOW_SHARE_PPM_MAX := 1000000
+autoload/trader_registry.gd:244:		PRM_SHALLOW_SHARE
+autoload/trader_registry.gd:257:	## D-150④: SHALLOW_SHARE_PPM in [600000, 1000000]; no silent default.
+autoload/trader_registry.gd:258:	var shallow_s: int = Params.get_int(StringName(PRM_SHALLOW_SHARE))
+autoload/trader_registry.gd:259:	if shallow_s < SHALLOW_SHARE_PPM_MIN or shallow_s > SHALLOW_SHARE_PPM_MAX:
+autoload/trader_registry.gd:263:				PRM_SHALLOW_SHARE,
+autoload/trader_registry.gd:265:				"SHALLOW_SHARE_PPM out of range (ERR-SYS17-01)"
+autoload/trader_registry.gd:507:	var shallow_s: int = Params.get_int(StringName(PRM_SHALLOW_SHARE))
+autoload/trader_registry.gd:536:			var ship_type: StringName = _ship_type_for_index(k_global, shallow_s, ppm)
+autoload/trader_registry.gd:1201:func _ceili_mul_div(numer_a: int, numer_b: int, denom: int) -> int:
+autoload/trader_registry.gd:1209:func _ship_type_for_index(k: int, shallow_share_ppm: int, ppm_scale: int) -> StringName:
+autoload/trader_registry.gd:1211:	var cur: int = _ceili_mul_div(k + 1, shallow_share_ppm, ppm_scale)
+autoload/trader_registry.gd:1212:	var prev: int = _ceili_mul_div(k, shallow_share_ppm, ppm_scale)
+autoload/trader_registry.gd:1214:		return SHIP_TYPE_SHALLOW
+docs/spec/scenario_M1b_G0H.json:375:    "PRM-SYS17-SHALLOW_SHARE_PPM": 600000
+tests/fixtures/params_all_keys.json:383:  "PRM-SYS17-SHALLOW_SHARE_PPM": 600000,
+data/params/params_schema.json:663:  "PRM-SYS17-SHALLOW_SHARE_PPM": {
+
+=== scenario SHALLOW + SHIP_MIX sums ===
+docs/spec/scenario_L1_baseline.json: TRADERS=None shallow=600000 mix_sum=83
+docs/spec/scenario_L2_f005.json: TRADERS=None shallow=600000 mix_sum=83
+docs/spec/scenario_L2_f010.json: TRADERS=None shallow=600000 mix_sum=83
+docs/spec/scenario_L2_f020.json: TRADERS=None shallow=600000 mix_sum=83
+docs/spec/scenario_M1b_G0.json: TRADERS=True shallow=600000 mix_sum=191
+docs/spec/scenario_M1b_G0H.json: TRADERS=True shallow=600000 mix_sum=191
+docs/spec/scenario_M1b_G1.json: TRADERS=True shallow=600000 mix_sum=191
+docs/spec/scenario_M1b_G2.json: TRADERS=True shallow=600000 mix_sum=191
