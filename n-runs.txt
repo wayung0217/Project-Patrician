@@ -1,0 +1,24 @@
+PACK=overnight-17-96-N
+ASOF_HKT=2026-11-29 14:28 Asia/Hong_Kong
+RUN=46228821804
+URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46228821804
+STATUS=success
+WORKFLOW=M1b-Noise-1796-N
+BRANCH=noise-1796-n
+HEAD=2d55362b999b33a9680e3bd1cb318a9c7d0c4cca
+BASE=25a398492fa568a223fb4802adbb4f15bc40bcbb
+MAX_PARALLEL=3
+TIMEOUT_MIN=345
+RETRIES=0
+
+seed,job,conclusion,duration_s,elapsed_ms,cpu_model
+4,noise-d360 (4),success,1141,1139475,AMD EPYC 7763 64-Core Processor
+5,noise-d360 (5),success,803,802106,Intel(R) Xeon(R) 6975P-C
+6,noise-d360 (6),success,863,861061,Intel(R) Xeon(R) 6973P-C
+7,noise-d360 (7),success,830,828748,AMD EPYC 9V74 80-Core Processor
+8,noise-d360 (8),success,1080,1079120,AMD EPYC 7763 64-Core Processor
+9,noise-d360 (9),success,1112,1110412,AMD EPYC 7763 64-Core Processor
+10,noise-d360 (10),success,908,906436,INTEL(R) XEON(R) PLATINUM 8573C
+11,noise-d360 (11),success,1063,1061922,INTEL(R) XEON(R) PLATINUM 8573C
+12,noise-d360 (12),success,672,671523,AMD EPYC 9V45 96-Core Processor
+13,noise-d360 (13),success,1151,1149779,AMD EPYC 7763 64-Core Processor

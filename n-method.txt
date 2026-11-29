@@ -1,0 +1,34 @@
+METHOD=push noise-1796-n (paths filter .github/workflows/noise-1796-n.yml)
+WORKFLOW=.github/workflows/noise-1796-n.yml
+REF=noise-1796-n @ 2d55362b999b33a9680e3bd1cb318a9c7d0c4cca
+PRODUCT_BASE=25a398492fa568a223fb4802adbb4f15bc40bcbb
+PRODUCT_TREE=adc21ebce033a02bd00f5225dca1d5a717fe0dc9
+TRADER_REGISTRY_BLOB=bdb1601f212a2f286033596cddc2d0fbd5a1819c
+MATRIX=360/s4..s13 (10 jobs) max-parallel=3
+TIMEOUT_MIN=345
+COMMAND_PATTERN=17-93 L: ./godot --headless --path . -s res://sim/sim_runner.gd -- --scenario <json> --inline --season-progress --day-progress --days 360 --out-dir <out>
+RUN=46228821804
+URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46228821804
+STATUS_AT_DISPATCH=queued
+ASOF_UTC=2026-11-29T05:22:28Z
+ASOF_HKT=2026-11-29 13:22:28 Asia/Hong_Kong
+NO_FORCE_PUSH=yes
+NO_CODE_PARAM_CHANGE=yes
+NO_PR=yes
+B10_NO_TOUCH_1794_1795=yes
+N0_SEED4_1D=ok EXIT=0
+
+AUTHORITATIVE_RUN=46228821804
+AUTHORITATIVE_STATUS=success
+AUTHORITATIVE_URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46228821804
+N2_SCRIPT=artifacts/_compute_n_metrics.py
+N3_PERCENTILE=linear_state_interpolation (Hyndman-Fan type7 / numpy default)
+N3_SAMPLE_SD=statistics.stdev (n-1)
+UNIQUE_ROUTES=from probe/diag_info_departures.csv (from_port,dest); seeds4..13 no probe → 缺
+BASELINES=review/overnight-17-92-P A0_d360_s1..s3 (store+orphan blob match)
+COLD_PORTS=PT-04,PT-05,PT-08,PT-09,PT-11
+MAP_SAT_SIMPLE=mean sat_weighted over 16 end-season ports
+MAP_SAT_POPW=sat_weighted weighted by poor+citizen+rich
+SAIL_WEIGHTED_MARGIN=sum(avg_daily_margin_li*sail_count)/sum(sail_count) over all season×port rows
+MS_PER_GAME_DAY=duration_s*1000/360 from timing.txt (else elapsed_ms/360)
+DO_NOT_CROSS_CPU_COMPARE=yes

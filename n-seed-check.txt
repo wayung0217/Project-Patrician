@@ -1,0 +1,47 @@
+N0 seed4 x 1d smoke
+PRODUCT_BASE=25a398492fa568a223fb4802adbb4f15bc40bcbb
+CMD_IMPORT=/tmp/godot472/godot --headless --path . --import
+CMD=/tmp/godot472/godot --headless --path . -s res://sim/sim_runner.gd -- --scenario <Za_G0_A0 seeds=[4]> --inline --season-progress --day-progress --days 1 --out-dir <out>
+EXIT=0
+SUMMARY_EXISTS=yes
+--- summary.csv ---
+run_id,combo_index,seed,combo,aborted,abort_reason,MET-01,MET-01_pass,MET-02,MET-02_pass,MET-03,MET-03_pass,MET-04,MET-04_pass,MET-05a,MET-05a_pass,MET-05b,MET-05b_pass,MET-06,MET-06_pass,OBS-01,OBS-02,OBS-03,elapsed_ms
+0,0,4,"{""PRM-SYS07-ABUND_BONUS_MAX_PPM"":0.0}",0,,,N/A,,N/A,,N/A,,N/A,,N/A,,N/A,0,1,,,,49426
+--- log tail ---
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+sim_runner: scenario_id=Za_G0_A0 jobs=1 inline=true
+sim_runner_inline_job: user://sim_jobs/job_0.json
+DAY_PROGRESS day=1 total=1
+PROGRESS pct=100 all_pct=100 group=1/1 job y=1 q=1 elapsed=0:00 eta=0:00 pop=0 sails_cum=0
+sim_runner: wrote outputs under user://sim_out/Za_G0_A0/
+sim_runner: copied outputs to /cursor/stores/bc-384468d1-b190-4297-a5ea-281d48ea7ac0/overnight-17-96-N/artifacts/n0-smoke
+
+=== baselines review/overnight-17-92-P A0_d360_s1..s3 sha256 ===
+BASLINES from review/overnight-17-92-P A0_d360_s1..s3
+ORPHAN_SHA=3fe2f56a86ef6f654dc4d4b089152c19c013eed5
+LOCAL_STORE=/cursor/stores/bc-384468d1-b190-4297-a5ea-281d48ea7ac0/overnight-17-92-P
+=== A0_d360_s1 ===
+6f049735bda5113bf9c68a1f2ac04ad8d202aadf986d1ad4c2277edcdd2fc6a2  summary.csv  315 bytes
+f03e27e62acc24df55fec03fd880bfb465466ae10ce4d66a4442f6a6c3f76d8d  season_ports.csv  17976 bytes
+59a874b9e76aff4ebf9f319282d47c4a47e55ff74edf84257f901379e84a72e8  trader_summary.csv  11740 bytes
+e1871f22282cc73b55e80e329f65ba7e793b3f2aae75cd50811d0ed15b7011a7  season_cells.csv  88200 bytes
+=== A0_d360_s2 ===
+1761999d712bed1255031ad70a59636ae40dd2d70392bcecccbf1aa457600762  summary.csv  315 bytes
+bd7ac09326395ca690c33f29291c1b26743c51f437a997fe11f2746d3ceac74c  season_ports.csv  17994 bytes
+00eb9efedcb71298b4c69ea88d6ef19457194befc35d252a643e931a29142222  trader_summary.csv  12759 bytes
+7a909dabc8db92bc9af787e0230088d78c96b3316abcb92ddbbad9e5ae0838cd  season_cells.csv  88322 bytes
+=== A0_d360_s3 ===
+3b964a0e1cec96ef7bc6ba65e1eefb7e9562998437bc09fbb004ec06e7a4579a  summary.csv  316 bytes
+66fec41fd19f7dc22e81b5d065f26afa1afa700546ef7f18cc5be314bdd656b1  season_ports.csv  17994 bytes
+f26dbde1b21cfd79ba64da8edf39e0d5cbb0858b78c2c8451b0d3a76fd7ebe3d  trader_summary.csv  12849 bytes
+a458d7fc3777e9323ad52023d5eb18e060613ed7281a7e8eb2d3664b2affec6f  season_cells.csv  88398 bytes
+s1/summary.csv orphan_blob=0c6f86d1c0f3b72e007bfc2482f617a36d47ae58 local_blob=0c6f86d1c0f3b72e007bfc2482f617a36d47ae58 match=yes
+s1/season_ports.csv orphan_blob=313f029b909b29c55610e1c82b52bebad9555f4f local_blob=313f029b909b29c55610e1c82b52bebad9555f4f match=yes
+s1/trader_summary.csv orphan_blob=cdc455b8010bc22608d6f8118f0364e9129988cf local_blob=cdc455b8010bc22608d6f8118f0364e9129988cf match=yes
+s2/summary.csv orphan_blob=ca9091eeebee8d3e5c05a213f0a07e546e6d86cf local_blob=ca9091eeebee8d3e5c05a213f0a07e546e6d86cf match=yes
+s2/season_ports.csv orphan_blob=1448b89f321061cc04e7de16dc1833fba0a0a4bb local_blob=1448b89f321061cc04e7de16dc1833fba0a0a4bb match=yes
+s2/trader_summary.csv orphan_blob=5aa35fcedfa4c61fc2647abd278fbc9c6cbdafb0 local_blob=5aa35fcedfa4c61fc2647abd278fbc9c6cbdafb0 match=yes
+s3/summary.csv orphan_blob=3c4bc64eea92fb603a26da71bd462ae20751c02f local_blob=3c4bc64eea92fb603a26da71bd462ae20751c02f match=yes
+s3/season_ports.csv orphan_blob=93bfb749ce8d50ca6db0f04d805f7e3ba672ce06 local_blob=93bfb749ce8d50ca6db0f04d805f7e3ba672ce06 match=yes
+s3/trader_summary.csv orphan_blob=5e62427b6f79431198f6a8b19a099c69f64f06e5 local_blob=5e62427b6f79431198f6a8b19a099c69f64f06e5 match=yes
