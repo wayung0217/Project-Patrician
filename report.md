@@ -100,7 +100,7 @@ params.json: all three keys 缺 (not in formal 26-key params).
 ## Orphan (S9d)
 
 - Branch: `review/overnight-17-96-K`
-- Full SHA (orphan_sha.txt): see orphan_sha.txt
+- Full SHA (orphan_sha.txt): `4b64e053d9e5c3f7443d8865a3dc0875d441db7f`
 - URL: https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-96-K
 
 ## 執行者觀察
