@@ -1,0 +1,14 @@
+=== orphan push review/overnight-17-97-OPT 2026-11-29 23:17:30 Asia/Hong_Kong ===
+orphan_sha.txt=ba5a9ff4c007b6584b4bdd9bcd303f3868b48f0b
+branch_tip=PENDING
+NO_PR_ON_ORPHAN=yes
+NO_MERGE=yes
+KEEP_PR_BRANCH=opt-1797-o
+NOTE=B-6: orphan_sha=payload root; tip=ls-remote after tip sync.
+URL=https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-97-OPT
+PR_URL=https://github.com/wayung0217/Project-Patrician/pull/111
+CI_RUN=https://github.com/wayung0217/Project-Patrician/actions/runs/46275478928
+CI_STATUS=success
+CI_JOBS=7_success_3_skipped_0_failed
+=== FILES_TOTAL ===
+13
