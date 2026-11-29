@@ -89,5 +89,6 @@ PIN_DOCS_B9=v6.99.293
 ## Orphan (S9d)
 
 - Branch: `review/overnight-17-95-Q`
-- Full SHA / tip: see orphan_sha.txt / orphan_push.log after push
+- Full SHA (orphan_sha.txt / payload): `17e0e36cb3b5e3d12f3edbe5fa7574ee44c8a218`
+- Branch tip (ls-remote): `0d4e935484d3beef2d5723a881671488929f708e`
 - URL: https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-95-Q
