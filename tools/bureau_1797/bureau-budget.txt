@@ -1,0 +1,29 @@
+bureau-budget.txt
+PACK=17-97
+LANE=BUREAU
+BRANCH=exp-1797-bureau
+ASOF_HKT=2026-11-29 23:00 Asia/Hong_Kong
+MAX_PARALLEL=1
+TIMEOUT_MIN=345
+
+== Planned jobs ==
+Wave0: C6-int d90 s1; C6-off d90 s1; smoke-bu d1 s1; budget-bu d90 s1.
+Tier-1: BU d360 s1..s8 (8 jobs).
+Tier-2: BU d1800 s1,s2 (or d1080 if Wave0 estimate >345 min) — after Tier-1 orphan; -2 names.
+
+== Pre-estimate (before Wave0 timings; replace after) ==
+Owner/sibling context: INT ~3–10 s/day on Actions CPUs (do not cross-CPU compare).
+Bureau adds weekly Hitchcock + up to 24 ship evals/day → rough +10–30% vs INT.
+d360 estimate ≈ 360 × 8 s ≈ 2880 s ≈ 48 min/job (pre-Wave0).
+d1800 estimate ≈ 5× d360 ≈ 240 min; if >345 → cut to 1080.
+Tier-1 wall with max-parallel 1 ≈ 8 × 48 min ≈ 384 min sequential (jobs are separate Actions runners but max-parallel 1 queues them).
+
+== Budget cuts ==
+Only cut seed tail and/or Tier-2. Never cut the BU arm.
+
+== Fill after Wave0 ==
+smoke_d1_s_per_day=缺
+budget_d90_s_per_day=缺
+budget_d90_duration_s=缺
+cpu_model=缺
+tier2_days_chosen=缺

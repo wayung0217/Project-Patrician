@@ -466,6 +466,82 @@ func origin_report_stats(port_id: StringName, origin: StringName) -> Dictionary:
 	return out
 
 
+
+func i1_merged_board(origin_port: StringName, good_id: StringName) -> Dictionary:
+	## 17-97 BUREAU／BOARD／INFO I1：合併全部港牙行板上 origin＝O、good＝g 的船報。
+	## 仍套 PUBLIC_DELAY 與 WINDOW 過期；不套 actor_present／broker 加速；同船報去重。
+	## 不增加新資訊。唯讀；散商不呼叫 → 行為不變。
+	assert(_loaded, "IntelLedger.i1_merged_board before load")
+	_clear_last()
+	if not PortRegistry.is_loaded() or not GoodCatalog.is_loaded():
+		return _summarize_board([], good_id)
+	var samples: Array = _i1_merged_samples(origin_port, good_id)
+	return _summarize_board(samples, good_id)
+
+
+func _i1_merged_samples(origin_port: StringName, good_id: StringName) -> Array:
+	var window_d: int = Params.get_int(StringName(PRM_WINDOW_DAYS))
+	var delay: int = Params.get_int(StringName(PRM_PUBLIC_DELAY))
+	var today: int = Clock.day
+	var tick_now: int = Clock.tick
+	var origin_s: String = String(origin_port)
+	var good_s: String = String(good_id)
+	var out: Array = []
+	var seen: Dictionary = {} ## ship_id\torigin\ttick_taken\tday_taken
+	var ports: Array = []
+	for p in PortRegistry.all_ids():
+		ports.append(String(p))
+	ports.sort()
+	for port_s in ports:
+		var board_v: Variant = _rec.get(port_s, {})
+		if typeof(board_v) != TYPE_DICTIONARY:
+			continue
+		var board: Dictionary = board_v
+		var pair_keys: Array = board.keys()
+		pair_keys.sort()
+		for pair_variant in pair_keys:
+			var entry_v: Variant = board[pair_variant]
+			if typeof(entry_v) != TYPE_DICTIONARY:
+				continue
+			var entry: Dictionary = entry_v
+			var snap_v: Variant = entry.get(KEY_SNAPSHOT, {})
+			if typeof(snap_v) != TYPE_DICTIONARY:
+				continue
+			var snap: Dictionary = snap_v
+			if String(snap.get(KEY_ORIGIN_PORT, "")) != origin_s:
+				continue
+			var tick_arrived: int = _dict_int(entry, KEY_TICK_ARRIVED, 0)
+			if tick_now < tick_arrived + delay:
+				continue
+			var day_taken: int = _dict_int(snap, KEY_DAY_TAKEN, 0)
+			var age: int = today - day_taken
+			if age < 0 or age >= window_d:
+				continue
+			var goods: Dictionary = snap.get(KEY_GOODS, {})
+			if not goods.has(good_s):
+				continue
+			var g: Dictionary = goods[good_s]
+			var ship_s: String = String(snap.get(KEY_SHIP_ID, &""))
+			var tick_taken: int = _dict_int(snap, KEY_TICK_TAKEN, 0)
+			var dedup := "%s\t%s\t%d\t%d" % [ship_s, origin_s, tick_taken, day_taken]
+			if seen.has(dedup):
+				continue
+			seen[dedup] = true
+			out.append({
+				KEY_SHIP_ID: snap.get(KEY_SHIP_ID, &""),
+				KEY_OWNER_ID: snap.get(KEY_OWNER_ID, &""),
+				KEY_ORIGIN_PORT: origin_port,
+				KEY_TICK_TAKEN: tick_taken,
+				KEY_DAY_TAKEN: day_taken,
+				KEY_MID_LI: _dict_int(g, KEY_MID_LI, 0),
+				KEY_BAND: _dict_int(g, KEY_BAND, 0),
+				KEY_WEEKS_X: g.get(KEY_WEEKS_X, null),
+				KEY_TICK_ARRIVED: tick_arrived,
+				KEY_AGE_DAYS: age,
+			})
+	return out
+
+
 func board_samples(
 	actor_id: StringName,
 	port_id: StringName,

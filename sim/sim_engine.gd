@@ -158,6 +158,10 @@ func _run_one_job(
 	var diag_z := M1bDiagZ.new()
 	diag_z.begin_from_env()
 	TraderRegistry.set_diag_z(diag_z if diag_z.is_active() else null)
+	## 17-96 Lane Y: gated flow probe (env M1B_FLOW_1796=1); no behaviour change when off.
+	M1bFlow1796.begin_from_env()
+	## 17-97 BUREAU: gated public cargo line (env M1B_BUREAU_1797=1); off＝INT.
+	M1bBureau1797.begin_from_env()
 
 	# D-60f／D-63b: sim expects successful boot → inject fixtures（not formal always-allow）.
 	# D-120(f): QUAL_OPEN＝1 → SimQualificationOpenFixture (sim/ only); else deny-all.
@@ -193,6 +197,8 @@ func _run_one_job(
 	if not boot_errors.is_empty() or not SimLoop.is_booted():
 		diag_z.record_roster_after_boot()
 		diag_z.finish()
+		M1bFlow1796.finish()
+		M1bBureau1797.finish()
 		TraderRegistry.set_diag_z(null)
 		acc.disconnect_ledger()
 		sampler.disconnect_unmet()
@@ -202,6 +208,8 @@ func _run_one_job(
 			"sampler": sampler,
 		}
 	diag_z.record_roster_after_boot()
+	## 17-97 BUREAU: spawn ACT-BUREAU fleet after traders boot (no-op when off).
+	M1bBureau1797.boot_after_sim_boot()
 
 	## D-115(a)／WP-68: layers.CITY_HOUSING → BuildingEconomy（default off）.
 	var city_housing: bool = bool(layers.get(SimScenarioValidator.KEY_CITY_HOUSING, false))
@@ -216,6 +224,8 @@ func _run_one_job(
 		)
 		if not bool(conv.get("ok", false)):
 			diag_z.finish()
+			M1bFlow1796.finish()
+			M1bBureau1797.finish()
 			TraderRegistry.set_diag_z(null)
 			acc.disconnect_ledger()
 			sampler.disconnect_unmet()
@@ -261,6 +271,8 @@ func _run_one_job(
 		var day_errors: Array = SimLoop.tick_day()
 		if bool(run_state["aborted"]):
 			break
+		## 17-97 BUREAU: after traders' day (tick_day); no-op when off (C6).
+		M1bBureau1797.on_after_tick_day(int(Clock.day))
 		## Explicit SimEngine daily relocate step (after tick_day; R9-65 B1).
 		if relocate_on and not bool(run_state["aborted"]):
 			var rr: Dictionary = SimRelocator.run_day(f_ppm, ppm_scale, acc)
@@ -294,6 +306,8 @@ func _run_one_job(
 		var si_final: int = int(Clock.season_index) if Clock != null else 0
 		_emit_season_progress(si_final, total_days, days_per_season, seasons_y, sampler)
 	diag_z.finish()
+	M1bFlow1796.finish()
+	M1bBureau1797.finish()
 	TraderRegistry.set_diag_z(null)
 	acc.disconnect_ledger()
 	sampler.disconnect_unmet()

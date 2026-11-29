@@ -56,6 +56,8 @@ const AUTHORIZED_REQUESTERS: Array[StringName] = [
 	&"SYS-13",
 	&"SYS-16",
 	&"SYS-21",
+	## 17-97 BUREAU experiment only (exp-1797-bureau; must not land on a PR).
+	&"SYS-17-BUREAU-1797",
 ]
 
 ## D-03: sole ERR-SYS05-06 exception for genesis_grant()（裁決 D-03）；不寫入 AUTHORIZED_REQUESTERS。
@@ -789,13 +791,21 @@ func close_season() -> SeasonLedgerReport:
 			# 3 FRM-SYS05-06 扣費入 SINK
 			charge_mandatory(sched.account_id, due, sched.reason, sched.requester)
 		# 4 FRM-SYS05-08；A19：達門檻只發一次，清償歸零後可再發
-		if acc.arrears > 0:
+		## 17-97 BUREAU: ACT-BUREAU exempt from bankruptcy when arm on (traders unchanged).
+		var skip_bureau_bk: bool = (
+			acc_id == "ACT-BUREAU"
+			and String(OS.get_environment("M1B_BUREAU_1797")).strip_edges() == "1"
+		)
+		if skip_bureau_bk:
+			acc.arrears_seasons = 0
+			_bankruptcy_referred_ids.erase(acc_id)
+		elif acc.arrears > 0:
 			acc.arrears_seasons = acc.arrears_seasons + 1
 		else:
 			acc.arrears_seasons = 0
 			_bankruptcy_referred_ids.erase(acc_id)
 		arrears_changed.emit(acc.id, acc.arrears, acc.arrears_seasons)
-		if acc.arrears_seasons >= bankrupt_lim:
+		if (not skip_bureau_bk) and acc.arrears_seasons >= bankrupt_lim:
 			if not _bankruptcy_referred_ids.has(acc_id):
 				_bankruptcy_referred_ids[acc_id] = true
 				bankruptcy_referred.emit(acc.id)
