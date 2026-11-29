@@ -1,0 +1,41 @@
+orac-runs.txt
+ASOF_HKT=2026-11-30 03:30 Asia/Hong_Kong
+RUN=46276879189 https://github.com/wayung0217/Project-Patrician/actions/runs/46276879189
+WORKFLOW=orac-1797-b.yml
+CONCLUSION=success
+C6=PASS
+TIER1=32/32
+
+arm,days,seed,status,duration_s,elapsed_ms,cpu_model,exit_code,y_replay_equal_no,artifact
+O1,360,1,ok,407,406092,AMD EPYC 9V74 80-Core Processor,0,0,artifacts/O1_d360_s1/
+O1,360,2,ok,518,516462,AMD EPYC 7763 64-Core Processor,0,0,artifacts/O1_d360_s2/
+O1,360,3,ok,519,517884,AMD EPYC 7763 64-Core Processor,0,0,artifacts/O1_d360_s3/
+O1,360,4,ok,509,506885,AMD EPYC 9V74 80-Core Processor,0,0,artifacts/O1_d360_s4/
+O1,360,5,ok,400,398655,Intel(R) Xeon(R) 6975P-C,0,0,artifacts/O1_d360_s5/
+O1,360,6,ok,328,326450,AMD EPYC 9V45 96-Core Processor,0,0,artifacts/O1_d360_s6/
+O1,360,7,ok,372,370139,AMD EPYC 9V45 96-Core Processor,0,0,artifacts/O1_d360_s7/
+O1,360,8,ok,402,400731,AMD EPYC 9V74 80-Core Processor,0,0,artifacts/O1_d360_s8/
+O2,360,1,ok,376,374423,Intel(R) Xeon(R) 6975P-C,0,0,artifacts/O2_d360_s1/
+O2,360,2,ok,312,310086,AMD EPYC 9V45 96-Core Processor,0,0,artifacts/O2_d360_s2/
+O2,360,3,ok,504,502843,AMD EPYC 7763 64-Core Processor,0,0,artifacts/O2_d360_s3/
+O2,360,4,ok,381,379609,AMD EPYC 9V74 80-Core Processor,0,0,artifacts/O2_d360_s4/
+O2,360,5,ok,386,384484,Intel(R) Xeon(R) 6975P-C,0,0,artifacts/O2_d360_s5/
+O2,360,6,ok,332,330435,AMD EPYC 9V45 96-Core Processor,0,0,artifacts/O2_d360_s6/
+O2,360,7,ok,374,372675,AMD EPYC 9V45 96-Core Processor,0,0,artifacts/O2_d360_s7/
+O2,360,8,ok,492,490714,AMD EPYC 7763 64-Core Processor,0,0,artifacts/O2_d360_s8/
+O3,360,1,ok,4416,4415452,AMD EPYC 7763 64-Core Processor,0,0,artifacts/O3_d360_s1/
+O3,360,2,ok,3248,3246992,AMD EPYC 9V74 80-Core Processor,0,0,artifacts/O3_d360_s2/
+O3,360,3,ok,3195,3193504,Intel(R) Xeon(R) 6975P-C,0,0,artifacts/O3_d360_s3/
+O3,360,4,ok,3207,3205731,AMD EPYC 9V74 80-Core Processor,0,0,artifacts/O3_d360_s4/
+O3,360,5,ok,4758,4756452,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,0,0,artifacts/O3_d360_s5/
+O3,360,6,ok,3193,3192164,AMD EPYC 9V74 80-Core Processor,0,0,artifacts/O3_d360_s6/
+O3,360,7,ok,2894,2893401,AMD EPYC 9V45 96-Core Processor,0,0,artifacts/O3_d360_s7/
+O3,360,8,ok,4320,4318335,INTEL(R) XEON(R) PLATINUM 8573C,0,0,artifacts/O3_d360_s8/
+O3u,360,1,ok,101,99519,Intel(R) Xeon(R) 6975P-C,0,0,artifacts/O3u_d360_s1/
+O3u,360,2,ok,148,146152,AMD EPYC 7763 64-Core Processor,0,0,artifacts/O3u_d360_s2/
+O3u,360,3,ok,166,164016,AMD EPYC 7763 64-Core Processor,0,0,artifacts/O3u_d360_s3/
+O3u,360,4,ok,116,114681,AMD EPYC 9V74 80-Core Processor,0,0,artifacts/O3u_d360_s4/
+O3u,360,5,ok,113,112460,AMD EPYC 9V74 80-Core Processor,0,0,artifacts/O3u_d360_s5/
+O3u,360,6,ok,114,112735,INTEL(R) XEON(R) PLATINUM 8573C,0,0,artifacts/O3u_d360_s6/
+O3u,360,7,ok,84,83414,AMD EPYC 9V45 96-Core Processor,0,0,artifacts/O3u_d360_s7/
+O3u,360,8,ok,78,77048,AMD EPYC 9V45 96-Core Processor,0,0,artifacts/O3u_d360_s8/

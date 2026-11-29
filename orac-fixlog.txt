@@ -1,0 +1,11 @@
+orac-fixlog.txt
+ASOF_HKT=2026-11-30 03:35 Asia/Hong_Kong
+LANE=ORAC
+
+## FIX-1 O2 START_CASH double ×10
+
+Before: design intended PRM-SYS17-START_CASH ×10 once (1e6 → 1e7).
+After (as-run): workflow JSON patch ×10 then SimEngine M1bOrac1797.apply_scenario_overrides ×10 again → log line START_CASH=100000000 (1e8).
+Evidence: artifacts/O2_d360_s1/sim_runner.log "ORAC_1797 O2: START_CASH=100000000"; scenario.json on disk still shows 10000000 (pre-engine).
+ARREARS override 999999 applied once (idempotent).
+No re-run this batch. O1 vs O2 season_ports sha256 equal for seeds 1–8 (fact).

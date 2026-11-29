@@ -1,0 +1,54 @@
+orac-relocator.txt
+ASOF_HKT=2026-11-29 22:47 Asia/Hong_Kong
+SOURCE=origin/int-1797 sim/relocator.gd
+BLOB_SHA=0f6ab59ce378e3a4c7438fa44253ced90abcca3c
+LINES=283
+CLASS=SimRelocator (class_name; extends RefCounted)
+SPEC_MARK=FRM-SYS23-04 ideal relocator (WP-27／D-93). Integer path; MARKET→MARKET; SIM_RELOCATE.
+
+## Behaviour (facts from source)
+
+1. f_to_ppm(relocate_f, ppm_scale, round_eps)
+   - Converts float relocate_f × PPM_SCALE → integer f_ppm.
+   - Relative error vs nearest integer must be ≤ ROUND_EPS; else ERR-SYS23-03.
+   - Returns {ok, f_ppm, error}.
+
+2. plan_one_good(stocks, potentials, f_ppm, ppm_scale) — pure; no ledger writes
+   - ports sorted ascending (C-08).
+   - S = sum stocks; W = sum potentials (w_p).
+   - If W==0 → empty plan (ok, no moves).
+   - Export e_p = (f_ppm × (stock_p×W − S×w_p)) ÷ (W×PPM_SCALE) only when numer_inner>0 and e_p>0.
+   - e_p > stock_p → ERR-SYS23-07 (no clamp).
+   - Deficit ports: d_q = S×w_q − stock_q×W > 0; weights → CashLedger.split_largest_remainder(T, …).
+   - Pairing: surplus／deficit port_id ascending, dual pointer → moves[{from,to,qty}].
+
+3. run_day(f_ppm, ppm_scale, acc=null)
+   - Goods: GoodCatalog.all_ids() ascending; ports: PortRegistry.all_ids().
+   - stocks from GoodsLedger.get_qty(make_market(port), good).
+   - potentials from DemandModel.weekly_potential_demand(port, good).
+   - Each move: GoodsLedger.transfer(from_market, to_market, good, qty, REASON_SIM_RELOCATE, requester SYS-23).
+   - Optional SimTransferAcc.note_relocate after success.
+   - Returns {ok, error, move_count}.
+
+## Default enabled?
+
+NO. Caller must pass layers.RELOCATE=true (scenario). Comment in run_day: "caller (SimEngine) gates on layers.RELOCATE; no enable API."
+Za_G0_A0 scenario used by this pack has layers.RELOCATE=false → SimRelocator.run_day is not invoked on INT/BASE jobs.
+
+## Wiring (call sites)
+
+- sim/sim_engine.gd
+  - At boot: if layers.RELOCATE → SimRelocator.f_to_ppm(scenario.relocate_f, PPM_SCALE, ROUND_EPS).
+  - Each day AFTER SimLoop.tick_day: if relocate_on → SimRelocator.run_day(f_ppm, ppm_scale, acc).
+  - Comment: "Explicit SimEngine daily relocate step (after tick_day; R9-65 B1)."
+- sim/scenario_validator.gd: layers.RELOCATE required bool; relocate_f required iff RELOCATE true.
+- autoload/goods_ledger.gd: REASON_SIM_RELOCATE only accepted when requester == SYS-23.
+- sim/transfer_acc.gd: note_relocate for MET/OBS counting.
+- tests/unit/test_sys23_wp27.gd: unit coverage of plan／transfer／f_to_ppm.
+
+## Fit for ORAC O3 / O3u (facts only; no design yet)
+
+- Existing path is FRM-SYS23-04 fractional potential-weight relocator with relocate_f, not 6-week surplus / 3-week deficit threshold logic.
+- No ton·waypoint budget, no distance cost, no fleet-capacity-derived daily budget.
+- O3 brief requires threshold weeks + distance budget + SIM_RELOCATE (or equivalent) conservation; O3u unbounded flatten.
+- Conclusion for downstream design: stock SimRelocator.run_day as-is is NOT a drop-in for O3/O3u; custom arm code required (to be stated in orac-design.txt). SIM_RELOCATE reason + SYS-23 requester path remains usable for ledger writes.
