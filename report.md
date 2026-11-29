@@ -88,5 +88,5 @@ Authoritative failures: none. Retries: 0.
 ## Orphan (S9d)
 
 - Branch: `review/overnight-17-95-S`
-- Full SHA: see `orphan_sha.txt`
+- Full SHA: `e13f38f9c68c4227d2132146bf316b4dfc839f18` (see orphan_sha.txt)
 - URL: https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-95-S
