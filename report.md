@@ -144,10 +144,12 @@ Full diff: `x-diff.txt`.
 ## Orphan（S9d）
 
 - Branch: `review/overnight-17-94-X`
-- SHA: see `orphan_sha.txt` / `orphan_push.log`
-- FILES_TOTAL: see `FILES_TOTAL.txt`
+- orphan_sha.txt: `bd36a2f66b08ccf4be0a57eff87594c0ea5b5f36`
+- branch_tip: `4e0a98267ef7459e2cfeecdbfcc5efb586793c4a`
+- FILES_TOTAL=99（= store 檔數）
+- URL: https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-94-X
 
 ## Temp branch delete
 
-- `a1-sim-1794-x` deleted after pack; `verify-branch-deleted.txt`
-- PR branch `a1-explore-1794-x` **retained** (B: PR branches not deleted)
+- `a1-sim-1794-x` deleted after pack; `verify-branch-deleted.txt`（ls-remote empty）
+- PR branch `a1-explore-1794-x` @ `e84ba7c` **retained**（PR branches not deleted）
