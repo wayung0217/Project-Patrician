@@ -124,6 +124,11 @@ func _run_one_job(
 	var combo: Dictionary = job["combo"]
 	var t0: int = Time.get_ticks_msec()
 
+	## 17-97 ORAC: env gate; OFF leaves scenario untouched (C6).
+	M1bOrac1797.reset()
+	M1bOrac1797.apply_scenario_overrides(scenario)
+	overrides = scenario.get(SimScenarioValidator.KEY_OVERRIDES, overrides) as Dictionary
+
 	var merged_path: String = "%srun_%d.json" % [MERGED_PARAMS_DIR, run_id]
 	var merge_res: Dictionary = SimParamsMerge.merge_to_user(
 		params_formal_path, overrides, combo, merged_path
@@ -271,6 +276,13 @@ func _run_one_job(
 			if not bool(rr.get("ok", false)):
 				run_state["aborted"] = true
 				run_state["abort_reason"] = String(rr.get("error", ERR_SYS23_07))
+				break
+		## 17-97 ORAC O3/O3u: after day boundary; OFF = no-op (C6).
+		if M1bOrac1797.is_relocator() and not bool(run_state["aborted"]):
+			var orr: Dictionary = M1bOrac1797.run_day_relocator(acc)
+			if not bool(orr.get("ok", false)):
+				run_state["aborted"] = true
+				run_state["abort_reason"] = String(orr.get("error", ERR_SYS23_07))
 				break
 		if sampler.conservation_hits > 0:
 			run_state["aborted"] = true

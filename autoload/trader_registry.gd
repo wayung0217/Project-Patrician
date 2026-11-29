@@ -397,6 +397,10 @@ func daily_step(day: int) -> Array:
 	_cache_explore_gaps(day)
 	## Explore lottery once per day (FRM-SYS17-04).
 	var explore_set: Dictionary = _pick_explore_traders(day)
+	## 17-97 ORAC O1/O2: seed in-transit claims; no-op when OFF (C6).
+	if M1bOrac1797.is_omniscient():
+		M1bOrac1797.begin_day(day, _traders)
+		explore_set = {} ## O1: 不探索
 	## Process (trader_id, ship_id) ascending (D-109 plan-per-ship).
 	var pairs: Array = []
 	for tid in all_trader_ids():
@@ -411,6 +415,13 @@ func daily_step(day: int) -> Array:
 		for sid in sorted_ships:
 			pairs.append([tid, sid])
 	pairs.sort_custom(func(a, b):
+		## ORAC O1/O2: ship_id ascending global; else trader then ship (stock).
+		if M1bOrac1797.is_omniscient():
+			var sa := String(a[1])
+			var sb := String(b[1])
+			if sa != sb:
+				return sa < sb
+			return String(a[0]) < String(b[0])
 		var ta := String(a[0])
 		var tb := String(b[0])
 		if ta != tb:
@@ -775,6 +786,56 @@ func _evaluate_and_maybe_sail(
 	var free_cap: int = hold_cap - used
 	if free_cap < 1:
 		idle_map[String(sid)] = idle + 1
+		return stats
+	## 17-97 ORAC O1/O2: omniscient gap-relief; OFF skips this block (C6).
+	if M1bOrac1797.is_omniscient():
+		var o_best: Dictionary = M1bOrac1797.pick_omniscient_candidate(
+			from_port,
+			acct,
+			sid,
+			free_cap,
+			_voyage_days,
+			func(a: StringName, d: StringName) -> bool: return _can_enter(a, d),
+			func(s: StringName, d: StringName) -> bool: return _draft_ok(s, d)
+		)
+		stats["evaluable"] = 0 if o_best.is_empty() else 1
+		if o_best.is_empty() or int(o_best.get("relief", 0)) < 1:
+			idle_map[String(sid)] = idle + 1
+			_clear_plan(t, sid)
+			return stats
+		var dest_o: StringName = o_best["port_id"]
+		var good_o: StringName = o_best["good_id"]
+		var qty_o: int = int(o_best["qty"])
+		var buy_o: Dictionary = MarketPricer.quote(from_port, good_o, MarketPricer.SIDE_BUY, qty_o)
+		var preview_o: int = int(buy_o.get(MarketPricer.KEY_TOTAL_LI, 0))
+		var seq_o: int = TradeDesk.execute_trade(
+			acct, hold_id, from_port, good_o, MarketPricer.SIDE_BUY, qty_o, preview_o
+		)
+		if seq_o < 1:
+			_day_errors.append(_wrap_trade_reject(tid, TradeDesk.last_error()))
+			_clear_plan(t, sid)
+			idle_map[String(sid)] = idle + 1
+			return stats
+		var arrival_o: int = ShipRegistry.sail(acct, sid, dest_o)
+		if arrival_o < 1:
+			_day_errors.append(_err(ERR_SYS17_06, "sail", sid, "sail failed after buy"))
+			_clear_plan(t, sid)
+			return stats
+		var plan_o := {
+			"phase": TradeEvaluator.PHASE_OUTBOUND,
+			"from_port": from_port,
+			"to_port": dest_o,
+			"good_id": good_o,
+			"qty": qty_o,
+			"expected_profit_li": 0,
+		}
+		(t["plans"] as Dictionary)[String(sid)] = plan_o
+		t["mode"] = MODE_SAILING
+		idle_map[String(sid)] = 0
+		_queue_signal("trader_plan_set", [tid, sid, plan_o])
+		_record_season_sail(from_port, good_o, qty_o, 0)
+		M1bOrac1797.claim_after_assign(String(dest_o), String(good_o), qty_o)
+		stats["sailed"] = 1
 		return stats
 	var goods: Array = []
 	if GoodCatalog.is_loaded():
