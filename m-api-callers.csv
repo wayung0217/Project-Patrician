@@ -1,0 +1,185 @@
+m-api-callers.csv
+file,line,caller_func,kind,symbol,visibility,layer,raw
+autoload/cash_ledger.gd,63,,comment,grant_genesis_cash,public_func,autoload,## D-23c／WP-36: second sole exception for TraderRegistry.grant_genesis_cash()；清單本身不改。
+autoload/sim_loop.gd,157,boot,comment,,comment,autoload,# D-23g／WP-36: TraderRegistry after IntelLedger; load only when layers.TRADERS enabled.
+autoload/sim_loop.gd,158,boot,dot,is_enabled,public_func,autoload,if TraderRegistry.is_enabled():
+autoload/sim_loop.gd,159,boot,dot,load_and_validate,public_func,autoload,errors.append_array(TraderRegistry.load_and_validate())
+autoload/sim_loop.gd,218,boot,dot,is_enabled,public_func,autoload,if TraderRegistry.is_enabled():
+autoload/sim_loop.gd,219,boot,dot,apply_boot_steps,public_func,autoload,var tr_errors: Array = TraderRegistry.apply_boot_steps()
+autoload/sim_loop.gd,271,tick_day,comment,,comment,autoload,"# 25.1 F／D-34d: IntelLedger.daily_step after ShipRegistry, before TraderRegistry."
+autoload/sim_loop.gd,275,tick_day,comment,daily_step,public_func,autoload,# 17.1 F／WP-36: TraderRegistry.daily_step after IntelLedger.
+autoload/sim_loop.gd,276,tick_day,dot,is_enabled,public_func,autoload,if TraderRegistry.is_enabled() and TraderRegistry.is_loaded():
+autoload/sim_loop.gd,276,tick_day,dot,is_loaded,public_func,autoload,if TraderRegistry.is_enabled() and TraderRegistry.is_loaded():
+autoload/sim_loop.gd,277,tick_day,dot,daily_step,public_func,autoload,day_errors.append_array(TraderRegistry.daily_step(Clock.day))
+autoload/sim_loop.gd,319,tick_day,dot,is_enabled,public_func,autoload,if TraderRegistry.is_enabled() and TraderRegistry.is_loaded():
+autoload/sim_loop.gd,319,tick_day,dot,is_loaded,public_func,autoload,if TraderRegistry.is_enabled() and TraderRegistry.is_loaded():
+autoload/sim_loop.gd,320,tick_day,dot,flush_signals,public_func,autoload,TraderRegistry.flush_signals()
+autoload/trader_registry.gd,2,,comment,,comment,autoload,## Autoload: TraderRegistry — SYS-17 ST-TRADER (03_Systems 17.1／WP-36／D-104(c)／D-109).
+autoload/trader_registry.gd,233,load_and_validate,mention,,mention,autoload,"errors.append(_err(ERR_SYS17_01, ""Params"", null, ""Params must load before TraderRegistry""))"
+autoload/trader_registry.gd,297,grant_genesis_cash,dot,grant_genesis_cash,public_func,autoload,"assert(_loaded or _enabled, ""TraderRegistry.grant_genesis_cash before enable"")"
+autoload/trader_registry.gd,327,grant_genesis_cash,mention,,mention,autoload,"push_error(""TraderRegistry: genesis post failed %s"" % str(_last_error))"
+autoload/trader_registry.gd,1043,_draft_ok,mention,,mention,autoload,"push_error(""TraderRegistry: SHIP_DRAFT missing type %s (C-06)"" % type_s)"
+autoload/trader_registry.gd,1084,_note_plan_inconsistent,mention,,mention,autoload,"push_error(""TraderRegistry: %s"" % str(e))"
+autoload/trader_registry.gd,1143,_record,mention,,mention,autoload,"push_error(""TraderRegistry: %s"" % str(_last_error))"
+autoload/trader_registry.gd,1152,_emit,mention,,mention,autoload,"push_error(""TraderRegistry: %s"" % str(e))"
+project.godot,3,,comment,,comment,project,; … → ShipRegistry → IntelLedger → TraderRegistry → SimLoop
+project.godot,30,,autoload_register,TraderRegistry,autoload_register,project,"TraderRegistry=""*res://autoload/trader_registry.gd"""
+sim/m1b_diag_z.gd,55,record_roster_after_boot,dot,is_enabled,public_func,sim,if TraderRegistry.is_enabled() and TraderRegistry.is_loaded():
+sim/m1b_diag_z.gd,55,record_roster_after_boot,dot,is_loaded,public_func,sim,if TraderRegistry.is_enabled() and TraderRegistry.is_loaded():
+sim/m1b_diag_z.gd,56,record_roster_after_boot,dot,all_trader_ids,public_func,sim,for tid_v in TraderRegistry.all_trader_ids():
+sim/m1b_diag_z.gd,58,record_roster_after_boot,dot,get_trader,public_func,sim,var t: Variant = TraderRegistry.get_trader(StringName(tid))
+sim/sampler.gd,28,,comment,,comment,sim,## D-110(d): trader_summary（Lane A fills TraderRegistry; zeros until then）.
+sim/sampler.gd,192,_sample_trader_row,comment,,comment,sim,## D-110(d) trader_summary — TraderRegistry public queries when Lane A present.
+sim/sampler.gd,200,_sample_trader_row,has_method,season_sail_count,public_func,sim,"if tre.has_method(""season_sail_count""):"
+sim/sampler.gd,201,_sample_trader_row,call,season_sail_count,public_func,sim,"sail = int(tre.call(""season_sail_count"", StringName(port_s), season_index))"
+sim/sampler.gd,202,_sample_trader_row,has_method,ships_in_port_count,public_func,sim,"if tre.has_method(""ships_in_port_count""):"
+sim/sampler.gd,203,_sample_trader_row,call,ships_in_port_count,public_func,sim,"in_port = int(tre.call(""ships_in_port_count"", StringName(port_s)))"
+sim/sampler.gd,204,_sample_trader_row,has_method,frozen_trader_count,public_func,sim,"if tre.has_method(""frozen_trader_count""):"
+sim/sampler.gd,205,_sample_trader_row,call,frozen_trader_count,public_func,sim,"frozen = int(tre.call(""frozen_trader_count"", StringName(port_s)))"
+sim/sampler.gd,206,_sample_trader_row,has_method,season_cargo_dan,public_func,sim,"if tre.has_method(""season_cargo_dan""):"
+sim/sampler.gd,207,_sample_trader_row,call,season_cargo_dan,public_func,sim,"var cargo: Variant = tre.call(""season_cargo_dan"", StringName(port_s), season_index)"
+sim/sampler.gd,211,_sample_trader_row,has_method,season_avg_daily_margin_li,public_func,sim,"if tre.has_method(""season_avg_daily_margin_li""):"
+sim/sampler.gd,212,_sample_trader_row,call,season_avg_daily_margin_li,public_func,sim,"avg_margin = int(tre.call(""season_avg_daily_margin_li"", StringName(port_s), season_index))"
+sim/sampler.gd,228,_trader_registry,has_singleton,Engine.has_singleton,has_singleton,sim,"if Engine.has_singleton(""TraderRegistry""):"
+sim/sampler.gd,229,_trader_registry,singleton,Engine.get_singleton,singleton,sim,"return Engine.get_singleton(""TraderRegistry"") as Object"
+sim/sampler.gd,232,_trader_registry,get_node,get_node_or_null,get_node,sim,"var n: Node = (tree as SceneTree).root.get_node_or_null(""TraderRegistry"")"
+sim/sim_engine.gd,151,_run_one_job,comment,load,comment,sim,## F1／D-120(b)①: TRADERS／QUAL_OPEN before SimLoop.boot (TraderRegistry.load gates on is_enabled).
+sim/sim_engine.gd,154,_run_one_job,dot,set_layers,public_func,sim,"TraderRegistry.set_layers(traders_on, qual_open)"
+sim/sim_engine.gd,156,_run_one_job,dot,set_rng_seed,public_func,sim,TraderRegistry.set_rng_seed(seed)
+sim/sim_engine.gd,160,_run_one_job,dot,set_diag_z,public_func,sim,TraderRegistry.set_diag_z(diag_z if diag_z.is_active() else null)
+sim/sim_engine.gd,196,_run_one_job,dot,set_diag_z,public_func,sim,TraderRegistry.set_diag_z(null)
+sim/sim_engine.gd,219,_run_one_job,dot,set_diag_z,public_func,sim,TraderRegistry.set_diag_z(null)
+sim/sim_engine.gd,297,_run_one_job,dot,set_diag_z,public_func,sim,TraderRegistry.set_diag_z(null)
+tests/unit/test_d123_opening_board_1766.gd,35,before_each,dot,set_layers,public_func,tests,"TraderRegistry.set_layers(false, false)"
+tests/unit/test_d123_opening_board_1766.gd,36,before_each,dot,clear_intel_overrides,public_func,tests,TraderRegistry.clear_intel_overrides()
+tests/unit/test_d123_opening_board_1766.gd,37,before_each,dot,_clear_runtime,private_func,tests,TraderRegistry._clear_runtime()
+tests/unit/test_d123_opening_board_1766.gd,42,after_each,dot,set_layers,public_func,tests,"TraderRegistry.set_layers(false, false)"
+tests/unit/test_d123_opening_board_1766.gd,43,after_each,dot,clear_intel_overrides,public_func,tests,TraderRegistry.clear_intel_overrides()
+tests/unit/test_d123_opening_board_1766.gd,44,after_each,dot,_clear_runtime,private_func,tests,TraderRegistry._clear_runtime()
+tests/unit/test_d123_opening_board_1766.gd,155,test_K2_explore_sails_without_opening_board,dot,_process_ship_day,private_func,tests,var st: Dictionary = TraderRegistry._process_ship_day(
+tests/unit/test_d123_opening_board_1766.gd,157,test_K2_explore_sails_without_opening_board,dot,_traders,dot,tests,"TraderRegistry._traders[""TR-001""][""ship_ids""][0],"
+tests/unit/test_d123_opening_board_1766.gd,189,test_K4_formal_boot_30d_sail_buy_sell_no_manual_board,dot,_intel_override,dot,tests,"assert_eq(TraderRegistry._intel_override.size(), 0)"
+tests/unit/test_d123_opening_board_1766.gd,202,test_K4_formal_boot_30d_sail_buy_sell_no_manual_board,dot,all_trader_ids,public_func,tests,for tid_v in TraderRegistry.all_trader_ids():
+tests/unit/test_d123_opening_board_1766.gd,204,test_K4_formal_boot_30d_sail_buy_sell_no_manual_board,dot,_traders,dot,tests,var t: Dictionary = TraderRegistry._traders[String(tid)]
+tests/unit/test_d123_opening_board_1766.gd,211,test_K4_formal_boot_30d_sail_buy_sell_no_manual_board,dot,_process_ship_day,private_func,tests,"var st: Dictionary = TraderRegistry._process_ship_day(tid, sid, day, false)"
+tests/unit/test_d123_opening_board_1766.gd,304,_boot_traders_mini,dot,set_layers,public_func,tests,"TraderRegistry.set_layers(true, true)"
+tests/unit/test_d123_opening_board_1766.gd,305,_boot_traders_mini,dot,set_rng_seed,public_func,tests,TraderRegistry.set_rng_seed(1)
+tests/unit/test_d123_opening_board_1766.gd,306,_boot_traders_mini,dot,_enabled,dot,tests,TraderRegistry._enabled = true
+tests/unit/test_d123_opening_board_1766.gd,307,_boot_traders_mini,dot,_qual_open,dot,tests,TraderRegistry._qual_open = true
+tests/unit/test_d123_opening_board_1766.gd,308,_boot_traders_mini,dot,_loaded,dot,tests,TraderRegistry._loaded = true
+tests/unit/test_d123_opening_board_1766.gd,309,_boot_traders_mini,dot,_genesis_granted,dot,tests,TraderRegistry._genesis_granted = false
+tests/unit/test_d123_opening_board_1766.gd,310,_boot_traders_mini,dot,_traders,dot,tests,TraderRegistry._traders.clear()
+tests/unit/test_d123_opening_board_1766.gd,311,_boot_traders_mini,dot,_load_curve,private_func,tests,TraderRegistry._load_curve()
+tests/unit/test_d123_opening_board_1766.gd,316,_boot_traders_mini,dot,_traders,dot,tests,TraderRegistry._traders[String(tid)] = {
+tests/unit/test_d123_opening_board_1766.gd,322,_boot_traders_mini,dot,MODE_IDLE,dot,tests,"""mode"": TraderRegistry.MODE_IDLE,"
+tests/unit/test_d123_opening_board_1766.gd,328,_boot_traders_mini,dot,grant_genesis_cash,public_func,tests,"assert_eq(TraderRegistry.grant_genesis_cash(), OK)"
+tests/unit/test_d123_opening_board_1766.gd,332,_boot_traders_mini,dot,all_trader_ids,public_func,tests,for tid2 in TraderRegistry.all_trader_ids():
+tests/unit/test_d123_opening_board_1766.gd,333,_boot_traders_mini,dot,_traders,dot,tests,var t: Dictionary = TraderRegistry._traders[String(tid2)]
+tests/unit/test_d123_opening_board_1766.gd,335,_boot_traders_mini,dot,SHIP_TYPE,dot,tests,"TraderRegistry.SHIP_TYPE, t[""account_id""], StringName(PORT_A), crew_n"
+tests/unit/test_d123_opening_board_1766.gd,341,_boot_traders_mini,dot,_build_voyage_matrix,private_func,tests,TraderRegistry._build_voyage_matrix()
+tests/unit/test_d123_opening_board_1766.gd,346,_cap_trader_cash,dot,all_trader_ids,public_func,tests,for tid_v in TraderRegistry.all_trader_ids():
+tests/unit/test_d123_opening_board_1766.gd,347,_cap_trader_cash,dot,_traders,dot,tests,"var acct: StringName = TraderRegistry._traders[String(tid_v)][""account_id""]"
+tests/unit/test_lane_f_wp36_1758.gd,19,before_each,dot,set_layers,public_func,tests,"TraderRegistry.set_layers(false, false)"
+tests/unit/test_lane_f_wp36_1758.gd,20,before_each,dot,clear_intel_overrides,public_func,tests,TraderRegistry.clear_intel_overrides()
+tests/unit/test_lane_f_wp36_1758.gd,21,before_each,dot,_clear_runtime,private_func,tests,TraderRegistry._clear_runtime()
+tests/unit/test_lane_f_wp36_1758.gd,25,after_each,dot,set_layers,public_func,tests,"TraderRegistry.set_layers(false, false)"
+tests/unit/test_lane_f_wp36_1758.gd,26,after_each,dot,clear_intel_overrides,public_func,tests,TraderRegistry.clear_intel_overrides()
+tests/unit/test_lane_f_wp36_1758.gd,27,after_each,dot,_clear_runtime,private_func,tests,TraderRegistry._clear_runtime()
+tests/unit/test_lane_f_wp36_1758.gd,35,test_F1_set_layers_traders_off_skips_load,dot,set_layers,public_func,tests,"TraderRegistry.set_layers(false, true)"
+tests/unit/test_lane_f_wp36_1758.gd,36,test_F1_set_layers_traders_off_skips_load,dot,is_enabled,public_func,tests,assert_false(TraderRegistry.is_enabled())
+tests/unit/test_lane_f_wp36_1758.gd,37,test_F1_set_layers_traders_off_skips_load,dot,load_and_validate,public_func,tests,"assert_eq(TraderRegistry.load_and_validate().size(), 0)"
+tests/unit/test_lane_f_wp36_1758.gd,38,test_F1_set_layers_traders_off_skips_load,dot,is_loaded,public_func,tests,assert_false(TraderRegistry.is_loaded())
+tests/unit/test_lane_f_wp36_1758.gd,39,test_F1_set_layers_traders_off_skips_load,dot,apply_boot_steps,public_func,tests,"assert_eq(TraderRegistry.apply_boot_steps().size(), 0)"
+tests/unit/test_lane_f_wp36_1758.gd,40,test_F1_set_layers_traders_off_skips_load,dot,all_trader_ids,public_func,tests,"assert_eq(TraderRegistry.all_trader_ids().size(), 0)"
+tests/unit/test_lane_f_wp36_1758.gd,90,test_F2_dest_intel_uses_board_for_present_port_origin,dot,_dest_intel,private_func,tests,var empty: Dictionary = TraderRegistry._dest_intel(
+tests/unit/test_lane_f_wp36_1758.gd,96,test_F2_dest_intel_uses_board_for_present_port_origin,dot,_dest_intel,private_func,tests,var hit: Dictionary = TraderRegistry._dest_intel(
+tests/unit/test_lane_f_wp36_1758.gd,130,test_F3_same_seed_explore_identical,dot,set_rng_seed,public_func,tests,TraderRegistry.set_rng_seed(11)
+tests/unit/test_lane_f_wp36_1758.gd,131,test_F3_same_seed_explore_identical,dot,_pick_explore_traders,private_func,tests,var a: Dictionary = TraderRegistry._pick_explore_traders(5)
+tests/unit/test_lane_f_wp36_1758.gd,132,test_F3_same_seed_explore_identical,dot,_pick_explore_traders,private_func,tests,var b: Dictionary = TraderRegistry._pick_explore_traders(5)
+tests/unit/test_lane_f_wp36_1758.gd,141,test_F3_seeds_1_vs_2_explore_differ_some_day,dot,set_rng_seed,public_func,tests,TraderRegistry.set_rng_seed(1)
+tests/unit/test_lane_f_wp36_1758.gd,142,test_F3_seeds_1_vs_2_explore_differ_some_day,dot,_pick_explore_traders,private_func,tests,var a: Dictionary = TraderRegistry._pick_explore_traders(day)
+tests/unit/test_lane_f_wp36_1758.gd,143,test_F3_seeds_1_vs_2_explore_differ_some_day,dot,set_rng_seed,public_func,tests,TraderRegistry.set_rng_seed(2)
+tests/unit/test_lane_f_wp36_1758.gd,144,test_F3_seeds_1_vs_2_explore_differ_some_day,dot,_pick_explore_traders,private_func,tests,var b: Dictionary = TraderRegistry._pick_explore_traders(day)
+tests/unit/test_lane_f_wp36_1758.gd,166,test_F4_top_n_missing_refuses_trader_load,dot,set_layers,public_func,tests,"TraderRegistry.set_layers(true, true)"
+tests/unit/test_lane_f_wp36_1758.gd,168,test_F4_top_n_missing_refuses_trader_load,dot,load_and_validate,public_func,tests,"assert_eq(TraderRegistry.load_and_validate().size(), 0)"
+tests/unit/test_lane_f_wp36_1758.gd,182,test_F4_draft_unknown_type_errors_no_default,dot,_draft_ok,private_func,tests,"assert_false(TraderRegistry._draft_ok(sid, StringName(PORT_B)))"
+tests/unit/test_lane_f_wp36_1758.gd,217,_seed_mini_roster,dot,set_layers,public_func,tests,"TraderRegistry.set_layers(true, true)"
+tests/unit/test_lane_f_wp36_1758.gd,218,_seed_mini_roster,dot,_enabled,dot,tests,TraderRegistry._enabled = true
+tests/unit/test_lane_f_wp36_1758.gd,219,_seed_mini_roster,dot,_loaded,dot,tests,TraderRegistry._loaded = true
+tests/unit/test_lane_f_wp36_1758.gd,220,_seed_mini_roster,dot,_traders,dot,tests,TraderRegistry._traders = {
+tests/unit/test_lane_f_wp36_1758.gd,245,_boot_intel_mini,dot,set_layers,public_func,tests,"TraderRegistry.set_layers(true, true)"
+tests/unit/test_lane_f_wp36_1758.gd,246,_boot_intel_mini,dot,_enabled,dot,tests,TraderRegistry._enabled = true
+tests/unit/test_lane_f_wp36_1758.gd,247,_boot_intel_mini,dot,_loaded,dot,tests,TraderRegistry._loaded = true
+tests/unit/test_perf_afford_1787.gd,5,,comment,,comment,tests,## ★ 缺口（無法在不碰 TraderRegistry _ 成員下保留；本 PR 新測不在 gut 基準，移除不觸發 REMOVED_NAMES）：
+tests/unit/test_perf_afford_1787.gd,65,before_each,dot,set_layers,public_func,tests,"TraderRegistry.set_layers(false, false)"
+tests/unit/test_perf_afford_1787.gd,66,before_each,dot,clear_intel_overrides,public_func,tests,TraderRegistry.clear_intel_overrides()
+tests/unit/test_perf_afford_1787.gd,67,before_each,dot,load_and_validate,public_func,tests,"assert_eq(TraderRegistry.load_and_validate().size(), 0)"
+tests/unit/test_perf_afford_1787.gd,73,after_each,dot,set_layers,public_func,tests,"TraderRegistry.set_layers(false, false)"
+tests/unit/test_perf_afford_1787.gd,74,after_each,dot,clear_intel_overrides,public_func,tests,TraderRegistry.clear_intel_overrides()
+tests/unit/test_perf_afford_1787.gd,75,after_each,dot,load_and_validate,public_func,tests,"assert_eq(TraderRegistry.load_and_validate().size(), 0)"
+tests/unit/test_perf_afford_1787.gd,151,test_17_87_EX_17_02_01_precise_pick_B,comment,,comment,tests,## coarse mid 代理選港等價性見缺口（需 TraderRegistry 私有成員）；本測只保留精確例。
+tests/unit/test_perf_afford_1788.gd,6,,comment,,comment,tests,## ★ 缺口（H4 mid_price 區域快取）：無法在不碰 TraderRegistry _ 成員下計數 mid_price
+tests/unit/test_sim_loop.gd,136,test_WP59_autoload_order_2_2_01,comment,,comment,tests,# … → ShipRegistry → IntelLedger → TraderRegistry → SimLoop
+tests/unit/test_sim_loop.gd,152,test_WP59_autoload_order_2_2_01,mention,,mention,tests,"""TraderRegistry"","
+tests/unit/test_trader_registry_wp36.gd,19,before_each,dot,set_layers,public_func,tests,"TraderRegistry.set_layers(false, false)"
+tests/unit/test_trader_registry_wp36.gd,20,before_each,dot,clear_intel_overrides,public_func,tests,TraderRegistry.clear_intel_overrides()
+tests/unit/test_trader_registry_wp36.gd,22,before_each,dot,_clear_runtime,private_func,tests,TraderRegistry._clear_runtime()
+tests/unit/test_trader_registry_wp36.gd,26,after_each,dot,set_layers,public_func,tests,"TraderRegistry.set_layers(false, false)"
+tests/unit/test_trader_registry_wp36.gd,27,after_each,dot,_clear_runtime,private_func,tests,TraderRegistry._clear_runtime()
+tests/unit/test_trader_registry_wp36.gd,102,test_TST_SYS17_06_genesis_twice_rejects,dot,grant_genesis_cash,public_func,tests,"assert_eq(TraderRegistry.grant_genesis_cash(), FAILED)"
+tests/unit/test_trader_registry_wp36.gd,104,test_TST_SYS17_06_genesis_twice_rejects,dot,last_error,public_func,tests,"StringName(TraderRegistry.last_error().get(ErrorInfoUtil.KEY_CODE, &"""")),"
+tests/unit/test_trader_registry_wp36.gd,105,test_TST_SYS17_06_genesis_twice_rejects,dot,ERR_SYS17_02,dot,tests,TraderRegistry.ERR_SYS17_02
+tests/unit/test_trader_registry_wp36.gd,113,test_TST_SYS17_07_ships_full_crew_no_beggar_drain,dot,all_trader_ids,public_func,tests,var ids: PackedStringArray = TraderRegistry.all_trader_ids()
+tests/unit/test_trader_registry_wp36.gd,115,test_TST_SYS17_07_ships_full_crew_no_beggar_drain,dot,get_trader,public_func,tests,var t: Dictionary = TraderRegistry.get_trader(ids[0])
+tests/unit/test_trader_registry_wp36.gd,142,test_WP36_per_ship_plan_dictionary,dot,all_trader_ids,public_func,tests,var tid: StringName = TraderRegistry.all_trader_ids()[0]
+tests/unit/test_trader_registry_wp36.gd,143,test_WP36_per_ship_plan_dictionary,dot,get_trader,public_func,tests,var t: Dictionary = TraderRegistry.get_trader(tid)
+tests/unit/test_trader_registry_wp36.gd,161,test_WP36_freeze_skip_daily,dot,all_trader_ids,public_func,tests,for tid_v in TraderRegistry.all_trader_ids():
+tests/unit/test_trader_registry_wp36.gd,162,test_WP36_freeze_skip_daily,dot,get_trader,public_func,tests,var t0: Dictionary = TraderRegistry.get_trader(tid_v)
+tests/unit/test_trader_registry_wp36.gd,163,test_WP36_freeze_skip_daily,dot,mark_frozen,public_func,tests,"TraderRegistry.mark_frozen(t0[""account_id""], true)"
+tests/unit/test_trader_registry_wp36.gd,164,test_WP36_freeze_skip_daily,dot,is_frozen,public_func,tests,"assert_true(TraderRegistry.is_frozen(t0[""account_id""]))"
+tests/unit/test_trader_registry_wp36.gd,165,test_WP36_freeze_skip_daily,dot,all_trader_ids,public_func,tests,var tid: StringName = TraderRegistry.all_trader_ids()[0]
+tests/unit/test_trader_registry_wp36.gd,166,test_WP36_freeze_skip_daily,dot,get_trader,public_func,tests,var before: Dictionary = TraderRegistry.get_trader(tid)
+tests/unit/test_trader_registry_wp36.gd,167,test_WP36_freeze_skip_daily,dot,daily_step,public_func,tests,TraderRegistry.daily_step(1)
+tests/unit/test_trader_registry_wp36.gd,168,test_WP36_freeze_skip_daily,dot,get_trader,public_func,tests,var after: Dictionary = TraderRegistry.get_trader(tid)
+tests/unit/test_trader_registry_wp36.gd,175,test_TST_SYS17_04_insufficient_cash_rejects_whole,dot,all_trader_ids,public_func,tests,var tid: StringName = TraderRegistry.all_trader_ids()[0]
+tests/unit/test_trader_registry_wp36.gd,176,test_TST_SYS17_04_insufficient_cash_rejects_whole,dot,get_trader,public_func,tests,var t: Dictionary = TraderRegistry.get_trader(tid)
+tests/unit/test_trader_registry_wp36.gd,190,test_TST_SYS17_04_insufficient_cash_rejects_whole,dot,all_trader_ids,public_func,tests,for tid_v in TraderRegistry.all_trader_ids():
+tests/unit/test_trader_registry_wp36.gd,193,test_TST_SYS17_04_insufficient_cash_rejects_whole,dot,get_trader,public_func,tests,var to: Dictionary = TraderRegistry.get_trader(tid_v)
+tests/unit/test_trader_registry_wp36.gd,194,test_TST_SYS17_04_insufficient_cash_rejects_whole,dot,mark_frozen,public_func,tests,"TraderRegistry.mark_frozen(to[""account_id""], true)"
+tests/unit/test_trader_registry_wp36.gd,197,test_TST_SYS17_04_insufficient_cash_rejects_whole,dot,set_intel_override,public_func,tests,"TraderRegistry.set_intel_override(StringName(PORT_B), StringName(GOOD), 2000, 0.0)"
+tests/unit/test_trader_registry_wp36.gd,198,test_TST_SYS17_04_insufficient_cash_rejects_whole,dot,daily_step,public_func,tests,TraderRegistry.daily_step(1)
+tests/unit/test_trader_registry_wp36.gd,199,test_TST_SYS17_04_insufficient_cash_rejects_whole,dot,get_trader,public_func,tests,t = TraderRegistry.get_trader(tid)
+tests/unit/test_trader_registry_wp36.gd,207,test_TST_SYS17_02_decision_uses_override_not_foreign_stock,dot,set_intel_override,public_func,tests,"TraderRegistry.set_intel_override(StringName(PORT_B), StringName(GOOD), 1500, 0.0)"
+tests/unit/test_trader_registry_wp36.gd,208,test_TST_SYS17_02_decision_uses_override_not_foreign_stock,dot,_dest_intel,private_func,tests,var a: Dictionary = TraderRegistry._dest_intel(
+tests/unit/test_trader_registry_wp36.gd,216,test_TST_SYS17_02_decision_uses_override_not_foreign_stock,dot,_dest_intel,private_func,tests,var b: Dictionary = TraderRegistry._dest_intel(
+tests/unit/test_trader_registry_wp36.gd,224,test_TST_SYS17_03_qual_open_allows_ports,dot,_qual_open,dot,tests,assert_true(TraderRegistry._qual_open)
+tests/unit/test_trader_registry_wp36.gd,225,test_TST_SYS17_03_qual_open_allows_ports,dot,_can_enter,private_func,tests,"assert_true(TraderRegistry._can_enter(&""ACT-TR-001"", StringName(PORT_A)))"
+tests/unit/test_trader_registry_wp36.gd,229,test_TST_SYS17_05_deterministic_explore_pick,dot,set_rng_seed,public_func,tests,TraderRegistry.set_rng_seed(7)
+tests/unit/test_trader_registry_wp36.gd,230,test_TST_SYS17_05_deterministic_explore_pick,dot,set_layers,public_func,tests,"TraderRegistry.set_layers(true, true)"
+tests/unit/test_trader_registry_wp36.gd,232,test_TST_SYS17_05_deterministic_explore_pick,dot,_traders,dot,tests,TraderRegistry._traders = {
+tests/unit/test_trader_registry_wp36.gd,237,test_TST_SYS17_05_deterministic_explore_pick,dot,_loaded,dot,tests,TraderRegistry._loaded = true
+tests/unit/test_trader_registry_wp36.gd,238,test_TST_SYS17_05_deterministic_explore_pick,dot,_enabled,dot,tests,TraderRegistry._enabled = true
+tests/unit/test_trader_registry_wp36.gd,242,test_TST_SYS17_05_deterministic_explore_pick,dot,_pick_explore_traders,private_func,tests,var a: Dictionary = TraderRegistry._pick_explore_traders(3)
+tests/unit/test_trader_registry_wp36.gd,243,test_TST_SYS17_05_deterministic_explore_pick,dot,_pick_explore_traders,private_func,tests,var b: Dictionary = TraderRegistry._pick_explore_traders(3)
+tests/unit/test_trader_registry_wp36.gd,249,test_TST_SYS17_08_retire_sets_retired_only,dot,all_trader_ids,public_func,tests,var tid: StringName = TraderRegistry.all_trader_ids()[0]
+tests/unit/test_trader_registry_wp36.gd,250,test_TST_SYS17_08_retire_sets_retired_only,dot,retire,public_func,tests,"assert_eq(TraderRegistry.retire(tid), OK)"
+tests/unit/test_trader_registry_wp36.gd,251,test_TST_SYS17_08_retire_sets_retired_only,dot,get_trader,public_func,tests,var t: Dictionary = TraderRegistry.get_trader(tid)
+tests/unit/test_trader_registry_wp36.gd,253,test_TST_SYS17_08_retire_sets_retired_only,dot,MODE_RETIRED,dot,tests,"assert_eq(StringName(t[""mode""]), TraderRegistry.MODE_RETIRED)"
+tests/unit/test_trader_registry_wp36.gd,260,test_TST_SYS17_09_genesis_entries_sum_zero,dot,all_trader_ids,public_func,tests,for tid in TraderRegistry.all_trader_ids():
+tests/unit/test_trader_registry_wp36.gd,261,test_TST_SYS17_09_genesis_entries_sum_zero,dot,get_trader,public_func,tests,var t: Dictionary = TraderRegistry.get_trader(tid)
+tests/unit/test_trader_registry_wp36.gd,317,_boot_mini,comment,,comment,tests,## Use tiny roster: temporarily patch params count via TraderRegistry direct create.
+tests/unit/test_trader_registry_wp36.gd,318,_boot_mini,dot,set_layers,public_func,tests,"TraderRegistry.set_layers(true, true)"
+tests/unit/test_trader_registry_wp36.gd,319,_boot_mini,dot,set_rng_seed,public_func,tests,TraderRegistry.set_rng_seed(1)
+tests/unit/test_trader_registry_wp36.gd,321,_boot_mini,dot,_enabled,dot,tests,TraderRegistry._enabled = true
+tests/unit/test_trader_registry_wp36.gd,322,_boot_mini,dot,_qual_open,dot,tests,TraderRegistry._qual_open = true
+tests/unit/test_trader_registry_wp36.gd,323,_boot_mini,dot,_loaded,dot,tests,TraderRegistry._loaded = true
+tests/unit/test_trader_registry_wp36.gd,324,_boot_mini,dot,_genesis_granted,dot,tests,TraderRegistry._genesis_granted = false
+tests/unit/test_trader_registry_wp36.gd,325,_boot_mini,dot,_traders,dot,tests,TraderRegistry._traders.clear()
+tests/unit/test_trader_registry_wp36.gd,326,_boot_mini,dot,_load_curve,private_func,tests,TraderRegistry._load_curve()
+tests/unit/test_trader_registry_wp36.gd,331,_boot_mini,dot,_traders,dot,tests,TraderRegistry._traders[String(tid)] = {
+tests/unit/test_trader_registry_wp36.gd,337,_boot_mini,dot,MODE_IDLE,dot,tests,"""mode"": TraderRegistry.MODE_IDLE,"
+tests/unit/test_trader_registry_wp36.gd,343,_boot_mini,dot,grant_genesis_cash,public_func,tests,"assert_eq(TraderRegistry.grant_genesis_cash(), OK)"
+tests/unit/test_trader_registry_wp36.gd,347,_boot_mini,dot,all_trader_ids,public_func,tests,for tid2 in TraderRegistry.all_trader_ids():
+tests/unit/test_trader_registry_wp36.gd,348,_boot_mini,dot,_traders,dot,tests,var t: Dictionary = TraderRegistry._traders[String(tid2)]
+tests/unit/test_trader_registry_wp36.gd,350,_boot_mini,dot,SHIP_TYPE,dot,tests,"TraderRegistry.SHIP_TYPE, t[""account_id""], port, crew_n"
+tests/unit/test_trader_registry_wp36.gd,356,_boot_mini,dot,_build_voyage_matrix,private_func,tests,TraderRegistry._build_voyage_matrix()

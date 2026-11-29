@@ -1,0 +1,121 @@
+m-loc.txt
+ASOF_HKT=2026-11-29 22:50:56 Asia/Hong_Kong
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+TIP_DOCS=e3f84aa7597bf7f7335ef7cdd587f0c76bfae320
+B9_PIN=v6.99.293
+B9_TIP=v6.99.350
+M=M1
+
+## related file loc (path blob lines bytes)
+autoload/trader_registry.gd	bdb1601f212a2f286033596cddc2d0fbd5a1819c	1180	41450
+core/trade_evaluator.gd	77d1932a7f54f71982559d26ef036553073233d9	115	3787
+autoload/intel_ledger.gd	bf057cf9551c155b6117425e30fb572a3e0d28d8	873	29348
+autoload/ship_registry.gd	73e90c6cbcaf1b2061864465e535def1ec6a974c	872	28869
+autoload/trade_desk.gd	a4782bfe07101e9f84835463ec212346ccf001e1	430	13407
+sim/sampler.gd	af67966779ca4aab89fbca514afe4b8fbc48b66f	343	12707
+sim/sim_engine.gd	72ae877d7eca53b77ffc0e7d4523c0477bfefa2a	479	18031
+autoload/sim_loop.gd	8655fada4f7d49aa747697d2b071bb730b009b27	405	18057
+project.godot	e3278eff8de2a10032ecff92a749fdafa714dda0	35	1241
+
+## autoload order PIN
+16	Params="*res://autoload/params.gd"
+17	Clock="*res://autoload/clock.gd"
+18	GoodCatalog="*res://autoload/good_catalog.gd"
+19	PortRegistry="*res://autoload/port_registry.gd"
+20	SeaLanes="*res://autoload/sea_lanes.gd"
+21	GoodsLedger="*res://autoload/goods_ledger.gd"
+22	MarketPricer="*res://autoload/market_pricer.gd"
+23	CashLedger="*res://autoload/cash_ledger.gd"
+24	TradeDesk="*res://autoload/trade_desk.gd"
+25	BuildingEconomy="*res://autoload/building_economy.gd"
+26	PopulationModel="*res://autoload/population_model.gd"
+27	DemandModel="*res://core/demand_model.gd"
+28	ShipRegistry="*res://autoload/ship_registry.gd"
+29	IntelLedger="*res://autoload/intel_ledger.gd"
+30	TraderRegistry="*res://autoload/trader_registry.gd"
+31	SimLoop="*res://autoload/sim_loop.gd"
+TRADERREGISTRY_LINE=30
+TRADERREGISTRY_INDEX=15_of_16
+BEFORE=IntelLedger
+AFTER=SimLoop
+
+TRADER_REGISTRY_BLOB=bdb1601f212a2f286033596cddc2d0fbd5a1819c
+TRADE_EVALUATOR_BLOB=77d1932a7f54f71982559d26ef036553073233d9
+PUBLIC_FUNC_N=24
+PRIVATE_FUNC_N=35
+SIGNAL_N=2
+
+## trader_registry public methods (PIN)
+82	func season_sail_count(port_id: StringName, season_index: int) -> int
+87	func season_cargo_dan(port_id: StringName, season_index: int) -> Dictionary
+95	func season_avg_daily_margin_li(port_id: StringName, season_index: int) -> int
+103	func ships_in_port_count(port_id: StringName) -> int
+123	func frozen_trader_count(port_id: StringName) -> int
+164	func set_layers(traders_on: bool, qual_open: bool) -> void
+170	func set_rng_seed(seed: int) -> void
+174	func set_diag_z(diag: RefCounted) -> void
+179	func set_intel_override(port_id: StringName, good_id: StringName, mid_li: Variant, weeks: Variant = null) -> void
+188	func clear_intel_overrides() -> void
+192	func mark_frozen(account_id: StringName, frozen: bool = true) -> void
+201	func is_frozen(account_id: StringName) -> bool
+207	func is_loaded() -> bool
+211	func is_enabled() -> bool
+215	func last_error() -> Dictionary
+219	func take_day_errors() -> Array
+225	func load_and_validate() -> Array
+269	func apply_boot_steps() -> Array
+295	func grant_genesis_cash() -> Error
+333	func get_trader(id: StringName) -> Variant
+343	func all_trader_ids() -> PackedStringArray
+349	func retire(trader_id: StringName) -> Error
+369	func daily_step(day: int) -> Array
+423	func flush_signals() -> void
+
+## trader_registry signals (PIN)
+7	signal trader_plan_set(trader_id: StringName, ship_id: StringName, plan: Dictionary)
+8	signal trader_retired(trader_id: StringName)
+
+## trade_evaluator public static (PIN)
+14	static func daily_marginal_profit( sell_revenue_li: int, buy_cost_li: int, tax_li: int, voyage_days: int ) -> int
+25	static func estimate_sell_revenue_li( anchor_li: int, weekly_potential: float, w0: float, qty: int ) -> int
+44	static func decide_sail_or_idle( best_daily_profit_li: int, best_buy_cost_li: int, best_sell_revenue_li: int, idle_days: int, profit_min_li: int, idle_days_max: int, loss_tol_ppm: int, ppm_scale: int ) -> Dictionary
+73	static func pick_best_candidate(candidates: Array) -> Dictionary
+101	static func coarse_score(mid_li: int, qty: int, rough_buy_li: int, voyage_days: int) -> int
+107	static func empty_plan() -> Dictionary
+
+## trader_registry private methods (PIN name line)
+78	_ready
+145	_season_port_key
+149	_record_season_sail
+438	_step_create_roster
+465	_step_assign_ships
+542	_opening_port_pops
+557	_largest_remainder_ports
+591	_build_voyage_matrix
+626	_refresh_freeze_from_arrears
+638	_build_board_cache_day
+643	_pick_explore_traders
+670	_process_ship_day
+695	_try_sell
+721	_evaluate_and_maybe_sail
+956	_filter_explore_candidates
+969	_estimate_sell_revenue
+988	_dest_intel
+1016	_can_enter
+1027	_can_trade_good
+1033	_draft_ok
+1049	_afford_qty_cached
+1064	_mid_price_cached
+1077	_clear_plan
+1081	_note_plan_inconsistent
+1087	_wrap_trade_reject
+1096	_load_curve
+1104	_clear_runtime
+1125	_clear_runtime_keep_layers
+1137	_clear_last
+1141	_record
+1146	_err
+1150	_emit
+1155	_queue_signal
+1159	_array_len
+1169	_to_int_array

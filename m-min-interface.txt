@@ -1,0 +1,66 @@
+m-min-interface.txt
+ASOF_HKT=2026-11-29 22:50:56 Asia/Hong_Kong
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+M=M7
+SCOPE=SimLoop and other product modules if TraderRegistry replaced. From M1 callers + M5 sampler queries. 17.1 H listed even if product_call_n=0. Tests omitted. No design.
+
+## list
+FUNC func daily_step(day: int) -> Array src=H pin_line=369 product_call_n=1
+  CALL autoload/sim_loop.gd:277:tick_day:dot
+FUNC func get_trader(id: StringName) -> Variant src=H pin_line=333 product_call_n=1
+  CALL sim/m1b_diag_z.gd:58:record_roster_after_boot:dot
+FUNC func all_trader_ids() -> PackedStringArray src=H pin_line=343 product_call_n=1
+  CALL sim/m1b_diag_z.gd:56:record_roster_after_boot:dot
+FUNC func grant_genesis_cash() -> Error src=H pin_line=295 product_call_n=0
+FUNC func retire(trader_id: StringName) -> Error src=H pin_line=349 product_call_n=0
+FUNC func last_error() -> Dictionary src=H pin_line=215 product_call_n=0
+SIGNAL signal trader_plan_set(trader_id: StringName, ship_id: StringName, plan: Dictionary) src=H pin_line=7
+SIGNAL signal trader_retired(trader_id: StringName) src=H pin_line=8
+FUNC func apply_boot_steps() -> Array src=M1_product pin_line=269 product_call_n=1
+  CALL autoload/sim_loop.gd:219:boot:dot
+FUNC func flush_signals() -> void src=M1_product pin_line=423 product_call_n=1
+  CALL autoload/sim_loop.gd:320:tick_day:dot
+FUNC func frozen_trader_count(port_id: StringName) -> int src=M1_product pin_line=123 product_call_n=2
+  CALL sim/sampler.gd:204:_sample_trader_row:has_method
+  CALL sim/sampler.gd:205:_sample_trader_row:call
+FUNC func is_enabled() -> bool src=M1_product pin_line=211 product_call_n=5
+  CALL autoload/sim_loop.gd:158:boot:dot
+  CALL autoload/sim_loop.gd:218:boot:dot
+  CALL autoload/sim_loop.gd:276:tick_day:dot
+  CALL autoload/sim_loop.gd:319:tick_day:dot
+  CALL sim/m1b_diag_z.gd:55:record_roster_after_boot:dot
+FUNC func is_loaded() -> bool src=M1_product pin_line=207 product_call_n=3
+  CALL autoload/sim_loop.gd:276:tick_day:dot
+  CALL autoload/sim_loop.gd:319:tick_day:dot
+  CALL sim/m1b_diag_z.gd:55:record_roster_after_boot:dot
+FUNC func load_and_validate() -> Array src=M1_product pin_line=225 product_call_n=1
+  CALL autoload/sim_loop.gd:159:boot:dot
+FUNC func season_avg_daily_margin_li(port_id: StringName, season_index: int) -> int src=M1_product pin_line=95 product_call_n=2
+  CALL sim/sampler.gd:211:_sample_trader_row:has_method
+  CALL sim/sampler.gd:212:_sample_trader_row:call
+FUNC func season_cargo_dan(port_id: StringName, season_index: int) -> Dictionary src=M1_product pin_line=87 product_call_n=2
+  CALL sim/sampler.gd:206:_sample_trader_row:has_method
+  CALL sim/sampler.gd:207:_sample_trader_row:call
+FUNC func season_sail_count(port_id: StringName, season_index: int) -> int src=M1_product pin_line=82 product_call_n=2
+  CALL sim/sampler.gd:200:_sample_trader_row:has_method
+  CALL sim/sampler.gd:201:_sample_trader_row:call
+FUNC func set_diag_z(diag: RefCounted) -> void src=M1_product pin_line=174 product_call_n=4
+  CALL sim/sim_engine.gd:160:_run_one_job:dot
+  CALL sim/sim_engine.gd:196:_run_one_job:dot
+  CALL sim/sim_engine.gd:219:_run_one_job:dot
+  CALL sim/sim_engine.gd:297:_run_one_job:dot
+FUNC func set_layers(traders_on: bool, qual_open: bool) -> void src=M1_product pin_line=164 product_call_n=1
+  CALL sim/sim_engine.gd:154:_run_one_job:dot
+FUNC func set_rng_seed(seed: int) -> void src=M1_product pin_line=170 product_call_n=1
+  CALL sim/sim_engine.gd:156:_run_one_job:dot
+FUNC func ships_in_port_count(port_id: StringName) -> int src=M1_product pin_line=103 product_call_n=2
+  CALL sim/sampler.gd:202:_sample_trader_row:has_method
+  CALL sim/sampler.gd:203:_sample_trader_row:call
+
+## 17.1 H with product_call_n=0
+NO_PRODUCT_CALLER grant_genesis_cash
+NO_PRODUCT_CALLER retire
+NO_PRODUCT_CALLER last_error
+
+INT_ADD_PUBLIC_M=none
+INT_ADD_PUBLIC_X=gap_of

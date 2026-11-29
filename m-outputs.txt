@@ -1,0 +1,67 @@
+m-outputs.txt
+ASOF_HKT=2026-11-29 22:50:56 Asia/Hong_Kong
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+NO_SIM_RUN=yes
+M=M5
+
+## sampler queries → trader_summary columns
+HDR_TRADER_SUMMARY=run_id,seed,season_index,port_id,sail_count,ships_in_port,frozen_traders,cargo_dan_json,avg_daily_margin_li
+SOURCE=sim/sampler.gd _sample_trader_row + HDR_TRADER_SUMMARY
+WRITE=sim/csv_out.gd write_all → user://sim_out/<scenario_id>/trader_summary.csv
+COL sail_count QUERY season_sail_count pin_public=1 trader_line=82 default_if_missing=0_or_{}
+COL ships_in_port QUERY ships_in_port_count pin_public=1 trader_line=103 default_if_missing=0_or_{}
+COL frozen_traders QUERY frozen_trader_count pin_public=1 trader_line=123 default_if_missing=0_or_{}
+COL cargo_dan_json QUERY season_cargo_dan pin_public=1 trader_line=87 default_if_missing=0_or_{}
+COL avg_daily_margin_li QUERY season_avg_daily_margin_li pin_public=1 trader_line=95 default_if_missing=0_or_{}
+
+## sim_engine
+sim/sim_engine.gd:84:all_sampler.trader_summary_rows.append_array(sm.trader_summary_rows)
+sim/sim_engine.gd:151:## F1／D-120(b)①: TRADERS／QUAL_OPEN before SimLoop.boot (TraderRegistry.load gates on is_enabled).
+sim/sim_engine.gd:154:TraderRegistry.set_layers(traders_on, qual_open)
+sim/sim_engine.gd:156:TraderRegistry.set_rng_seed(seed)
+sim/sim_engine.gd:160:TraderRegistry.set_diag_z(diag_z if diag_z.is_active() else null)
+sim/sim_engine.gd:196:TraderRegistry.set_diag_z(null)
+sim/sim_engine.gd:219:TraderRegistry.set_diag_z(null)
+sim/sim_engine.gd:297:TraderRegistry.set_diag_z(null)
+sim/sim_engine.gd:418:## Format: PROGRESS pct=<job%> all_pct=<%> group=<i>/<n> <name> y=<y> q=<q> elapsed=<h:mm> eta=<h:mm> pop=<n> sails_cum=<n>
+sim/sim_engine.gd:452:var sails_cum: int = 0
+sim/sim_engine.gd:453:for row_v3 in sampler.trader_summary_rows:
+sim/sim_engine.gd:454:sails_cum += int((row_v3 as Dictionary).get("sail_count", 0))
+sim/sim_engine.gd:457:"PROGRESS pct=%.0f all_pct=%s group=%s/%s %s y=%d q=%d elapsed=%s eta=%s pop=%d sails_cum=%d"
+sim/sim_engine.gd:469:sails_cum,
+
+## sim_runner pass-through
+sim/sim_runner.gd:252:if res.has("trader_summary_rows"):
+sim/sim_runner.gd:253:(all_sampler.get("trader_summary_rows") as Array).append_array(res["trader_summary_rows"])
+sim/sim_runner.gd:337:"trader_summary_rows": [],
+sim/sim_runner.gd:345:out["trader_summary_rows"] = sm.get("trader_summary_rows")
+
+## summary.csv MET/OBS
+HDR_SUMMARY=sim/csv_out.gd MET-01..06 OBS-01..03 elapsed_ms
+FILL=sim/metrics.gd SimMetrics.compute from season_cells/season_ports/conservation_hits
+TraderRegistry_token_in_metrics.gd=0
+trader_summary_rows_in_metrics.gd=0
+sim_engine abort summary MET/OBS blank N/A (sim_engine.gd:327-351) no trader fields
+
+## obs_ext.csv
+HDR_OBS_EXT=scenario_id,combo_index,seed,season_index,port_id,good_id,obs_id,key,value
+FILL=sim/metrics.gd OBS-02/04/05 from season_ports/season_cells
+TraderRegistry_token_in_obs_ext_writer=0
+
+## csv_out write_all files
+season_cells.csv season_ports.csv daily_<port>.csv summary.csv combos.csv obs_ext.csv trader_summary.csv
+trader-specific file=trader_summary.csv only
+
+## golden-30d
+tools/run_golden_gated.sh / ci.yml golden-30d csv path=out/golden/30d.csv
+git grep trader_summary|TraderRegistry in tools+ci: see below
+25a398492fa568a223fb4802adbb4f15bc40bcbb:.github/workflows/ci.yml:742:            test -f "out/m1b_smoke/${g}/trader_summary.csv"
+25a398492fa568a223fb4802adbb4f15bc40bcbb:.github/workflows/ci.yml:809:          for name in ["summary.csv", "season_cells.csv", "season_ports.csv", "combos.csv", "trader_summary.csv"]:
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tools/run_m1b.ps1:154:  $obj.layers.TRADERS = [bool]$Spec.Traders
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tools/run_m1b_README.md:88:After a full pack, zip `out\m1b\` (keep under 150 MB; if over, keep per group `summary.csv`, `season_ports.csv`, `trader_summary.csv`, `timing.txt`, `commit_sha.txt`, `done.txt` + md5 of the rest).
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tools/run_m1b_README.md:108:3. **Trader totals** — per-group `trader_sails_total` + `trader_cargo_dan_total` from `trader_summary.csv`.
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tools/run_m1b_report.gd:184:	## 17-69 5.3: per-group trader total sails + total cargo (from trader_summary).
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tools/run_m1b_report.gd:252:	var trader_path: String = gdir.path_join("trader_summary.csv")
+
+## INT
+D/M/X do not change sim/sampler.gd sim/sim_engine.gd sim/csv_out.gd vs PIN (git diff --stat empty for those files).

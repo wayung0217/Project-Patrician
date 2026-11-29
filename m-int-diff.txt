@@ -1,0 +1,30 @@
+m-int-diff.txt
+ASOF_HKT=2026-11-29 22:50:56 Asia/Hong_Kong
+NOTE=INT not merged on MAP. Listed separately.
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+D_HEAD=abcce0e0ad0e6bbe08236012226d5f8a7f8d4510 #107
+M_HEAD=de2ab9bc310a8f58bcc70db0e9c65ec35b78ad99 #109
+X_HEAD=e84ba7c3ca061f630ccce7eb14ab32a1731d28fb #108
+PIN_TRADER_BLOB=bdb1601f212a2f286033596cddc2d0fbd5a1819c
+D_TRADER_BLOB=bdb1601f212a2f286033596cddc2d0fbd5a1819c EQUAL_PIN=yes
+M_TRADER_BLOB=db33ed87d43e9b76ee885d2b2d7e4170e8014f6a EQUAL_PIN=no
+X_TRADER_BLOB=b077a19db90de7e4e0a64bfe1dead271e0ad9fc3 EQUAL_PIN=no
+
+## D vs PIN trader/evaluator/sampler/engine/sim_loop
+empty
+
+## M vs PIN
+autoload/trader_registry.gd        |  63 ++++++++++--
+ tests/unit/test_ship_mix_1794_m.gd | 191 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 247 insertions(+), 7 deletions(-)
+M_ADDED=_ceili_mul_div:priv,_ship_type_for_index:priv
+
+## X vs PIN
+autoload/trader_registry.gd            | 174 +++++++++++++++++++++++++++------
+ tests/unit/test_a1_explore_gap_1794.gd | 141 ++++++++++++++++++++++++++
+ 2 files changed, 285 insertions(+), 30 deletions(-)
+X_ADDED=_cache_explore_gaps:priv,gap_of:pub,_select_dest_by_gap:priv,_precise_candidates_explore_by_gap:priv
+X_PUBLIC func gap_of(dest: StringName) -> int
+
+MAP did not merge D then M then X. Combined INT tree 缺 this lane.
+M and X both modify autoload/trader_registry.gd vs PIN.

@@ -1,0 +1,77 @@
+m-spec-vs-code.csv
+id,kind,spec_line,status,evidence,excerpt
+H.daily_step,H_METHOD,2172,已實作,autoload/trader_registry.gd:369 func daily_step(day: int) -> Array,17.1 H 公開方法
+H.get_trader,H_METHOD,2172,已實作,autoload/trader_registry.gd:333 func get_trader(id: StringName) -> Variant,17.1 H 公開方法
+H.all_trader_ids,H_METHOD,2172,已實作,autoload/trader_registry.gd:343 func all_trader_ids() -> PackedStringArray,17.1 H 公開方法
+H.grant_genesis_cash,H_METHOD,2172,已實作,autoload/trader_registry.gd:295 func grant_genesis_cash() -> Error,17.1 H 公開方法
+H.retire,H_METHOD,2172,已實作,autoload/trader_registry.gd:349 func retire(trader_id: StringName) -> Error,17.1 H 公開方法
+H.last_error,H_METHOD,2172,已實作,autoload/trader_registry.gd:215 func last_error() -> Dictionary,17.1 H 公開方法
+H.get_trader.return,H_DIFF,2172,與規格不同,spec Resource; code Variant/Dictionary autoload/trader_registry.gd:333,17.1 H get_trader(id)->Resource
+H.trader_plan_set.arity,H_DIFF,2172,與規格不同,"spec trader_plan_set(trader_id, plan); code trader_plan_set(trader_id, ship_id, plan) line 7",17.1 H 信號
+H.grant_genesis_cash.caller,H_DIFF,2172,與規格不同,spec 僅 SimLoop.boot 呼叫一次; PIN SimLoop.boot calls apply_boot_steps (sim_loop.gd:219) which calls grant_genesis_cash (trader_registry.gd:281),17.1 H／FRM-SYS17-06
+H.autoload.path,H_AUTOLOAD,2172,已實作,"project.godot:30 TraderRegistry=""*res://autoload/trader_registry.gd""",TraderRegistry res://autoload/trader_registry.gd
+H.autoload.order_vs_2.2-01,H_DIFF,2172,與規格不同,PIN order IntelLedger→TraderRegistry→SimLoop; 2.2-01 also lists BrokerDesk before TraderRegistry and AiRegistry after; those Autoloads 缺 in project.godot,05_TechSpec 2.2-01
+H.signal.trader_plan_set,H_SIGNAL,2172,已實作,"autoload/trader_registry.gd:7 signal trader_plan_set(trader_id: StringName, ship_id: StringName, plan: Dictionary)",17.1 H 信號
+H.signal.trader_retired,H_SIGNAL,2172,已實作,autoload/trader_registry.gd:8 signal trader_retired(trader_id: StringName),17.1 H 信號
+PRM-SYS17-MERCHANT_COUNT_MAX,PRM,2184,已實作,data/params/params_schema.json:619;autoload/trader_registry.gd:22;data/params/params_schema.json:619,"PRM-SYS17-MERCHANT_COUNT_MAX,散商人數上限（邏輯）,int,人,48（試驗值，D-104(c)）,≥ 1,,,,,,,,,,,,,,,"
+PRM-SYS17-START_CASH,PRM,2185,已實作,data/params/params_schema.json:623;autoload/trader_registry.gd:23;data/params/params_schema.json:623,"PRM-SYS17-START_CASH,每位散商開局現金,int,厘,""每艘船 1,000 兩＝1,000,000 厘；散商開局現金＝船數 × 此值（試驗值，D-104(c)）"",> 0,,,,,,,,,,,,,,,"
+PRM-SYS17-SHIP_MIX,PRM,2186,已實作,data/params/params_schema.json:627;autoload/trader_registry.gd:24;data/params/params_schema.json:627,"PRM-SYS17-SHIP_MIX,開局配船：船型與數量,陣列,""—"
+PRM-SYS17-TIER_MIX,PRM,2190,已實作,data/params/params_schema.json:632;autoload/trader_registry.gd:25;data/params/params_schema.json:632,"PRM-SYS17-TIER_MIX,散商商籍階級分佈,陣列,—,全部第 1 階（試驗值）；WP-35 上線前以模擬層 QUAL_OPEN 開放所有港（D-104(c)）,元素 ≥ 0；最低階級＝客商（第 1 階）,,,,,,,,,,,,,,,"
+PRM-SYS17-EXPLORE_RATE,PRM,2191,已實作,data/params/params_schema.json:637;autoload/trader_registry.gd:26;data/params/params_schema.json:637,"PRM-SYS17-EXPLORE_RATE,每日執行探索的散商比例,定點數,—,0.05（試驗值）,0 ~ 1,,,,,,,,,,,,,,,"
+PRM-SYS17-EXPLORE_QTY,PRM,2192,已實作,data/params/params_schema.json:642;autoload/trader_registry.gd:27;data/params/params_schema.json:642,"PRM-SYS17-EXPLORE_QTY,單次探索的貨量上限,int,擔,50（試驗值）,≥ 1,,,,,,,,,,,,,,,"
+PRM-SYS17-PROFIT_MIN_LI,PRM,2193,已實作,data/params/params_schema.json:646;autoload/trader_registry.gd:28;data/params/params_schema.json:646,"PRM-SYS17-PROFIT_MIN_LI,出航的最低預期利潤門檻,int,厘,0（試驗值；判斷以每日邊際利潤為準，不計船員工資與維修，D-104(c)）,≥ 0,,,,,,,,,,,,,,,"
+PRM-SYS17-IDLE_DAYS_MAX,PRM,2194,已實作,data/params/params_schema.json:650;autoload/trader_registry.gd:29;data/params/params_schema.json:650,"PRM-SYS17-IDLE_DAYS_MAX,連續留港上限（達到即放寬出航條件）,int,日,5（Owner 2026-11-23，試驗值，D-104(c)）,≥ 1,,,,,,,,,,,,,,,"
+PRM-SYS17-LOSS_TOL_PPM,PRM,2195,已實作,data/params/params_schema.json:654;autoload/trader_registry.gd:30;data/params/params_schema.json:654,"PRM-SYS17-LOSS_TOL_PPM,留港達上限後可接受的預期虧損（佔貨本）,int,ppm,50000（＝5%，試驗值，D-104(c)）,0 ~ PPM_SCALE,,,,,,,,,,,,,,,"
+PRM-SYS17-TOP_N_PRECISE,PRM,2196,已實作,data/params/params_schema.json:659;autoload/trader_registry.gd:47;data/params/params_schema.json:659,"PRM-SYS17-TOP_N_PRECISE,以市場深度精算賣出收入的候選筆數（先以行市粗排，只對前 N 名以 MarketPricer 批量面積精算，D-110(g) 效能約束）,int,筆,3（試驗值，D-120(g)；取自線 A 現碼）,≥ 1,,,,,,,,,,,,,,,"
+FRM-SYS17-01,FRM,2200,已實作,autoload/trader_registry.gd:370,"FRM-SYS17-01,SYS-17,每日決策順序：依 trader_id 升序處理 mode ＝ IDLE 且其船已停泊的散商；逐一完成「評估 → 執行」後才處理下一位（後到者因此面對已被改變的庫存與報價）。不依賴 Dictionary 插入順序。,ST-TRADER,處理序列,Draft,,,,,,,,,,,,,"
+FRM-SYS17-02,FRM,2201,已實作,autoload/trader_registry.gd:756;autoload/trader_registry.gd:760;autoload/trader_registry.gd:798;autoload/trader_registry.gd:821;autoload/trader_registry.gd:833;autoload/trader_registry.gd:1052,"FRM-SYS17-02,SYS-17,""★ 現行（D-104(c)，D-109 整理為正文）：對每艘「已停泊且閒置」的船，評估每個「可到達港 × 可交易貨」：每日邊際利潤 ＝ floori((目的港行市 consensus_mid_li × q − 本港買入報價(q) − 稅費) ÷ 航程日數)；航程日數取開機時算好"
+FRM-SYS17-03,FRM,2204,已實作,autoload/trader_registry.gd:919;core/trade_evaluator.gd:42,"FRM-SYS17-03,SYS-17,""執行：取預期利潤最高者；若最高值 < PRM-SYS17-PROFIT_MIN_LI 則留港、plan 清空。否則依 FRM-SYS05-11 重驗報價後成交（買），成功則 ShipRegistry.sail 出航、mode ＝ SAILING、plan.phase ＝ OUT"
+FRM-SYS17-04,FRM,2207,已實作,autoload/trader_registry.gd:63;autoload/trader_registry.gd:376;autoload/trader_registry.gd:649;autoload/trader_registry.gd:792;sim/sim_engine.gd:155,"FRM-SYS17-04,SYS-17,""探索：每日先以種子派生抽籤（FRM-SYS23-10：UTF-8＋FNV-1a 64，欄位 seed、day、trader_id、用途，0x1F 分隔 → SplitMix64）選出比例 ＝ EXPLORE_RATE 的散商；這些散商改以「無去化歷史的港」為目的地，數量上限 E"
+FRM-SYS17-05,FRM,2212,已實作,autoload/trader_registry.gd:679;autoload/trader_registry.gd:713,"FRM-SYS17-05,SYS-17,抵港賣出：ShipRegistry 回報抵港後的第一個日界，若 plan.phase ＝ OUTBOUND 且已停泊，依當下報價賣出該貨全數（SELL），成交後 plan 清空、mode ＝ IDLE。賣不掉（庫存容量或准入）即留港等下一日，不丟貨、不降價硬塞。｜★ D-26b："
+FRM-SYS17-06,FRM,2213,已實作,autoload/trader_registry.gd:270;autoload/trader_registry.gd:296,"FRM-SYS17-06,SYS-17,""起始資金（★ D-23c）：單一入口 grant_genesis_cash()，由 SimLoop.boot() 呼叫一次，分錄 {SOURCE: −START_CASH × N, 各 ACT-TR-nnn: +START_CASH}，reason ＝ GENESIS_CASH"
+FRM-SYS17-07,FRM,2214,已實作,autoload/trader_registry.gd:270;autoload/trader_registry.gd:288;autoload/trader_registry.gd:465,"FRM-SYS17-07,SYS-17,""開局配船與水手（★ D-23d、D-23e）：依 SHIP_MIX 於開機建立船（經 ShipRegistry，與玩家船共用同一套 FRM／ERR），水手隨船滿編、不扣所在港待聘人口（比照 OQ-16q）。遊戲進行中不造船、不買船、不聘不解僱；工資與維修仍照 FRM-SYS13"
+FRM-SYS17-08,FRM,2216,已實作,autoload/trader_registry.gd:350,"FRM-SYS17-08,SYS-17,破產退場（★ D-23f）：觸發條件同玩家（arrears_seasons ≥ PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT，由 SYS-05 移交）。清算順序固定五步，於該散商已停泊時執行：① 所持貨在所在港按當下報價全數賣出（走正常成交流程）→ "
+FRM-SYS17-09,FRM,2217,已實作,core/trade_evaluator.gd:71,"FRM-SYS17-09,SYS-17,""決定性：同一輸入必得同一輸出。候選利潤完全相同時，依 (port_id, good_id) 字串升序取先者；仍完全平手才以 GP-03 的種子抽籤解析。禁用系統時鐘與未指定種子的亂數（C-08）。"",—,—,Draft,,,,,,,,,,,,,,,"
+ERR-SYS17-01,ERR,2221,已實作,autoload/trader_registry.gd:14;autoload/trader_registry.gd:241,"ERR-SYS17-01,MISSING_PARAM,附錄 A 任一 PRM 缺鍵或型別、範圍不符,與其他錯誤一次列出並拒絕啟動（C-06）；不得補預設值,Draft,,,,,,,,,,,,,,,,"
+ERR-SYS17-02,ERR,2222,已實作,autoload/trader_registry.gd:15,"ERR-SYS17-02,GENESIS_ALREADY_GRANTED,grant_genesis_cash() 被呼叫第二次,拒絕並記錄；不得重複發行,Draft,,,,,,,,,,,,,,,,"
+ERR-SYS17-03,ERR,2223,已實作,autoload/trader_registry.gd:16,"ERR-SYS17-03,UNKNOWN_TRADER,以 trader_id 查詢但不存在,回 null 或該方法的失敗值＋last_error（D-08c）；公開方法不得對呼叫者參數 assert,Draft,,,,,,,,,,,,,,,,"
+ERR-SYS17-04,ERR,2224,已實作,autoload/trader_registry.gd:17,"ERR-SYS17-04,NO_SHIP,散商名冊建立後無任何船（SHIP_MIX 為空或建立失敗）,拒絕啟動；不得以「無船散商」繼續,Draft,,,,,,,,,,,,,,,,"
+ERR-SYS17-05,ERR,2225,已實作,autoload/trader_registry.gd:18,"ERR-SYS17-05,PLAN_INCONSISTENT,plan 與實際狀態不符（例：phase ＝ OUTBOUND 但船艙無該貨）,拒絕該散商當日動作並記錄；不得靜默修正（C-06）,Draft,,,,,,,,,,,,,,,,"
+ERR-SYS17-06,ERR,2226,已實作,autoload/trader_registry.gd:19,"ERR-SYS17-06,TRADE_REJECTED,買或賣被 SYS-04／SYS-05 拒絕（含 ERR-SYS05-01、07，ERR-SYS04-06）,整筆回滾、plan 清空、留港；收進當日錯誤清單，不自動減量,Draft,,,,,,,,,,,,,,,,"
+ERR-SYS17-07,ERR,2227,已實作,autoload/trader_registry.gd:20,"ERR-SYS17-07,RETIRE_WHILE_SAILING,對航行中的散商呼叫 retire(),拒絕；依 K 未決，航行中只累計欠款、不清算｜★ D-50c：SYS-22 只在船已全數停泊、艙已清空後才呼叫 retire()，故本錯誤於正常流程不會出現。,Draft,,,,,,,,,,,,,,,,"
+TST-SYS17-01,TST,2231,已實作,tests/unit/test_trader_registry_wp36.gd:90;tests/unit/test_trader_registry_wp36.gd:90,"TST-SYS17-01,玩家與散商在同港同貨、同船況,各自請求同一報價與成交,報價、取整與成交結果完全相同；程式中不存在散商專用路徑,SYS-17,必須通過,,,,,,,,,,,,,,,"
+TST-SYS17-02,TST,2232,已實作,tests/unit/test_trader_registry_wp36.gd:204;tests/unit/test_trader_registry_wp36.gd:204,"TST-SYS17-02,真實庫存變化但公開情報（前一日快照）不變,執行 daily_step,散商決策不變，證明未讀私有狀態或他港真實庫存,SYS-17,必須通過,,,,,,,,,,,,,,,"
+TST-SYS17-03,TST,2233,已實作,tests/unit/test_trader_registry_wp36.gd:222;tests/unit/test_trader_registry_wp36.gd:222,"TST-SYS17-03,無籍、單籍與雙籍散商,面對管制港與首批管制貨,依 15.2 通過或拒絕；拒絕時不移貨、不扣款,SYS-17,必須通過,,,,,,,,,,,,,,,"
+TST-SYS17-04,TST,2234,已實作,tests/unit/test_trader_registry_wp36.gd:172;tests/unit/test_trader_registry_wp36.gd:172,"TST-SYS17-04,散商現金不足,提交買單,整筆拒絕（ERR-SYS17-06），不自動減量，ST-CASH 與 ST-GOOD 不變,SYS-17,必須通過,,,,,,,,,,,,,,,"
+TST-SYS17-05,TST,2235,已實作,tests/unit/test_trader_registry_wp36.gd:228;tests/unit/test_trader_registry_wp36.gd:228,"TST-SYS17-05,同種子、同初始狀態,跑兩次整季,決策序列、現金與庫存完全相同（含探索抽籤結果）,SYS-17,必須通過,,,,,,,,,,,,,,,"
+TST-SYS17-06,TST,2236,已實作,tests/unit/test_trader_registry_wp36.gd:100;tests/unit/test_trader_registry_wp36.gd:100,"TST-SYS17-06,開機一次,呼叫 grant_genesis_cash() 兩次,第二次回 ERR-SYS17-02；SOURCE 發行總額不變,SYS-17,必須通過,,,,,,,,,,,,,,,"
+TST-SYS17-07,TST,2237,已實作,tests/unit/test_trader_registry_wp36.gd:110;tests/unit/test_trader_registry_wp36.gd:110,"TST-SYS17-07,SHIP_MIX 指定每位 1 艘,開機,船已建立且水手滿編；所在港待聘人口未減少（D-23e）,SYS-17,必須通過,,,,,,,,,,,,,,,"
+TST-SYS17-08,TST,2238,已實作,tests/unit/test_trader_registry_wp36.gd:247;tests/unit/test_trader_registry_wp36.gd:247,"TST-SYS17-08,散商連續欠款達上限、已停泊,close_season 後執行清算,五步順序逐一可觀察：貨售罄、欠款抵償、餘額入 SINK、船已刪除、水手成乞丐、trader_retired 發出一次；不補位｜★ D-50：清算步驟與可觀察項以 TST-SYS22-02 至 05、13 為準，本測試改為驗證 S"
+TST-SYS17-09,TST,2239,已實作,tests/unit/test_trader_registry_wp36.gd:256;tests/unit/test_trader_registry_wp36.gd:256,"TST-SYS17-09,散商破產清算前後,整季守恆檢查,FRM-SYS03-01 不觸發；全帳戶分錄 Σ ＝ 0,SYS-17,必須通過,,,,,,,,,,,,,,,"
+TST-SYS17-10,TST,2240,已實作,tests/unit/test_trader_registry_wp36.gd:267;tests/unit/test_trader_registry_wp36.gd:267,"TST-SYS17-10,某港某貨無去化歷史,EXPLORE_RATE > 0 跑若干日,該港該貨出現非零去化記錄，證明探索可為冷啟動供料,SYS-17,必須通過,,,,,,,,,,,,,,,"
+TST-SYS17-11,TST,2241,已實作,tests/unit/test_trader_registry_wp36.gd:123;tests/unit/test_trader_registry_wp36.gd:123,"TST-SYS17-11,最高預期利潤 < PROFIT_MIN_LI,daily_step,散商留港、plan 清空、無任何過帳與 transfer,SYS-17,必須通過,,,,,,,,,,,,,,,"
+TST-SYS17-12,TST,2242,已實作,tests/unit/test_trader_registry_wp36.gd:130;tests/unit/test_trader_registry_wp36.gd:130,"TST-SYS17-12,兩個候選預期利潤完全相同,daily_step,""依 (port_id, good_id) 升序取先者；重跑結果一致（FRM-SYS17-09）"",SYS-17,必須通過,,,,,,,,,,,,,,,"
+紅隊-62,RED,2246,未實作,缺 named 紅隊 test in PIN tests/unit,"紅隊-62,所有散商衝向同一條最賺的路線,FRM-SYS17-01 逐一處理：先到者買走庫存並推高買價，後到者重算時利潤已下降，自然分散；不需額外的分散規則,Draft,,,,,,,,,,,,,,,,,"
+紅隊-63,RED,2247,未實作,缺 named 紅隊 test in PIN tests/unit,"紅隊-63,散商把價差完全抹平，玩家無利可圖,受 MERCHANT_COUNT_MAX、艙位、起始資金與航程成本三重限制；由 SYS-23 驗證玩家仍有可獲利路線,待模擬器,,,,,,,,,,,,,,,,,"
+紅隊-64,RED,2248,未實作,缺 named 紅隊 test in PIN tests/unit,"紅隊-64,用散商當作無限去化口，等於虛擬去化,散商必須真的買、真的載、真的付錢；貨進 HOLD 後才計入 export（FRM-SYS03-06），賣不掉就壓在手上虧錢,Draft,,,,,,,,,,,,,,,,,"
+紅隊-65,RED,2249,未實作,缺 named 紅隊 test in PIN tests/unit,"紅隊-65,開局發散商資金等於偷偷增發貨幣,發行一律經 SOURCE 且只有一次（FRM-SYS17-06、ERR-SYS17-02）；SOURCE 累計發行量可觀察，與玩家開局資金同一口徑,Draft,,,,,,,,,,,,,,,,,"
+紅隊-66,RED,2250,未實作,缺 named 紅隊 test in PIN tests/unit,"紅隊-66,破產散商的貨與船憑空消失，守恆被繞過,FRM-SYS17-08 五步全程走總帳，TST-SYS17-09 驗證守恆與分錄平衡；禁止直接刪除持有物,Draft,,,,,,,,,,,,,,,,,"
+PRM-SYS17-SHALLOW_SHARE_PPM,PRM,2189,未實作,in TIP 17.1 D-150 note; 缺 PIN trader_registry.gd and params_schema.json; INT M adds const PRM_SHALLOW_SHARE,D-150 ④ SHALLOW_SHARE_PPM
+S17-04.respawn,DIFF,2093,與規格不同,S17-04 text 另按參數補入新散商; 17.1 FRM-SYS17-08 不補位; PIN mark_frozen + skip daily + retire RETIRED; no RESPAWN in trader_registry.gd,Owner example 破產後補入 vs 現行只凍結
+FRM-SYS17-08.freeze,DIFF,2216,已實作,mark_frozen trader_registry.gd:192; _refresh_freeze_from_arrears:626; daily_step skip frozen:384; retire:349; BankruptcyDesk Autoload 缺 PIN,D-109(d) M1b freeze; SYS-22 not on PIN autoload
+FRM-SYS17-04.D-150-gap,DIFF,2207,未實作,TIP 17.1 D-150 gap(D); PIN _filter_explore_candidates offtake_snapshot; INT X adds gap_of,explore dest by intel gap
+FRM-SYS17-07.D-150-shallow,DIFF,2214,未實作,TIP D-150 ④ SH-01 share; PIN SHIP_TYPE=SH-03 only trader_registry.gd:42; INT M adds _ship_type_for_index,shallow share
+F.daily_order,DIFF,2168,與規格不同,17.1 F first sentence TraderRegistry.daily_step before ShipRegistry 工資; PIN sim_loop.gd:261-277 BuildingEconomy→PopulationModel→ShipRegistry.daily_step→IntelLedger.daily_step→TraderRegistry.daily_step,IntelLedger-before-Trader addendum present; Ship daily_step before Trader
+core/trade_evaluator.gd,FRM-SYS17-02,2201,已實作,core/trade_evaluator.gd blob 77d1932a7f54f71982559d26ef036553073233d9; called from trader_registry.gd TradeEvaluator.*,D-44g
+_can_enter.qual,DIFF,2159,與規格不同,17.1 B 入港資格／15.2; PIN _can_enter/_can_trade_good return _qual_open only (trader_registry.gd:1016-1030); TradeDesk.has_qualification_provider branch is pass,QUAL_OPEN path
+PRM-SYS17-MERCHANT_COUNT_MAX.uses,PRM_USE,2184,已實作,autoload/trader_registry.gd:22;autoload/trader_registry.gd:237;autoload/trader_registry.gd:245;autoload/trader_registry.gd:247;autoload/trader_registry.gd:440,PIN alias PRM_COUNT
+PRM-SYS17-START_CASH.uses,PRM_USE,2185,已實作,autoload/trader_registry.gd:23;autoload/trader_registry.gd:237;autoload/trader_registry.gd:305,PIN alias PRM_START_CASH
+PRM-SYS17-SHIP_MIX.uses,PRM_USE,2186,已實作,autoload/trader_registry.gd:24;autoload/trader_registry.gd:237;autoload/trader_registry.gd:251;autoload/trader_registry.gd:253;autoload/trader_registry.gd:255;autoload/trader_registry.gd:441;autoload/trader_registry.gd:479,PIN alias PRM_SHIP_MIX
+PRM-SYS17-TIER_MIX.uses,PRM_USE,2190,已實作,autoload/trader_registry.gd:25;autoload/trader_registry.gd:237;autoload/trader_registry.gd:256;autoload/trader_registry.gd:258;autoload/trader_registry.gd:260;autoload/trader_registry.gd:442,PIN alias PRM_TIER_MIX
+PRM-SYS17-EXPLORE_RATE.uses,PRM_USE,2191,已實作,autoload/trader_registry.gd:26;autoload/trader_registry.gd:237;autoload/trader_registry.gd:645,PIN alias PRM_EXPLORE_RATE
+PRM-SYS17-EXPLORE_QTY.uses,PRM_USE,2192,已實作,autoload/trader_registry.gd:27;autoload/trader_registry.gd:238;autoload/trader_registry.gd:828,PIN alias PRM_EXPLORE_QTY
+PRM-SYS17-PROFIT_MIN_LI.uses,PRM_USE,2193,已實作,autoload/trader_registry.gd:28;autoload/trader_registry.gd:238;autoload/trader_registry.gd:893,PIN alias PRM_PROFIT_MIN
+PRM-SYS17-IDLE_DAYS_MAX.uses,PRM_USE,2194,已實作,autoload/trader_registry.gd:29;autoload/trader_registry.gd:238;autoload/trader_registry.gd:894,PIN alias PRM_IDLE_MAX
+PRM-SYS17-LOSS_TOL_PPM.uses,PRM_USE,2195,已實作,autoload/trader_registry.gd:30;autoload/trader_registry.gd:238;autoload/trader_registry.gd:895,PIN alias PRM_LOSS_TOL
+PRM-SYS17-TOP_N_PRECISE.uses,PRM_USE,2196,已實作,autoload/trader_registry.gd:47;autoload/trader_registry.gd:238;autoload/trader_registry.gd:248;autoload/trader_registry.gd:250;autoload/trader_registry.gd:860,PIN alias PRM_TOP_N
+PRM-SYS17-RESPAWN_RULE.uses,PRM_USE,2132,未實作,缺 PIN trader_registry.gd / params_schema.json,草案 RESPAWN_RULE
