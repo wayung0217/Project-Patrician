@@ -56,6 +56,8 @@ const AUTHORIZED_REQUESTERS: Array[StringName] = [
 	&"SYS-13",
 	&"SYS-16",
 	&"SYS-21",
+	## 17-97 BOARD experiment only (exp-1797-board; must not land on a PR).
+	&"SYS-17-BOARD-1797",
 ]
 
 ## D-03: sole ERR-SYS05-06 exception for genesis_grant()（裁決 D-03）；不寫入 AUTHORIZED_REQUESTERS。

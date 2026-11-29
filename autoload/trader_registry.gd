@@ -393,6 +393,8 @@ func daily_step(day: int) -> Array:
 		return _day_errors
 	_refresh_freeze_from_arrears()
 	_build_board_cache_day()
+	## 17-97 BOARD：週榜（day_in_week＝1）於散商處理前重建；關則 no-op（C6）.
+	M1bBoard1797.on_daily_step_begin(day)
 	## FRM-SYS17-04（D-150）：gap(D) 於當日散商處理前快取一次。
 	_cache_explore_gaps(day)
 	## Explore lottery once per day (FRM-SYS17-04).
@@ -439,6 +441,7 @@ func daily_step(day: int) -> Array:
 			explore_set.size(),
 			diag_sails
 		)
+	M1bBoard1797.on_daily_step_end(day)
 	return _day_errors
 
 
@@ -723,6 +726,11 @@ func _process_ship_day(tid: StringName, sid: StringName, day: int, explore: bool
 		## Still holding outbound goods that failed to sell — wait.
 		if StringName(plan.get("phase", &"")) == TradeEvaluator.PHASE_OUTBOUND:
 			return empty
+	## 17-97 BOARD BD3：閒置船先讀所在港榜單前 5；無可行者才沿用現行（含 A1 探索）.
+	if M1bBoard1797.is_on():
+		var boarded: Dictionary = _try_board_sail(tid, sid, t, info)
+		if int(boarded.get("sailed", 0)) == 1:
+			return boarded
 	## Idle docked → evaluate.
 	return _evaluate_and_maybe_sail(tid, sid, t, info, explore)
 
@@ -741,6 +749,10 @@ func _try_sell(tid: StringName, sid: StringName, t: Dictionary, plan: Dictionary
 		return
 	var quote: Dictionary = MarketPricer.quote(port, good, MarketPricer.SIDE_SELL, qty)
 	var preview: int = int(quote.get(MarketPricer.KEY_TOTAL_LI, 0))
+	## B2: snapshot dest REAL band／weeks at delivery, before this sell changes stock.
+	var sub_prev: Dictionary = {}
+	if M1bBoard1797.subsidy_on():
+		sub_prev = M1bBoard1797.preview_delivery_subsidy(port, acct, good, qty)
 	var seq: int = TradeDesk.execute_trade(
 		acct, hold_id, port, good, MarketPricer.SIDE_SELL, qty, preview
 	)
@@ -748,9 +760,146 @@ func _try_sell(tid: StringName, sid: StringName, t: Dictionary, plan: Dictionary
 		## Stay; retry next day (FRM-SYS17-05).
 		_day_errors.append(_wrap_trade_reject(tid, TradeDesk.last_error()))
 		return
+	if M1bBoard1797.is_on():
+		M1bBoard1797.release_claim(port, good, qty)
+	if M1bBoard1797.subsidy_on() and bool(sub_prev.get("eligible", false)):
+		var paid: Dictionary = M1bBoard1797.pay_delivery_subsidy(
+			port, acct, int(sub_prev.get("want", 0))
+		)
+		if int(paid.get("paid", 0)) > 0:
+			print(
+				"BOARD_1797_SUBSIDY dest=%s good=%s qty=%d paid=%d" % [
+					String(port), String(good), qty, int(paid["paid"])
+				]
+			)
 	_clear_plan(t, sid)
 	t["mode"] = MODE_IDLE
 	(t["idle_days"] as Dictionary)[String(sid)] = 0
+
+
+func _try_board_sail(
+	tid: StringName, sid: StringName, t: Dictionary, info: Dictionary
+) -> Dictionary:
+	## 17-97 BOARD BD3: idle ship reads present-port top 5 in rank order.
+	## Feasibility: cash, capacity, draft, expected profit ≥ PRM-SYS17-PROFIT_MIN_LI.
+	## First feasible sails and writes claim. None → empty sailed=0 (caller falls back to A1).
+	var stats := {"evaluable": 0, "excl_dests": {}, "sailed": 0}
+	var t0: int = M1bBoard1797.now_msec()
+	var from_port: StringName = StringName(info.get("port_id", &""))
+	var ranking: Array = M1bBoard1797.ranking_for(from_port)
+	if ranking.is_empty():
+		M1bBoard1797.note_eval_msec(M1bBoard1797.now_msec() - t0)
+		return stats
+	var acct: StringName = t["account_id"]
+	var idle_map: Dictionary = t["idle_days"]
+	var cap_map: Dictionary = Params.get_value(StringName(PRM_CAPACITY))
+	var type_s: String = String(info.get("type", String(SHIP_TYPE)))
+	var hold_cap: int = int(cap_map.get(type_s, 0))
+	var hold_id: StringName = StringName(GoodsLedger.CONTAINER_ID_FMT_HOLD % String(sid))
+	var hold_dict: Dictionary = GoodsLedger.make_hold(String(sid), String(acct))
+	var used: int = 0
+	if GoodCatalog.is_loaded():
+		for g in GoodCatalog.all_ids():
+			used += GoodsLedger.get_qty(hold_dict, g)
+	var free_cap: int = hold_cap - used
+	if free_cap < 1:
+		M1bBoard1797.note_eval_msec(M1bBoard1797.now_msec() - t0)
+		return stats
+	var profit_min: int = Params.get_int(StringName(PRM_PROFIT_MIN))
+	stats["evaluable"] = ranking.size()
+	for item_v in ranking:
+		var item: Dictionary = item_v
+		var dest: StringName = StringName(item.get("dest", ""))
+		var good: StringName = StringName(item.get("good", ""))
+		if String(dest).is_empty() or String(good).is_empty():
+			continue
+		if not _can_enter(acct, dest):
+			continue
+		if not _draft_ok(sid, dest):
+			continue
+		if not _can_trade_good(acct, from_port, good, MarketPricer.SIDE_BUY):
+			continue
+		if not _can_trade_good(acct, dest, good, MarketPricer.SIDE_SELL):
+			continue
+		var remain: int = M1bBoard1797.remaining_shortage(dest, good)
+		if remain < 1:
+			continue
+		var market_qty: int = GoodsLedger.get_qty(GoodsLedger.make_market(String(from_port)), good)
+		if market_qty < 1:
+			continue
+		var afford: int = CashLedger.max_affordable_qty(acct, from_port, good)
+		if afford < 1:
+			continue
+		var q: int = mini(mini(mini(afford, free_cap), market_qty), remain)
+		if q < 1:
+			continue
+		var days: int = int(item.get("days", 0))
+		if days < 1:
+			days = M1bBoard1797.voyage_days(from_port, dest)
+		if days < 1:
+			continue
+		var intel: Dictionary = M1bBoard1797.i1_mid_weeks(dest, good)
+		var mid: int = 0
+		var weeks_v: Variant = 0.0
+		if intel.is_empty() or intel.get("mid_li", null) == null:
+			if not GoodCatalog.is_loaded():
+				continue
+			var gd_ex: GoodDef = GoodCatalog.get_good(good)
+			if gd_ex == null or gd_ex.base_price_li < 1:
+				continue
+			mid = gd_ex.base_price_li
+			weeks_v = 0.0
+		else:
+			mid = int(intel["mid_li"])
+			weeks_v = intel.get("weeks", 0.0)
+		var weekly: int = 0
+		if DemandModel.is_loaded() or DemandModel.has_potential_demand_provider():
+			weekly = DemandModel.weekly_potential_demand(dest, good)
+		if weekly < 1:
+			continue
+		var buy_q: Dictionary = MarketPricer.quote(from_port, good, MarketPricer.SIDE_BUY, q)
+		if buy_q.has(MarketPricer.KEY_ERROR):
+			continue
+		var buy_cost: int = int(buy_q.get(MarketPricer.KEY_TOTAL_LI, 0))
+		if buy_cost > CashLedger.balance(acct):
+			continue
+		var sell_rev: int = _estimate_sell_revenue(dest, good, q, mid, weeks_v, weekly)
+		var profit: int = TradeEvaluator.daily_marginal_profit(sell_rev, buy_cost, TAX_LI, days)
+		if profit < profit_min:
+			continue
+		var buy2: Dictionary = MarketPricer.quote(from_port, good, MarketPricer.SIDE_BUY, q)
+		var preview2: int = int(buy2.get(MarketPricer.KEY_TOTAL_LI, 0))
+		var seq: int = TradeDesk.execute_trade(
+			acct, hold_id, from_port, good, MarketPricer.SIDE_BUY, q, preview2
+		)
+		if seq < 1:
+			_day_errors.append(_wrap_trade_reject(tid, TradeDesk.last_error()))
+			continue
+		var arrival: int = ShipRegistry.sail(acct, sid, dest)
+		if arrival < 1:
+			_day_errors.append(_err(ERR_SYS17_06, "sail", sid, "board sail failed after buy"))
+			_clear_plan(t, sid)
+			M1bBoard1797.note_eval_msec(M1bBoard1797.now_msec() - t0)
+			return stats
+		var new_plan := {
+			"phase": TradeEvaluator.PHASE_OUTBOUND,
+			"from_port": from_port,
+			"to_port": dest,
+			"good_id": good,
+			"qty": q,
+			"expected_profit_li": profit,
+		}
+		(t["plans"] as Dictionary)[String(sid)] = new_plan
+		t["mode"] = MODE_SAILING
+		idle_map[String(sid)] = 0
+		M1bBoard1797.add_claim(dest, good, q)
+		_queue_signal("trader_plan_set", [tid, sid, new_plan])
+		_record_season_sail(from_port, good, q, profit)
+		stats["sailed"] = 1
+		M1bBoard1797.note_eval_msec(M1bBoard1797.now_msec() - t0)
+		return stats
+	M1bBoard1797.note_eval_msec(M1bBoard1797.now_msec() - t0)
+	return stats
 
 
 func _evaluate_and_maybe_sail(

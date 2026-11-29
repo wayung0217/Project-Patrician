@@ -158,6 +158,10 @@ func _run_one_job(
 	var diag_z := M1bDiagZ.new()
 	diag_z.begin_from_env()
 	TraderRegistry.set_diag_z(diag_z if diag_z.is_active() else null)
+	## 17-96 Lane Y: gated flow probe (env M1B_FLOW_1796=1); no behaviour change when off.
+	M1bFlow1796.begin_from_env()
+	## 17-97 BOARD: gated notice-board prototype (env M1B_BOARD_1797=1／2); off＝INT.
+	M1bBoard1797.begin_from_env()
 
 	# D-60f／D-63b: sim expects successful boot → inject fixtures（not formal always-allow）.
 	# D-120(f): QUAL_OPEN＝1 → SimQualificationOpenFixture (sim/ only); else deny-all.
@@ -193,6 +197,8 @@ func _run_one_job(
 	if not boot_errors.is_empty() or not SimLoop.is_booted():
 		diag_z.record_roster_after_boot()
 		diag_z.finish()
+		M1bFlow1796.finish()
+		M1bBoard1797.finish()
 		TraderRegistry.set_diag_z(null)
 		acc.disconnect_ledger()
 		sampler.disconnect_unmet()
@@ -216,6 +222,8 @@ func _run_one_job(
 		)
 		if not bool(conv.get("ok", false)):
 			diag_z.finish()
+			M1bFlow1796.finish()
+			M1bBoard1797.finish()
 			TraderRegistry.set_diag_z(null)
 			acc.disconnect_ledger()
 			sampler.disconnect_unmet()
@@ -294,6 +302,8 @@ func _run_one_job(
 		var si_final: int = int(Clock.season_index) if Clock != null else 0
 		_emit_season_progress(si_final, total_days, days_per_season, seasons_y, sampler)
 	diag_z.finish()
+	M1bFlow1796.finish()
+	M1bBoard1797.finish()
 	TraderRegistry.set_diag_z(null)
 	acc.disconnect_ledger()
 	sampler.disconnect_unmet()
