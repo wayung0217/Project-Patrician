@@ -1,0 +1,77 @@
+s-schema.txt
+PACK=overnight-17-95-S
+PRODUCT_BASE=25a398492fa568a223fb4802adbb4f15bc40bcbb
+SCENARIO_PATH_SOURCE=docs/spec/scenario_M1b_G0.json
+PREPARE=python3 tools/m1b_prepare_scenario.py --group Za_G0_A0 --out <tmp>
+VARIANT_DIR=sens-1795/
+OVERRIDES_RULE=only registered PRM keys; refuse unregistered labels (ERR-SYS23-04)
+ARRAY_RULE=array-typed PRM: multiply whole array elementwise; none of F1-F7 are arrays
+
+## Za_G0_A0 path + overrides provenance
+group=Za_G0_A0
+source_rel=docs/spec/scenario_M1b_G0.json
+overrides_count=104
+years=5 warmup_years=1
+layers={"RELOCATE": false, "TRADERS": true, "QUAL_OPEN": true, "CITY_HOUSING": false}
+
+## Factor PRM keys / baseline / type / levels
+### F1
+keys=['PRM-SYS17-EXPLORE_RATE']
+baseline=0.05
+type=float
+mode=set
+levels=[('lo', 0.02), ('hi', 0.1)]
+override_present=PRM-SYS17-EXPLORE_RATE YES
+### F2
+keys=['PRM-SYS17-IDLE_DAYS_MAX']
+baseline=5
+type=int
+mode=set
+levels=[('lo', 3), ('hi', 10)]
+override_present=PRM-SYS17-IDLE_DAYS_MAX YES
+### F3
+keys=['PRM-SYS17-LOSS_TOL_PPM']
+baseline=50000
+type=int
+mode=set
+levels=[('lo', 20000), ('hi', 100000)]
+override_present=PRM-SYS17-LOSS_TOL_PPM YES
+### F4
+keys=['PRM-SYS17-EXPLORE_QTY']
+baseline=50
+type=int
+mode=set
+levels=[('lo', 25), ('hi', 100)]
+override_present=PRM-SYS17-EXPLORE_QTY YES
+### F5
+keys=['PRM-SYS15-WINDOW_DAYS', 'PRM-SYS15-DECAY_DAYS']
+baseline={'PRM-SYS15-WINDOW_DAYS': 28, 'PRM-SYS15-DECAY_DAYS': 28}
+type=int
+mode=set_both
+levels=[('lo', 14), ('hi', 56)]
+override_present=PRM-SYS15-WINDOW_DAYS YES
+override_present=PRM-SYS15-DECAY_DAYS YES
+### F6
+keys=['PRM-SYS13-CREW_WAGE_WK']
+baseline=2500
+type=int
+mode=mult
+levels=[('lo', 0.5), ('hi', 2.0)]
+override_present=PRM-SYS13-CREW_WAGE_WK YES
+### F7
+keys=['PRM-SYS17-TOP_N_PRECISE']
+baseline=3
+type=int
+mode=set
+levels=[('lo', 1), ('hi', 6)]
+override_present=PRM-SYS17-TOP_N_PRECISE YES
+
+## overrides原文 (B0 / Za_G0_A0 prepared)
+PRM-SYS17-EXPLORE_RATE: 0.05
+PRM-SYS17-IDLE_DAYS_MAX: 5
+PRM-SYS17-LOSS_TOL_PPM: 50000
+PRM-SYS17-EXPLORE_QTY: 50
+PRM-SYS15-WINDOW_DAYS: 28
+PRM-SYS15-DECAY_DAYS: 28
+PRM-SYS13-CREW_WAGE_WK: 2500
+PRM-SYS17-TOP_N_PRECISE: 3

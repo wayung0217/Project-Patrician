@@ -1,0 +1,27 @@
+s-b0-match.txt
+PACK=overnight-17-95-S
+BASELINE=overnight-17-92-P artifacts/A0_d360_s{1,2,3}
+COMPARE=trader_summary.csv + season_ports.csv sha256 byte-wise
+
+seed=1 file=trader_summary.csv bytes_b0=11740 bytes_A0=11740 sha_b0=59a874b9e76aff4ebf9f319282d47c4a47e55ff74edf84257f901379e84a72e8 sha_A0=59a874b9e76aff4ebf9f319282d47c4a47e55ff74edf84257f901379e84a72e8 equal=True
+seed=1 file=season_ports.csv bytes_b0=17976 bytes_A0=17976 sha_b0=f03e27e62acc24df55fec03fd880bfb465466ae10ce4d66a4442f6a6c3f76d8d sha_A0=f03e27e62acc24df55fec03fd880bfb465466ae10ce4d66a4442f6a6c3f76d8d equal=True
+seed=2 file=trader_summary.csv bytes_b0=12759 bytes_A0=12759 sha_b0=00eb9efedcb71298b4c69ea88d6ef19457194befc35d252a643e931a29142222 sha_A0=00eb9efedcb71298b4c69ea88d6ef19457194befc35d252a643e931a29142222 equal=True
+seed=2 file=season_ports.csv bytes_b0=17994 bytes_A0=17994 sha_b0=bd7ac09326395ca690c33f29291c1b26743c51f437a997fe11f2746d3ceac74c sha_A0=bd7ac09326395ca690c33f29291c1b26743c51f437a997fe11f2746d3ceac74c equal=True
+seed=3 file=trader_summary.csv bytes_b0=12849 bytes_A0=12849 sha_b0=f26dbde1b21cfd79ba64da8edf39e0d5cbb0858b78c2c8451b0d3a76fd7ebe3d sha_A0=f26dbde1b21cfd79ba64da8edf39e0d5cbb0858b78c2c8451b0d3a76fd7ebe3d equal=True
+seed=3 file=season_ports.csv bytes_b0=17994 bytes_A0=17994 sha_b0=66fec41fd19f7dc22e81b5d065f26afa1afa700546ef7f18cc5be314bdd656b1 sha_A0=66fec41fd19f7dc22e81b5d065f26afa1afa700546ef7f18cc5be314bdd656b1 equal=True
+
+B0_MATCH_ALL=True
+
+## B0 three-seed range
+B0 sail_sum: mean=4068.6666666666665 min=4054.0 max=4079.0
+B0 sail_wavg_margin_li: mean=41951.24351386297 min=37215.799457326095 max=44376.1487846796
+B0 five_sat_mean: mean=370.8 min=317.2 max=426.2
+B0 five_sail_sum: mean=434.6666666666667 min=276.0 max=595.0
+B0 map_sat_simple_mean: mean=621.6597222222223 min=601.0625 max=652.6458333333334
+B0 map_sat_weighted_mean: mean=605.9375 min=580.625 max=637.625
+B0 map_sat_pop_weighted: mean=599.5210897571291 min=561.9399099441907 max=650.7075235407882
+B0 pop_poor: mean=19250.666666666668 min=18968.0 max=19490.0
+B0 pop_citizen: mean=10538.666666666666 min=10389.0 max=10798.0
+B0 pop_rich: mean=1767.3333333333333 min=1714.0 max=1818.0
+B0 frozen_sum_last: mean=0.0 min=0.0 max=0.0
+B0 duration_s: mean=894.6666666666666 min=782.0 max=1114.0

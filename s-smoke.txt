@@ -1,0 +1,25 @@
+s-smoke.txt
+PACK=overnight-17-95-S
+DAYS=1
+SEED=1
+HOST=cursor
+CPU=Intel(R) Xeon(R) Processor
+ASOF_UTC=2026-11-29T03:36:24Z
+ASOF_HKT=2026-11-29T11:36:24 Asia/Hong_Kong
+
+arm=B0 status=ok exit=0 duration_s=51 summary=yes season_ports=yes trader_summary=yes
+arm=F1lo status=ok exit=0 duration_s=51 summary=yes season_ports=yes trader_summary=yes
+arm=F1hi status=ok exit=0 duration_s=52 summary=yes season_ports=yes trader_summary=yes
+arm=F5lo status=ok exit=0 duration_s=52 summary=yes season_ports=yes trader_summary=yes
+arm=F5hi status=ok exit=0 duration_s=51 summary=yes season_ports=yes trader_summary=yes
+arm=F6lo status=ok exit=0 duration_s=51 summary=yes season_ports=yes trader_summary=yes
+arm=F6hi status=ok exit=0 duration_s=52 summary=yes season_ports=yes trader_summary=yes
+arm=F2lo status=ok exit=0 duration_s=51 summary=yes season_ports=yes trader_summary=yes
+arm=F2hi status=ok exit=0 duration_s=51 summary=yes season_ports=yes trader_summary=yes
+arm=F3lo status=ok exit=0 duration_s=51 summary=yes season_ports=yes trader_summary=yes
+arm=F3hi status=ok exit=0 duration_s=53 summary=yes season_ports=yes trader_summary=yes
+arm=F4lo status=ok exit=0 duration_s=52 summary=yes season_ports=yes trader_summary=yes
+arm=F4hi status=ok exit=0 duration_s=52 summary=yes season_ports=yes trader_summary=yes
+arm=F7lo status=ok exit=0 duration_s=54 summary=yes season_ports=yes trader_summary=yes
+arm=F7hi status=ok exit=0 duration_s=51 summary=yes season_ports=yes trader_summary=yes
+SMOKE_FAIL_COUNT=0

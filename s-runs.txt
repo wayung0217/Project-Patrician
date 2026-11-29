@@ -1,0 +1,63 @@
+s-runs.txt
+PACK=overnight-17-95-S
+AUTHORITATIVE_RUN=46222109380
+URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46222109380
+BRANCH=sens-1795-s
+HEAD=ebf2d7f8bbb916e1982a977ac091d34ff9eeb01e
+PRODUCT_BASE=25a398492fa568a223fb4802adbb4f15bc40bcbb
+WORKFLOW=M1b-Sens-1795-S
+JOBS=45
+CONCLUSION=success
+FAILED=0
+RETRIES=0
+MAX_PARALLEL=6
+TIMEOUT_MIN=345
+MATRIX_ORDER=B0,F1,F5,F6,F2,F3,F4,F7
+COMMAND=./godot --headless --path . -s res://sim/sim_runner.gd -- --scenario <json> --inline --season-progress --day-progress --days 360 --out-dir <out>
+
+arm,seed,conclusion,duration_s,cpu_model
+B0,1,ok,788,AMD EPYC 9V74 80-Core Processor
+B0,2,ok,782,AMD EPYC 9V74 80-Core Processor
+B0,3,ok,1114,AMD EPYC 7763 64-Core Processor
+F1lo,1,ok,669,AMD EPYC 9V45 96-Core Processor
+F1lo,2,ok,1058,AMD EPYC 7763 64-Core Processor
+F1lo,3,ok,765,AMD EPYC 9V74 80-Core Processor
+F1hi,1,ok,834,AMD EPYC 9V74 80-Core Processor
+F1hi,2,ok,1139,AMD EPYC 7763 64-Core Processor
+F1hi,3,ok,1155,AMD EPYC 7763 64-Core Processor
+F5lo,1,ok,668,Intel(R) Xeon(R) 6975P-C
+F5lo,2,ok,896,AMD EPYC 7763 64-Core Processor
+F5lo,3,ok,675,Intel(R) Xeon(R) 6975P-C
+F5hi,1,ok,938,AMD EPYC 9V74 80-Core Processor
+F5hi,2,ok,953,Intel(R) Xeon(R) 6975P-C
+F5hi,3,ok,933,AMD EPYC 9V74 80-Core Processor
+F6lo,1,ok,1084,AMD EPYC 7763 64-Core Processor
+F6lo,2,ok,755,Intel(R) Xeon(R) 6975P-C
+F6lo,3,ok,804,AMD EPYC 9V74 80-Core Processor
+F6hi,1,ok,1223,AMD EPYC 7763 64-Core Processor
+F6hi,2,ok,826,AMD EPYC 9V74 80-Core Processor
+F6hi,3,ok,1162,AMD EPYC 7763 64-Core Processor
+F2lo,1,ok,691,AMD EPYC 9V45 96-Core Processor
+F2lo,2,ok,804,Intel(R) Xeon(R) 6975P-C
+F2lo,3,ok,785,Intel(R) Xeon(R) 6975P-C
+F2hi,1,ok,1126,AMD EPYC 7763 64-Core Processor
+F2hi,2,ok,770,AMD EPYC 9V74 80-Core Processor
+F2hi,3,ok,1173,AMD EPYC 7763 64-Core Processor
+F3lo,1,ok,1052,AMD EPYC 7763 64-Core Processor
+F3lo,2,ok,1098,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+F3lo,3,ok,796,Intel(R) Xeon(R) 6975P-C
+F3hi,1,ok,656,AMD EPYC 9V45 96-Core Processor
+F3hi,2,ok,812,Intel(R) Xeon(R) 6975P-C
+F3hi,3,ok,825,Intel(R) Xeon(R) 6973P-C
+F4lo,1,ok,644,AMD EPYC 9V45 96-Core Processor
+F4lo,2,ok,744,Intel(R) Xeon(R) 6973P-C
+F4lo,3,ok,764,AMD EPYC 9V74 80-Core Processor
+F4hi,1,ok,809,Intel(R) Xeon(R) 6975P-C
+F4hi,2,ok,755,AMD EPYC 9V45 96-Core Processor
+F4hi,3,ok,1082,AMD EPYC 7763 64-Core Processor
+F7lo,1,ok,670,Intel(R) Xeon(R) 6975P-C
+F7lo,2,ok,651,Intel(R) Xeon(R) 6975P-C
+F7lo,3,ok,931,AMD EPYC 7763 64-Core Processor
+F7hi,1,ok,1166,AMD EPYC 7763 64-Core Processor
+F7hi,2,ok,829,Intel(R) Xeon(R) 6975P-C
+F7hi,3,ok,855,Intel(R) Xeon(R) 6975P-C

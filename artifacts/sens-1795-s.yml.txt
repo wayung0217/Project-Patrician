@@ -1,0 +1,220 @@
+# 17-95 Lane S SENS-SWEEP: Za_G0_A0 15 arms × seeds 1/2/3 × --days 360 (temp; branch sens-1795-s).
+# Product base = 25a398492fa568a223fb4802adbb4f15bc40bcbb (#106). Workflow + sens-1795/ variants only.
+# Paths filter → this file only. No secrets. No PR. No force-push. Delete branch after pack.
+# Matrix order B0,F1,F5,F6,F2,F3,F4,F7; max-parallel 6; timeout 345. Command = 17-93 L + season/day progress.
+name: M1b-Sens-1795-S
+
+on:
+  push:
+    branches:
+      - sens-1795-s
+    paths:
+      - ".github/workflows/sens-1795-s.yml"
+
+jobs:
+  sens-sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          # Order: B0, F1, F5, F6, F2, F3, F4, F7 × seeds 1/2/3
+          - { arm: B0, seed: 1 }
+          - { arm: B0, seed: 2 }
+          - { arm: B0, seed: 3 }
+          - { arm: F1lo, seed: 1 }
+          - { arm: F1lo, seed: 2 }
+          - { arm: F1lo, seed: 3 }
+          - { arm: F1hi, seed: 1 }
+          - { arm: F1hi, seed: 2 }
+          - { arm: F1hi, seed: 3 }
+          - { arm: F5lo, seed: 1 }
+          - { arm: F5lo, seed: 2 }
+          - { arm: F5lo, seed: 3 }
+          - { arm: F5hi, seed: 1 }
+          - { arm: F5hi, seed: 2 }
+          - { arm: F5hi, seed: 3 }
+          - { arm: F6lo, seed: 1 }
+          - { arm: F6lo, seed: 2 }
+          - { arm: F6lo, seed: 3 }
+          - { arm: F6hi, seed: 1 }
+          - { arm: F6hi, seed: 2 }
+          - { arm: F6hi, seed: 3 }
+          - { arm: F2lo, seed: 1 }
+          - { arm: F2lo, seed: 2 }
+          - { arm: F2lo, seed: 3 }
+          - { arm: F2hi, seed: 1 }
+          - { arm: F2hi, seed: 2 }
+          - { arm: F2hi, seed: 3 }
+          - { arm: F3lo, seed: 1 }
+          - { arm: F3lo, seed: 2 }
+          - { arm: F3lo, seed: 3 }
+          - { arm: F3hi, seed: 1 }
+          - { arm: F3hi, seed: 2 }
+          - { arm: F3hi, seed: 3 }
+          - { arm: F4lo, seed: 1 }
+          - { arm: F4lo, seed: 2 }
+          - { arm: F4lo, seed: 3 }
+          - { arm: F4hi, seed: 1 }
+          - { arm: F4hi, seed: 2 }
+          - { arm: F4hi, seed: 3 }
+          - { arm: F7lo, seed: 1 }
+          - { arm: F7lo, seed: 2 }
+          - { arm: F7lo, seed: 3 }
+          - { arm: F7hi, seed: 1 }
+          - { arm: F7hi, seed: 2 }
+          - { arm: F7hi, seed: 3 }
+    env:
+      LANE: S
+      PRODUCT_BASE_SHA: 25a398492fa568a223fb4802adbb4f15bc40bcbb
+      PRODUCT_TREE_SHA: adc21ebce033a02bd00f5225dca1d5a717fe0dc9
+      A_PR: "106"
+      M1B_DAYS: "360"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Record runner specs (start lscpu)
+        run: |
+          set -euo pipefail
+          ARM="${{ matrix.arm }}"
+          SEED="${{ matrix.seed }}"
+          OUT="out/m1b_sens/${ARM}_d${M1B_DAYS}_s${SEED}"
+          mkdir -p "$OUT"
+          {
+            echo "=== runner specs START ==="
+            echo "os=$(uname -s) $(uname -r) $(uname -m)"
+            echo "pretty=$(. /etc/os-release 2>/dev/null && echo "$PRETTY_NAME" || true)"
+            echo "nproc=$(nproc)"
+            echo "cpu_model=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')"
+            echo "mem_total_kb=$(awk '/MemTotal/ {print $2}' /proc/meminfo)"
+            echo "lane=${LANE}"
+            echo "product_base_sha=${PRODUCT_BASE_SHA}"
+            echo "product_tree_sha=${PRODUCT_TREE_SHA}"
+            echo "a_pr=${A_PR}"
+            echo "workflow_head_sha=$(git rev-parse HEAD)"
+            echo "trader_registry_blob=$(git rev-parse HEAD:autoload/trader_registry.gd)"
+            echo "matrix_arm=${ARM}"
+            echo "matrix_seed=${SEED}"
+            echo "days=${M1B_DAYS}"
+            free -h || true
+            echo "=== lscpu START ==="
+            lscpu || true
+          } | tee "$OUT/runner_specs.txt"
+
+      - name: Download Godot 4.7.2-stable
+        run: |
+          set -euo pipefail
+          curl -fsSL -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          chmod +x Godot_v4.7.2-stable_linux.x86_64
+          mv Godot_v4.7.2-stable_linux.x86_64 godot
+          ./godot --version
+
+      - name: Import project
+        run: ./godot --headless --path . --import
+
+      - name: Run sens arm 360d
+        timeout-minutes: 345
+        env:
+          M1B_ARM: ${{ matrix.arm }}
+          M1B_SEED: ${{ matrix.seed }}
+          M1B_DAYS: "360"
+          M1B_GROUP_NAME: Za_G0_A0
+          M1B_GROUP_I: "1"
+          M1B_GROUP_N: "1"
+        run: |
+          set -euo pipefail
+          ARM="${M1B_ARM}"
+          DAYS="${M1B_DAYS}"
+          SEED="${M1B_SEED}"
+          OUT="out/m1b_sens/${ARM}_d${DAYS}_s${SEED}"
+          mkdir -p "$OUT" "out/m1b_sens/_scenarios"
+          SRC="sens-1795/${ARM}.json"
+          test -f "$SRC"
+          python3 - <<PY
+          import json
+          from pathlib import Path
+          src = Path("sens-1795/${ARM}.json")
+          obj = json.loads(src.read_text(encoding="utf-8"))
+          obj["seeds"] = [int("${SEED}")]
+          out = Path("out/m1b_sens/_scenarios/${ARM}_d${DAYS}_s${SEED}.json")
+          out.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          print("arm", "${ARM}", "scenario_id", obj.get("scenario_id"), "seeds", obj["seeds"], "years", obj.get("years"))
+          PY
+          cp "out/m1b_sens/_scenarios/${ARM}_d${DAYS}_s${SEED}.json" "$OUT/scenario.json"
+          START_EPOCH=$(date -u +%s)
+          START=$(date -u -d "@${START_EPOCH}" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -r "${START_EPOCH}" +%Y-%m-%dT%H:%M:%SZ)
+          SHA=$(git rev-parse HEAD)
+          echo "$SHA" > "$OUT/commit_sha.txt"
+          echo "$PRODUCT_BASE_SHA" > "$OUT/product_base_sha.txt"
+          echo "$PRODUCT_TREE_SHA" > "$OUT/product_tree_sha.txt"
+          git rev-parse HEAD:autoload/trader_registry.gd > "$OUT/trader_registry_blob.txt"
+          {
+            echo "progress_timed.txt"
+            echo "START utc=$START epoch=$START_EPOCH days=$DAYS seed=$SEED arm=$ARM commit=$SHA"
+          } > "$OUT/progress_timed.txt"
+          set +e
+          # 17-93 L command pattern: --inline --season-progress --day-progress --days
+          ./godot --headless --path . -s res://sim/sim_runner.gd -- \
+            --scenario "$(pwd)/out/m1b_sens/_scenarios/${ARM}_d${DAYS}_s${SEED}.json" \
+            --inline --season-progress --day-progress --days "$DAYS" \
+            --out-dir "$(pwd)/$OUT" \
+            2>&1 | tee "$OUT/sim_runner.log" | while IFS= read -r l; do
+              printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$l"
+            done >> "$OUT/progress_timed.txt"
+          RC=${PIPESTATUS[0]}
+          set -e
+          END_EPOCH=$(date -u +%s)
+          END=$(date -u -d "@${END_EPOCH}" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -r "${END_EPOCH}" +%Y-%m-%dT%H:%M:%SZ)
+          DUR_S=$((END_EPOCH - START_EPOCH))
+          STATUS=ok
+          if [[ "$RC" -ne 0 ]]; then STATUS=fail; fi
+          CPU=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')
+          {
+            echo "commit_sha=$SHA"
+            echo "product_base_sha=${PRODUCT_BASE_SHA}"
+            echo "product_tree_sha=${PRODUCT_TREE_SHA}"
+            echo "trader_registry_blob=$(cat "$OUT/trader_registry_blob.txt")"
+            echo "a_pr=${A_PR}"
+            echo "lane=${LANE}"
+            echo "arm=$ARM"
+            echo "start=$START"
+            echo "end=$END"
+            echo "duration_s=${DUR_S}"
+            echo "status=$STATUS"
+            echo "exit_code=$RC"
+            echo "days=$DAYS"
+            echo "seed=$SEED"
+            echo "cpu_model=$CPU"
+          } > "$OUT/timing.txt"
+          {
+            echo "=== lscpu END ==="
+            echo "end_utc=$END"
+            echo "duration_s=${DUR_S}"
+            echo "cpu_model=$CPU"
+            lscpu || true
+          } | tee "$OUT/lscpu_end.txt"
+          grep -E '^PROGRESS ' "$OUT/sim_runner.log" | tee "$OUT/progress_snip.log" || true
+          grep -E '^DAY_PROGRESS ' "$OUT/sim_runner.log" | tail -n 5 | tee "$OUT/day_progress_tail.log" || true
+          ls -la "$OUT" || true
+          if [[ "$STATUS" != "ok" ]]; then
+            echo "::error::SENS arm=$ARM days=$DAYS seed=$SEED failed exit=$RC"
+            exit "$RC"
+          fi
+          test -f "$OUT/summary.csv"
+          test -f "$OUT/season_ports.csv"
+          test -f "$OUT/trader_summary.csv"
+          echo "SENS_DONE arm=$ARM days=$DAYS seed=$SEED duration_s=$DUR_S cpu_model=$CPU"
+
+      - name: Upload sens artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: m1b-sens-${{ matrix.arm }}-d360-s${{ matrix.seed }}
+          path: out/m1b_sens/
+          retention-days: 14
+          if-no-files-found: warn

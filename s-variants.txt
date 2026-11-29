@@ -1,0 +1,20 @@
+s-variants.txt
+PACK=overnight-17-95-S
+ARMS=15 (B0 + 7 factors × 2 levels)
+MATRIX_ORDER=B0,F1,F5,F6,F2,F3,F4,F7 (lo then hi within factor; seeds 1/2/3)
+
+arm=B0 file=B0.json factor=B0 level=baseline changes={}
+arm=F1lo file=F1lo.json factor=F1 level=lo changes={"PRM-SYS17-EXPLORE_RATE": 0.02}
+arm=F1hi file=F1hi.json factor=F1 level=hi changes={"PRM-SYS17-EXPLORE_RATE": 0.1}
+arm=F5lo file=F5lo.json factor=F5 level=lo changes={"PRM-SYS15-WINDOW_DAYS": 14, "PRM-SYS15-DECAY_DAYS": 14}
+arm=F5hi file=F5hi.json factor=F5 level=hi changes={"PRM-SYS15-WINDOW_DAYS": 56, "PRM-SYS15-DECAY_DAYS": 56}
+arm=F6lo file=F6lo.json factor=F6 level=lo changes={"PRM-SYS13-CREW_WAGE_WK": 1250}
+arm=F6hi file=F6hi.json factor=F6 level=hi changes={"PRM-SYS13-CREW_WAGE_WK": 5000}
+arm=F2lo file=F2lo.json factor=F2 level=lo changes={"PRM-SYS17-IDLE_DAYS_MAX": 3}
+arm=F2hi file=F2hi.json factor=F2 level=hi changes={"PRM-SYS17-IDLE_DAYS_MAX": 10}
+arm=F3lo file=F3lo.json factor=F3 level=lo changes={"PRM-SYS17-LOSS_TOL_PPM": 20000}
+arm=F3hi file=F3hi.json factor=F3 level=hi changes={"PRM-SYS17-LOSS_TOL_PPM": 100000}
+arm=F4lo file=F4lo.json factor=F4 level=lo changes={"PRM-SYS17-EXPLORE_QTY": 25}
+arm=F4hi file=F4hi.json factor=F4 level=hi changes={"PRM-SYS17-EXPLORE_QTY": 100}
+arm=F7lo file=F7lo.json factor=F7 level=lo changes={"PRM-SYS17-TOP_N_PRECISE": 1}
+arm=F7hi file=F7hi.json factor=F7 level=hi changes={"PRM-SYS17-TOP_N_PRECISE": 6}
