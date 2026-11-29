@@ -1,0 +1,100 @@
+w-method.txt
+# 17-97 WORLD W2 method (facts)
+
+ASOF_HKT=2026-11-29 23:00:06 Asia/Hong_Kong
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+SEA_LANES_BLOB=fd21c0278e80cf63004a148d37940ffa1de8521a
+TRADER_REGISTRY_BLOB=bdb1601f212a2f286033596cddc2d0fbd5a1819c
+K4=store overnight-17-96-K/k-distance.csv orphan_sha 4b64e053d9e5c3f7443d8865a3dc0875d441db7f
+K_ALIGN=256/256 (waypoints_sum, hops, path_nodes, path_lanes, reachable)
+
+## Distance (Dijkstra)
+
+Mirror of autoload/sea_lanes.gd _dijkstra (13-05).
+
+sea_lanes.gd:4–5:
+  Pathfinding: Dijkstra weight＝waypoints; intermediate nodes JUNCTION only (13-05).
+
+sea_lanes.gd:490–492:
+  Returns Array[{lane_id, from_node}] or empty if unreachable.
+  Tie-break: waypoints → hop count → lane_id sequence lexicographic.
+
+Graph: docs/spec/nodes.csv + lanes.csv (undirected; adj sorted by lane_id).
+Allowed next: other==src or other==dst or kind==JUNCTION.
+Weight = lane waypoints (int). Cost = sum of lane waypoints on path.
+Tie-break order: smaller cost, then fewer hops, then lane_id sequence lexicographic, then shorter sequence.
+Ports: 16. Directed pairs: 256. Unreachable in this run: 0.
+Compared cell-by-cell to 17-96-K k-distance.csv: k_pairs=256 k_equal=256 k_rows=256.
+
+## W2 surplus / deficit
+
+Per source × season_index × good_id × port_id from season_cells.csv:
+
+  weekly = consumed / (90/7)     # weeks_per_season = 12.857142857142858
+  lo = CURVE_W3 * weekly
+  hi = CURVE_W4 * weekly
+  deficit = max(0, lo − stock)
+  surplus = max(0, stock − hi)
+
+CURVE_W3=3 CURVE_W4=6
+Sources (Za_G0_A0 overrides 缺 these keys):
+  docs/spec/price_curve.csv weeks column: 0,1,3,6,10 (row W3=3, W4=6)
+  data/market/price_curve.tres: weeks = PackedFloat64Array(0, 1, 3, 6, 10) index2=3 index3=6
+  docs/spec/05_TechSpec.csv PRM-SYS04-CURVE_W3 current=3 ; PRM-SYS04-CURVE_W4 current=6
+  docs/spec/03_Systems.csv PRM-SYS04-CURVE_W3 default=3 ; PRM-SYS04-CURVE_W4 default=6
+
+If surplus_sum==0 or deficit_sum==0: no MCF; flow_sum=0; unmet=deficit_sum; leftover_surplus=surplus_sum; ton_waypoints=0.
+
+## Min-cost transport (Hitchcock)
+
+Instance: sources = ports with surplus>0; sinks = ports with deficit>0.
+Self-pairs skipped (a==b). Edge a→b exists iff Dijkstra reachable=1.
+Cost(a,b) = waypoints (int). Objective = sum flow(a,b)*waypoints.
+Capacity a→b = remaining total millidan + 1 (finite).
+SS→source cap = surplus; sink→TT cap = deficit.
+
+Solver: successive shortest path on residual graph.
+  Integer millidan SCALE=1000 (qty_micro = round(qty*1000)).
+  Reduced-cost Dijkstra + node potentials (Johnson). Original edge costs ≥ 0.
+  Residual reverse cost = −forward cost.
+  Dijkstra does not re-parent already-settled nodes (0-reduced-cost residual cycles).
+  Chain walk aborts on predecessor cycle.
+  Max 256 augmentations.
+  Tie-break on equal reduced dist: lexicographic (from_id, to_id).
+  Net flow: reverse residual subtracts from sent_on[(u,v)].
+  ton_waypoints = sum_{q>0} from_micro(q) * waypoints.
+  unmet = from_micro(sum D − sent_total); leftover = from_micro(sum S − sent_total).
+
+scipy / networkx / pulp: not imported (absent). numpy: not imported.
+Self-test: surplus S1=2 S2=1, deficit D1=2 D2=1, costs S1D1=1 S1D2=10 S2D1=2 S2D2=20 → flows S1→D1=1, S1→D2=1, S2→D1=1, ton_wp=13, unmet=0, leftover=0.
+
+Millidan rounding: flow_sum versus min(surplus_sum,deficit_sum) may differ at 0.001 dan; leftover+flow versus surplus_sum |Δ|≤0.002 in this run (3 rows).
+
+## W3 capacity
+
+ton_waypoints_bidir_full = n * cap_dan * (90*24 / TPW) * mult
+ton_waypoints_oneway_full_empty_return = bidir / 2
+TPW SH-01=12 SH-03=12 from Za_G0_A0 PRM-SYS13-TICKS_PER_WAYPOINT
+CAPACITY SH-01=150 SH-03=250 from Za_G0_A0 PRM-SYS13-CAPACITY
+A0 n = sum(PRM-SYS17-SHIP_MIX)=83 ; TraderRegistry.SHIP_TYPE=SH-03 (all A0 treated SH-03)
+INT n = 115 SH-01 + 76 SH-03 (Owner WORLD W3 text; FLEET ship_mix_values.txt INT 191)
+
+Actual cargo_dan = sum of trader_summary cargo_dan_json values (dan).
+Actual ton_waypoints = 缺 (no OD dest in cargo_dan_json; no departures probe on these packs).
+
+## W4 dest select (quote)
+
+autoload/trader_registry.gd:816-820 blob bdb1601f212a2f286033596cddc2d0fbd5a1819c
+			var weekly: int = 0
+			if DemandModel.is_loaded() or DemandModel.has_potential_demand_provider():
+				weekly = DemandModel.weekly_potential_demand(dest, good)
+			if weekly < 1:
+				continue ## D-110(g)
+
+## Inputs
+
+docs/spec @ origin/main e3f84aa B9=v6.99.350 (PIN docs B9=v6.99.293): goods, ports, role_cells, demand_rates, lanes, nodes, opening_population, price_curve.csv
+Za_G0_A0: overnight-17-96-N/artifacts/_scenarios/Za_G0_A0_d360_s4.json
+season_cells / trader_summary: 17-93-L d3600-s1..s3; 17-92-P A0_d360_s1..s3 from zip (extracted tree 缺 season_cells.csv); 17-96-N d360-s4..s13; 17-94-DS dm-d360-s1..s3, dmx-d360-s1..s3, dmx-d3600-s1..s3
+cells_missing=[]; traders_missing=[]
+Compute: overnight-17-97-WORLD/artifacts/_compute_w.py (store only)
