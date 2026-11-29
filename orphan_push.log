@@ -1,11 +1,11 @@
 orphan_push.log
-=== orphan push review/overnight-17-94-Q 2026-11-29 09:28:26 Asia/Hong_Kong ===
+=== orphan push review/overnight-17-94-Q 2026-11-29 09:29:36 Asia/Hong_Kong ===
 orphan_sha.txt=a73e4afbdfafebb245d9de07376cdd5ca3bff923
-branch_tip=550de521323216229ea9358eef47f5e2040b5a12
+branch_tip=610b420f35d600818c7a5de2e49e55d070a86f5e
 === git ls-tree -r -l ===
 100644 blob 321766e573c20fab9887c963779573d30a16e5cf     473	lane.txt
-100644 blob e5d1148357ce6b2d975a02d06c9721074828089d     747	ls-tree.txt
-100644 blob 6017bfb807d7dae2abfb2bfec37d3e40b5619539    1200	orphan_push.log
+100644 blob 1f6f559b98c0e78294577ebffd5ec4c70d26a4e4     747	ls-tree.txt
+100644 blob a436b69df8604ecf5b98a0887bd187446107bbed    1291	orphan_push.log
 100644 blob f0251f7814bff53608fe71901329f663a44fde21      56	orphan_sha.txt
 100644 blob e7bbdbc9e118b69b66aaac785660414bbffdedaf   25393	q1-trader.txt
 100644 blob 0a3506a1cf5d9e3044dba1ab8609030456efc408   22105	q2-cols.txt
@@ -15,6 +15,6 @@ branch_tip=550de521323216229ea9358eef47f5e2040b5a12
 100644 blob fe8734519c8c81703b14301e52f41426ee35dcd6    3100	report.md
 NO_PR=yes
 NO_MERGE=yes
-NOTE=B-6: orphan_sha.txt=a73e4afbdfafebb245d9de07376cdd5ca3bff923 matches orphan_sha.txt. FILES_TOTAL=10. branch_tip field refers to parent meta-sync commit before this log rewrite; see ls-remote.
+NOTE=B-6: orphan_sha.txt=a73e4afbdfafebb245d9de07376cdd5ca3bff923 matches orphan_sha.txt. FILES_TOTAL=10.
 === ls-remote after push ===
-550de521323216229ea9358eef47f5e2040b5a12	refs/heads/review/overnight-17-94-Q
+610b420f35d600818c7a5de2e49e55d070a86f5e	refs/heads/review/overnight-17-94-Q

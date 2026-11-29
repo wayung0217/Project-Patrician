@@ -65,9 +65,11 @@ LOG_25a3984_to_origin_main=(empty)
 
 ## Orphan (S9d)
 
-- Branch: `review/overnight-17-94-Q`
-- Full SHA: 見 orphan_sha.txt (`a73e4afbdfafebb245d9de07376cdd5ca3bff923`)
+- Branch: 
+- Full SHA (orphan_sha.txt / payload): 
+- Branch tip (ls-remote): 
 - URL: https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-94-Q
+
 
 ## FILES_TOTAL
 
