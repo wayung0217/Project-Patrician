@@ -1,0 +1,25 @@
+orphan_push.log
+=== orphan push review/overnight-17-95-Q 2026-11-29 11:37:58 Asia/Hong_Kong ===
+orphan_sha.txt=17e0e36cb3b5e3d12f3edbe5fa7574ee44c8a218
+branch_tip=e8c4bbd0241a5530ce10a8af02ac912579186717
+=== git ls-tree -r -l ===
+100644 blob 4216e3003d5cf334494bff6d39c6a28da95d28a9     689	lane.txt
+100644 blob 949ff7d30e05db10b774056d828522cd281a0495      56	orphan_sha.txt
+100644 blob 01578a621f10341e0d107ee1092a19a4653a2077    2993	q-method.txt
+100644 blob 542f6194d94edddc543b046a5d45887652bfbdea   19366	q1-err.csv
+100644 blob e329f30fc7c9639274e1f9dd895a5f2d02189cac   22157	q1-frm.csv
+100644 blob 1c76ec02f1f5ac50efd14607a5bf9157910e01b7   26571	q1-prm.csv
+100644 blob c567013542fc0db46adcf5c2ed1a943a8692b696     617	q1-summary.txt
+100644 blob 3bb87434903e766a035485d3aaf3c5da04da2ede   11775	q1-unmatched.txt
+100644 blob 4dc5944c340bf38fb3c5a9f93c61a569e8b3ae9d    6806	q2-prm-diff.csv
+100644 blob 5a4860fc82f4ab090394255e448ad3b9d5c64503    4370	q3-literals.csv
+100644 blob e6452809f7b4eb5f6e56380c3576c775cd796cb5   11106	q4-misc.csv
+100644 blob f08da4bd77e56bda14115e82bcacd72492f08aa4   24908	q5-tests-nomark-a.txt
+100644 blob aec12c5972f928b7151815ba5fa52a7d686bd3cc   23678	q5-tests-nomark-b.txt
+100644 blob 8d88af6edcde99e4414884e0170bf44967c982e9    2012	q5-tests.txt
+100644 blob eb36ac9dcd0dbf3d7a28c10583652bbfe936c269    3442	report.md
+NO_PR=yes
+NO_MERGE=yes
+NOTE=B-6: orphan_sha.txt=17e0e36cb3b5e3d12f3edbe5fa7574ee44c8a218 matches orphan_sha.txt payload. Rebuilt full payload after empty first push.
+=== ls-remote after push ===
+e8c4bbd0241a5530ce10a8af02ac912579186717	refs/heads/review/overnight-17-95-Q
