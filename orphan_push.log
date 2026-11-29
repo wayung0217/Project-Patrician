@@ -7,3 +7,9 @@ NO_PR=yes
 NO_MERGE=yes
 PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
 MAIN_TIP=e3f84aa7597bf7f7335ef7cdd587f0c76bfae320
+=== finalize 2026-11-29 15:04:26 Asia/Hong_Kong ===
+orphan_sha_txt=2016554c774d1b07fa9511261bf2c832181ee48b
+branch_tip=42e28fab556c12167148b5c303f5de7dfccbba26
+FILES_TOTAL=503
+42e28fab556c12167148b5c303f5de7dfccbba26	refs/heads/review/overnight-17-96-H
+tests-1796-h deleted sha=570075cfd28e972c8596fdd1134d839cf6f1319e

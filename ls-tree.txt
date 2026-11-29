@@ -1,4 +1,8 @@
+100644 blob 7316319c70d3499e7cc63139fee9c2c74c7373cc      39	FILES_TOTAL.txt
 100644 blob 36bcb671626ee14e70fc15ed6eac604054c74a8f   38662	artifacts/artifacts-list.json
+100644 blob 5ecc7686d76685f8585fe04a8cf8a4020a8e0f03     111	artifacts/branch_meta_before_delete.txt
+100644 blob baa6472d9fda21d7ec3c1722389caec572e19dd3      41	artifacts/branch_sha_before_delete.txt
+100644 blob 11576e29d0db66b09e327cd65165e07dfc221f55      41	artifacts/branch_tree_before_delete.txt
 100644 blob 7cfa5cc95b8c302dfb6743b0aa6bd001a42f0655      32	artifacts/cells/h-reverse-r1-_/godot_version.txt
 100644 blob 226f171567551b136475cdee47d853e8437f161e  826727	artifacts/cells/h-reverse-r1-_/gut.log
 100644 blob 1e8b314962144c26d5e0e50fd29d2ca327864913       2	artifacts/cells/h-reverse-r1-_/gut_failing.txt
@@ -491,6 +495,9 @@
 100644 blob 84ff8cdfd06b229d86659ca2ac35a4650e56846d   11232	h-standalone.csv
 100644 blob 0106ab07d18c7c4bca60199077c1b2f1e5b3c8eb    2052	h-stats.txt
 100644 blob a949a04674a102890e3d26b9c20337dcbe3893ee     688	h-suite-3x.csv
-100644 blob 60c9430746f33586153ae872f135f751f0855cd1     756	lane.txt
+100644 blob 57749b1f23be4ad63b0c7f0832e0e1ce01c1dc89     793	lane.txt
+100644 blob 8f184ed32d18a363343731b8c19d5b1f6b885c31   63422	ls-tree.txt
+100644 blob 2772c9673ad969b9288688e01ad176d3eac50d1f     399	orphan_push.log
 100644 blob 68ae552a640ab8f0046525dcb8b2328f6d19b646      41	orphan_sha.txt
 100644 blob a65645b15bd36d383d5a0a2790966fc0d6d9d42f    3693	report.md
+100644 blob c5a73a835354702ea01fd752234bbf9a0c00bdd0     269	verify-branch-deleted.txt
