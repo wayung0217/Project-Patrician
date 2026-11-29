@@ -1,0 +1,136 @@
+# 17-97 Lane RULE Tier-2: Za_G0_A0 + Y probe + M1B_RULE_1797=R1|R2.
+# Seeds 1–2 × days 1800. Paths filter → this file only.
+# No secrets. No PR. No force-push. Keep exp-1797-rule.
+# Max-parallel 2. Timeout 345. Budget: 90d ms/day → 1800d ~323 min <345 → keep 1800.
+name: M1b-RULE-1797-T2
+
+on:
+  push:
+    branches:
+      - exp-1797-rule
+    paths:
+      - ".github/workflows/rule-1797-t2.yml"
+
+env:
+  LANE: RULE
+  PRODUCT_BASE_SHA: 25a398492fa568a223fb4802adbb4f15bc40bcbb
+  PRODUCT_TREE_SHA: ad2b684e9ab705f19c1670b68259dcfbd1196397
+  INT_Y_REF_SHA: 2ce0b28f91e84a3dd6452f15ebd9b3fd618e9bbf
+  M1B_FLOW_1796: "1"
+  M1B_DAYS: "1800"
+
+jobs:
+  tier2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        arm: [R1, R2]
+        seed: ["1", "2"]
+    env:
+      M1B_SEED: ${{ matrix.seed }}
+      M1B_RULE_1797: ${{ matrix.arm }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download Godot 4.7.2-stable
+        run: |
+          set -euo pipefail
+          curl -fsSL -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          chmod +x Godot_v4.7.2-stable_linux.x86_64
+          mv Godot_v4.7.2-stable_linux.x86_64 godot
+          ./godot --version
+      - name: Import project
+        run: ./godot --headless --path . --import
+      - name: Run Tier-2 ${{ matrix.arm }} d1800 s${{ matrix.seed }}
+        timeout-minutes: 345
+        env:
+          M1B_GROUP_NAME: Za_G0_A0
+          M1B_GROUP_I: "1"
+          M1B_GROUP_N: "1"
+          M1B_FLOW_1796: "1"
+          M1B_FLOW_1796_OUT: out/m1b_rule/${{ matrix.arm }}-d1800-s${{ matrix.seed }}/probe
+          M1B_RULE_1797_OUT: out/m1b_rule/${{ matrix.arm }}-d1800-s${{ matrix.seed }}/probe
+          M1B_RULE_1797: ${{ matrix.arm }}
+        run: |
+          set -euo pipefail
+          G=Za_G0_A0
+          DAYS="${M1B_DAYS}"
+          SEED="${M1B_SEED}"
+          ARM="${M1B_RULE_1797}"
+          OUT="out/m1b_rule/${ARM}-d${DAYS}-s${SEED}"
+          mkdir -p "$OUT/probe" out/m1b_rule/_scenarios
+          {
+            echo "=== runner specs START ==="
+            echo "os=$(uname -s) $(uname -r) $(uname -m)"
+            echo "nproc=$(nproc)"
+            echo "cpu_model=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')"
+            echo "lane=${LANE}"
+            echo "job=t2-${ARM}-d${DAYS}-s${SEED}"
+            echo "arm=$ARM days=$DAYS seed=$SEED"
+            echo "product_tree_sha=${PRODUCT_TREE_SHA}"
+            echo "workflow_head_sha=$(git rev-parse HEAD)"
+            echo "working_tree_sha=$(git rev-parse HEAD^{tree})"
+            lscpu || true
+          } | tee "$OUT/runner_specs.txt"
+          python3 tools/m1b_prepare_scenario.py --group "$G" --out "out/m1b_rule/_scenarios/${ARM}_d${DAYS}_s${SEED}_t2.json"
+          python3 - <<PY
+          import json
+          from pathlib import Path
+          p = Path("out/m1b_rule/_scenarios/${ARM}_d${DAYS}_s${SEED}_t2.json")
+          obj = json.loads(p.read_text(encoding="utf-8"))
+          obj["seeds"] = [int("${SEED}")]
+          p.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          PY
+          cp "out/m1b_rule/_scenarios/${ARM}_d${DAYS}_s${SEED}_t2.json" "$OUT/scenario.json"
+          echo "$(git rev-parse HEAD)" > "$OUT/commit_sha.txt"
+          echo "${PRODUCT_BASE_SHA}" > "$OUT/product_base_sha.txt"
+          echo "${PRODUCT_TREE_SHA}" > "$OUT/int_tree_sha.txt"
+          git rev-parse "HEAD^{tree}" > "$OUT/product_tree_sha.txt"
+          echo "1" > "$OUT/probe_flag.txt"
+          START_EPOCH=$(date -u +%s)
+          set +e
+          ./godot --headless --path . -s res://sim/sim_runner.gd -- \
+            --scenario "$(pwd)/out/m1b_rule/_scenarios/${ARM}_d${DAYS}_s${SEED}_t2.json" \
+            --inline --season-progress --day-progress --days "$DAYS" \
+            --out-dir "$(pwd)/$OUT" \
+            2>&1 | tee "$OUT/sim_runner.log"
+          RC=${PIPESTATUS[0]}
+          set -e
+          END_EPOCH=$(date -u +%s)
+          DUR_S=$((END_EPOCH - START_EPOCH))
+          CPU=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')
+          {
+            echo "duration_s=${DUR_S}"
+            echo "exit_code=$RC"
+            echo "days=$DAYS"
+            echo "seed=$SEED"
+            echo "arm=$ARM"
+            echo "cpu_model=$CPU"
+            echo "job=t2"
+            echo "ms_per_day=$((DUR_S * 1000 / DAYS))"
+          } | tee "$OUT/timing.txt"
+          grep -E '^FLOW_1796|^RULE_1797' "$OUT/sim_runner.log" | tee "$OUT/probe_lines.txt" || true
+          if [[ -f "$OUT/probe/y-replay.csv" ]] && grep -q ',equal=no,' "$OUT/probe/y-replay.csv"; then
+            echo "::error::y-replay conservation equal=no"
+            echo "CONSERVATION_FLAG=1" >> "$OUT/timing.txt"
+            exit 1
+          fi
+          python3 tools/rule_scorecard_1797.py \
+            --out-dir "$OUT" --days "$DAYS" --cpu "$CPU" \
+            --arm "$ARM" --seed "$SEED" \
+            --scorecard "$OUT/scorecard.csv"
+          test "$RC" -eq 0
+          test -f "$OUT/summary.csv"
+          test -f "$OUT/probe/rule-eval.csv"
+          test -f "$OUT/scorecard.csv"
+          echo "RULE_T2_DONE arm=$ARM seed=$SEED duration_s=$DUR_S cpu_model=$CPU"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: rule-t2-${{ matrix.arm }}-d1800-s${{ matrix.seed }}
+          path: out/m1b_rule/${{ matrix.arm }}-d1800-s${{ matrix.seed }}
+          retention-days: 14
