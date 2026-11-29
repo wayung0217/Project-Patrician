@@ -1,0 +1,51 @@
+o-ci.txt
+PR https://github.com/wayung0217/Project-Patrician/pull/111
+branch=opt-1797-o
+tip=61f7cc7b18146515d28823a8bf8841f5a4485120
+base=int-1797 ed088d1b1fe96e2c312a8b4ece9bbdc1b8268da7
+tree=36ef2e40f45cf555a94276e1e8c8b8e7a738601a
+run=https://github.com/wayung0217/Project-Patrician/actions/runs/46275478928
+conclusion=success
+checks total=10 success=7 failed=0 pending=0 skipped=3
+（success／skipped 分開計，不把 skipped 折入綠）
+
+Successful:
+- gut-unit (0) https://github.com/wayung0217/Project-Patrician/actions/runs/46275478928/job/141385647394
+- gut-unit (1) https://github.com/wayung0217/Project-Patrician/actions/runs/46275478928/job/141385647673
+- gut-unit (2) https://github.com/wayung0217/Project-Patrician/actions/runs/46275478928/job/141385647641
+- gut-unit (3) https://github.com/wayung0217/Project-Patrician/actions/runs/46275478928/job/141385647812
+- gut-ui https://github.com/wayung0217/Project-Patrician/actions/runs/46275478928/job/141385647826
+- golden-30d-compare https://github.com/wayung0217/Project-Patrician/actions/runs/46275478928/job/141385647662
+- gut-unit-gate https://github.com/wayung0217/Project-Patrician/actions/runs/46275478928/job/141390418277
+
+Skipped:
+- golden-30d-baseline
+- m1b-h4-smoke
+- m1b-w4-inline-cmp
+
+gut-unit-gate 原文（摘要行）:
+file=shard_logs/gut-unit-logs-0/gut_unit_passing.txt passing=17
+file=shard_logs/gut-unit-logs-1/gut_unit_passing.txt passing=16
+file=shard_logs/gut-unit-logs-2/gut_unit_passing.txt passing=15
+file=shard_logs/gut-unit-logs-3/gut_unit_passing.txt passing=591
+TOTAL_PASSING=639
+BASELINE_COUNT=555
+SEEN_NAMES=639 BASELINE_NAMES=555
+REMOVED_NAMES:
+無
+ADDED_NAMES: …（含本 PR 三測）
+test_wp40_frm_sys15_06_17_97_opt_O2_board_for_repeated_equal
+test_wp40_frm_sys15_06_17_97_opt_O3_unknown_good_board_empty
+test_wp62_d95d_17_97_opt_O6_container_used_equals_catalog_get_qty_sum
+GUT_UNIT_PROPERTY_BASELINE_NAMES_OK=1
+GUT_UNIT_PROPERTY_COUNT_OK>=555 actual=639
+
+golden-30d-compare 原文:
+GOLDEN_GATE PASS
+cb4288967c1ef79844c672a906b1ddfd02843d841b1710517c39e2e733167bf7  out/golden/30d.csv
+GOLDEN_SUMMARY rows=527 cols=19 bytes=2272202
+GOLDEN_BASE_RUN_ID=46210787919
+DIFF_CELLS=0
+GOLDEN_CELLS_IDENTICAL=1
+
+Merge=no（C-15 等 Owner）

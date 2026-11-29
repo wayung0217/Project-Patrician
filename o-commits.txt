@@ -1,0 +1,29 @@
+o-commits.txt
+BASE origin/int-1797
+INT commit ed088d1b1fe96e2c312a8b4ece9bbdc1b8268da7
+INT tree ad2b684e9ab705f19c1670b68259dcfbd1196397
+#108 X e84ba7c3ca061f630ccce7eb14ab32a1731d28fb
+OPT branch opt-1797-o
+OPT tip 61f7cc7b18146515d28823a8bf8841f5a4485120
+OPT tree 36ef2e40f45cf555a94276e1e8c8b8e7a738601a
+
+Each optimization is its own commit (tests extra):
+
+89012d3e3f623606a2119c27f6c8646cc2a2a41c O1 hoist dest-independent eval quantities
+  autoload/trader_registry.gd
+
+129d4d872a7fc7521fbe035b411ceb0cfc5b5557 O2 reuse sorted board pair keys in board_for
+  autoload/intel_ledger.gd
+
+af5f551b4c9a7f01987279cbbdc0b7fc3b2762a2 O3 _ids_ok uses static port and good id tables
+  autoload/intel_ledger.gd
+
+fd92fd5956bb670fb1c3e55ed4ca3521a76dd323 O6 use GoodsLedger.container_used for hold occupancy
+  autoload/trader_registry.gd
+
+61f7cc7b18146515d28823a8bf8841f5a4485120 test(17-97 OPT): WP-62 D-95(d) O6 and WP-40 board_for O2/O3
+  tests/unit/test_perf_opt_1797.gd
+  tests/unit/test_perf_opt_1797.gd.uid
+
+O4 no commit (report only).
+O5 no commit (skip).

@@ -1,0 +1,20 @@
+o-tests.txt
+新增（3），檔 tests/unit/test_perf_opt_1797.gd（+ .uid）
+D-128：不碰他模組 _ 成員。測名含 WP 或紅隊編號並註明依據。
+
+test_wp62_d95d_17_97_opt_O6_container_used_equals_catalog_get_qty_sum
+  WP-62／D-95(d)／17-97 O6
+  container_used(MARKET) == Σ get_qty(all_ids)；兩貨 3+2
+
+test_wp40_frm_sys15_06_17_97_opt_O3_unknown_good_board_empty
+  WP-40／FRM-SYS15-06／ERR-SYS15-04／17-97 O3
+  未知貨 id → 空 Dictionary ＋ last_error ERR-SYS15-04
+
+test_wp40_frm_sys15_06_17_97_opt_O2_board_for_repeated_equal
+  WP-40／FRM-SYS15-06／17-97 O2
+  同一公開 board_for 連續兩次：皆空、ERR 碼相同、hash 相同
+
+刪除：無。改內容既有測：無。
+O1 呼叫次數：無法在不碰 TraderRegistry _ 下計數（同 17-88 H4 缺口）；等價性靠既有 trader 測＋golden／lane VER。
+O2 有樣本路徑：既有 test_intel_ledger_wp40.gd TST-SYS15-06／08 與紅隊-94（測試可寫 _rec；O2 內容仍讀 _rec）。
+O4／O5：無新測。

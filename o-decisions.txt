@@ -1,0 +1,27 @@
+o-decisions.txt
+17-97 OPT O1–O6 做／不做＋原因。不做不算缺。
+INT tree=ad2b684e9ab705f19c1670b68259dcfbd1196397
+Branch=opt-1797-o tip=61f7cc7b18146515d28823a8bf8841f5a4485120
+
+O1 做。
+原因：_evaluate_and_maybe_sail 目的港迴圈內對同一 good 重複呼叫 GoodsLedger.get_qty(本港 MARKET) 與 _can_trade_good(本港, SIDE_BUY)。兩者實參不含 dest。改為本評估區域字典（鍵 String(good)；C-08）。貨／港排序清單：GoodCatalog.all_ids／PortRegistry.all_ids 已為 id 升序靜態表，不依市場狀態；改為 daily_step 重建一次成員表，空則本評估重建。sort_custom 鍵仍為 String(a)<String(b)，與舊碼相同。賣方 _can_trade_good(dest, SIDE_SELL) 依 dest，留在目的港迴圈。不新增公開方法。
+
+O2 做。
+原因：board_for → _visible_samples 每次對 _rec[port].keys() 全量排序。同一港連續呼叫（每評估每 dest×貨）重排同一批 pair 鍵。加入 _sorted_board_pair_keys：同一 port 且鍵集合一致則重用已排序 Array；筆數或缺鍵則重建。樣本內容仍從 board/_rec 讀，測試直接寫 IntelLedger._rec 仍可見。不新增公開方法。回傳列順序仍依 pair 鍵排序（C-08）。
+
+O3 做（僅 _ids_ok）；_actor_present 不減少。
+原因：_ids_ok 原對 PortRegistry.all_ids／GoodCatalog.all_ids 線性掃描。改為靜態 Dictionary 成員（鍵 String(id)），load_and_validate 與 size 不符時重建。不呼叫 get_port／get_good（避免 last_error 副作用）。_actor_present 依停泊船與建築在場，屬世界狀態；做成跨呼叫成員快取會跨船／跨評估共用市場狀態（D-104(c)④），且公開簽名不可改（C-07、C-14）。故不減少 _actor_present。
+
+O4 不做（只回報，不是優化）。
+使用處（全 repo git grep excl_dests，addons 除外）：
+autoload/trader_registry.gd:433 st.get("excl_dests") → daily_step 聚合成 diag_excl_ports，只把 .size() 傳給可選 _diag_z.note_day_eval
+autoload/trader_registry.gd:710 _process_ship_day 空字典
+autoload/trader_registry.gd:763 _evaluate_and_maybe_sail stats 初值
+autoload/trader_registry.gd:793／839／891／892 本評估填 excl_dests 後寫入 stats
+他檔：無。tests／sim／tools：無（除 trader_registry 自身）。語意：無情報且非探索、且該 dest 曾有 afford≥1 的貨，標記該 dest。對外可觀察輸出僅診斷計數（探針 note_day_eval），標準 summary／season_*／trader_summary 不讀此鍵。
+
+O5 不做。
+原因：缺料表 _read_queue_material_shortfall(port) 在 weekly_potential_demand 內、每個 dest×good 各取一次。公開簽名 weekly_potential_demand(port, good)->int 不得改（C-07、C-14）。區域字典只能放在 TraderRegistry 單次評估，但無法在不新增公開方法、不跨模組存取 DemandModel._ 下把缺料表注入。DemandModel 成員記住上一目的港會跨船／跨評估共用城市佇列狀態（D-104(c)④）。故不做。
+
+O6 做。
+原因：GoodsLedger.container_used(container) 已是公開查詢（D-95(d)；test_TST_WP62_D95d_container_used）。空艙 used 原對 GoodCatalog.all_ids 逐貨 get_qty 加總。改為 container_used。零量貨從 bucket 刪除（_set_qty_by_key qty=0 erase），故 catalog 加總與 bucket 加總在產品路徑相同。閘門仍要求 GoodCatalog.is_loaded() 且 GoodsLedger.is_loaded()，catalog 未載時 used=0 與舊碼相同。

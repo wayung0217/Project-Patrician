@@ -1,0 +1,12 @@
+evidence-e-scan.txt
+S9a E self-scan 17-97 OPT
+tip=61f7cc7b18146515d28823a8bf8841f5a4485120
+base=ed088d1b1fe96e2c312a8b4ece9bbdc1b8268da7
+
+E(1) 產品碼新增列非 0／1 數字字面量：無
+E(2) 新測試跨模組 _ 成員：無
+E(2b) 產品新增列跨模組 _ 存取：無
+E(3) int(／round(／roundi(：產品新增 return int(cache[key])（型轉換，非字面量）；測試輔助 Params.get_int 若干
+E(4) await／call_deferred／Timer／randi／randf／Time.／OS.get_ticks：無
+E(5) Dictionary 遍歷：O2 for k_v in _sorted_pairs 遍歷已排序 Array；board.keys()+sort 與舊碼相同；O1／O3 以 String 鍵 has／取值
+E(6) 改動處註解 FRM／D／C-08／D-104(c)④／D-95(d)：有（見 o-diff.txt）

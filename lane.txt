@@ -1,0 +1,15 @@
+lane.txt
+LANE=OPT
+PACK=17-97
+TIER=L-丙
+BRANCH=opt-1797-o
+BASE=origin/int-1797
+INT_COMMIT=ed088d1b1fe96e2c312a8b4ece9bbdc1b8268da7
+INT_TREE=ad2b684e9ab705f19c1670b68259dcfbd1196397
+X108=e84ba7c3ca061f630ccce7eb14ab32a1731d28fb
+TIP=61f7cc7b18146515d28823a8bf8841f5a4485120
+TREE=36ef2e40f45cf555a94276e1e8c8b8e7a738601a
+DO=O1,O2,O3(_ids_ok only),O6
+SKIP=O4(report),O5
+PR=https://github.com/wayung0217/Project-Patrician/pull/111
+MERGE=no C-15

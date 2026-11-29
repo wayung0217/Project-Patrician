@@ -1,0 +1,512 @@
+o-diff.txt
+diff --git a/autoload/intel_ledger.gd b/autoload/intel_ledger.gd
+index 11b6708..bf9f714 100644
+--- a/autoload/intel_ledger.gd
++++ b/autoload/intel_ledger.gd
+@@ -82,6 +82,12 @@ var _last_error: Dictionary = {}
+ var _ship_snap: Dictionary = {} ## ship_id:String → Dictionary
+ var _own_snap: Dictionary = {} ## owner:String → {origin:String → snap}
+ var _rec: Dictionary = {} ## port:String → {pair_key:String → {snapshot, tick_arrived}}
++## 17-97 O2／C-08：_rec[port] pair 鍵的排序視圖；成員隨 _rec 筆數／缺鍵失效，內容仍讀 _rec。
++var _sorted_pairs_port: String = ""
++var _sorted_pairs: Array = []
++## 17-97 O3／C-08：港／貨 id 靜態表（不依市場狀態）；鍵＝String(id)。
++var _port_ids: Dictionary = {}
++var _good_ids: Dictionary = {}
+ var _contact: Dictionary = {} ## actor:String → {port:String → 1}
+ var _pending_errors: Array = []
+ var _pending_board_signals: Array = [] ## {port_id, tick}
+@@ -161,6 +167,7 @@ func load_and_validate() -> Array:
+ 			errors.append(_err(ERR_SYS15_02, PRM_DIV_LO, lo, "DIVERGENCE_LO > HI"))
+ 	if errors.is_empty():
+ 		_loaded = true
++		_refresh_id_tables()
+ 	else:
+ 		_loaded = false
+ 		_emit_errors(errors)
+@@ -509,6 +516,10 @@ func _clear_runtime(keep_broker: bool = false) -> void:
+ 	_ship_snap = {}
+ 	_own_snap = {}
+ 	_rec = {}
++	_sorted_pairs_port = ""
++	_sorted_pairs = []
++	_port_ids = {}
++	_good_ids = {}
+ 	_contact = {}
+ 	_pending_errors = []
+ 	_pending_board_signals = []
+@@ -560,23 +571,30 @@ func _bump_contact(owner_id: StringName, port_id: StringName) -> void:
+ 		(_contact[actor_s] as Dictionary)[port_s] = 1
+ 
+ 
++func _refresh_id_tables() -> void:
++	## 17-97 O3／C-08：靜態 id 集合，不掃 all_ids 線性比對。不呼叫 get_port／get_good（避免 last_error）。
++	_port_ids = {}
++	_good_ids = {}
++	if PortRegistry.is_loaded():
++		for p in PortRegistry.all_ids():
++			_port_ids[String(p)] = true
++	if GoodCatalog.is_loaded():
++		for g in GoodCatalog.all_ids():
++			_good_ids[String(g)] = true
++
++
+ func _ids_ok(port_id: StringName, origin_port: StringName, good_id: StringName) -> bool:
+ 	if not PortRegistry.is_loaded() or not GoodCatalog.is_loaded():
+ 		return false
+-	var port_ok := false
+-	var origin_ok := false
+-	for p in PortRegistry.all_ids():
+-		var ps: String = String(p)
+-		if ps == String(port_id):
+-			port_ok = true
+-		if ps == String(origin_port):
+-			origin_ok = true
+-	if not port_ok or not origin_ok:
+-		return false
+-	for g in GoodCatalog.all_ids():
+-		if String(g) == String(good_id):
+-			return true
+-	return false
++	var ports: PackedStringArray = PortRegistry.all_ids()
++	var goods: PackedStringArray = GoodCatalog.all_ids()
++	if _port_ids.size() != ports.size() or _good_ids.size() != goods.size():
++		_refresh_id_tables()
++	return (
++		_port_ids.has(String(port_id))
++		and _port_ids.has(String(origin_port))
++		and _good_ids.has(String(good_id))
++	)
+ 
+ 
+ func _actor_present(actor_id: StringName, port_id: StringName) -> bool:
+@@ -622,6 +640,25 @@ func _sample_visible(actor_id: StringName, port_id: StringName, tick_arrived: in
+ 	return _is_broker_qualified(actor_id, port_id)
+ 
+ 
++func _sorted_board_pair_keys(port_s: String, board: Dictionary) -> Array:
++	## 17-97 O2／FRM-SYS15-06／C-08：同一港連續 board_for 重用已排序 pair 鍵。
++	## 筆數或缺鍵則重建；樣本內容仍從 board／_rec 讀，測試直接寫 _rec 仍可見。
++	var n: int = board.size()
++	if port_s == _sorted_pairs_port and _sorted_pairs.size() == n:
++		var coherent := true
++		for k_v in _sorted_pairs:
++			if not board.has(k_v):
++				coherent = false
++				break
++		if coherent:
++			return _sorted_pairs
++	var pair_keys: Array = board.keys()
++	pair_keys.sort()
++	_sorted_pairs_port = port_s
++	_sorted_pairs = pair_keys
++	return pair_keys
++
++
+ func _visible_samples(
+ 	actor_id: StringName, port_id: StringName, origin_port: StringName, good_id: StringName
+ ) -> Array:
+@@ -629,8 +666,7 @@ func _visible_samples(
+ 	var today: int = Clock.day
+ 	var board: Dictionary = _rec.get(String(port_id), {})
+ 	var out: Array = []
+-	var pair_keys: Array = board.keys()
+-	pair_keys.sort()
++	var pair_keys: Array = _sorted_board_pair_keys(String(port_id), board)
+ 	for pair_variant in pair_keys:
+ 		var entry: Dictionary = board[pair_variant]
+ 		var snap: Dictionary = entry.get(KEY_SNAPSHOT, {})
+diff --git a/autoload/trader_registry.gd b/autoload/trader_registry.gd
+index 78c6b4e..6f059e2 100644
+--- a/autoload/trader_registry.gd
++++ b/autoload/trader_registry.gd
+@@ -81,6 +81,9 @@ var _season_margin_n: Dictionary = {}
+ ## FRM-SYS17-04（D-150）：explore gap(D) 日內快取（當日散商處理前牙行板；日內不更新）。
+ var _gap_by_dest: Dictionary = {} ## dest:String → int
+ var _gap_day: int = -1
++## 17-97 O1／C-08：貨／港 id 開機後不變的靜態表（不依市場狀態）；每日 daily_step 重建。
++var _eval_goods: Array = []
++var _eval_ports: Array = []
+ 
+ 
+ func _ready() -> void:
+@@ -391,6 +394,7 @@ func daily_step(day: int) -> Array:
+ 	_day_errors.clear()
+ 	if not _enabled or not _loaded:
+ 		return _day_errors
++	_refresh_eval_id_lists()
+ 	_refresh_freeze_from_arrears()
+ 	_build_board_cache_day()
+ 	## FRM-SYS17-04（D-150）：gap(D) 於當日散商處理前快取一次。
+@@ -768,24 +772,21 @@ func _evaluate_and_maybe_sail(
+ 	var hold_id: StringName = StringName(GoodsLedger.CONTAINER_ID_FMT_HOLD % String(sid))
+ 	var hold_dict: Dictionary = GoodsLedger.make_hold(String(sid), String(acct))
+ 	## Free hold space.
++	## 17-97 O6／D-95(d)：GoodsLedger.container_used 公開查詢艙內總量，取代逐貨 get_qty。
+ 	var used: int = 0
+-	if GoodCatalog.is_loaded():
+-		for g in GoodCatalog.all_ids():
+-			used += GoodsLedger.get_qty(hold_dict, g)
++	if GoodCatalog.is_loaded() and GoodsLedger.is_loaded():
++		used = GoodsLedger.container_used(hold_dict)
+ 	var free_cap: int = hold_cap - used
+ 	if free_cap < 1:
+ 		idle_map[String(sid)] = idle + 1
+ 		return stats
+-	var goods: Array = []
+-	if GoodCatalog.is_loaded():
+-		for g in GoodCatalog.all_ids():
+-			goods.append(g)
+-	goods.sort_custom(func(a, b): return String(a) < String(b))
+-	var ports: Array = []
+-	if PortRegistry.is_loaded():
+-		for p in PortRegistry.all_ids():
+-			ports.append(p)
+-	ports.sort_custom(func(a, b): return String(a) < String(b))
++	## 17-97 O1／C-08：貨／港排序清單用當日靜態表；空則本評估重建（同舊鍵 String 升序）。
++	var goods: Array = _eval_goods
++	if goods.is_empty():
++		goods = _build_sorted_catalog_ids(true)
++	var ports: Array = _eval_ports
++	if ports.is_empty():
++		ports = _build_sorted_catalog_ids(false)
+ 
+ 	var candidates: Array = []
+ 	## Dest ports excluded because board_for / dest intel empty (F2 "no market").
+@@ -797,6 +798,10 @@ func _evaluate_and_maybe_sail(
+ 	## 17-88 A1／FRM-SYS17-02／D-104(c)／SYS-04 純函數：
+ 	## 每次評估、每種貨最多呼叫 mid_price(本港, good) 一次；區域字典，評估結束即丟棄。
+ 	var mid_by_good: Dictionary = {}
++	## 17-97 O1／FRM-SYS17-02／D-104(c)④：
++	## market_qty 與買方 _can_trade_good 與目的港無關；單次評估區域字典，評估結束即丟棄。
++	var market_qty_by_good: Dictionary = {}
++	var buy_ok_by_good: Dictionary = {}
+ 	## Coarse pass then top-3 precise (D-104(c)⑤).
+ 	var coarse: Array = []
+ 	for dest_v in ports:
+@@ -814,11 +819,11 @@ func _evaluate_and_maybe_sail(
+ 		var dest_saw_good := false
+ 		for good_v in goods:
+ 			var good: StringName = good_v
+-			if not _can_trade_good(acct, from_port, good, MarketPricer.SIDE_BUY):
++			if not _buy_ok_cached(buy_ok_by_good, acct, from_port, good):
+ 				continue
+ 			if not _can_trade_good(acct, dest, good, MarketPricer.SIDE_SELL):
+ 				continue
+-			var market_qty: int = GoodsLedger.get_qty(GoodsLedger.make_market(String(from_port)), good)
++			var market_qty: int = _market_qty_cached(market_qty_by_good, from_port, good)
+ 			if market_qty < 1:
+ 				continue
+ 			var intel: Dictionary = _dest_intel(acct, from_port, dest, good)
+@@ -1205,6 +1210,49 @@ func _afford_qty_cached(
+ 	return qty
+ 
+ 
++func _refresh_eval_id_lists() -> void:
++	## 17-97 O1／C-08：靜態 id 表（不依市場狀態）。鍵＝String 升序，與舊 sort_custom 相同。
++	_eval_goods = _build_sorted_catalog_ids(true)
++	_eval_ports = _build_sorted_catalog_ids(false)
++
++
++func _build_sorted_catalog_ids(for_goods: bool) -> Array:
++	var out: Array = []
++	if for_goods:
++		if GoodCatalog.is_loaded():
++			for g in GoodCatalog.all_ids():
++				out.append(g)
++	elif PortRegistry.is_loaded():
++		for p in PortRegistry.all_ids():
++			out.append(p)
++	out.sort_custom(func(a, b): return String(a) < String(b))
++	return out
++
++
++func _buy_ok_cached(
++	cache: Dictionary, actor: StringName, port: StringName, good: StringName
++) -> bool:
++	## 17-97 O1／FRM-SYS17-02／D-104(c)④：買方准入與目的港無關；cache＝本評估區域字典。
++	## 鍵用 String(good)（C-08：不依 Dictionary 插入序遍歷）。
++	var key := String(good)
++	if cache.has(key):
++		return bool(cache[key])
++	var ok: bool = _can_trade_good(actor, port, good, MarketPricer.SIDE_BUY)
++	cache[key] = ok
++	return ok
++
++
++func _market_qty_cached(cache: Dictionary, port: StringName, good: StringName) -> int:
++	## 17-97 O1／FRM-SYS17-02／D-104(c)④：本港市場庫存與目的港無關；cache＝本評估區域字典。
++	## 鍵用 String(good)（C-08：不依 Dictionary 插入序遍歷）。
++	var key := String(good)
++	if cache.has(key):
++		return int(cache[key])
++	var qty: int = GoodsLedger.get_qty(GoodsLedger.make_market(String(port)), good)
++	cache[key] = qty
++	return qty
++
++
+ func _mid_price_cached(cache: Dictionary, port: StringName, good: StringName) -> float:
+ 	## FRM-SYS17-02／D-104(c)／SYS-04 純函數（17-88 A1／H4）：
+ 	## 單次評估內每貨至多一次 mid_price(本港, good)；cache 必須是呼叫方區域字典。
+@@ -1265,6 +1313,8 @@ func _clear_runtime() -> void:
+ 	_season_margin_n.clear()
+ 	_gap_by_dest.clear()
+ 	_gap_day = -1
++	_eval_goods.clear()
++	_eval_ports.clear()
+ 	## Keep _diag_z across clear (attached by sim_engine for the job).
+ 
+ 
+diff --git a/tests/unit/test_perf_opt_1797.gd b/tests/unit/test_perf_opt_1797.gd
+new file mode 100644
+index 0000000..e8710fe
+--- /dev/null
++++ b/tests/unit/test_perf_opt_1797.gd
+@@ -0,0 +1,240 @@
++extends GutTest
++## 17-97 OPT：位元組等同優化的公開介面回歸。
++## 測名含 WP／紅隊編號＋依據（D-60e）。D-128：不碰他模組 _ 成員。
++## O1 呼叫次數無法在不碰 TraderRegistry _ 下計數；等價性見 golden／lane VER。
++## O4 只回報、O5 不做，無對應新測。
++
++const GOODS_ROOT := "user://perf_opt_1797_goods/"
++const PORTS_ROOT := "user://perf_opt_1797_ports/"
++const PARAMS_FIXTURE := "res://tests/fixtures/params_all_keys.json"
++
++const PORT := "PT-01"
++const GOOD_A := "GD-001"
++const GOOD_B := "GD-002"
++const UNKNOWN_GOOD := "GD-NOPE"
++const ACTOR := &"ACT-1797"
++
++## D-95(d)／WP-62：兩貨入市後 container_used 應等於逐貨 get_qty 之和。
++const O6_QTY_A := 3
++const O6_QTY_B := 2
++
++const PRM_PORT_COUNT_MIN := "PRM-SYS02-PORT_COUNT_MIN"
++const PRM_GOOD_COUNT_MIN := "PRM-SYS01-GOOD_COUNT_MIN"
++const PRM_FREE_PORT_RATIO_MIN := "PRM-SYS02-FREE_PORT_RATIO_MIN"
++const PRM_FREE_PORT_RATIO_MAX := "PRM-SYS02-FREE_PORT_RATIO_MAX"
++const PRM_FREE_PORT_TIER_MAX := "PRM-SYS01-FREE_PORT_TIER_MAX"
++const PRM_TIER_MAX := "PRM-SYS01-TIER_MAX"
++const PRM_SEASONS_PER_YEAR := "PRM-SYS00-SEASONS_PER_YEAR"
++
++
++func before_each() -> void:
++	_wipe_dir(GOODS_ROOT)
++	_wipe_dir(PORTS_ROOT)
++
++
++func after_each() -> void:
++	_wipe_dir(GOODS_ROOT)
++	_wipe_dir(PORTS_ROOT)
++
++
++func test_wp62_d95d_17_97_opt_O6_container_used_equals_catalog_get_qty_sum() -> void:
++	## WP-62／D-95(d)／17-97 O6：container_used 公開查詢＝Σ get_qty(all_ids)。
++	_boot_catalogs()
++	assert_true(GoodsLedger.has_method("container_used"))
++	var market: Dictionary = _market_dict()
++	assert_gt(
++		GoodsLedger.transfer(
++			GoodsLedger.make_external(),
++			market,
++			StringName(GOOD_A),
++			O6_QTY_A,
++			GoodsLedger.REASON_GENESIS,
++			&"TEST"
++		),
++		0
++	)
++	assert_gt(
++		GoodsLedger.transfer(
++			GoodsLedger.make_external(),
++			market,
++			StringName(GOOD_B),
++			O6_QTY_B,
++			GoodsLedger.REASON_GENESIS,
++			&"TEST"
++		),
++		0
++	)
++	var used: int = GoodsLedger.container_used(market)
++	var summed: int = 0
++	for g in GoodCatalog.all_ids():
++		summed = summed + GoodsLedger.get_qty(market, g)
++	assert_eq(used, summed)
++	assert_eq(used, O6_QTY_A + O6_QTY_B)
++	_mark_errors_handled()
++
++
++func test_wp40_frm_sys15_06_17_97_opt_O3_unknown_good_board_empty() -> void:
++	## WP-40／FRM-SYS15-06／ERR-SYS15-04／17-97 O3：未知貨 id → 空板＋ERR-SYS15-04。
++	_boot_intel_ids()
++	var ports: PackedStringArray = PortRegistry.all_ids()
++	assert_gt(ports.size(), 1)
++	var board: Dictionary = IntelLedger.board_for(
++		ACTOR, StringName(ports[0]), StringName(ports[1]), StringName(UNKNOWN_GOOD)
++	)
++	assert_true(board.is_empty())
++	assert_eq(
++		StringName(IntelLedger.last_error().get(ErrorInfoUtil.KEY_CODE, &"")),
++		IntelLedger.ERR_SYS15_04
++	)
++	assert_push_error_count(1)
++
++
++func test_wp40_frm_sys15_06_17_97_opt_O2_board_for_repeated_equal() -> void:
++	## WP-40／FRM-SYS15-06／17-97 O2：同一公開查詢連續兩次回傳逐欄相同（空板路徑）。
++	_boot_intel_ids()
++	var ports: PackedStringArray = PortRegistry.all_ids()
++	assert_gt(ports.size(), 1)
++	var a: Dictionary = IntelLedger.board_for(
++		ACTOR, StringName(ports[0]), StringName(ports[1]), StringName(UNKNOWN_GOOD)
++	)
++	var err_a: StringName = StringName(IntelLedger.last_error().get(ErrorInfoUtil.KEY_CODE, &""))
++	var b: Dictionary = IntelLedger.board_for(
++		ACTOR, StringName(ports[0]), StringName(ports[1]), StringName(UNKNOWN_GOOD)
++	)
++	var err_b: StringName = StringName(IntelLedger.last_error().get(ErrorInfoUtil.KEY_CODE, &""))
++	assert_true(a.is_empty())
++	assert_true(b.is_empty())
++	assert_eq(err_a, IntelLedger.ERR_SYS15_04)
++	assert_eq(err_b, err_a)
++	assert_eq(a.hash(), b.hash())
++	assert_push_error_count(2)
++
++
++func _boot_catalogs() -> void:
++	assert_eq(Params.load_and_validate(ParamsFixtures.path_demo()).size(), 0)
++	var goods_dir := _build_goods(GOODS_ROOT)
++	assert_eq(GoodCatalog.load_and_validate(goods_dir).size(), 0)
++	var ports_dir := _build_ports(Params.get_int(PRM_PORT_COUNT_MIN), PORTS_ROOT)
++	assert_eq(PortRegistry.load_and_validate(ports_dir).size(), 0)
++	assert_eq(GoodsLedger.load_and_validate().size(), 0)
++
++
++func _boot_intel_ids() -> void:
++	assert_eq(Params.load_and_validate(PARAMS_FIXTURE).size(), 0)
++	var goods_dir := _build_goods(GOODS_ROOT)
++	assert_eq(GoodCatalog.load_and_validate(goods_dir).size(), 0)
++	var ports_dir := _build_ports(Params.get_int(PRM_PORT_COUNT_MIN), PORTS_ROOT)
++	assert_eq(PortRegistry.load_and_validate(ports_dir).size(), 0)
++	assert_eq(IntelLedger.load_and_validate().size(), 0)
++
++
++func _market_dict() -> Dictionary:
++	return {
++		GoodsLedger.KEY_KIND: GoodsLedger.KIND_MARKET,
++		GoodsLedger.KEY_PORT: PORT,
++	}
++
++
++func _mark_errors_handled() -> void:
++	for e in get_errors():
++		e.handled = true
++
++
++func _build_goods(dir: String) -> String:
++	_wipe_dir(dir)
++	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
++	var count: int = Params.get_int(PRM_GOOD_COUNT_MIN)
++	var staples: Array = [
++		{"id": GOOD_A, "name": "米", "build": false},
++		{"id": GOOD_B, "name": "鹽", "build": false},
++		{"id": "GD-003", "name": "木材", "build": true},
++		{"id": "GD-004", "name": "魚乾", "build": false},
++	]
++	var free_max: int = Params.get_int(PRM_FREE_PORT_TIER_MAX)
++	var written: int = 0
++	for s in staples:
++		if written >= count:
++			break
++		var def := GoodDef.new()
++		def.good_id = String(s["id"])
++		def.name_zh = String(s["name"])
++		def.tier = 1
++		def.is_staple = true
++		def.is_build_material = bool(s["build"])
++		def.is_strategic = false
++		def.base_price_li = 1000
++		def.season_mask = (1 << Params.get_int(PRM_SEASONS_PER_YEAR)) - 1
++		ResourceSaver.save(def, dir + "%s.tres" % def.good_id)
++		written += 1
++	var next_n: int = 5
++	while written < count:
++		var gid := "GD-%03d" % next_n
++		var def2 := GoodDef.new()
++		def2.good_id = gid
++		def2.name_zh = "填料%d" % next_n
++		def2.tier = mini((next_n % (free_max + 1)) + 1, Params.get_int(PRM_TIER_MAX))
++		def2.is_staple = false
++		def2.is_build_material = false
++		def2.is_strategic = false
++		def2.base_price_li = 1000
++		def2.season_mask = (1 << Params.get_int(PRM_SEASONS_PER_YEAR)) - 1
++		ResourceSaver.save(def2, dir + "%s.tres" % gid)
++		written += 1
++		next_n += 1
++	return dir
++
++
++func _build_ports(port_count: int, dir: String) -> String:
++	_wipe_dir(dir)
++	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
++	var free_count: int = _valid_free_count(port_count)
++	var good_ids: PackedStringArray = GoodCatalog.all_ids()
++	for i in range(port_count):
++		var n: int = i + 1
++		var port_id := "PT-%02d" % n
++		var def := PortDef.new()
++		def.port_id = port_id
++		def.name_zh = "港%d" % n
++		def.is_free_port = i < free_count
++		def.draft_limit_class = 3 ## D-149 unrelated→DEEP
++		def.regime_id = "RG-TEST"
++		def.role_cells = {}
++		for good_variant in good_ids:
++			var good_id: String = String(good_variant)
++			var cell := RoleCell.new()
++			if i == 0:
++				cell.role = PortRegistry.ROLE_PRODUCER
++				cell.base_output_per_season = 1
++				cell.downstream_terminals = PackedStringArray()
++			else:
++				cell.role = PortRegistry.ROLE_TERMINAL
++				cell.base_output_per_season = 0
++				cell.downstream_terminals = PackedStringArray()
++			def.role_cells[good_id] = cell
++		ResourceSaver.save(def, dir + "%s.tres" % port_id)
++	return dir
++
++
++func _valid_free_count(port_count: int) -> int:
++	var ratio_min: float = Params.get_float(PRM_FREE_PORT_RATIO_MIN)
++	var ratio_max: float = Params.get_float(PRM_FREE_PORT_RATIO_MAX)
++	var free_count: int = 0
++	while free_count <= port_count:
++		var ratio: float = float(free_count) / float(port_count)
++		if ratio >= ratio_min and ratio <= ratio_max:
++			return free_count
++		free_count += 1
++	return 0
++
++
++func _wipe_dir(dir: String) -> void:
++	var abs_path := ProjectSettings.globalize_path(dir)
++	if DirAccess.dir_exists_absolute(abs_path):
++		var d := DirAccess.open(dir)
++		if d:
++			d.list_dir_begin()
++			var fn := d.get_next()
++			while fn != "":
++				if fn != "." and fn != "..":
++					d.remove(fn)
++				fn = d.get_next()
+diff --git a/tests/unit/test_perf_opt_1797.gd.uid b/tests/unit/test_perf_opt_1797.gd.uid
+new file mode 100644
+index 0000000..36ee7f7
+--- /dev/null
++++ b/tests/unit/test_perf_opt_1797.gd.uid
+@@ -0,0 +1 @@
++uid://c1797optc08d104c4
