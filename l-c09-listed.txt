@@ -1,0 +1,132 @@
+l-c09-listed.txt
+# continuation of l-c09.txt tools/ui hits
+== HITS listed separate (tools/ui) ==
+[int_call] tools/csv_import.gd:742:		var zone: int = int(row["zone"])
+[int_call] tools/csv_import.gd:743:		var rings: int = int(row["rings"])
+[int_call] tools/csv_import.gd:744:		var slots: int = int(row["slots"])
+[int_call] tools/csv_import.gd:745:		var open_at_start: int = int(row["open_at_start"])
+[int_call] tools/csv_import.gd:804:		var tier: int = int(row["tier"])
+[int_call] tools/csv_import.gd:805:		var max_workers: int = int(row["max_workers"])
+[int_call] tools/csv_import.gd:869:		var count: int = int(row["count"])
+[int_call] tools/csv_import.gd:912:		var step: int = int(row["step"])
+[int_call] tools/csv_import.gd:914:		var target_level: int = int(row["target_level"])
+[int_call] tools/csv_import.gd:978:		def.zone = int(row["zone"])
+[int_call] tools/csv_import.gd:980:		def.rings = int(row["rings"])
+[int_call] tools/csv_import.gd:981:		def.slots = int(row["slots"])
+[int_call] tools/csv_import.gd:982:		def.open_at_start = int(row["open_at_start"])
+[int_call] tools/csv_import.gd:1116:		var poor: int = int(row.get("poor", -1))
+[int_call] tools/csv_import.gd:1117:		var citizen: int = int(row.get("citizen", -1))
+[int_call] tools/csv_import.gd:1118:		var rich: int = int(row.get("rich", -1))
+[int_call] tools/csv_import.gd:1145:		def.poor = int(row["poor"])
+[int_call] tools/csv_import.gd:1146:		def.citizen = int(row["citizen"])
+[int_call] tools/csv_import.gd:1147:		def.rich = int(row["rich"])
+[int_call] tools/csv_import.gd:1332:## D-40b: Variant must already be TYPE_INT; no int(Variant) coerce (rejects 100.5).
+[int_call] tools/csv_import.gd:1447:		## Weights must be integer pct points (COL_TYPE_INT); D-40b no default／no int(coerce).
+[int_call] tools/csv_import.gd:1831:		var waypoints: int = int(row["waypoints"])
+[int_call] tools/csv_import.gd:1887:		def.x = int(row["x"])
+[int_call] tools/csv_import.gd:1888:		def.y = int(row["y"])
+[int_call] tools/csv_import.gd:1931:		def.waypoints = int(row["waypoints"])
+[int_call] tools/csv_import.gd:1970:		var public_slots: int = int(row["public_slots"])
+[int_call] tools/csv_import.gd:2003:		var level: int = int(row["level"])
+[int_call] tools/csv_import.gd:2041:		def.public_slots = int(row["public_slots"])
+[int_call] tools/csv_import.gd:2061:		def.level = int(row["level"])
+[int_call] tools/csv_import.gd:2083:		def.tier = int(row["tier"])
+[int_call] tools/csv_import.gd:2084:		def.max_workers = int(row["max_workers"])
+[int_call] tools/csv_import.gd:2111:		def.count = int(row["count"])
+[int_call] tools/csv_import.gd:2133:		def.step = int(row["step"])
+[int_call] tools/csv_import.gd:2135:		def.target_level = int(row["target_level"])
+[int_call] tools/csv_import.gd:2239:		def.tier = int(row["tier"])
+[int_call] tools/csv_import.gd:2243:		def.base_price_li = int(row["base_price_li"])
+[int_call] tools/csv_import.gd:2244:		def.season_mask = int(row["season_mask"])
+[int_call] tools/csv_import.gd:2268:		cell.base_output_per_season = int(row["base_output_per_season"])
+[int_call] tools/csv_import.gd:2281:		def.draft_limit_class = int(row["draft_limit_class"])
+[int_call] tools/golden_harness.gd:34:	var days: int = int(_arg_value(args, ARG_DAYS)) if not _arg_value(args, ARG_DAYS).is_empty() else DEFAULT_DAYS
+[int_call] tools/golden_harness.gd:35:	var seed_i: int = int(_arg_value(args, ARG_SEED)) if not _arg_value(args, ARG_SEED).is_empty() else DEFAULT_SEED
+[int_call] tools/golden_harness.gd:72:		var clock_day: int = int(clock.get("day")) if clock != null else d
+[int_call] tools/golden_harness.gd:199:		player_bal = int(cash.call("balance", player_id))
+[int_call] tools/golden_harness.gd:203:		var poor: int = int(pop.call("population", pid, StringName("POOR")))
+[int_call] tools/golden_harness.gd:204:		var citizen: int = int(pop.call("population", pid, StringName("CITIZEN")))
+[int_call] tools/golden_harness.gd:205:		var rich: int = int(pop.call("population", pid, StringName("RICH")))
+[int_call] tools/golden_harness.gd:206:		var beggar: int = int(pop.call("beggars", pid))
+[int_call] tools/golden_harness.gd:208:		var city_bal: int = int(cash.call("balance", city_id))
+[int_call] tools/golden_harness.gd:218:			days_d = int(params_node.call("get_int", &"PRM-SYS00-DAYS_PER_SEASON"))
+[int_call] tools/golden_harness.gd:221:			season_i = maxi(0, int(day / days_d) - 1)
+[int_call] tools/golden_harness.gd:228:			var rent_v: int = int(be.call("season_land_rent_li", pid, season_i))
+[int_call] tools/golden_harness.gd:229:			var vac_v: int = int(be.call("season_vacancy_tax_li", pid, season_i))
+[int_call] tools/golden_harness.gd:317:		var wq: int = int(snap.get("window_qty", 0)) if not snap.is_empty() else 0
+[int_call] tools/golden_harness.gd:331:		var lv: int = int(b.get("level"))
+[int_call] tools/golden_harness.gd:332:		var st: int = int(b.get("state"))
+[int_call] tools/golden_harness.gd:337:			ring = int(slot.get("ring"))
+[int_call] tools/golden_harness.gd:365:					str(int(occ.get("poor", 0))),
+[int_call] tools/golden_harness.gd:366:					str(int(occ.get("citizen", 0))),
+[int_call] tools/golden_harness.gd:367:					str(int(occ.get("rich", 0))),
+[int_call] tools/n2_rich_flow.gd:31:	var days_d: int = int(params.call("get_int", "PRM-SYS00-DAYS_PER_SEASON"))
+[int_call] tools/n2_rich_flow.gd:32:	var seasons_y: int = int(params.call("get_int", "PRM-SYS00-SEASONS_PER_YEAR"))
+[int_call] tools/n2_rich_flow.gd:34:	var up2_need: int = int(params.call("get_int", "PRM-SYS07-UP2_STREAK_DAYS"))
+[int_call] tools/n2_rich_flow.gd:35:	var tier3_need: int = int(params.call("get_int", "PRM-SYS07-TIER3_MIN_ACTIVE"))
+[int_call] tools/n2_rich_flow.gd:60:		prev_rich[String(pid_v)] = int(pop.call("population", StringName(String(pid_v)), &"RICH"))
+[int_call] tools/n2_rich_flow.gd:61:		prev_cit[String(pid_v)] = int(pop.call("population", StringName(String(pid_v)), &"CITIZEN"))
+[int_call] tools/n2_rich_flow.gd:70:			var st: int = int(pop.call("get_upgrade_streak", pid, &"UP2"))
+[int_call] tools/n2_rich_flow.gd:71:			if st > int(max_streak.get(pid, 0)):
+[int_call] tools/n2_rich_flow.gd:78:			var rich: int = int(pop.call("population", StringName(pid3), &"RICH"))
+[int_call] tools/n2_rich_flow.gd:79:			var cit: int = int(pop.call("population", StringName(pid3), &"CITIZEN"))
+[int_call] tools/n2_rich_flow.gd:80:			var streak_max: int = int(max_streak.get(pid3, 0))
+[int_call] tools/n2_rich_flow.gd:82:			var academy: int = int(be.call("public_level", StringName(pid3), CB_ACADEMY))
+[int_call] tools/n2_rich_flow.gd:83:			var guild: int = int(be.call("public_level", StringName(pid3), CB_GUILD))
+[int_call] tools/n2_rich_flow.gd:85:			var d_rich: int = rich - int(prev_rich.get(pid3, rich))
+[int_call] tools/n2_rich_flow.gd:111:			max_streak[pid3] = int(pop.call("get_upgrade_streak", pid3, &"UP2"))
+[int_call] tools/n2_rich_flow.gd:131:		if int(def.get("tier")) != 3:
+[int_call] tools/n2_rich_flow.gd:133:		if int(pop.call("workers", bld.get("building_id"))) >= 1:
+[int_call] tools/probe_wp27_directional.gd:17:		var sp: int = int(stock[p])
+[int_call] tools/probe_wp27_directional.gd:18:		var numer: int = sp * W - S * int(w[p])
+[int_call] tools/probe_wp27_directional.gd:45:		if int(b) == 0:
+[int_call] tools/run_m1b_report.gd:272:		if int(float(String(r.get("season_index", "-1")))) == Y5_SEASON:
+[int_call] tools/run_m1b_report.gd:277:			max_si = maxi(max_si, int(float(String((r2_v as Dictionary).get("season_index", "-1")))))
+[int_call] tools/run_m1b_report.gd:281:				if int(float(String((r3_v as Dictionary).get("season_index", "-1")))) == max_si:
+[int_call] tools/run_m1b_report.gd:327:			and total >= int(OPENING_TOTAL * POP_FLOOR)
+[int_call] tools/run_m1b_report.gd:349:			if int(series[i]) > int(series[i + 1]):
+[int_call] tools/run_m1b_report.gd:365:			if int(float(String((c_v as Dictionary).get("season_index", "-1")))) == Y5_SEASON:
+[int_call] tools/run_m1b_report.gd:371:				max_c = maxi(max_c, int(float(String((c0_v as Dictionary).get("season_index", "-1")))))
+[int_call] tools/run_m1b_report.gd:374:					if int(float(String((c1_v as Dictionary).get("season_index", "-1")))) == max_c:
+[int_call] tools/run_m1b_report.gd:410:			by_season[si] = int(by_season.get(si, 0)) + sc
+[int_call] tools/run_m1b_report.gd:420:			parts.append("%s:%d" % [String(sk), int(by_season[sk])])
+[int_call] tools/run_m1b_report.gd:576:				last_pop = int(num)
+[int_call] tools/run_m1b_report.gd:599:		return int(s)
+[int_call] tools/run_m1b_report.gd:601:		return int(float(s))
+[int_call] tools/wp62b_opening_stock_probe.gd:39:			var q: int = int(goods.call("get_qty", mkt, StringName(gid)))
+[int_call] tools/wp62b_opening_stock_probe.gd:44:	cells.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["q"]) > int(b["q"]))
+[int_call] tools/wp62b_opening_stock_probe.gd:51:	var cons: int = int(goods.call("check_conservation"))
+[int_call] tools/wp65_newbuild_360_probe.gd:20:			days = int(args[i + 1])
+[int_call] tools/wp65_newbuild_360_probe.gd:40:		var day_n: int = int(clock.get("day")) if clock != null else d
+[int_call] tools/wp65_newbuild_360_probe.gd:50:				if int(b.get("level")) != 1:
+[int_call] tools/wp65_queue_advance.gd:28:	var days_d: int = int(params.call("get_int", "PRM-SYS00-DAYS_PER_SEASON"))
+[int_call] tools/wp65_queue_advance.gd:29:	var seasons_y: int = int(params.call("get_int", "PRM-SYS00-SEASONS_PER_YEAR"))
+[int_call] tools/wp65_queue_advance.gd:41:		var pos: int = int(queue_pos.get(pid, 0))
+[int_call] tools/wp65_queue_advance.gd:59:		var pos2: int = int(queue_pos.get(pid2, 0))
+[int_call] tools/wp65_queue_advance.gd:105:	var target_level: int = int(step.get("target_level"))
+[int_call] tools/wp65_queue_advance.gd:112:		cost = int(cash_map.get("PUBLIC", 0))
+[int_call] tools/wp65_queue_advance.gd:116:		if int(cash.call("balance", city)) < cost:
+[int_call] tools/wp65_queue_advance.gd:121:	cost = int(be.call("_public_upgrade_cash", port_id, target_level))
+[int_call] tools/wp65_queue_advance.gd:129:		if int(cash.call("balance", city)) < cost:
+[int_call] tools/wp65_queue_advance.gd:147:		if int(bld.get("level")) != need_level:
+[int_call] tools/wp65_queue_advance.gd:154:	if int(cash.call("balance", city)) < cost:
+[int_call] ui/debug_main.gd:219:	_trade_qty = int(v)
+[int_call] ui/debug_main.gd:349:	var eta_day: int = int(floori(float(arrival) / float(tpd)))
+[int_call] ui/debug_main.gd:458:				buy_s = FormatTael.format_tael_unit_price(int(buy_q[MarketPricer.KEY_TOTAL_LI]))
+[int_call] ui/debug_main.gd:463:			sell_s = FormatTael.format_tael_unit_price(int(sell_q[MarketPricer.KEY_TOTAL_LI]))
+[int_call] ui/format_tael.gd:58:		return _with_thousands(int(floori(tael)))
+[int_call] ui/format_tael.gd:60:		return str(int(floori(tael)))
+[int_call] ui/screenshot_wp61.gd:127:	var seq: int = int(desk.call(
+[int_call] ui/screenshot_wp61.gd:137:	var seq: int = int(desk.call(
+[int_call] ui/screenshot_wp61.gd:153:		var arrival: int = int(reg.call("sail", ACTOR, _ship, dest))
+[int_call] ui/screenshot_wp62_m0.gd:167:		var arrival: int = int(reg.call("sail", ACTOR, _ship, dest))
+[int_call] ui/screenshot_wp62_m0.gd:188:	var seq: int = int(desk.call(
+[int_call] ui/screenshot_wp62_m0.gd:200:	var seq: int = int(desk.call(
+[int_call] ui/screenshot_wp62_m0.gd:215:	var day: int = int(clock.get("day"))
+[int_call] ui/screenshot_wp62_m0.gd:216:	var bal: int = int(cash.call("balance", ACTOR))
+[int_call] ui/screenshot_wp62_m0.gd:219:	var stock_fuzhou: int = int(goods.call("get_qty", m_buy, GOOD))
+[int_call] ui/screenshot_wp62_m0.gd:220:	var stock_yue: int = int(goods.call("get_qty", m_sell, GOOD))
+[int_call] ui/screenshot_wp62_m0.gd:224:	var used: int = int(goods.call("container_used", hold))
+[int_call] ui/screenshot_wp62_m0.gd:225:	var cap: int = int(reg.call("capacity_for_hold", hold))
+
+LISTED_TOTAL	127

@@ -1,0 +1,21 @@
+lane.txt
+LANE=L
+PACK=17-96
+ROLE=RULES-SCAN
+NO_PR=yes
+NO_MERGE=yes
+NO_CODE_CHANGE=yes
+NO_SIM_RUN=yes
+BASE_MAIN_CLAIMED=25a398492fa568a223fb4802adbb4f15bc40bcbb
+BASE_MAIN_ACTUAL=25a398492fa568a223fb4802adbb4f15bc40bcbb
+MATCH=yes
+STATUS=pack_ready
+ASOF_HKT=2026-11-29 13:24:23 Asia/Hong_Kong
+ORPHAN_BRANCH=review/overnight-17-96-L
+B9=v6.99.350
+DOCS_SPEC_COMMIT=e3f84aa7597bf7f7335ef7cdd587f0c76bfae320
+PIN_PRODUCT=25a398492fa568a223fb4802adbb4f15bc40bcbb
+PIN_DOCS_B9_AT_PIN=v6.99.293
+ONELINE=25a3984 Merge pull request #106 from wayung0217/perf-afford-1788
+L6=SKIP
+NOTE=autoload/core/sim counted; tools/ui listed separate; runtime ERR from 17-93-L d3600 + 17-92-P A0_d360 zips

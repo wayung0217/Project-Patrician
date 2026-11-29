@@ -1,0 +1,36 @@
+l-c04.txt
+# L1 C-04 mechanical scan @25a3984 — process_priority/z_index/call_deferred/await/Timer/create_timer/process_frame
+SCOPE_COUNTED=autoload,core,sim SCOPE_LISTED=tools,ui INCLUDE_COMMENTS=yes (raw line match)
+
+== COUNTS (autoload+core+sim) ==
+process_priority	0
+z_index	0
+call_deferred	0
+await	1
+Timer	2
+create_timer	0
+process_frame	0
+COUNTED_TOTAL	3
+
+== COUNTS by scope:pattern ==
+TOTAL:Timer	2
+TOTAL:await	1
+TOTAL:call_deferred	5
+autoload:Timer	1
+sim:Timer	1
+sim:await	1
+tools:call_deferred	5
+
+== HITS counted scope (autoload/core/sim) ==
+[Timer] autoload/clock.gd:3:## No _process / Timer (1-A3). D-05: mutate only — SimLoop step 6 emits signals.
+[await] sim/sim_runner.gd:12:## before the first `_process`. No call_deferred／await／Timer／signal ordering.
+[Timer] sim/sim_runner.gd:12:## before the first `_process`. No call_deferred／await／Timer／signal ordering.
+
+== HITS listed separate (tools/ui) ==
+[call_deferred] tools/n2_rich_flow.gd:15:	call_deferred("_go")
+[call_deferred] tools/step0_csv_import_all.gd:8:	call_deferred("_go")
+[call_deferred] tools/wp62b_opening_stock_probe.gd:12:	call_deferred("_go")
+[call_deferred] tools/wp65_newbuild_360_probe.gd:12:	call_deferred("_go")
+[call_deferred] tools/wp65_queue_advance.gd:13:	call_deferred("_go")
+
+LISTED_TOTAL	5

@@ -1,0 +1,110 @@
+l-c07.txt
+# L2 C-07 mechanical scan @25a3984 — get_node/get_node_or_null/'/root/'/cross_module ._member
+SCOPE_COUNTED=autoload,core,sim SCOPE_LISTED=tools,ui INCLUDE_COMMENTS=yes; cross_private=Identifier._member excluding self._
+
+== COUNTS (autoload+core+sim) ==
+get_node	0
+get_node_or_null	1
+slash_root	0
+cross_private	4
+COUNTED_TOTAL	5
+
+== COUNTS by scope:pattern ==
+TOTAL:cross_private	4
+TOTAL:get_node	45
+TOTAL:get_node_or_null	34
+autoload:cross_private	1
+sim:cross_private	3
+sim:get_node_or_null	1
+tools:get_node	21
+tools:get_node_or_null	33
+ui:get_node	24
+
+== HITS counted scope (autoload/core/sim) ==
+[cross_private] autoload/sim_loop.gd:225:	# D-05(b)／D-07: boot day=0 (Clock._tick=0); ledgers track the same calendar day.
+[cross_private] sim/relocator.gd:271:	## C-10: same check style as CashLedger._mul_checked (no wrap reliance).
+[get_node_or_null] sim/sampler.gd:232:		var n: Node = (tree as SceneTree).root.get_node_or_null("TraderRegistry")
+[cross_private] sim/sim_engine.gd:166:	# Allow re-inject after a prior boot left TradeDesk._loaded true without providers.
+[cross_private] sim/sim_runner.gd:38:	## MainLoop._process returns bool (Godot 4.7); false = keep processing until quit.
+
+== HITS listed separate (tools/ui) ==
+[get_node_or_null] tools/golden_harness.gd:56:	var sim_loop: Node = root.get_node_or_null("SimLoop")
+[get_node_or_null] tools/golden_harness.gd:57:	var clock: Node = root.get_node_or_null("Clock")
+[get_node_or_null] tools/golden_harness.gd:58:	var pop: Node = root.get_node_or_null("PopulationModel")
+[get_node_or_null] tools/golden_harness.gd:59:	var ports: Node = root.get_node_or_null("PortRegistry")
+[get_node_or_null] tools/golden_harness.gd:60:	var cash: Node = root.get_node_or_null("CashLedger")
+[get_node_or_null] tools/golden_harness.gd:61:	var goods: Node = root.get_node_or_null("GoodsLedger")
+[get_node_or_null] tools/golden_harness.gd:62:	var catalog: Node = root.get_node_or_null("GoodCatalog")
+[get_node_or_null] tools/golden_harness.gd:63:	var be: Node = root.get_node_or_null("BuildingEconomy")
+[get_node_or_null] tools/golden_harness.gd:64:	var market: Node = root.get_node_or_null("MarketPricer")
+[get_node_or_null] tools/golden_harness.gd:91:	var sim_loop: Node = root.get_node_or_null("SimLoop")
+[get_node_or_null] tools/golden_harness.gd:92:	var good_cat: Node = root.get_node_or_null("GoodCatalog")
+[get_node_or_null] tools/golden_harness.gd:93:	var port_reg: Node = root.get_node_or_null("PortRegistry")
+[get_node_or_null] tools/golden_harness.gd:94:	var market: Node = root.get_node_or_null("MarketPricer")
+[get_node_or_null] tools/golden_harness.gd:95:	var sea: Node = root.get_node_or_null("SeaLanes")
+[get_node_or_null] tools/golden_harness.gd:96:	var demand: Node = root.get_node_or_null("DemandModel")
+[get_node_or_null] tools/golden_harness.gd:130:	var intel: Node = root.get_node_or_null("IntelLedger")
+[get_node_or_null] tools/golden_harness.gd:134:	var trade_desk: Node = root.get_node_or_null("TradeDesk")
+[get_node_or_null] tools/golden_harness.gd:215:		var params_node: Node = get_root().get_node_or_null("Params")
+[get_node] tools/n2_rich_flow.gd:25:	var params: Node = root.get_node("Params")
+[get_node] tools/n2_rich_flow.gd:26:	var pop: Node = root.get_node("PopulationModel")
+[get_node] tools/n2_rich_flow.gd:27:	var be: Node = root.get_node("BuildingEconomy")
+[get_node] tools/n2_rich_flow.gd:28:	var sim_loop: Node = root.get_node("SimLoop")
+[get_node] tools/n2_rich_flow.gd:29:	var ports_n: Node = root.get_node("PortRegistry")
+[get_node_or_null] tools/n2_rich_flow.gd:166:	var sim_loop: Node = root.get_node_or_null("SimLoop")
+[get_node_or_null] tools/n2_rich_flow.gd:167:	var intel: Node = root.get_node_or_null("IntelLedger")
+[get_node_or_null] tools/n2_rich_flow.gd:170:	var trade_desk: Node = root.get_node_or_null("TradeDesk")
+[get_node] tools/wp62_api_probe.gd:22:	var desk: Node = get_root().get_node("TradeDesk")
+[get_node] tools/wp62_api_probe.gd:23:	var lanes: Node = get_root().get_node("SeaLanes")
+[get_node] tools/wp62_api_probe.gd:24:	var goods: Node = get_root().get_node("GoodsLedger")
+[get_node] tools/wp62_api_probe.gd:43:	var ports: PackedStringArray = get_root().get_node("PortRegistry").call("all_ids")
+[get_node_or_null] tools/wp62_api_probe.gd:63:	var sim_loop: Node = root.get_node_or_null("SimLoop")
+[get_node_or_null] tools/wp62_api_probe.gd:64:	var intel: Node = root.get_node_or_null("IntelLedger")
+[get_node_or_null] tools/wp62_api_probe.gd:67:	var trade_desk: Node = root.get_node_or_null("TradeDesk")
+[get_node] tools/wp62b_opening_stock_probe.gd:25:	var goods: Node = root.get_node("GoodsLedger")
+[get_node] tools/wp62b_opening_stock_probe.gd:26:	var ports_n: Node = root.get_node("PortRegistry")
+[get_node] tools/wp62b_opening_stock_probe.gd:27:	var catalog: Node = root.get_node("GoodCatalog")
+[get_node_or_null] tools/wp62b_opening_stock_probe.gd:69:	var sim_loop: Node = root.get_node_or_null("SimLoop")
+[get_node_or_null] tools/wp62b_opening_stock_probe.gd:70:	var intel: Node = root.get_node_or_null("IntelLedger")
+[get_node_or_null] tools/wp62b_opening_stock_probe.gd:73:	var trade_desk: Node = root.get_node_or_null("TradeDesk")
+[get_node] tools/wp65_newbuild_360_probe.gd:27:	var sim_loop: Node = root.get_node("SimLoop")
+[get_node] tools/wp65_newbuild_360_probe.gd:28:	var clock: Node = root.get_node("Clock")
+[get_node] tools/wp65_newbuild_360_probe.gd:29:	var be: Node = root.get_node("BuildingEconomy")
+[get_node] tools/wp65_newbuild_360_probe.gd:30:	var ports: PackedStringArray = root.get_node("PortRegistry").call("all_ids")
+[get_node_or_null] tools/wp65_newbuild_360_probe.gd:86:	var sim_loop: Node = root.get_node_or_null("SimLoop")
+[get_node_or_null] tools/wp65_newbuild_360_probe.gd:87:	var intel: Node = root.get_node_or_null("IntelLedger")
+[get_node_or_null] tools/wp65_newbuild_360_probe.gd:90:	var trade_desk: Node = root.get_node_or_null("TradeDesk")
+[get_node] tools/wp65_queue_advance.gd:23:	var params: Node = root.get_node("Params")
+[get_node] tools/wp65_queue_advance.gd:24:	var be: Node = root.get_node("BuildingEconomy")
+[get_node] tools/wp65_queue_advance.gd:25:	var sim_loop: Node = root.get_node("SimLoop")
+[get_node] tools/wp65_queue_advance.gd:26:	var cash: Node = root.get_node("CashLedger")
+[get_node] tools/wp65_queue_advance.gd:108:	var params: Node = get_root().get_node("Params")
+[get_node_or_null] tools/wp65_queue_advance.gd:171:	var sim_loop: Node = root.get_node_or_null("SimLoop")
+[get_node_or_null] tools/wp65_queue_advance.gd:172:	var intel: Node = root.get_node_or_null("IntelLedger")
+[get_node_or_null] tools/wp65_queue_advance.gd:175:	var trade_desk: Node = root.get_node_or_null("TradeDesk")
+[get_node] ui/screenshot_wp61.gd:97:	var clock: Node = get_root().get_node("Clock")
+[get_node] ui/screenshot_wp61.gd:98:	var sim: Node = get_root().get_node("SimLoop")
+[get_node] ui/screenshot_wp61.gd:106:	var reg: Node = get_root().get_node("ShipRegistry")
+[get_node] ui/screenshot_wp61.gd:107:	var sim: Node = get_root().get_node("SimLoop")
+[get_node] ui/screenshot_wp61.gd:125:	var desk: Node = get_root().get_node("TradeDesk")
+[get_node] ui/screenshot_wp61.gd:135:	var desk: Node = get_root().get_node("TradeDesk")
+[get_node] ui/screenshot_wp61.gd:149:	var reg: Node = get_root().get_node("ShipRegistry")
+[get_node] ui/screenshot_wp62_m0.gd:58:			var reg0: Node = get_root().get_node("ShipRegistry")
+[get_node] ui/screenshot_wp62_m0.gd:79:			var desk_buy: Node = get_root().get_node("TradeDesk")
+[get_node] ui/screenshot_wp62_m0.gd:104:			var desk_sell: Node = get_root().get_node("TradeDesk")
+[get_node] ui/screenshot_wp62_m0.gd:135:	var clock: Node = get_root().get_node("Clock")
+[get_node] ui/screenshot_wp62_m0.gd:136:	var sim: Node = get_root().get_node("SimLoop")
+[get_node] ui/screenshot_wp62_m0.gd:144:	var reg: Node = get_root().get_node("ShipRegistry")
+[get_node] ui/screenshot_wp62_m0.gd:145:	var sim: Node = get_root().get_node("SimLoop")
+[get_node] ui/screenshot_wp62_m0.gd:164:	var reg: Node = get_root().get_node("ShipRegistry")
+[get_node] ui/screenshot_wp62_m0.gd:174:	var reg: Node = get_root().get_node("ShipRegistry")
+[get_node] ui/screenshot_wp62_m0.gd:175:	var sim: Node = get_root().get_node("SimLoop")
+[get_node] ui/screenshot_wp62_m0.gd:186:	var desk: Node = get_root().get_node("TradeDesk")
+[get_node] ui/screenshot_wp62_m0.gd:198:	var desk: Node = get_root().get_node("TradeDesk")
+[get_node] ui/screenshot_wp62_m0.gd:210:	var clock: Node = get_root().get_node("Clock")
+[get_node] ui/screenshot_wp62_m0.gd:211:	var cash: Node = get_root().get_node("CashLedger")
+[get_node] ui/screenshot_wp62_m0.gd:212:	var goods: Node = get_root().get_node("GoodsLedger")
+[get_node] ui/screenshot_wp62_m0.gd:213:	var pricer: Node = get_root().get_node("MarketPricer")
+[get_node] ui/screenshot_wp62_m0.gd:214:	var reg: Node = get_root().get_node("ShipRegistry")
+
+LISTED_TOTAL	78

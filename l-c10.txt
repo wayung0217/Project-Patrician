@@ -1,0 +1,97 @@
+l-c10.txt
+# L5 C-10 mechanical scan @25a3984 — ERR-SYS05-08/overflow/INT64/wrap/_fail_overflow tokens
+SCOPE_COUNTED=autoload,core,sim SCOPE_LISTED=tools,ui INCLUDE_COMMENTS=yes
+
+== COUNTS (autoload+core+sim) ==
+ERR_SYS05_08	15
+overflow	28
+INT64	4
+wrap_word	6
+fail_overflow	7
+COUNTED_TOTAL	60
+
+== COUNTS by scope:pattern ==
+TOTAL:ERR_SYS05_08	15
+TOTAL:INT64	5
+TOTAL:fail_overflow	7
+TOTAL:overflow	29
+TOTAL:wrap_word	6
+autoload:ERR_SYS05_08	15
+autoload:INT64	3
+autoload:overflow	26
+autoload:wrap_word	2
+core:INT64	1
+core:wrap_word	3
+sim:fail_overflow	7
+sim:overflow	2
+sim:wrap_word	1
+tools:INT64	1
+tools:overflow	1
+
+== HITS counted scope (autoload/core/sim) ==
+[ERR_SYS05_08] autoload/cash_ledger.gd:32:const ERR_SYS05_08 := &"ERR-SYS05-08"
+[ERR_SYS05_08] autoload/cash_ledger.gd:255:			return _fail(ERR_SYS05_08, FIELD_AMOUNT, pe.amount, "int64 overflow on sum")
+[overflow] autoload/cash_ledger.gd:255:			return _fail(ERR_SYS05_08, FIELD_AMOUNT, pe.amount, "int64 overflow on sum")
+[INT64] autoload/cash_ledger.gd:255:			return _fail(ERR_SYS05_08, FIELD_AMOUNT, pe.amount, "int64 overflow on sum")
+[overflow] autoload/cash_ledger.gd:298:			if bool(applied.get("overflow", false)):
+[ERR_SYS05_08] autoload/cash_ledger.gd:300:				return _fail(ERR_SYS05_08, FIELD_AMOUNT, pe4.amount, "overflow on credit")
+[overflow] autoload/cash_ledger.gd:300:				return _fail(ERR_SYS05_08, FIELD_AMOUNT, pe4.amount, "overflow on credit")
+[ERR_SYS05_08] autoload/cash_ledger.gd:314:					return _fail(ERR_SYS05_08, FIELD_AMOUNT, arr_off, "overflow on SINK")
+[overflow] autoload/cash_ledger.gd:314:					return _fail(ERR_SYS05_08, FIELD_AMOUNT, arr_off, "overflow on SINK")
+[ERR_SYS05_08] autoload/cash_ledger.gd:327:				return _fail(ERR_SYS05_08, FIELD_AMOUNT, pe4.amount, "overflow on debit")
+[overflow] autoload/cash_ledger.gd:327:				return _fail(ERR_SYS05_08, FIELD_AMOUNT, pe4.amount, "overflow on debit")
+[ERR_SYS05_08] autoload/cash_ledger.gd:391:			return _fail(ERR_SYS05_08, FIELD_AMOUNT, bal_dv, "overflow reversing balance")
+[overflow] autoload/cash_ledger.gd:391:			return _fail(ERR_SYS05_08, FIELD_AMOUNT, bal_dv, "overflow reversing balance")
+[ERR_SYS05_08] autoload/cash_ledger.gd:395:			return _fail(ERR_SYS05_08, FIELD_AMOUNT, sink_cv, "overflow reversing SINK")
+[overflow] autoload/cash_ledger.gd:395:			return _fail(ERR_SYS05_08, FIELD_AMOUNT, sink_cv, "overflow reversing SINK")
+[overflow] autoload/cash_ledger.gd:507:		"overflow": false,
+[overflow] autoload/cash_ledger.gd:520:			result["overflow"] = true
+[ERR_SYS05_08] autoload/cash_ledger.gd:542:	# A20／C-10：乘法溢位 → ERR-SYS05-08
+[ERR_SYS05_08] autoload/cash_ledger.gd:566:			_record_error(ERR_SYS05_08, FIELD_WEIGHTS, wi, "weight sum overflow")
+[overflow] autoload/cash_ledger.gd:566:			_record_error(ERR_SYS05_08, FIELD_WEIGHTS, wi, "weight sum overflow")
+[ERR_SYS05_08] autoload/cash_ledger.gd:579:			_record_error(ERR_SYS05_08, FIELD_AMOUNT, {"total": total, "weight": wi2}, "split multiply overflow")
+[overflow] autoload/cash_ledger.gd:579:			_record_error(ERR_SYS05_08, FIELD_AMOUNT, {"total": total, "weight": wi2}, "split multiply overflow")
+[ERR_SYS05_08] autoload/cash_ledger.gd:601:	# A20／C-10：乘法溢位 → ERR-SYS05-08
+[ERR_SYS05_08] autoload/cash_ledger.gd:612:		_record_error(ERR_SYS05_08, FIELD_AMOUNT, {"fee": fee, "days_held": days_held}, "prorate multiply overflow")
+[overflow] autoload/cash_ledger.gd:612:		_record_error(ERR_SYS05_08, FIELD_AMOUNT, {"fee": fee, "days_held": days_held}, "prorate multiply overflow")
+[ERR_SYS05_08] autoload/cash_ledger.gd:617:		_record_error(ERR_SYS05_08, FIELD_AMOUNT, product, "prorate ceil-pad overflow")
+[overflow] autoload/cash_ledger.gd:617:		_record_error(ERR_SYS05_08, FIELD_AMOUNT, product, "prorate ceil-pad overflow")
+[overflow] autoload/cash_ledger.gd:714:			# overflow / cap
+[ERR_SYS05_08] autoload/cash_ledger.gd:918:	# ERR-SYS05-08 粗檢：同號相加不可變號反向溢位
+[ERR_SYS05_08] autoload/cash_ledger.gd:927:	# A20／C-10／ERR-SYS05-08：乘法溢位檢查（不得依賴環繞）
+[overflow] autoload/intel_ledger.gd:666:			_record(ERR_SYS15_07, KEY_CONSENSUS_MID, mid, "weighted sum overflow")
+[overflow] autoload/intel_ledger.gd:671:			_record(ERR_SYS15_07, KEY_CONSENSUS_MID, mid, "weighted sum overflow")
+[overflow] autoload/intel_ledger.gd:674:			_record(ERR_SYS15_07, KEY_MEAN_AGE, age, "weighted age overflow")
+[overflow] autoload/intel_ledger.gd:684:				_record(ERR_SYS15_07, KEY_CONSENSUS_WEEKS, weeks_x, "weeks weighted overflow")
+[overflow] autoload/intel_ledger.gd:688:				_record(ERR_SYS15_07, KEY_CONSENSUS_WEEKS, weeks_x, "weeks weighted overflow")
+[overflow] autoload/intel_ledger.gd:691:				_record(ERR_SYS15_07, KEY_CONSENSUS_WEEKS, weeks_x, "weeks weight overflow")
+[overflow] autoload/intel_ledger.gd:736:			_record(ERR_SYS15_07, KEY_DIV_PPM, span, "divergence overflow")
+[overflow] autoload/intel_ledger.gd:792:			_record(ERR_SYS15_07, KEY_DIRECTION, mid, "direction rest overflow")
+[overflow] autoload/intel_ledger.gd:796:			_record(ERR_SYS15_07, KEY_DIRECTION, mid, "direction rest overflow")
+[overflow] autoload/intel_ledger.gd:811:		_record(ERR_SYS15_07, KEY_DIRECTION, d, "direction deadband overflow")
+[INT64] autoload/intel_ledger.gd:825:	## C-10: detect int64 wrap without magic INT64_MAX literal.
+[wrap_word] autoload/intel_ledger.gd:825:	## C-10: detect int64 wrap without magic INT64_MAX literal.
+[overflow] autoload/population_model.gd:796:		var overflow: int = maxi(0, residents0 - beds)
+[overflow] autoload/population_model.gd:797:		base_poor = maxi(base_poor, overflow)
+[INT64] autoload/population_model.gd:815:	## FRM-SYS07-05..10: product checked before ÷ (int64 path in GDScript).
+[wrap_word] autoload/population_model.gd:1538:	## D-19f (c): thin wrap; hire_sailors／release_sailors logic unchanged.
+[wrap_word] core/rng.gd:4:## Static tool only (not Autoload). mod 2^64 wrap is defined here (C-10 sole exception).
+[INT64] core/rng.gd:5:## Godot int literals clamp above INT64_MAX — store uint64 constants as signed bit-patterns.
+[wrap_word] core/rng.gd:51:		# C-10 exception: uint64 wrap is the defined FNV step (FRM-SYS23-10).
+[wrap_word] core/rng.gd:59:	# Standard SplitMix64; all * and + wrap mod 2^64 (C-10 exception, this file only).
+[fail_overflow] sim/relocator.gd:81:			return _fail_overflow("S")
+[fail_overflow] sim/relocator.gd:85:				return _fail_overflow("W")
+[overflow] sim/relocator.gd:96:		## D-93／R9-65 B2: e_p all-integer; C-10 overflow checks before multiply.
+[fail_overflow] sim/relocator.gd:99:			return _fail_overflow("e_p numer")
+[fail_overflow] sim/relocator.gd:104:			return _fail_overflow("e_p")
+[fail_overflow] sim/relocator.gd:130:				return _fail_overflow("T")
+[fail_overflow] sim/relocator.gd:144:			return _fail_overflow("d_q")
+[fail_overflow] sim/relocator.gd:256:static func _fail_overflow(field: String) -> Dictionary:
+[overflow] sim/relocator.gd:259:		"error": "%s: C-10 overflow at %s" % [ERR_SYS23_07, field],
+[wrap_word] sim/relocator.gd:271:	## C-10: same check style as CashLedger._mul_checked (no wrap reliance).
+
+== HITS listed separate (tools/ui) ==
+[overflow] tools/csv_import.gd:1286:		out["error"] = "place overflow"
+[INT64] tools/golden_harness.gd:378:	## FRM-SYS23-10／E2: FNV-1a 64 via Rng（offset basis as int64 bit-pattern of
+
+LISTED_TOTAL	2

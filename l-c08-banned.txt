@@ -1,0 +1,34 @@
+l-c08-banned.txt
+# L3 C-08 banned APIs @25a3984 — rand*/randomize/RNG/Time.*/OS.get_ticks_*
+SCOPE_COUNTED=autoload,core,sim SCOPE_LISTED=tools,ui INCLUDE_COMMENTS=yes
+
+== COUNTS (autoload+core+sim) ==
+randi	0
+randf	0
+randi_range	0
+randf_range	0
+randomize	0
+RandomNumberGenerator	0
+Time_dot	8
+OS_get_ticks	0
+COUNTED_TOTAL	8
+
+== COUNTS by scope:pattern ==
+TOTAL:Time_dot	8
+core:Time_dot	1
+sim:Time_dot	7
+
+== HITS counted scope (autoload/core/sim) ==
+[Time_dot] core/types/transfer_event.gd:4:## timestamp == seq (Owner 2026-11-17); never Time.get_ticks_* (C-08).
+[Time_dot] sim/sim_engine.gd:35:## 17-85 B: print-only per-day progress (default off; no Time.*／sampler／ledger).
+[Time_dot] sim/sim_engine.gd:125:	var t0: int = Time.get_ticks_msec()
+[Time_dot] sim/sim_engine.gd:243:	_progress_t0_msec = Time.get_ticks_msec()
+[Time_dot] sim/sim_engine.gd:303:	var elapsed: int = Time.get_ticks_msec() - t0
+[Time_dot] sim/sim_engine.gd:352:		"elapsed_ms": Time.get_ticks_msec() - t0,
+[Time_dot] sim/sim_engine.gd:405:	## Print-only (17-85 B). ASCII for PS 5.1. day + total only — no Time.*／pop／ledger.
+[Time_dot] sim/sim_engine.gd:435:	var elapsed_ms: int = Time.get_ticks_msec() - _progress_t0_msec
+
+== HITS listed separate (tools/ui) ==
+(none)
+
+LISTED_TOTAL	0

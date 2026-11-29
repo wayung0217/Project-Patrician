@@ -1,0 +1,360 @@
+l-c09.txt
+# L4 C-09 mechanical scan @25a3984 — int(/round(/roundi(  (ceili/floori not scanned as banned)
+SCOPE_COUNTED=autoload,core,sim SCOPE_LISTED=tools,ui INCLUDE_COMMENTS=yes
+
+== COUNTS (autoload+core+sim) ==
+int_call	328
+round_call	4
+roundi_call	2
+COUNTED_TOTAL	334
+
+== COUNTS by scope:pattern ==
+TOTAL:int_call	455
+TOTAL:round_call	4
+TOTAL:roundi_call	2
+autoload:int_call	287
+core:int_call	6
+core:round_call	2
+core:roundi_call	2
+sim:int_call	35
+sim:round_call	2
+tools:int_call	109
+ui:int_call	18
+
+== HITS counted scope (autoload/core/sim) ==
+[int_call] autoload/building_economy.gd:134:var _max_open_zone: Dictionary = {} ## port_id:String → int (no open → -1)
+[int_call] autoload/building_economy.gd:153:var _acc_arms: Dictionary = {} ## port → int (ACC_SCALE units)
+[int_call] autoload/building_economy.gd:404:		var r_total: int = int(_r_by_port.get(port_id, 0))
+[int_call] autoload/building_economy.gd:479:	var cash_li: int = int(cash_map[String(build_class)])
+[int_call] autoload/building_economy.gd:483:	var build_days: int = int(days_map[String(build_class)])
+[int_call] autoload/building_economy.gd:566:		cash_li = int(row["CASH_LI"])
+[int_call] autoload/building_economy.gd:567:		build_days = int(row["DAYS"])
+[int_call] autoload/building_economy.gd:572:			mat_need[ks] = int(row[k])
+[int_call] autoload/building_economy.gd:575:		cash_li = int(fee.get("CASH_LI", 0))
+[int_call] autoload/building_economy.gd:578:		build_days = int(days_map[String(CLASS_PUBLIC)])
+[int_call] autoload/building_economy.gd:660:	var cash_per: int = int(row["CASH_LI"])
+[int_call] autoload/building_economy.gd:804:					need[gs] = int(need.get(gs, 0)) - int(bld.locked_materials[g])
+[int_call] autoload/building_economy.gd:805:					if int(need[gs]) <= 0:
+[int_call] autoload/building_economy.gd:897:		out_pot = int(bld.acc_out / denom)
+[int_call] autoload/building_economy.gd:1046:	var base: int = int(caps[idx])
+[int_call] autoload/building_economy.gd:1121:	return int(_r_by_port.get(_port_id, 0))
+[int_call] autoload/building_economy.gd:1222:		var need_cash: int = int(cash_map.get(String(build_class), 0))
+[int_call] autoload/building_economy.gd:1298:	var max_open: int = int(_max_open_zone.get(slot.port_id, -1))
+[int_call] autoload/building_economy.gd:1311:		var want: int = int(need[g])
+[int_call] autoload/building_economy.gd:1312:		var rem: int = int(missing.get(g, 0))
+[int_call] autoload/building_economy.gd:1315:			locked[g] = int(locked.get(g, 0)) + got
+[int_call] autoload/building_economy.gd:1339:		var want: int = int(need[g])
+[int_call] autoload/building_economy.gd:1358:					locked[g] = int(locked.get(g, 0)) + take
+[int_call] autoload/building_economy.gd:1369:					var price: int = int(quote[MarketPricer.KEY_TOTAL_LI])
+[int_call] autoload/building_economy.gd:1391:								locked[g] = int(locked.get(g, 0)) + buy_qty
+[int_call] autoload/building_economy.gd:1399:	var n: int = int(_bld_seq_by_port.get(port_id, 0)) + 1
+[int_call] autoload/building_economy.gd:1440:			var count: int = int(per_ring[local_ring])
+[int_call] autoload/building_economy.gd:1459:		public_slots = int((city_by_port[port_id] as CityCenterDef).public_slots)
+[int_call] autoload/building_economy.gd:1857:			int(step["level"])
+[int_call] autoload/building_economy.gd:2258:	var total: int = int(counts["total"])
+[int_call] autoload/building_economy.gd:2261:	var built: int = int(counts["built"])
+[int_call] autoload/building_economy.gd:2274:	return int(_queue_pos.get(pid, 0))
+[int_call] autoload/building_economy.gd:2315:	var pos: int = int(_queue_pos.get(pid, 0))
+[int_call] autoload/building_economy.gd:2352:			var q: int = int(bld.missing_materials[g_v])
+[int_call] autoload/building_economy.gd:2369:		var need: int = int(recipe[g_v2])
+[int_call] autoload/building_economy.gd:2370:		var got: int = int(bld.locked_materials.get(gs, 0))
+[int_call] autoload/building_economy.gd:2383:	var build_li: int = int(cash_map.get(String(bld.build_class), 0))
+[int_call] autoload/building_economy.gd:2385:	var weeks: float = float(int(days_map.get(String(bld.build_class), 0))) / float(
+[int_call] autoload/building_economy.gd:2426:			raw += float(int(occ.get(clazz.to_lower(), 0))) * float(int(spend.get(clazz, 0)))
+[int_call] autoload/building_economy.gd:2476:			soldiers = int(garrison[lv - 1])
+[int_call] autoload/building_economy.gd:2479:		_acc_arms[port_id] = int(_acc_arms.get(port_id, 0)) + floori(
+[int_call] autoload/building_economy.gd:2482:		_acc_powder[port_id] = int(_acc_powder.get(port_id, 0)) + floori(
+[int_call] autoload/building_economy.gd:2495:		units = int(acc_map.get(port_id, 0) / thresh)
+[int_call] autoload/building_economy.gd:2512:		price = int(quote[MarketPricer.KEY_TOTAL_LI])
+[int_call] autoload/building_economy.gd:2562:		acc_map[port_id] = int(acc_map.get(port_id, 0)) % thresh
+[int_call] autoload/building_economy.gd:2582:			var n: int = int(occ.get(clazz.to_lower(), 0))
+[int_call] autoload/building_economy.gd:2583:			raw += float(n) * float(int(spend.get(clazz, 0)))
+[int_call] autoload/building_economy.gd:2602:		var next_zone: int = int(_max_open_zone.get(port_id, -1)) + 1
+[int_call] autoload/building_economy.gd:2613:		if pop >= int(pop_mins[idx]) and sat >= sat_min:
+[int_call] autoload/building_economy.gd:2614:			_zone_streak[port_id] = int(_zone_streak.get(port_id, 0)) + 1
+[int_call] autoload/building_economy.gd:2626:		_land_held_days[k] = int(_land_held_days.get(k, 0)) + 1
+[int_call] autoload/building_economy.gd:2644:		var due: int = int(ceili(float(bld.acc_wage_li) / float(denom)))
+[int_call] autoload/building_economy.gd:2694:		var held2: int = int(_land_held_days.get(String(s2.slot_id), 0))
+[int_call] autoload/building_economy.gd:2698:			_season_land_rent_acc[port_id] = int(_season_land_rent_acc.get(port_id, 0)) + rent2
+[int_call] autoload/building_economy.gd:2709:		var years: int = int(vacant_elapsed / (seasons_y * days_d))
+[int_call] autoload/building_economy.gd:2722:			_season_vacancy_tax_acc[port_id] = int(_season_vacancy_tax_acc.get(port_id, 0)) + vtax
+[int_call] autoload/building_economy.gd:2735:		var r_total: int = int(_r_by_port.get(slot.port_id, 0))
+[int_call] autoload/building_economy.gd:2775:	var pos: int = int(_queue_pos.get(port_id, 0))
+[int_call] autoload/building_economy.gd:2781:		var cost: int = int(cash_map.get("PUBLIC", 0))
+[int_call] autoload/building_economy.gd:2814:	var cash_per: int = int(row["CASH_LI"])
+[int_call] autoload/building_economy.gd:2899:	if int(_zone_streak.get(port_id, 0)) < need_days:
+[int_call] autoload/building_economy.gd:2901:	var next_zone: int = int(_max_open_zone.get(port_id, -1)) + 1
+[int_call] autoload/building_economy.gd:2909:	var cost: int = int(costs[idx])
+[int_call] autoload/building_economy.gd:3016:	var build_cash: int = int(cash_map["RESIDENCE"])
+[int_call] autoload/building_economy.gd:3079:		avg = int(_season_city_spend.get(port_id, 0))
+[int_call] autoload/building_economy.gd:3084:			sum = sum + int(hist[i])
+[int_call] autoload/building_economy.gd:3085:		avg = int(sum / maxi(1, n))
+[int_call] autoload/building_economy.gd:3110:	var spent: int = int(_season_city_spend.get(port_id, 0))
+[int_call] autoload/building_economy.gd:3142:	_season_city_spend[port_id] = int(_season_city_spend.get(port_id, 0)) + amount
+[int_call] autoload/building_economy.gd:3144:	cat[category] = int(cat.get(category, 0)) + amount
+[int_call] autoload/building_economy.gd:3158:	return maxi(0, int(day / days_d) - 1)
+[int_call] autoload/building_economy.gd:3168:	_obs05_land_rent[key] = int(_season_land_rent_acc.get(port_id, 0))
+[int_call] autoload/building_economy.gd:3169:	_obs05_vacancy_tax[key] = int(_season_vacancy_tax_acc.get(port_id, 0))
+[int_call] autoload/building_economy.gd:3199:	return int(_obs05_land_rent[key])
+[int_call] autoload/building_economy.gd:3214:	return int(_obs05_vacancy_tax[key])
+[int_call] autoload/building_economy.gd:3268:			slots = int((city_by_port[port_id] as CityCenterDef).public_slots)
+[int_call] autoload/building_economy.gd:3291:			var lv: int = maxi(1, int(op2.level))
+[int_call] autoload/building_economy.gd:3302:			var cur: int = int(levels.get(cb, 0))
+[int_call] autoload/cash_ledger.gd:301:			var bal_delta: int = int(applied["balance_delta"])
+[int_call] autoload/cash_ledger.gd:302:			var arr_off: int = int(applied["arrears_offset"])
+[int_call] autoload/cash_ledger.gd:360:		cash_changed.emit(did, acc_d.balance, int(d["delta"]), reason)
+[int_call] autoload/cash_ledger.gd:387:		var bal_dv: int = int(mv["balance_delta"])
+[int_call] autoload/cash_ledger.gd:388:		var arr_dv: int = int(mv["arrears_delta"])
+[int_call] autoload/cash_ledger.gd:389:		var sink_cv: int = int(mv["sink_credit"])
+[int_call] autoload/cash_ledger.gd:406:		var bal_d: int = int(m["balance_delta"])
+[int_call] autoload/cash_ledger.gd:407:		var arr_d: int = int(m["arrears_delta"])
+[int_call] autoload/cash_ledger.gd:408:		var sink_c: int = int(m["sink_credit"])
+[int_call] autoload/cash_ledger.gd:445:		cash_changed.emit(sid, sacc.balance, int(sc["delta"]), orig.reason)
+[int_call] autoload/cash_ledger.gd:471:	return int((_postings[_postings.size() - 1] as Posting).seq)
+[int_call] autoload/cash_ledger.gd:560:		var wi: int = int(w_variant)
+[int_call] autoload/cash_ledger.gd:577:		var wi2: int = int(w_ints[i])
+[int_call] autoload/cash_ledger.gd:589:		if int(a["mod"]) == int(b["mod"]):
+[int_call] autoload/cash_ledger.gd:590:			return int(a["index"]) < int(b["index"])
+[int_call] autoload/cash_ledger.gd:591:		return int(a["mod"]) > int(b["mod"])
+[int_call] autoload/cash_ledger.gd:594:		var idx: int = int(mods[j]["index"])
+[int_call] autoload/cash_ledger.gd:595:		bases[idx] = int(bases[idx]) + 1
+[int_call] autoload/cash_ledger.gd:863:	return int(d[KEY_TOTAL_LI])
+[int_call] autoload/cash_ledger.gd:904:		return make_entry(StringName(String(d["account_id"])), int(amt))
+[int_call] autoload/cash_ledger.gd:938:		acc.balance = int(balances[k])
+[int_call] autoload/cash_ledger.gd:939:		acc.arrears = int(arrears_map[k])
+[int_call] autoload/cash_ledger.gd:980:	row[field] = int(row.get(field, 0)) + delta
+[int_call] autoload/good_catalog.gd:220:			var prev: int = int(staple_counts.get(def.name_zh, 0))
+[int_call] autoload/good_catalog.gd:226:		var n: int = int(staple_counts.get(name, 0))
+[int_call] autoload/goods_ledger.gd:97:var _expected_net: Dictionary = {} ## good_id:String -> int (Σ GENESIS+PRODUCE − CONSUME − CONSTRUCT_USE − SEA_LOSS)
+[int_call] autoload/goods_ledger.gd:229:	var qty_i: int = int(prep["qty_i"])
+[int_call] autoload/goods_ledger.gd:230:	var from_before: int = int(prep["from_before"])
+[int_call] autoload/goods_ledger.gd:231:	var to_before: int = int(prep["to_before"])
+[int_call] autoload/goods_ledger.gd:280:	var qty_i: int = int(qty)
+[int_call] autoload/goods_ledger.gd:400:		var expected: int = int(_expected_net.get(good_s, 0))
+[int_call] autoload/goods_ledger.gd:606:		var c: int = int(pending_bucket[good_s])
+[int_call] autoload/goods_ledger.gd:660:				FIELD_WINDOW_QTY: int(agg[FIELD_WINDOW_QTY]),
+[int_call] autoload/goods_ledger.gd:661:				FIELD_LOCAL_QTY: int(agg[FIELD_LOCAL_QTY]),
+[int_call] autoload/goods_ledger.gd:683:			var pending_q: int = int(bucket[good_s])
+[int_call] autoload/goods_ledger.gd:766:		sum = sum + int(bucket[g_variant])
+[int_call] autoload/goods_ledger.gd:785:		_expected_net[good_s] = int(_expected_net.get(good_s, 0)) + delta
+[int_call] autoload/goods_ledger.gd:791:		return int(qty) > 0
+[int_call] autoload/goods_ledger.gd:796:		return int(f) > 0
+[int_call] autoload/goods_ledger.gd:887:	return int(bucket.get(good_s, 0))
+[int_call] autoload/goods_ledger.gd:989:	return int((_offtake_pending[container_key] as Dictionary).get(good_s, 0))
+[int_call] autoload/goods_ledger.gd:996:	bucket[good_s] = int(bucket.get(good_s, 0)) + qty_i
+[int_call] autoload/goods_ledger.gd:1044:	cell[FIELD_LOCAL] = int(cell.get(FIELD_LOCAL, 0)) + qty_i
+[int_call] autoload/goods_ledger.gd:1052:	owners[owner_s] = int(owners.get(owner_s, 0)) + qty_i
+[int_call] autoload/goods_ledger.gd:1069:				var d_i: int = int(day_s)
+[int_call] autoload/goods_ledger.gd:1073:				local_w = local_w + int(cell.get(FIELD_LOCAL, 0))
+[int_call] autoload/goods_ledger.gd:1077:					export_by_owner[a] = int(export_by_owner.get(a, 0)) + int(ex[a_variant])
+[int_call] autoload/goods_ledger.gd:1081:					sellin_by_owner[a2] = int(sellin_by_owner.get(a2, 0)) + int(si[a_variant2])
+[int_call] autoload/goods_ledger.gd:1092:		var net_a: int = int(export_by_owner.get(a, 0)) - int(sellin_by_owner.get(a, 0))
+[int_call] autoload/goods_ledger.gd:1116:				var d_i: int = int(String(day_key_variant))
+[int_call] autoload/market_pricer.gd:166:	var anchor: int = int(ctx[FIELD_ANCHOR])
+[int_call] autoload/market_pricer.gd:167:	# stock／weekly_offtake written as int／float in _context（C-09: no float→int via int()）.
+[int_call] autoload/market_pricer.gd:203:	var anchor: int = int(ctx[FIELD_ANCHOR])
+[int_call] autoload/market_pricer.gd:204:	var stock: int = int(ctx["stock"])
+[int_call] autoload/market_pricer.gd:321:		window_qty = int(snap.get(FIELD_WINDOW_QTY, 0))
+[int_call] autoload/market_pricer.gd:337:		window_days = int(wd_v)
+[int_call] autoload/params.gd:119:	return int(_values[key])
+[int_call] autoload/params.gd:208:		errors.append(_err("TYPE", file_path, key, value, "expected int (JSON whole number)"))
+[int_call] autoload/params.gd:270:	if rule.has(SCHEMA_LENGTH) and arr.size() != int(rule[SCHEMA_LENGTH]):
+[int_call] autoload/params.gd:298:	if rule.has(SCHEMA_LENGTH) and arr.size() != int(rule[SCHEMA_LENGTH]):
+[int_call] autoload/params.gd:433:	if rule.has(SCHEMA_LENGTH) and arr.size() != int(rule[SCHEMA_LENGTH]):
+[int_call] autoload/params.gd:500:	if rule.has(SCHEMA_LENGTH) and arr.size() != int(rule[SCHEMA_LENGTH]):
+[int_call] autoload/params.gd:505:	var days_min: int = int(rule.get(SCHEMA_DAYS_MIN, 1))
+[int_call] autoload/population_model.gd:318:	return int(_workers.get(String(ws_id), 0))
+[int_call] autoload/population_model.gd:427:		"poor": int(r.get("poor", 0)),
+[int_call] autoload/population_model.gd:428:		"citizen": int(r.get("citizen", 0)),
+[int_call] autoload/population_model.gd:429:		"rich": int(r.get("rich", 0)),
+[int_call] autoload/population_model.gd:576:	p.beggar = p.beggar + int(flows["in"]) - int(flows["out_beg"])
+[int_call] autoload/population_model.gd:579:		- int(flows["up1"])
+[int_call] autoload/population_model.gd:580:		+ int(flows["dn1"])
+[int_call] autoload/population_model.gd:581:		- int(flows["out_poor"])
+[int_call] autoload/population_model.gd:585:		+ int(flows["up1"])
+[int_call] autoload/population_model.gd:586:		- int(flows["up2"])
+[int_call] autoload/population_model.gd:587:		+ int(flows["dn2"])
+[int_call] autoload/population_model.gd:588:		- int(flows["dn1"])
+[int_call] autoload/population_model.gd:590:	p.rich = p.rich + int(flows["up2"]) - int(flows["dn2"])
+[int_call] autoload/population_model.gd:604:		int(flows["out_poor"]) + lost_poor,
+[int_call] autoload/population_model.gd:606:		int(flows["dn2"]),
+[int_call] autoload/population_model.gd:607:		int(flows["dn1"]),
+[int_call] autoload/population_model.gd:608:		int(flows["up1"]),
+[int_call] autoload/population_model.gd:609:		int(flows["up2"]),
+[int_call] autoload/population_model.gd:650:			bonus = int(temple[temple_lv - 1])
+[int_call] autoload/population_model.gd:663:				floor_v = int(alms[alms_lv - 1])
+[int_call] autoload/population_model.gd:731:	var a_poor: int = int(as_state.get("A_POOR", 0))
+[int_call] autoload/population_model.gd:732:	var a_cit: int = int(as_state.get("A_CITIZEN", 0))
+[int_call] autoload/population_model.gd:733:	var a_rich: int = int(as_state.get("A_RICH", 0))
+[int_call] autoload/population_model.gd:734:	var s_poor: int = int(as_state.get("S_POOR", 0))
+[int_call] autoload/population_model.gd:735:	var s_cit: int = int(as_state.get("S_CITIZEN", 0))
+[int_call] autoload/population_model.gd:736:	var s_rich: int = int(as_state.get("S_RICH", 0))
+[int_call] autoload/population_model.gd:768:			mult = int(amult[mini(academy_lv, amult.size()) - 1])
+[int_call] autoload/population_model.gd:817:	var acc: int = int(p.acc.get(acc_key, 0)) + product
+[int_call] autoload/population_model.gd:942:		acc = acc + w * int(by_good[g])
+[int_call] autoload/population_model.gd:958:	bucket[FLOW_KEY_PF1] = int(bucket[FLOW_KEY_PF1]) + int(flows.get("in", 0))
+[int_call] autoload/population_model.gd:959:	bucket[FLOW_KEY_PF2] = int(bucket[FLOW_KEY_PF2]) + int(flows.get("up1", 0))
+[int_call] autoload/population_model.gd:960:	bucket[FLOW_KEY_PF3] = int(bucket[FLOW_KEY_PF3]) + int(flows.get("up2", 0))
+[int_call] autoload/population_model.gd:961:	bucket[FLOW_KEY_PF4] = int(bucket[FLOW_KEY_PF4]) + int(flows.get("dn2", 0))
+[int_call] autoload/population_model.gd:962:	bucket[FLOW_KEY_PF5] = int(bucket[FLOW_KEY_PF5]) + int(flows.get("dn1", 0))
+[int_call] autoload/population_model.gd:964:		int(bucket[FLOW_KEY_PF6]) + int(flows.get("out_beg", 0)) + int(flows.get("out_poor", 0))
+[int_call] autoload/population_model.gd:1087:		var need_i: int = int(s["need"])
+[int_call] autoload/population_model.gd:1095:		var ra: int = int(a["rem"])
+[int_call] autoload/population_model.gd:1096:		var rb: int = int(b["rem"])
+[int_call] autoload/population_model.gd:1105:		assigned[idv] = int(assigned.get(idv, 0)) + 1
+[int_call] autoload/population_model.gd:1110:		var add: int = int(assigned[id_k])
+[int_call] autoload/population_model.gd:1170:		displaced_poor = displaced_poor + int(gone.get("poor", 0))
+[int_call] autoload/population_model.gd:1171:		displaced_cit = displaced_cit + int(gone.get("citizen", 0))
+[int_call] autoload/population_model.gd:1172:		displaced_rich = displaced_rich + int(gone.get("rich", 0))
+[int_call] autoload/population_model.gd:1272:	var n: int = int(_draw_seq_by_purpose.get(purpose, 0))
+[int_call] autoload/population_model.gd:1281:	var u: float = float(absi(int(u_pair[1]) % rate_scale)) / float(rate_scale)
+[int_call] autoload/population_model.gd:1296:		var used: int = int(r["poor"]) + int(r["citizen"]) + int(r["rich"])
+[int_call] autoload/population_model.gd:1297:		if used >= int(r["cap"]):
+[int_call] autoload/population_model.gd:1299:		var w: float = _ring_weight(int(r["ring"]), lambda)
+[int_call] autoload/population_model.gd:1308:	bucket[clazz] = int(bucket[clazz]) + 1
+[int_call] autoload/population_model.gd:1324:		if int(r.get(clazz, 0)) <= 0:
+[int_call] autoload/population_model.gd:1326:		var w: float = _ring_weight(int(r["ring"]), lambda)
+[int_call] autoload/population_model.gd:1344:	r[clazz] = int(r[clazz]) - 1
+[int_call] autoload/population_model.gd:1355:	r[from_c] = int(r[from_c]) - 1
+[int_call] autoload/population_model.gd:1356:	r[to_c] = int(r[to_c]) + 1
+[int_call] autoload/port_registry.gd:276:		var new_role: int = int(item[QUEUE_KEY_NEW_ROLE])
+[int_call] autoload/port_registry.gd:300:		var old_role_emit: int = int(change["old_role"])
+[int_call] autoload/port_registry.gd:301:		var new_role_emit: int = int(change[QUEUE_KEY_NEW_ROLE])
+[int_call] autoload/port_registry.gd:345:			elif int(output_variant) <= 0:
+[int_call] autoload/port_registry.gd:384:		cell.base_output_per_season = int(payload[FIELD_OUTPUT])
+[int_call] autoload/port_registry.gd:642:			cell.role = int(cell_snap[FIELD_ROLE])
+[int_call] autoload/port_registry.gd:643:			cell.base_output_per_season = int(cell_snap[FIELD_OUTPUT])
+[int_call] autoload/sea_lanes.gd:516:				int(best_cost[cand]),
+[int_call] autoload/sea_lanes.gd:517:				int(best_hops[cand]),
+[int_call] autoload/sea_lanes.gd:519:				int(best_cost[u]),
+[int_call] autoload/sea_lanes.gd:520:				int(best_hops[u]),
+[int_call] autoload/sea_lanes.gd:538:			var w: int = int(edge["waypoints"])
+[int_call] autoload/sea_lanes.gd:539:			var new_cost: int = int(best_cost[u]) + w
+[int_call] autoload/sea_lanes.gd:540:			var new_hops: int = int(best_hops[u]) + 1
+[int_call] autoload/sea_lanes.gd:550:				int(best_cost[other]),
+[int_call] autoload/sea_lanes.gd:551:				int(best_hops[other]),
+[int_call] autoload/ship_registry.gd:181:	var crew_n: int = int(crew_map.get(String(OPENING_TYPE), 0))
+[int_call] autoload/ship_registry.gd:298:	var ship_draft: int = int(SHIP_DRAFT.get(String(s.type), DRAFT_DEEP))
+[int_call] autoload/ship_registry.gd:349:	var ship_draft: int = int(SHIP_DRAFT.get(String(s.type), DRAFT_DEEP))
+[int_call] autoload/ship_registry.gd:370:	var n_wp: int = int(loc["n"])
+[int_call] autoload/ship_registry.gd:371:	var j_wp: int = int(loc["j"])
+[int_call] autoload/ship_registry.gd:373:	var hop_index: int = int(loc["hop_index"])
+[int_call] autoload/ship_registry.gd:472:	var base: int = int(port.draft_limit_class)
+[int_call] autoload/ship_registry.gd:598:		var price: int = int(price_map[String(s.type)])
+[int_call] autoload/ship_registry.gd:624:	return int(cap_map.get(String(s.type), CapacityProvider.CAPACITY_FAILURE))
+[int_call] autoload/ship_registry.gd:695:	return int(m[String(type)])
+[int_call] autoload/ship_registry.gd:704:	var v: int = int(m[String(type)])
+[int_call] autoload/trade_desk.gd:130:			int(item["side"]),
+[int_call] autoload/trade_desk.gd:131:			int(item["qty"]),
+[int_call] autoload/trade_desk.gd:132:			int(item["total_li"]),
+[int_call] autoload/trade_desk.gd:133:			int(item["seq"])
+[int_call] autoload/trade_desk.gd:156:	var qty_i: int = int(qty)
+[int_call] autoload/trade_desk.gd:242:	var total_li: int = int(quote[MarketPricer.KEY_TOTAL_LI])
+[int_call] autoload/trade_desk.gd:402:		return int(qty) > 0
+[int_call] autoload/trade_desk.gd:407:		return int(f) > 0
+[int_call] autoload/trader_registry.gd:84:	return int(_season_sails.get(_season_port_key(season_index, port_id), 0))
+[int_call] autoload/trader_registry.gd:97:	var n: int = int(_season_margin_n.get(key, 0))
+[int_call] autoload/trader_registry.gd:100:	return int(_season_margin_sum.get(key, 0)) / n
+[int_call] autoload/trader_registry.gd:154:	_season_sails[key] = int(_season_sails.get(key, 0)) + 1
+[int_call] autoload/trader_registry.gd:159:	cargo[g_s] = int(cargo.get(g_s, 0)) + qty
+[int_call] autoload/trader_registry.gd:160:	_season_margin_sum[key] = int(_season_margin_sum.get(key, 0)) + daily_margin_li
+[int_call] autoload/trader_registry.gd:161:	_season_margin_n[key] = int(_season_margin_n.get(key, 0)) + 1
+[int_call] autoload/trader_registry.gd:185:	_intel_override[key] = {"mid_li": int(mid_li), "weeks": weeks}
+[int_call] autoload/trader_registry.gd:314:			ships_n = int(t.get("ship_count_planned", 1))
+[int_call] autoload/trader_registry.gd:405:		diag_eval += int(st.get("evaluable", 0))
+[int_call] autoload/trader_registry.gd:406:		diag_sails += int(st.get("sailed", 0))
+[int_call] autoload/trader_registry.gd:454:			"ship_count_planned": int(mix[i]),
+[int_call] autoload/trader_registry.gd:455:			"qualifications": {"tier": int(tiers[i])},
+[int_call] autoload/trader_registry.gd:477:		total_ships += int((_traders[String(tid)] as Dictionary).get("ship_count_planned", 0))
+[int_call] autoload/trader_registry.gd:485:		port_slots[String(row["port_id"])] = int(row["ships"])
+[int_call] autoload/trader_registry.gd:489:	var crew_n: int = int(crew_map.get(String(SHIP_TYPE), 0))
+[int_call] autoload/trader_registry.gd:495:		var need: int = int(t["ship_count_planned"])
+[int_call] autoload/trader_registry.gd:498:			if int(port_slots.get(p, 0)) >= need:
+[int_call] autoload/trader_registry.gd:500:				port_slots[p] = int(port_slots[p]) - need
+[int_call] autoload/trader_registry.gd:505:				if int(port_slots.get(p, 0)) > 0:
+[int_call] autoload/trader_registry.gd:507:					port_slots[p] = maxi(0, int(port_slots[p]) - need)
+[int_call] autoload/trader_registry.gd:561:		sum_pop += int(p["pop"])
+[int_call] autoload/trader_registry.gd:566:		var pop: int = int(p["pop"])
+[int_call] autoload/trader_registry.gd:586:				row["ships"] = int(row["ships"]) + 1
+[int_call] autoload/trader_registry.gd:600:	var tpw: int = int(tpw_map.get(String(SHIP_TYPE), 1))
+[int_call] autoload/trader_registry.gd:651:	var n_pick: int = int(floor(float(ids.size()) * rate + 1e-9))
+[int_call] autoload/trader_registry.gd:659:		scored.append({"id": String(tid), "r": int(step[1])})
+[int_call] autoload/trader_registry.gd:661:		if int(a["r"]) != int(b["r"]):
+[int_call] autoload/trader_registry.gd:662:			return int(a["r"]) < int(b["r"])
+[int_call] autoload/trader_registry.gd:708:	var preview: int = int(quote.get(MarketPricer.KEY_TOTAL_LI, 0))
+[int_call] autoload/trader_registry.gd:728:	var idle: int = int(idle_map.get(String(sid), 0))
+[int_call] autoload/trader_registry.gd:730:	var hold_cap: int = int(cap_map.get(String(SHIP_TYPE), 0))
+[int_call] autoload/trader_registry.gd:773:		var days: int = int(_voyage_days.get("%s|%s" % [String(from_port), String(dest)], 0))
+[int_call] autoload/trader_registry.gd:814:				mid = int(intel["mid_li"])
+[int_call] autoload/trader_registry.gd:852:		if int(a["score"]) != int(b["score"]):
+[int_call] autoload/trader_registry.gd:853:			return int(a["score"]) > int(b["score"])
+[int_call] autoload/trader_registry.gd:865:		var q2: int = int(c["qty"])
+[int_call] autoload/trader_registry.gd:866:		var days2: int = int(c["voyage_days"])
+[int_call] autoload/trader_registry.gd:870:		var buy_cost: int = int(buy_q.get(MarketPricer.KEY_TOTAL_LI, 0))
+[int_call] autoload/trader_registry.gd:875:			dest2, good2, q2, int(c["mid_li"]), c.get("weeks", 0.0), int(c["weekly"])
+[int_call] autoload/trader_registry.gd:906:			int(best["daily_profit_li"]),
+[int_call] autoload/trader_registry.gd:907:			int(best["buy_cost_li"]),
+[int_call] autoload/trader_registry.gd:908:			int(best["sell_revenue_li"]),
+[int_call] autoload/trader_registry.gd:916:		idle_map[String(sid)] = int(decision["idle_days_after"])
+[int_call] autoload/trader_registry.gd:922:	var qty_f: int = int(best["qty"])
+[int_call] autoload/trader_registry.gd:924:	var preview: int = int(buy2.get(MarketPricer.KEY_TOTAL_LI, 0))
+[int_call] autoload/trader_registry.gd:945:		"expected_profit_li": int(best["daily_profit_li"]),
+[int_call] autoload/trader_registry.gd:951:	_record_season_sail(from_port, good_f, qty_f, int(best["daily_profit_li"]))
+[int_call] autoload/trader_registry.gd:963:		var wq: int = int(snap.get("window_qty", 0)) if not snap.is_empty() else 0
+[int_call] autoload/trader_registry.gd:999:		if int(board.get(IntelLedger.KEY_N, 0)) == 0:
+[int_call] autoload/trader_registry.gd:1008:				weeks_f = float(int(weeks_x)) / float(scale)
+[int_call] autoload/trader_registry.gd:1010:			"mid_li": int(board[IntelLedger.KEY_CONSENSUS_MID]),
+[int_call] autoload/trader_registry.gd:1045:	var ship_draft: int = int(ShipRegistry.SHIP_DRAFT[type_s])
+[int_call] autoload/trader_registry.gd:1058:		return int(cache[key])
+[int_call] autoload/trader_registry.gd:1173:			out.append(int(x))
+[int_call] autoload/trader_registry.gd:1176:			out.append(int(x))
+[int_call] autoload/trader_registry.gd:1179:			out.append(int(x))
+[int_call] core/demand_model.gd:68:var _subst_applied: Dictionary = {} ## "port|good" → int (extra B taken as subst)
+[int_call] core/demand_model.gd:784:	## Coerce Variant→int via floori only (no int()/round/roundi).
+[int_call] core/rng.gd:52:		h = _mul_u64(h ^ int(data[i]), FNV_PRIME)
+[roundi_call] core/trade_evaluator.gd:24:## stock_before = roundi(w0 × weekly); stock_after = stock_before + qty (sell into market).
+[roundi_call] core/trade_evaluator.gd:35:	var stock_before: int = roundi(w0 * weekly_potential)
+[int_call] core/trade_evaluator.gd:79:		var bp: int = int(best.get("daily_profit_li", 0))
+[int_call] core/trade_evaluator.gd:80:		var cp: int = int(c.get("daily_profit_li", 0))
+[round_call] core/types/amount_quantize.gd:11:	# D-01 authorizes round() for this snap only; final int still via ceili／floori (C-09).
+[round_call] core/types/amount_quantize.gd:14:	var nearest: float = round(x)
+[int_call] core/types/error_info.gd:6:## Call sites build/return Dictionary via make(); never ERR→int (D-04).
+[int_call] sim/m1b_diag_z.gd:150:			n = int(IntelLedger.call("diag_recorded_report_count", pid))
+[round_call] sim/relocator.gd:23:	## C-02／D-01-style snap: round() only to test near-integer; final via floori.
+[round_call] sim/relocator.gd:24:	var nearest: float = round(product)
+[int_call] sim/sampler.gd:178:		"pf1": int(flows.get("PF-1", 0)),
+[int_call] sim/sampler.gd:179:		"pf2": int(flows.get("PF-2", 0)),
+[int_call] sim/sampler.gd:180:		"pf3": int(flows.get("PF-3", 0)),
+[int_call] sim/sampler.gd:181:		"pf4": int(flows.get("PF-4", 0)),
+[int_call] sim/sampler.gd:182:		"pf5": int(flows.get("PF-5", 0)),
+[int_call] sim/sampler.gd:183:		"pf6": int(flows.get("PF-6", 0)),
+[int_call] sim/sampler.gd:201:			sail = int(tre.call("season_sail_count", StringName(port_s), season_index))
+[int_call] sim/sampler.gd:203:			in_port = int(tre.call("ships_in_port_count", StringName(port_s)))
+[int_call] sim/sampler.gd:205:			frozen = int(tre.call("frozen_trader_count", StringName(port_s)))
+[int_call] sim/sampler.gd:212:			avg_margin = int(tre.call("season_avg_daily_margin_li", StringName(port_s), season_index))
+[int_call] sim/sampler.gd:251:	_unmet_season[k] = int(_unmet_season.get(k, 0)) + shortfall
+[int_call] sim/sampler.gd:265:		var amt: int = int(_unmet_season.get("%s|%s" % [port_s, g], 0))
+[int_call] sim/sampler.gd:270:		if int(a["amt"]) == int(b["amt"]):
+[int_call] sim/sampler.gd:272:		return int(a["amt"]) > int(b["amt"])
+[int_call] sim/sampler.gd:278:		parts.append("%s:%d" % [String(it["good"]), int(it["amt"])])
+[int_call] sim/sampler.gd:318:			excess = int(acc.call("excess_consumed", port_s, good_s))
+[int_call] sim/sim_engine.gd:288:			_emit_day_progress(int(Clock.day), total_days)
+[int_call] sim/sim_engine.gd:294:		var si_final: int = int(Clock.season_index) if Clock != null else 0
+[int_call] sim/sim_engine.gd:429:	var y: int = int(season_index / seasons_y) + 1
+[int_call] sim/sim_engine.gd:430:	var q: int = int(season_index % seasons_y) + 1
+[int_call] sim/sim_engine.gd:436:	var elapsed_s: int = int(elapsed_ms / 1000)
+[int_call] sim/sim_engine.gd:439:		eta_s = int(float(elapsed_s) * float(total_days - days_done) / float(days_done))
+[int_call] sim/sim_engine.gd:443:		if int(row.get("season_index", -1)) != season_index:
+[int_call] sim/sim_engine.gd:446:			int(row.get("rich", 0))
+[int_call] sim/sim_engine.gd:447:			+ int(row.get("citizen", 0))
+[int_call] sim/sim_engine.gd:448:			+ int(row.get("poor", 0))
+[int_call] sim/sim_engine.gd:449:			+ int(row.get("beggar", 0))
+[int_call] sim/sim_engine.gd:454:		sails_cum += int((row_v3 as Dictionary).get("sail_count", 0))
+[int_call] sim/sim_engine.gd:477:	var h: int = int(s / 3600)
+[int_call] sim/sim_engine.gd:478:	var m: int = int((s % 3600) / 60)
+[int_call] sim/sim_runner.gd:111:		if not days_raw.is_valid_int() or int(days_raw) < 1:
+[int_call] sim/sim_runner.gd:116:		scenario["days_override"] = int(days_raw)
+[int_call] sim/sim_runner.gd:312:		scenario["days_override"] = int(days_raw)
+[int_call] sim/sim_runner.gd:356:	if int(summary.get("aborted", 0)) == 1:
+
+NOTE=listed tools/ui hits continued in l-c09-listed.txt

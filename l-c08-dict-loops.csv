@@ -1,0 +1,43 @@
+scope,file,line,loop_var,collection_expr,method,sort_token_same_line,counted,text
+autoload,autoload/building_economy.gd,568,k,row,keys,no,yes,		for k in row.keys():
+autoload,autoload/building_economy.gd,663,k,row,keys,no,yes,	for k in row.keys():
+autoload,autoload/building_economy.gd,756,pid_v,_slots_by_port,keys,no,yes,	for pid_v in _slots_by_port.keys():
+autoload,autoload/building_economy.gd,802,g,bld.locked_materials,keys,no,yes,				for g in bld.locked_materials.keys():
+autoload,autoload/building_economy.gd,832,id_variant,_buildings,keys,no,yes,	for id_variant in _buildings.keys():
+autoload,autoload/building_economy.gd,1309,g_variant,need,keys,no,yes,	for g_variant in need.keys():
+autoload,autoload/building_economy.gd,2002,k,_building_defs,keys,no,yes,	for k in _building_defs.keys():
+autoload,autoload/building_economy.gd,2240,bid_s,_city_auto_housing,keys,no,yes,	for bid_s in _city_auto_housing.keys():
+autoload,autoload/building_economy.gd,2621,slot_key_v,_slots,keys,no,yes,	for slot_key_v in _slots.keys():
+autoload,autoload/building_economy.gd,3120,k,_land_held_days,keys,no,yes,	for k in _land_held_days.keys():
+autoload,autoload/building_economy.gd,3238,pid,_queue_by_port,keys,no,yes,	for pid in _queue_by_port.keys():
+autoload,autoload/cash_ledger.gd,936,k,balances,keys,no,yes,	for k in balances.keys():
+autoload,autoload/cash_ledger.gd,985,k,_accounts,keys,no,yes,	for k in _accounts.keys():
+autoload,autoload/goods_ledger.gd,381,good_variant,_expected_net,keys,no,yes,	for good_variant in _expected_net.keys():
+autoload,autoload/goods_ledger.gd,635,p_existing,_offtake_daily,keys,no,yes,	for p_existing in _offtake_daily.keys():
+autoload,autoload/goods_ledger.gd,645,p_variant,_offtake_daily,keys,no,yes,	for p_variant in _offtake_daily.keys():
+autoload,autoload/goods_ledger.gd,647,g_variant,by_good,keys,no,yes,		for g_variant in by_good.keys():
+autoload,autoload/goods_ledger.gd,1075,a_variant,ex,keys,no,yes,				for a_variant in ex.keys():
+autoload,autoload/goods_ledger.gd,1079,a_variant2,si,keys,no,yes,				for a_variant2 in si.keys():
+autoload,autoload/goods_ledger.gd,1083,a,export_by_owner,keys,no,yes,	for a in export_by_owner.keys():
+autoload,autoload/goods_ledger.gd,1085,a,sellin_by_owner,keys,no,yes,	for a in sellin_by_owner.keys():
+autoload,autoload/params.gd,337,obj_key_variant,obj,keys,no,yes,	for obj_key_variant in obj.keys():
+autoload,autoload/params.gd,381,obj_key_variant,obj,keys,no,yes,	for obj_key_variant in obj.keys():
+autoload,autoload/params.gd,400,gid_variant,nested,keys,no,yes,		for gid_variant in nested.keys():
+autoload,autoload/params.gd,465,k_variant,d,keys,no,yes,		for k_variant in d.keys():
+autoload,autoload/params.gd,541,k_variant,d,keys,no,yes,		for k_variant in d.keys():
+autoload,autoload/ship_registry.gd,517,key,_ships,keys,no,yes,	for key in _ships.keys():
+autoload,autoload/trader_registry.gd,409,dk,(excl_v as Dictionary),keys,no,yes,			for dk in (excl_v as Dictionary).keys():
+core,core/demand_model.gd,271,g,by_good,keys,no,yes,	for g in by_good.keys():
+sim,sim/metrics.gd,299,pid_v,by_port,keys,no,yes,	for pid_v in by_port.keys():
+sim,sim/metrics.gd,333,pid_v,by_port,keys,no,yes,	for pid_v in by_port.keys():
+sim,sim/metrics.gd,377,pid_v,by_port,keys,no,yes,	for pid_v in by_port.keys():
+sim,sim/relocator.gd,66,p_v,stocks,keys,no,yes,	for p_v in stocks.keys():
+sim,sim/scenario_validator.gd,209,lk_v,layers,keys,no,yes,			for lk_v in layers.keys():
+sim,sim/scenario_validator.gd,248,k_v,(ov as Dictionary),keys,no,yes,			for k_v in (ov as Dictionary).keys():
+sim,sim/scenario_validator.gd,261,k_v,grid,keys,no,yes,			for k_v in grid.keys():
+sim,sim/scenario_validator.gd,316,k_v,(parsed as Dictionary),keys,no,yes,	for k_v in (parsed as Dictionary).keys():
+sim,sim/sim_engine.gd,85,pid_v,sm.daily_rows,keys,no,yes,			for pid_v in sm.daily_rows.keys():
+sim,sim/sim_engine.gd,360,k_v,grid,keys,no,yes,	for k_v in grid.keys():
+sim,sim/sim_runner.gd,257,pid_v,dr,keys,no,yes,			for pid_v in dr.keys():
+tools,tools/run_m1b_report.gd,345,pid_v,by_port,keys,no,listed,	for pid_v in by_port.keys():
+tools,tools/run_m1b_report.gd,546,k,d,keys,no,listed,	for k in d.keys():

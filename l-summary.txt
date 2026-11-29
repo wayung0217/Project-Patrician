@@ -1,0 +1,28 @@
+l-summary.txt
+PACK=17-96 LANE=L ROLE=RULES-SCAN PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+MAIN_TIP=e3f84aa7597bf7f7335ef7cdd587f0c76bfae320
+MAIN_AHEAD_OF_PIN=1 (docs-only e3f84aa); not merged into scans
+DOCS_03_Systems=e3f84aa (B9=v6.99.350)
+L6=SKIP (17-95 Q3)
+
+L1_C04_counted_hits=3
+L1_C04_listed_hits=5
+L2_C07_counted_hits=5
+L2_C07_listed_hits=78
+L3_C08_banned_counted_hits=8
+L3_C08_banned_listed_hits=0
+L3_C08_dict_loops_counted_rows=40
+L3_C08_dict_loops_listed_rows=2
+L3_C08_dict_loops_total_rows=42
+L4_C09_counted_hits=334
+L4_C09_listed_hits=127
+L5_C10_counted_hits=60
+L5_C10_listed_hits=2
+L7_spec_ERR_WRN_ids=183
+L7_code_ERR_WRN_ids=119
+L7_both=90
+L7_only_in_spec=93
+L7_only_in_code=29
+L7_errcodes_csv_rows=212
+L7_runtime_csv_rows=6
+L7_runtime_note=all six sim_runner.log sources exist; ERR/WRN token counts all 0 (rows show code=(none) count=0)

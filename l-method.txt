@@ -1,0 +1,58 @@
+l-method.txt
+PACK=17-96
+LANE=L
+ROLE=RULES-SCAN
+ASOF_HKT=2026-11-29 13:24:23 Asia/Hong_Kong
+
+## Pin / tip
+PIN_PRODUCT=25a398492fa568a223fb4802adbb4f15bc40bcbb
+MAIN_TIP=e3f84aa7597bf7f7335ef7cdd587f0c76bfae320
+MAIN_AHEAD=git log --oneline 25a3984..origin/main → 1 commit (e3f84aa docs only); not merged into product scans
+DOCS_03_Systems_COMMIT=e3f84aa7597bf7f7335ef7cdd587f0c76bfae320 (B9=v6.99.350)
+PIN_DOCS_B9_AT_PIN=v6.99.293
+
+## Bounds
+- Mechanical grep only; file:line:text + counts; no judgment / no fixes / no PR / no merge / no sim run.
+- L6 skipped (17-95 Q3 literals).
+- B-10: did not touch 17-94/17-95 branches or overnight-17-94-*/17-95-*.
+- Product tree: git archive of PIN into /tmp (read-only).
+- Scope COUNTED=autoload/,core/,sim/ ; LISTED separate=tools/,ui/ .
+
+## L1 C-04 → l-c04.txt
+Raw-line regex: process_priority|z_index|call_deferred(|await|Timer|create_timer(|process_frame
+INCLUDE_COMMENTS=yes.
+
+## L2 C-07 → l-c07.txt
+Raw-line regex: get_node(|get_node_or_null(|"/root/'|/root/|Identifier._member (excluding self._)
+INCLUDE_COMMENTS=yes.
+
+## L3 C-08 banned → l-c08-banned.txt
+Raw-line regex: randi(|randf(|randi_range(|randf_range(|randomize(|RandomNumberGenerator|Time.|OS.get_ticks_
+INCLUDE_COMMENTS=yes.
+
+## L3 C-08 dict loops → l-c08-dict-loops.csv
+Regex: for <var> in <expr>.(keys|values|items)()
+Column sort_token_same_line=yes if sort/sort_custom( on same line (fact only; no compliance label).
+
+## L4 C-09 → l-c09.txt (+ l-c09-listed.txt if split)
+Raw-line regex: int(|round(|roundi(
+ceili/floori not in banned pattern set.
+INCLUDE_COMMENTS=yes.
+
+## L5 C-10 → l-c10.txt
+Raw-line regex: ERR-SYS05-08|ERR_SYS05_08|overflow|INT64|int64|wrap/wraparound/wrapping|_fail_overflow|would_overflow|check_overflow
+INCLUDE_COMMENTS=yes.
+
+## L7 ERR/WRN → l-errcodes.csv
+ID regex: \b((?:ERR|WRN)-[A-Z0-9]+(?:-[A-Za-z0-9_]+)+)\b over 03_Systems.csv @e3f84aa and product .gd in autoload/core/sim/tools/ui @PIN.
+Drop tokens containing '*'.
+code_sites_le5 = first ≤5 sites (counted scopes preferred in sort).
+
+## L7 runtime → l-errcodes-runtime.csv
+Sources:
+- overnight-17-93-L/artifacts/d3600-s{1,2,3}/sim_runner.log
+- overnight-17-92-P/artifacts/A0_d360_s{1,2,3}_full.zip → sim_runner.log (unpacked store dirs lacked sim_runner.log; zip used)
+Same ID regex; count occurrences per (pack,run,code).
+
+## Tooling
+Scanner only in /tmp/rules-scan-1796/scan_rules_l.py (not committed to product).
