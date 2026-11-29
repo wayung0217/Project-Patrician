@@ -1,5 +1,5 @@
 FILES_TOTAL.txt
-FILES_TOTAL=835
+FILES_TOTAL=842
 
 artifacts/B0_d360_s1/combos.csv
 artifacts/B0_d360_s1/commit_sha.txt
@@ -55,6 +55,7 @@ artifacts/B0_d360_s3/summary.csv
 artifacts/B0_d360_s3/timing.txt
 artifacts/B0_d360_s3/trader_registry_blob.txt
 artifacts/B0_d360_s3/trader_summary.csv
+artifacts/branch_meta_before_delete.txt
 artifacts/F1hi_d360_s1/combos.csv
 artifacts/F1hi_d360_s1/commit_sha.txt
 artifacts/F1hi_d360_s1/day_progress_tail.log
@@ -826,8 +827,13 @@ artifacts/s0-smoke/F6hi/summary.csv
 artifacts/s0-smoke/F6lo/summary.csv
 artifacts/s0-smoke/F7hi/summary.csv
 artifacts/s0-smoke/F7lo/summary.csv
+artifacts/sens-1795-s.yml.txt
 failed-runs.txt
+FILES_TOTAL.txt
 lane.txt
+ls-tree.txt
+orphan_push.log
+orphan_sha.txt
 report.md
 s-b0-match.txt
 s-compare.csv
@@ -836,3 +842,4 @@ s-runs.txt
 s-schema.txt
 s-smoke.txt
 s-variants.txt
+verify-branch-deleted.txt
