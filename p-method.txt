@@ -1,0 +1,54 @@
+p-method.txt
+PACK=overnight-17-97-PROF
+LANE=PROF
+GRADE=L-甲
+BRANCH=spd-1797-p
+HEAD=70e3369636582aeca17021c34b27a6fe4967a636
+ACTIONS_RUN=https://github.com/wayung0217/Project-Patrician/actions/runs/46275319264
+WORKFLOW=.github/workflows/spd-1797-p.yml
+MAX_PARALLEL=1
+NO_PR=yes
+NO_MERGE=yes
+SCENARIO=Za_G0_A0
+DAYS=90
+SEED=1
+
+## Arms (P2)
+P-int: product=origin/int-1797 tree ad2b684e9ab705f19c1670b68259dcfbd1196397 + ProfProbe on tip
+P-main: product=25a398492fa568a223fb4802adbb4f15bc40bcbb tree adc21ebce033a02bd00f5225dca1d5a717fe0dc9 + tools/prof_1797/probe-main.patch (83 ships)
+
+## Probe (P1)
+Env PROF_PROBE=1 PROF_PROBE_OUT=<out>/probe
+class_name ProfProbe (sim/prof_probe.gd): begin/end stack → usec_inc / usec_exc / calls
+Writes probe-only files: prof_days.csv / prof_calls.csv / prof_self.csv / prof_meta.txt
+Gated: when PROF_PROBE≠1 all hooks no-op; no decision-path writes; no product CSV schema change.
+
+## Ship outcome defs (P3)
+ships_eval = entered _evaluate_and_maybe_sail
+sailed = stats.sailed==1
+no_cand_after_draft = returned without sail AND draft_ok passed 0 dests
+no_cand = returned without sail AND draft_ok passed ≥1 dest AND candidates/best empty (explore empty coarse / best empty)
+idle = returned without sail (includes free_cap<1, decide_sail_or_idle false, buy/sail fail)
+inner_loop = each goods-iteration entry after a dest passed draft_ok
+board_for / board_for_empty / visible_pairs = IntelLedger.board_for + _visible_samples pair_keys.size()
+weekly / afford / mid / get_qty = call counts at those APIs (get_qty = all GoodsLedger.get_qty while probe on)
+self usec = exclusive usec from begin/end nest (microseconds)
+opening = PopulationModel._opening_place_full wall sum (prof_meta opening_usec authoritative)
+boot = SimLoop.boot wall (prof_meta boot_usec authoritative)
+NOTE: raw prof_self TOTAL rows for opening.place / engine.boot were double-added (begin/end + note_* add_usec); review p-self.csv TOTAL uses meta usec; calls marked 缺(raw_doubled).
+
+## Stage days
+1,2,10,20,27,28,29,60,90 (stage=1 in CSVs). All 90 days retained under artifacts/*/probe/.
+
+## P4 formula
+avg_usec_per_eval = sum(traders.eval_sail usec_exc over days) / ships_eval
+
+INT: 14682883 / 12250 = 1198.602694
+MAIN: 7175114 / 6399 = 1121.286764
+
+## CPU
+Both jobs: AMD EPYC 7763 64-Core Processor (same run matrix, sequential max-parallel 1)
+
+## Authoritative sources
+Artifacts from Actions run 46275319264 (m1b-prof-p-int-d90-s1, m1b-prof-p-main-d90-s1).
+Review CSVs assembled from artifacts/*/probe/prof_*.csv + meta.

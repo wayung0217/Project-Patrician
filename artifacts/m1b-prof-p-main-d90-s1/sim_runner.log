@@ -1,0 +1,100 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+sim_runner: scenario_id=Za_G0_A0 jobs=1 inline=true
+sim_runner_inline_job: user://sim_jobs/job_0.json
+PROF_DAY day=1 stage=1 ships_eval=83 sailed=50 no_cand=0 no_cand_draft=0 idle=33 inner=34860 board=26205 board_empty=0 vis_pairs=393075 weekly=42918 afford=1701 mid=3139 get_qty=56250 eval_usec=232701
+PROF_DAY day=2 stage=1 ships_eval=65 sailed=37 no_cand=0 no_cand_draft=0 idle=28 inner=27300 board=20400 board_empty=0 vis_pairs=384735 weekly=33528 afford=1307 mid=2402 get_qty=44239 eval_usec=177840
+PROF_DAY day=3 stage=0 ships_eval=52 sailed=17 no_cand=0 no_cand_draft=0 idle=35 inner=21840 board=16590 board_empty=0 vis_pairs=367905 weekly=28036 afford=1069 mid=1581 get_qty=36487 eval_usec=120212
+PROF_DAY day=4 stage=0 ships_eval=62 sailed=28 no_cand=0 no_cand_draft=0 idle=34 inner=26040 board=19470 board_empty=0 vis_pairs=516450 weekly=32469 afford=1243 mid=2076 get_qty=42697 eval_usec=155011
+PROF_DAY day=5 stage=0 ships_eval=52 sailed=9 no_cand=0 no_cand_draft=0 idle=43 inner=21840 board=16125 board_empty=0 vis_pairs=440850 weekly=26560 afford=1039 mid=1314 get_qty=35440 eval_usec=107767
+PROF_DAY day=6 stage=0 ships_eval=65 sailed=16 no_cand=0 no_cand_draft=0 idle=49 inner=27300 board=20160 board_empty=0 vis_pairs=563775 weekly=32355 afford=1296 mid=1777 get_qty=43285 eval_usec=144268
+PROF_DAY day=7 stage=0 ships_eval=64 sailed=17 no_cand=0 no_cand_draft=0 idle=47 inner=26880 board=19785 board_empty=0 vis_pairs=573240 weekly=31377 afford=1271 mid=1776 get_qty=42202 eval_usec=139856
+PROF_DAY day=8 stage=0 ships_eval=61 sailed=12 no_cand=0 no_cand_draft=0 idle=49 inner=25620 board=18795 board_empty=0 vis_pairs=558915 weekly=29820 afford=1207 mid=1569 get_qty=40226 eval_usec=127233
+PROF_DAY day=9 stage=0 ships_eval=62 sailed=11 no_cand=0 no_cand_draft=0 idle=51 inner=26040 board=19050 board_empty=0 vis_pairs=607620 weekly=29446 afford=1219 mid=1551 get_qty=40056 eval_usec=120026
+PROF_DAY day=10 stage=1 ships_eval=64 sailed=7 no_cand=0 no_cand_draft=0 idle=57 inner=26880 board=19980 board_empty=0 vis_pairs=672885 weekly=31070 afford=1285 mid=1501 get_qty=41712 eval_usec=117364
+PROF_DAY day=11 stage=0 ships_eval=67 sailed=7 no_cand=0 no_cand_draft=0 idle=60 inner=28140 board=20850 board_empty=0 vis_pairs=717225 weekly=32575 afford=1342 mid=1555 get_qty=43745 eval_usec=120708
+PROF_DAY day=12 stage=0 ships_eval=69 sailed=7 no_cand=0 no_cand_draft=0 idle=62 inner=28980 board=21210 board_empty=0 vis_pairs=773430 weekly=32672 afford=1363 mid=1575 get_qty=44398 eval_usec=123892
+PROF_DAY day=13 stage=0 ships_eval=68 sailed=9 no_cand=0 no_cand_draft=0 idle=59 inner=28560 board=21165 board_empty=0 vis_pairs=802155 weekly=33255 afford=1357 mid=1616 get_qty=44569 eval_usec=129334
+PROF_DAY day=14 stage=0 ships_eval=68 sailed=3 no_cand=0 no_cand_draft=0 idle=65 inner=28560 board=20895 board_empty=0 vis_pairs=832155 weekly=32314 afford=1334 mid=1428 get_qty=43894 eval_usec=115858
+PROF_DAY day=15 stage=0 ships_eval=74 sailed=5 no_cand=0 no_cand_draft=0 idle=69 inner=31080 board=22650 board_empty=0 vis_pairs=914415 weekly=34771 afford=1450 mid=1604 get_qty=47384 eval_usec=127479
+PROF_DAY day=16 stage=0 ships_eval=76 sailed=5 no_cand=0 no_cand_draft=0 idle=71 inner=31920 board=22815 board_empty=0 vis_pairs=945930 weekly=34761 afford=1460 mid=1612 get_qty=48113 eval_usec=130831
+PROF_DAY day=17 stage=0 ships_eval=74 sailed=3 no_cand=0 no_cand_draft=0 idle=71 inner=31080 board=22170 board_empty=0 vis_pairs=931740 weekly=33395 afford=1415 mid=1505 get_qty=46447 eval_usec=123541
+PROF_DAY day=18 stage=0 ships_eval=77 sailed=6 no_cand=0 no_cand_draft=0 idle=71 inner=32340 board=22920 board_empty=0 vis_pairs=962790 weekly=34460 afford=1465 mid=1644 get_qty=48159 eval_usec=130424
+PROF_DAY day=19 stage=0 ships_eval=80 sailed=9 no_cand=0 no_cand_draft=0 idle=71 inner=33600 board=24030 board_empty=0 vis_pairs=1046670 weekly=37026 afford=1543 mid=1812 get_qty=51040 eval_usec=144380
+PROF_DAY day=20 stage=1 ships_eval=76 sailed=8 no_cand=0 no_cand_draft=0 idle=68 inner=31920 board=23145 board_empty=0 vis_pairs=1047300 weekly=35092 afford=1483 mid=1720 get_qty=48135 eval_usec=136443
+PROF_DAY day=21 stage=0 ships_eval=79 sailed=4 no_cand=0 no_cand_draft=0 idle=75 inner=33180 board=23520 board_empty=0 vis_pairs=1083630 weekly=35523 afford=1511 mid=1638 get_qty=49569 eval_usec=131763
+PROF_DAY day=22 stage=0 ships_eval=79 sailed=5 no_cand=0 no_cand_draft=0 idle=74 inner=33180 board=23475 board_empty=0 vis_pairs=1087800 weekly=35241 afford=1508 mid=1657 get_qty=49322 eval_usec=132276
+PROF_DAY day=23 stage=0 ships_eval=78 sailed=7 no_cand=0 no_cand_draft=0 idle=71 inner=32760 board=22965 board_empty=0 vis_pairs=1058205 weekly=34387 afford=1474 mid=1681 get_qty=48496 eval_usec=133006
+PROF_DAY day=24 stage=0 ships_eval=77 sailed=8 no_cand=0 no_cand_draft=0 idle=69 inner=32340 board=22710 board_empty=0 vis_pairs=1051920 weekly=34250 afford=1458 mid=1696 get_qty=48152 eval_usec=132071
+PROF_DAY day=25 stage=0 ships_eval=80 sailed=8 no_cand=0 no_cand_draft=0 idle=72 inner=33600 board=23085 board_empty=0 vis_pairs=1140540 weekly=34475 afford=1476 mid=1719 get_qty=49369 eval_usec=134610
+PROF_DAY day=26 stage=0 ships_eval=78 sailed=6 no_cand=0 no_cand_draft=0 idle=72 inner=32760 board=22530 board_empty=0 vis_pairs=1137510 weekly=33441 afford=1441 mid=1620 get_qty=47954 eval_usec=129978
+PROF_DAY day=27 stage=1 ships_eval=81 sailed=10 no_cand=0 no_cand_draft=0 idle=71 inner=34020 board=22620 board_empty=0 vis_pairs=1188480 weekly=34322 afford=1440 mid=1739 get_qty=50091 eval_usec=136853
+PROF_DAY day=28 stage=1 ships_eval=73 sailed=5 no_cand=0 no_cand_draft=0 idle=68 inner=30660 board=19845 board_empty=12518 vis_pairs=748410 weekly=18236 afford=1321 mid=1401 get_qty=45076 eval_usec=60712
+PROF_DAY day=29 stage=1 ships_eval=76 sailed=6 no_cand=0 no_cand_draft=0 idle=70 inner=31920 board=17730 board_empty=11520 vis_pairs=602700 weekly=17070 afford=1179 mid=1300 get_qty=46422 eval_usec=58823
+PROF_DAY day=30 stage=0 ships_eval=77 sailed=17 no_cand=0 no_cand_draft=0 idle=60 inner=32340 board=15180 board_empty=10325 vis_pairs=453000 weekly=16437 afford=1010 mid=1453 get_qty=47389 eval_usec=70739
+PROF_DAY day=31 stage=0 ships_eval=79 sailed=25 no_cand=0 no_cand_draft=0 idle=54 inner=33180 board=15240 board_empty=10699 vis_pairs=442020 weekly=16603 afford=1013 mid=1696 get_qty=48654 eval_usec=82865
+PROF_DAY day=32 stage=0 ships_eval=73 sailed=18 no_cand=0 no_cand_draft=0 idle=55 inner=30660 board=14160 board_empty=9843 vis_pairs=453765 weekly=15147 afford=941 mid=1413 get_qty=44686 eval_usec=68322
+PROF_DAY day=33 stage=0 ships_eval=69 sailed=9 no_cand=1 no_cand_draft=0 idle=60 inner=28980 board=13830 board_empty=9757 vis_pairs=473235 weekly=13912 afford=920 mid=1116 get_qty=41905 eval_usec=51716
+PROF_DAY day=34 stage=0 ships_eval=69 sailed=8 no_cand=1 no_cand_draft=0 idle=61 inner=28980 board=13920 board_empty=10181 vis_pairs=429390 weekly=13484 afford=926 mid=1096 get_qty=41892 eval_usec=50094
+PROF_DAY day=35 stage=0 ships_eval=75 sailed=10 no_cand=1 no_cand_draft=0 idle=65 inner=31500 board=15210 board_empty=11163 vis_pairs=478575 weekly=14705 afford=1012 mid=1236 get_qty=45584 eval_usec=55126
+PROF_DAY day=36 stage=0 ships_eval=74 sailed=5 no_cand=1 no_cand_draft=0 idle=69 inner=31080 board=15000 board_empty=10640 vis_pairs=471030 weekly=14468 afford=998 mid=1074 get_qty=44487 eval_usec=48966
+PROF_DAY day=37 stage=0 ships_eval=80 sailed=6 no_cand=0 no_cand_draft=0 idle=74 inner=33600 board=17025 board_empty=12129 vis_pairs=522675 weekly=15926 afford=1131 mid=1247 get_qty=48234 eval_usec=53398
+PROF_DAY day=38 stage=0 ships_eval=77 sailed=7 no_cand=0 no_cand_draft=0 idle=70 inner=32340 board=15780 board_empty=11218 vis_pairs=469785 weekly=14786 afford=1049 mid=1190 get_qty=46034 eval_usec=53455
+PROF_DAY day=39 stage=0 ships_eval=77 sailed=7 no_cand=0 no_cand_draft=0 idle=70 inner=32340 board=15855 board_empty=11396 vis_pairs=465885 weekly=15122 afford=1053 mid=1205 get_qty=46299 eval_usec=53874
+PROF_DAY day=40 stage=0 ships_eval=76 sailed=5 no_cand=0 no_cand_draft=0 idle=71 inner=31920 board=15780 board_empty=11700 vis_pairs=448920 weekly=14385 afford=1050 mid=1141 get_qty=45723 eval_usec=48229
+PROF_DAY day=41 stage=0 ships_eval=75 sailed=8 no_cand=0 no_cand_draft=0 idle=67 inner=31500 board=15390 board_empty=11438 vis_pairs=422685 weekly=14336 afford=1024 mid=1205 get_qty=45246 eval_usec=52824
+PROF_DAY day=42 stage=0 ships_eval=77 sailed=9 no_cand=0 no_cand_draft=0 idle=68 inner=32340 board=15540 board_empty=11612 vis_pairs=444285 weekly=14953 afford=1034 mid=1251 get_qty=46581 eval_usec=55586
+PROF_DAY day=43 stage=0 ships_eval=77 sailed=13 no_cand=0 no_cand_draft=0 idle=64 inner=32340 board=15405 board_empty=11484 vis_pairs=451815 weekly=15092 afford=1021 mid=1349 get_qty=46633 eval_usec=62989
+PROF_DAY day=44 stage=0 ships_eval=69 sailed=4 no_cand=0 no_cand_draft=0 idle=65 inner=28980 board=14070 board_empty=10437 vis_pairs=402840 weekly=13250 afford=935 mid=1009 get_qty=41801 eval_usec=42386
+PROF_DAY day=45 stage=0 ships_eval=71 sailed=7 no_cand=0 no_cand_draft=0 idle=64 inner=29820 board=14430 board_empty=10748 vis_pairs=397545 weekly=13759 afford=961 mid=1123 get_qty=43064 eval_usec=49198
+PROF_DAY day=46 stage=0 ships_eval=73 sailed=7 no_cand=0 no_cand_draft=0 idle=66 inner=30660 board=14775 board_empty=11025 vis_pairs=409155 weekly=13790 afford=984 mid=1144 get_qty=43913 eval_usec=50396
+PROF_DAY day=47 stage=0 ships_eval=73 sailed=8 no_cand=0 no_cand_draft=0 idle=65 inner=30660 board=14550 board_empty=10903 vis_pairs=380970 weekly=13158 afford=968 mid=1156 get_qty=43698 eval_usec=49598
+PROF_DAY day=48 stage=0 ships_eval=72 sailed=10 no_cand=0 no_cand_draft=0 idle=62 inner=30240 board=14520 board_empty=10892 vis_pairs=380340 weekly=13257 afford=966 mid=1216 get_qty=43014 eval_usec=54624
+PROF_DAY day=49 stage=0 ships_eval=72 sailed=5 no_cand=0 no_cand_draft=0 idle=67 inner=30240 board=14250 board_empty=10737 vis_pairs=379275 weekly=12334 afford=949 mid=1052 get_qty=42368 eval_usec=45108
+PROF_DAY day=50 stage=0 ships_eval=74 sailed=8 no_cand=0 no_cand_draft=0 idle=66 inner=31080 board=14220 board_empty=10790 vis_pairs=382620 weekly=12602 afford=946 mid=1132 get_qty=43591 eval_usec=51027
+PROF_DAY day=51 stage=0 ships_eval=72 sailed=7 no_cand=0 no_cand_draft=0 idle=65 inner=30240 board=13905 board_empty=10521 vis_pairs=364575 weekly=12226 afford=925 mid=1084 get_qty=42537 eval_usec=46424
+PROF_DAY day=52 stage=0 ships_eval=71 sailed=9 no_cand=0 no_cand_draft=0 idle=62 inner=29820 board=14130 board_empty=10660 vis_pairs=355485 weekly=13152 afford=937 mid=1156 get_qty=42395 eval_usec=51942
+PROF_DAY day=53 stage=0 ships_eval=73 sailed=5 no_cand=0 no_cand_draft=0 idle=68 inner=30660 board=14910 board_empty=11290 vis_pairs=375555 weekly=12673 afford=993 mid=1091 get_qty=43248 eval_usec=45744
+PROF_DAY day=54 stage=0 ships_eval=77 sailed=11 no_cand=0 no_cand_draft=0 idle=66 inner=32340 board=15540 board_empty=11953 vis_pairs=377505 weekly=12968 afford=1036 mid=1306 get_qty=45286 eval_usec=56514
+PROF_DAY day=55 stage=0 ships_eval=70 sailed=8 no_cand=0 no_cand_draft=0 idle=62 inner=29400 board=13995 board_empty=10852 vis_pairs=333165 weekly=11213 afford=930 mid=1112 get_qty=40499 eval_usec=48988
+PROF_DAY day=56 stage=0 ships_eval=66 sailed=10 no_cand=1 no_cand_draft=0 idle=56 inner=27720 board=13290 board_empty=10307 vis_pairs=306315 weekly=10841 afford=884 mid=1111 get_qty=38459 eval_usec=49985
+PROF_DAY day=57 stage=0 ships_eval=68 sailed=10 no_cand=0 no_cand_draft=0 idle=58 inner=28560 board=13275 board_empty=10239 vis_pairs=325050 weekly=10812 afford=884 mid=1128 get_qty=39450 eval_usec=50619
+PROF_DAY day=58 stage=0 ships_eval=67 sailed=12 no_cand=1 no_cand_draft=0 idle=55 inner=28140 board=13290 board_empty=10261 vis_pairs=301350 weekly=10321 afford=884 mid=1170 get_qty=38697 eval_usec=51862
+PROF_DAY day=59 stage=0 ships_eval=68 sailed=20 no_cand=1 no_cand_draft=0 idle=48 inner=28560 board=13110 board_empty=10061 vis_pairs=274845 weekly=11325 afford=869 mid=1395 get_qty=39544 eval_usec=67342
+PROF_DAY day=60 stage=1 ships_eval=65 sailed=24 no_cand=1 no_cand_draft=0 idle=41 inner=27300 board=12885 board_empty=9740 vis_pairs=252165 weekly=11549 afford=858 mid=1503 get_qty=38393 eval_usec=73127
+PROF_DAY day=61 stage=0 ships_eval=67 sailed=20 no_cand=0 no_cand_draft=0 idle=47 inner=28140 board=12825 board_empty=9777 vis_pairs=279510 weekly=10684 afford=855 mid=1406 get_qty=39089 eval_usec=64208
+PROF_DAY day=62 stage=0 ships_eval=64 sailed=16 no_cand=0 no_cand_draft=0 idle=48 inner=26880 board=12705 board_empty=9664 vis_pairs=280575 weekly=11086 afford=845 mid=1275 get_qty=37665 eval_usec=59007
+PROF_DAY day=63 stage=0 ships_eval=70 sailed=19 no_cand=0 no_cand_draft=0 idle=51 inner=29400 board=13455 board_empty=10269 vis_pairs=303195 weekly=12210 afford=897 mid=1415 get_qty=41461 eval_usec=67183
+PROF_DAY day=64 stage=0 ships_eval=61 sailed=11 no_cand=0 no_cand_draft=0 idle=50 inner=25620 board=11925 board_empty=9114 vis_pairs=274875 weekly=9627 afford=793 mid=1076 get_qty=35280 eval_usec=47846
+PROF_DAY day=65 stage=0 ships_eval=70 sailed=13 no_cand=0 no_cand_draft=0 idle=57 inner=29400 board=13575 board_empty=10383 vis_pairs=319065 weekly=11727 afford=899 mid=1248 get_qty=41034 eval_usec=56224
+PROF_DAY day=66 stage=0 ships_eval=67 sailed=11 no_cand=0 no_cand_draft=0 idle=56 inner=28140 board=13185 board_empty=10034 vis_pairs=314775 weekly=10651 afford=873 mid=1155 get_qty=38323 eval_usec=53958
+PROF_DAY day=67 stage=0 ships_eval=67 sailed=19 no_cand=0 no_cand_draft=0 idle=48 inner=28140 board=13170 board_empty=10046 vis_pairs=316995 weekly=11856 afford=875 mid=1388 get_qty=39540 eval_usec=67476
+PROF_DAY day=68 stage=0 ships_eval=63 sailed=11 no_cand=0 no_cand_draft=0 idle=52 inner=26460 board=12375 board_empty=9347 vis_pairs=294285 weekly=10798 afford=824 mid=1120 get_qty=37335 eval_usec=49053
+PROF_DAY day=69 stage=0 ships_eval=68 sailed=11 no_cand=0 no_cand_draft=0 idle=57 inner=28560 board=13410 board_empty=10246 vis_pairs=305685 weekly=12269 afford=893 mid=1192 get_qty=40554 eval_usec=54988
+PROF_DAY day=70 stage=0 ships_eval=67 sailed=13 no_cand=0 no_cand_draft=0 idle=54 inner=28140 board=13650 board_empty=10257 vis_pairs=334665 weekly=12389 afford=908 mid=1255 get_qty=40259 eval_usec=58718
+PROF_DAY day=71 stage=0 ships_eval=68 sailed=15 no_cand=0 no_cand_draft=0 idle=53 inner=28560 board=13305 board_empty=10084 vis_pairs=324045 weekly=12378 afford=884 mid=1293 get_qty=40637 eval_usec=63629
+PROF_DAY day=72 stage=0 ships_eval=67 sailed=13 no_cand=0 no_cand_draft=0 idle=54 inner=28140 board=13650 board_empty=10092 vis_pairs=392010 weekly=13002 afford=909 mid=1259 get_qty=40915 eval_usec=57266
+PROF_DAY day=73 stage=0 ships_eval=61 sailed=7 no_cand=0 no_cand_draft=0 idle=54 inner=25620 board=12135 board_empty=8785 vis_pairs=378165 weekly=11405 afford=808 mid=974 get_qty=36707 eval_usec=41872
+PROF_DAY day=74 stage=0 ships_eval=72 sailed=11 no_cand=0 no_cand_draft=0 idle=61 inner=30240 board=14730 board_empty=10631 vis_pairs=517080 weekly=14018 afford=981 mid=1267 get_qty=43657 eval_usec=55552
+PROF_DAY day=75 stage=0 ships_eval=67 sailed=5 no_cand=0 no_cand_draft=0 idle=62 inner=28140 board=13755 board_empty=9960 vis_pairs=466635 weekly=12734 afford=915 mid=1025 get_qty=39879 eval_usec=44466
+PROF_DAY day=76 stage=0 ships_eval=72 sailed=14 no_cand=0 no_cand_draft=0 idle=58 inner=30240 board=13935 board_empty=10046 vis_pairs=480210 weekly=13970 afford=926 mid=1298 get_qty=43192 eval_usec=59428
+PROF_DAY day=77 stage=0 ships_eval=72 sailed=18 no_cand=0 no_cand_draft=0 idle=54 inner=30240 board=13335 board_empty=9735 vis_pairs=445785 weekly=13395 afford=885 mid=1376 get_qty=42908 eval_usec=63815
+PROF_DAY day=78 stage=0 ships_eval=68 sailed=8 no_cand=0 no_cand_draft=0 idle=60 inner=28560 board=12315 board_empty=9070 vis_pairs=409830 weekly=10859 afford=821 mid=1022 get_qty=39565 eval_usec=44598
+PROF_DAY day=79 stage=0 ships_eval=67 sailed=5 no_cand=0 no_cand_draft=0 idle=62 inner=28140 board=12615 board_empty=9298 vis_pairs=398205 weekly=11590 afford=840 mid=952 get_qty=39310 eval_usec=40558
+PROF_DAY day=80 stage=0 ships_eval=78 sailed=20 no_cand=0 no_cand_draft=0 idle=58 inner=32760 board=15195 board_empty=10904 vis_pairs=515715 weekly=15205 afford=1012 mid=1554 get_qty=47004 eval_usec=70746
+PROF_DAY day=81 stage=0 ships_eval=66 sailed=7 no_cand=0 no_cand_draft=0 idle=59 inner=27720 board=13080 board_empty=9221 vis_pairs=465855 weekly=12260 afford=871 mid=1033 get_qty=39097 eval_usec=44353
+PROF_DAY day=82 stage=0 ships_eval=75 sailed=17 no_cand=0 no_cand_draft=0 idle=58 inner=31500 board=15090 board_empty=10502 vis_pairs=605070 weekly=15096 afford=1005 mid=1455 get_qty=45364 eval_usec=66412
+PROF_DAY day=83 stage=0 ships_eval=72 sailed=19 no_cand=0 no_cand_draft=0 idle=53 inner=30240 board=13725 board_empty=9563 vis_pairs=580935 weekly=14066 afford=914 mid=1421 get_qty=43422 eval_usec=67378
+PROF_DAY day=84 stage=0 ships_eval=72 sailed=10 no_cand=0 no_cand_draft=0 idle=62 inner=30240 board=14085 board_empty=9744 vis_pairs=594105 weekly=13701 afford=936 mid=1179 get_qty=42969 eval_usec=55019
+PROF_DAY day=85 stage=0 ships_eval=76 sailed=14 no_cand=0 no_cand_draft=0 idle=62 inner=31920 board=15450 board_empty=10597 vis_pairs=690900 weekly=14894 afford=1029 mid=1381 get_qty=45385 eval_usec=62538
+PROF_DAY day=86 stage=0 ships_eval=75 sailed=13 no_cand=0 no_cand_draft=0 idle=62 inner=31500 board=16185 board_empty=10991 vis_pairs=742980 weekly=14791 afford=1074 mid=1393 get_qty=44488 eval_usec=60331
+PROF_DAY day=87 stage=0 ships_eval=73 sailed=9 no_cand=0 no_cand_draft=0 idle=64 inner=30660 board=16035 board_empty=10988 vis_pairs=712680 weekly=14358 afford=1064 mid=1273 get_qty=43138 eval_usec=54487
+PROF_DAY day=88 stage=0 ships_eval=70 sailed=16 no_cand=0 no_cand_draft=0 idle=54 inner=29400 board=15105 board_empty=10269 vis_pairs=658320 weekly=13800 afford=1005 mid=1408 get_qty=41348 eval_usec=63872
+PROF_DAY day=89 stage=0 ships_eval=73 sailed=11 no_cand=0 no_cand_draft=0 idle=62 inner=30660 board=15570 board_empty=10877 vis_pairs=641580 weekly=14145 afford=1036 mid=1305 get_qty=43575 eval_usec=55554
+PROGRESS pct=100 all_pct=100 group=1/1 job y=1 q=1 elapsed=0:07 eta=0:00 pop=34451 sails_cum=1024
+PROF_DAY day=90 stage=1 ships_eval=75 sailed=11 no_cand=0 no_cand_draft=0 idle=64 inner=31500 board=15735 board_empty=11008 vis_pairs=633630 weekly=15179 afford=1045 mid=1759 get_qty=45482 eval_usec=56252
+PROGRESS pct=100 all_pct=100 group=1/1 job y=1 q=1 elapsed=0:07 eta=0:00 pop=34451 sails_cum=1024
+PROF_TOTAL ships_eval=6399 sailed=1024 no_cand=8 no_cand_draft=0 idle=5375 inner=2687580 board=1484655 board_empty=660541 vis_pairs=49255635 weekly=1737574 afford=97370 mid=124925 get_qty=3910815 eval_usec=7175114 avg_usec_per_eval=1121.286764 opening_usec=68703267 boot_usec=534084
+PROF_P4_FORMULA avg_usec_per_eval = sum(traders.eval_sail usec_exc over days) / ships_eval = 7175114 / 6399 = 1121.286764
+sim_runner: wrote outputs under user://sim_out/Za_G0_A0/
+sim_runner: copied outputs to /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_prof/p-main-d90-s1

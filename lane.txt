@@ -1,0 +1,17 @@
+lane.txt
+LANE=PROF
+NAME=DECISION-PROFILE
+PACK=overnight-17-97-PROF
+ORPHAN=review/overnight-17-97-PROF
+BRANCH=spd-1797-p
+HEAD=70e3369636582aeca17021c34b27a6fe4967a636
+INT_TREE=ad2b684e9ab705f19c1670b68259dcfbd1196397
+MAIN_PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+MAIN_TREE=adc21ebce033a02bd00f5225dca1d5a717fe0dc9
+ACTIONS_RUN=https://github.com/wayung0217/Project-Patrician/actions/runs/46275319264
+P_INT=90×s1 INT+probe success duration_s=976 elapsed_ms=974815
+P_MAIN=90×s1 main25a3984+probe success duration_s=443 elapsed_ms=442287
+MAX_PARALLEL=1
+NO_PR=yes
+NO_MERGE=yes
+TEMP_BRANCHES_TO_DELETE=spd-1797-p

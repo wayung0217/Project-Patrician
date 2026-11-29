@@ -1,0 +1,7 @@
+PROF_PROBE=1
+opening_usec=68703267
+boot_usec=534084
+ships_eval=6399
+eval_usec_exc_sum=7175114
+avg_usec_per_eval=1121.286764
+P4_formula=avg_usec_per_eval = sum(traders.eval_sail usec_exc) / ships_eval

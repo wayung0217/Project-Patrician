@@ -1,0 +1,1261 @@
+p-probe-diff.txt
+commit 70e3369636582aeca17021c34b27a6fe4967a636
+Author: Cursor Agent <cursoragent@cursor.com>
+Date:   Sun Nov 29 14:53:30 2026 +0000
+
+    diag(prof): 17-97 PROF decision-loop probe on spd-1797-p
+    
+    Counts and self-timings only (ProfProbe); gated by PROF_PROBE=1.
+    INT tip instrumented; tools/prof_1797/probe-main.patch for 25a3984.
+    Actions matrix INT+main 90d seed1, max-parallel 1. No PR.
+    
+    Co-authored-by: wayung0217 <wayung0217@users.noreply.github.com>
+
+ .github/workflows/spd-1797-p.yml | 191 ++++++++
+ autoload/cash_ledger.gd          |  14 +-
+ autoload/goods_ledger.gd         |  14 +-
+ autoload/intel_ledger.gd         |  25 +-
+ autoload/market_pricer.gd        |  12 +-
+ autoload/population_model.gd     |   6 +
+ autoload/sim_loop.gd             |   5 +
+ autoload/trader_registry.gd      |  24 +
+ core/demand_model.gd             |  18 +-
+ sim/prof_probe.gd                | 562 ++++++++++++++++++++++
+ sim/prof_probe.gd.uid            |   1 +
+ sim/sim_engine.gd                |  15 +
+ tools/prof_1797/README.txt       |   9 +
+ tools/prof_1797/probe-main.patch | 984 +++++++++++++++++++++++++++++++++++++++
+ 14 files changed, 1870 insertions(+), 10 deletions(-)
+
+commit 70e3369636582aeca17021c34b27a6fe4967a636
+Author: Cursor Agent <cursoragent@cursor.com>
+Date:   Sun Nov 29 14:53:30 2026 +0000
+
+    diag(prof): 17-97 PROF decision-loop probe on spd-1797-p
+    
+    Counts and self-timings only (ProfProbe); gated by PROF_PROBE=1.
+    INT tip instrumented; tools/prof_1797/probe-main.patch for 25a3984.
+    Actions matrix INT+main 90d seed1, max-parallel 1. No PR.
+    
+    Co-authored-by: wayung0217 <wayung0217@users.noreply.github.com>
+
+diff --git a/.github/workflows/spd-1797-p.yml b/.github/workflows/spd-1797-p.yml
+new file mode 100644
+index 0000000..449e323
+--- /dev/null
++++ b/.github/workflows/spd-1797-p.yml
+@@ -0,0 +1,191 @@
++# 17-97 Lane PROF: decision-loop counts/timings. Branch spd-1797-p.
++# P2: INT 90d seed1 + main 25a3984 90d seed1. max-parallel 1.
++# Paths filter → this file only. No secrets. No PR. No force-push. Delete branch after pack.
++# Max 1 retry → new filename. Never edit this file to re-trigger.
++name: M1b-Prof-1797-P
++
++on:
++  push:
++    branches:
++      - spd-1797-p
++    paths:
++      - ".github/workflows/spd-1797-p.yml"
++
++jobs:
++  prof-matrix:
++    runs-on: ubuntu-latest
++    timeout-minutes: 345
++    strategy:
++      fail-fast: false
++      max-parallel: 1
++      matrix:
++        include:
++          - job: P-int
++            product: int
++            days: "90"
++            seed: "1"
++            out_slug: p-int-d90-s1
++            artifact: m1b-prof-p-int-d90-s1
++          - job: P-main
++            product: main
++            days: "90"
++            seed: "1"
++            out_slug: p-main-d90-s1
++            artifact: m1b-prof-p-main-d90-s1
++    env:
++      LANE: PROF
++      INT_TREE_SHA: ad2b684e9ab705f19c1670b68259dcfbd1196397
++      MAIN_PRODUCT_SHA: 25a398492fa568a223fb4802adbb4f15bc40bcbb
++      MAIN_PRODUCT_TREE: adc21ebce033a02bd00f5225dca1d5a717fe0dc9
++      M1B_DAYS: ${{ matrix.days }}
++      M1B_SEED: ${{ matrix.seed }}
++      PROF_PROBE: "1"
++    steps:
++      - name: Checkout branch tip
++        uses: actions/checkout@v7
++        with:
++          fetch-depth: 0
++
++      - name: Materialize product tree
++        run: |
++          set -euo pipefail
++          PRODUCT="${{ matrix.product }}"
++          TIP_SHA=$(git rev-parse HEAD)
++          echo "tip_sha=$TIP_SHA"
++          if [ "$PRODUCT" = "int" ]; then
++            TREE=$(git rev-parse HEAD^{tree})
++            echo "int_tree=$TREE"
++            test "$TREE" = "$INT_TREE_SHA" || {
++              # Tip includes probe files; product tree before probe may differ.
++              # Verify merge-base product: strip probe by checking origin/int-1797 tree.
++              git fetch origin int-1797
++              INT_TREE=$(git rev-parse origin/int-1797^{tree})
++              echo "origin_int_tree=$INT_TREE"
++              test "$INT_TREE" = "$INT_TREE_SHA"
++            }
++            echo "PRODUCT_BASE=origin/int-1797" | tee product_pin.txt
++            echo "PRODUCT_TREE=$INT_TREE_SHA" | tee -a product_pin.txt
++          else
++            git fetch origin "$MAIN_PRODUCT_SHA"
++            # Keep probe patch from tip, then reset product tree to main pin.
++            mkdir -p /tmp/prof1797
++            git show "$TIP_SHA:tools/prof_1797/probe-main.patch" > /tmp/prof1797/probe-main.patch
++            git checkout -f "$MAIN_PRODUCT_SHA"
++            TREE=$(git rev-parse HEAD^{tree})
++            echo "main_tree=$TREE"
++            test "$TREE" = "$MAIN_PRODUCT_TREE"
++            git apply /tmp/prof1797/probe-main.patch
++            echo "PRODUCT_BASE=$MAIN_PRODUCT_SHA" | tee product_pin.txt
++            echo "PRODUCT_TREE=$MAIN_PRODUCT_TREE" | tee -a product_pin.txt
++            echo "PROBE_TIP=$TIP_SHA" | tee -a product_pin.txt
++          fi
++
++      - name: Record runner specs
++        run: |
++          set -euo pipefail
++          OUT="out/m1b_prof/${{ matrix.out_slug }}"
++          mkdir -p "$OUT"
++          {
++            echo "=== runner specs START ==="
++            echo "os=$(uname -s) $(uname -r) $(uname -m)"
++            echo "pretty=$(. /etc/os-release 2>/dev/null && echo "$PRETTY_NAME" || true)"
++            echo "nproc=$(nproc)"
++            echo "cpu_model=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')"
++            echo "mem_total_kb=$(awk '/MemTotal/ {print $2}' /proc/meminfo)"
++            echo "lane=${LANE}"
++            echo "job=${{ matrix.job }}"
++            echo "product=${{ matrix.product }}"
++            echo "days=${M1B_DAYS}"
++            echo "seed=${M1B_SEED}"
++            cat product_pin.txt
++            free -h || true
++            echo "=== lscpu START ==="
++            lscpu || true
++          } | tee "$OUT/runner_specs.txt"
++
++      - name: Download Godot 4.7.2-stable
++        run: |
++          set -euo pipefail
++          curl -fsSL -o godot.zip \
++            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
++          unzip -q godot.zip
++          chmod +x Godot_v4.7.2-stable_linux.x86_64
++          mv Godot_v4.7.2-stable_linux.x86_64 godot
++          ./godot --version
++
++      - name: Import project
++        run: ./godot --headless --path . --import
++
++      - name: Run ${{ matrix.job }} Za_G0_A0 PROF_PROBE
++        run: |
++          set -euo pipefail
++          G=Za_G0_A0
++          DAYS="${M1B_DAYS}"
++          SEED="${M1B_SEED}"
++          OUT="out/m1b_prof/${{ matrix.out_slug }}"
++          mkdir -p "$OUT" out/m1b_prof/_scenarios "$OUT/probe"
++          python3 tools/m1b_prepare_scenario.py --group "$G" --out "out/m1b_prof/_scenarios/${G}_d${DAYS}_s${SEED}.json"
++          python3 - <<PY
++          import json
++          p="out/m1b_prof/_scenarios/${G}_d${DAYS}_s${SEED}.json"
++          obj=json.load(open(p,encoding="utf-8"))
++          obj["seeds"]=[int("${SEED}")]
++          json.dump(obj, open(p,"w",encoding="utf-8"), indent=2, ensure_ascii=False)
++          open(p,"a",encoding="utf-8").write("\n")
++          print("scenario_id", obj.get("scenario_id"), "seeds", obj["seeds"])
++          PY
++          cp "out/m1b_prof/_scenarios/${G}_d${DAYS}_s${SEED}.json" "$OUT/scenario.json"
++          cp product_pin.txt "$OUT/product_pin.txt"
++          export PROF_PROBE=1
++          export PROF_PROBE_OUT="$(pwd)/$OUT/probe"
++          START_EPOCH=$(date -u +%s)
++          START=$(date -u -d "@${START_EPOCH}" +%Y-%m-%dT%H:%M:%SZ)
++          SHA=$(git rev-parse HEAD 2>/dev/null || echo tip)
++          echo "$SHA" > "$OUT/commit_sha.txt"
++          set +e
++          ./godot --headless --path . -s res://sim/sim_runner.gd -- \
++            --scenario "$(pwd)/out/m1b_prof/_scenarios/${G}_d${DAYS}_s${SEED}.json" \
++            --inline --season-progress --days "$DAYS" \
++            --out-dir "$(pwd)/$OUT" \
++            2>&1 | tee "$OUT/sim_runner.log"
++          RC=${PIPESTATUS[0]}
++          set -e
++          END_EPOCH=$(date -u +%s)
++          DUR_S=$((END_EPOCH - START_EPOCH))
++          ELAPSED_MS=$(python3 - <<PY
++          import re
++          log=open("$OUT/sim_runner.log",encoding="utf-8",errors="replace").read()
++          m=re.search(r"ELAPSED_MS[=:]\s*(\d+)", log)
++          print(m.group(1) if m else "")
++          PY
++          )
++          {
++            echo "line=${{ matrix.out_slug }}"
++            echo "job=${{ matrix.job }}"
++            echo "product=${{ matrix.product }}"
++            echo "commit_sha=$SHA"
++            echo "start=$START"
++            echo "end=$(date -u -d "@${END_EPOCH}" +%Y-%m-%dT%H:%M:%SZ)"
++            echo "duration_s=${DUR_S}"
++            echo "exit_code=$RC"
++            echo "ELAPSED_MS=${ELAPSED_MS}"
++            echo "days=$DAYS"
++            echo "seed=$SEED"
++            echo "PROF_PROBE=1"
++            echo "cpu_model=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')"
++          } | tee "$OUT/timing.txt"
++          grep -E '^(PROF_|PROGRESS |ELAPSED)' "$OUT/sim_runner.log" | tee "$OUT/prof_snip.log" || true
++          test -f "$OUT/summary.csv"
++          test -f "$OUT/probe/prof_days.csv"
++          test -f "$OUT/probe/prof_calls.csv"
++          test -f "$OUT/probe/prof_self.csv"
++          echo "DONE ${{ matrix.job }} exit=$RC duration_s=$DUR_S"
++          exit $RC
++
++      - name: Upload
++        if: always()
++        uses: actions/upload-artifact@v7
++        with:
++          name: ${{ matrix.artifact }}
++          path: out/m1b_prof/${{ matrix.out_slug }}
++          if-no-files-found: warn
+diff --git a/autoload/cash_ledger.gd b/autoload/cash_ledger.gd
+index 7e88600..04d3777 100644
+--- a/autoload/cash_ledger.gd
++++ b/autoload/cash_ledger.gd
+@@ -664,6 +664,19 @@ func max_affordable_qty(actor: StringName, port: StringName, good: StringName) -
+ 	# （r451：買量須 ≤ s，否則 ERR-SYS04-06；收斂上界＝回到 quote 定義域，非 C-06 clamp）。
+ 	# A18：quote 失敗不得當 total＝0；視為該 q 不可買。
+ 	# 數值例：frm_examples EX-05-09-01 至 03。庫存不再於 FRM-SYS05-10 重做。
++	## 17-97 PROF: count/time only; single-exit so begin/end nest correctly.
++	var _prof: bool = ProfProbe.is_active()
++	if _prof:
++		ProfProbe.begin("max_affordable_qty")
++		ProfProbe.note_afford()
++	var _prof_out: int = _max_affordable_qty_body(actor, port, good)
++	if _prof:
++		ProfProbe.end("max_affordable_qty")
++	return _prof_out
++
++
++func _max_affordable_qty_body(actor: StringName, port: StringName, good: StringName) -> int:
++	## Body extracted for PROF probe begin/end bracketing (no logic change).
+ 	assert(_loaded, "CashLedger.max_affordable_qty before load")
+ 	var bal: int = balance(actor)
+ 	if bal <= 0:
+@@ -732,7 +745,6 @@ func max_affordable_qty(actor: StringName, port: StringName, good: StringName) -
+ 			lo = lo - 1
+ 	return lo
+ 
+-
+ func buy_slider_max(q_afford: int, hold_free: int, stock: int) -> int:
+ 	# FRM-SYS05-10：買 = MIN(q_afford, hold_free, stock)
+ 	# D-124：庫存上界已在 FRM-SYS05-09 的 q_afford；此處不再重做 stock 語意。
+diff --git a/autoload/goods_ledger.gd b/autoload/goods_ledger.gd
+index c41cd98..26f0a64 100644
+--- a/autoload/goods_ledger.gd
++++ b/autoload/goods_ledger.gd
+@@ -327,11 +327,19 @@ func _validate_transfer_preconditions(
+ 
+ 
+ func get_qty(container: Variant, good: StringName) -> int:
++	## 17-97 PROF: count/time only.
++	var _prof: bool = ProfProbe.is_active()
++	if _prof:
++		ProfProbe.begin("GoodsLedger.get_qty")
++		ProfProbe.note_get_qty()
+ 	assert(_loaded, "GoodsLedger.get_qty before load_and_validate")
+ 	var key: String = _container_key(container)
+-	if key.is_empty() or _is_external_key(key):
+-		return 0
+-	return _get_qty_by_key(key, String(good))
++	var out: int = 0
++	if not (key.is_empty() or _is_external_key(key)):
++		out = _get_qty_by_key(key, String(good))
++	if _prof:
++		ProfProbe.end("GoodsLedger.get_qty")
++	return out
+ 
+ 
+ func container_used(container: Dictionary) -> int:
+diff --git a/autoload/intel_ledger.gd b/autoload/intel_ledger.gd
+index 11b6708..c8d262a 100644
+--- a/autoload/intel_ledger.gd
++++ b/autoload/intel_ledger.gd
+@@ -414,16 +414,31 @@ func board_for(
+ 	actor_id: StringName, port_id: StringName, origin_port: StringName, good_id: StringName
+ ) -> Dictionary:
+ 	## FRM-SYS15-06 + D-37c visibility.
++	## 17-97 PROF: count/time only; return values unchanged.
++	var _prof: bool = ProfProbe.is_active()
++	if _prof:
++		ProfProbe.begin("board_for")
+ 	assert(_loaded, "IntelLedger.board_for before load")
+ 	_clear_last()
+ 	if not _ids_ok(port_id, origin_port, good_id):
+ 		_record(ERR_SYS15_04, KEY_PORT_ID, port_id, "unknown port/origin/good")
++		if _prof:
++			ProfProbe.note_board(true)
++			ProfProbe.end("board_for")
+ 		return {}
+ 	if not _actor_present(actor_id, port_id):
+ 		_record(ERR_SYS15_04, KEY_OWNER_ID, actor_id, "actor not present at port")
++		if _prof:
++			ProfProbe.note_board(true)
++			ProfProbe.end("board_for")
+ 		return {}
+ 	var samples: Array = _visible_samples(actor_id, port_id, origin_port, good_id)
+-	return _summarize_board(samples, good_id)
++	var out: Dictionary = _summarize_board(samples, good_id)
++	if _prof:
++		var empty: bool = out.is_empty() or int(out.get(KEY_N, 0)) == 0
++		ProfProbe.note_board(empty)
++		ProfProbe.end("board_for")
++	return out
+ 
+ 
+ func diag_recorded_report_count(port_id: StringName) -> int:
+@@ -625,12 +640,18 @@ func _sample_visible(actor_id: StringName, port_id: StringName, tick_arrived: in
+ func _visible_samples(
+ 	actor_id: StringName, port_id: StringName, origin_port: StringName, good_id: StringName
+ ) -> Array:
++	## 17-97 PROF: time + pair scan count (probe only).
++	var _prof: bool = ProfProbe.is_active()
++	if _prof:
++		ProfProbe.begin("visible_samples")
+ 	var window_d: int = Params.get_int(StringName(PRM_WINDOW_DAYS))
+ 	var today: int = Clock.day
+ 	var board: Dictionary = _rec.get(String(port_id), {})
+ 	var out: Array = []
+ 	var pair_keys: Array = board.keys()
+ 	pair_keys.sort()
++	if _prof:
++		ProfProbe.note_vis_pairs(pair_keys.size())
+ 	for pair_variant in pair_keys:
+ 		var entry: Dictionary = board[pair_variant]
+ 		var snap: Dictionary = entry.get(KEY_SNAPSHOT, {})
+@@ -659,6 +680,8 @@ func _visible_samples(
+ 			KEY_TICK_ARRIVED: tick_arrived,
+ 			KEY_AGE_DAYS: age,
+ 		})
++	if _prof:
++		ProfProbe.end("visible_samples")
+ 	return out
+ 
+ 
+diff --git a/autoload/market_pricer.gd b/autoload/market_pricer.gd
+index 6c87f8e..3a8a7a7 100644
+--- a/autoload/market_pricer.gd
++++ b/autoload/market_pricer.gd
+@@ -157,11 +157,18 @@ func validate() -> Array:
+ 
+ func mid_price(port_id: StringName, good_id: StringName) -> float:
+ 	# FRM-SYS04-03: mid = anchor × m(w); w via single weeks formula (D-34d／N-04).
++	## 17-97 PROF: count/time only.
++	var _prof: bool = ProfProbe.is_active()
++	if _prof:
++		ProfProbe.begin("mid_price")
++		ProfProbe.note_mid()
+ 	assert(_loaded, "MarketPricer.mid_price before load_and_validate")
+ 	_clear_last_error()
+ 	var ctx: Dictionary = _resolve_context(port_id, good_id)
+ 	if ctx.has(KEY_ERROR):
+ 		_fail_from_ctx(ctx)
++		if _prof:
++			ProfProbe.end("mid_price")
+ 		return 0.0
+ 	var anchor: int = int(ctx[FIELD_ANCHOR])
+ 	# stock／weekly_offtake written as int／float in _context（C-09: no float→int via int()）.
+@@ -169,7 +176,10 @@ func mid_price(port_id: StringName, good_id: StringName) -> float:
+ 	var weekly_mid: float = ctx["weekly_offtake"]
+ 	var w: Variant = _stock_weeks_raw(stock_mid, weekly_mid)
+ 	var m: float = _floor_mult() if w == null else _m_of_w(float(w))
+-	return float(anchor) * m
++	var out: float = float(anchor) * m
++	if _prof:
++		ProfProbe.end("mid_price")
++	return out
+ 
+ 
+ func quote(port_id: StringName, good_id: StringName, side: int, qty: int) -> Dictionary:
+diff --git a/autoload/population_model.gd b/autoload/population_model.gd
+index 9f8f11f..e1a3fcc 100644
+--- a/autoload/population_model.gd
++++ b/autoload/population_model.gd
+@@ -1193,6 +1193,9 @@ func _sync_port_residences(port_id: String, day: int, errors: Array) -> void:
+ func _opening_place_full(port_id: String, p: PortPop, day: int, errors: Array) -> void:
+ 	## FRM-SYS07-14 once: place all housed classes with FRM-SYS07-12 移入 keys (local only).
+ 	## A13: draw_seq 0..n-1 across poor→citizen→rich; A17: bed shortfall → ERR.
++	## 17-97 PROF: one-shot opening self-time (probe only).
++	var _prof_t0: int = Time.get_ticks_usec() if ProfProbe.is_active() else 0
++	ProfProbe.begin("opening.place")
+ 	_clear_port_occupants(port_id)
+ 	_draw_seq_by_purpose = {}
+ 	for _i in range(p.poor):
+@@ -1210,6 +1213,9 @@ func _opening_place_full(port_id: String, p: PortPop, day: int, errors: Array) -
+ 			errors.append(
+ 				_err(ERR_SYS07_09, "residence", port_id, "opening place: no bed for rich")
+ 			)
++	ProfProbe.end("opening.place")
++	if ProfProbe.is_active():
++		ProfProbe.note_opening_usec(Time.get_ticks_usec() - _prof_t0)
+ 
+ 
+ func _clear_port_occupants(port_id: String) -> void:
+diff --git a/autoload/sim_loop.gd b/autoload/sim_loop.gd
+index 8655fad..c79d6f5 100644
+--- a/autoload/sim_loop.gd
++++ b/autoload/sim_loop.gd
+@@ -242,6 +242,8 @@ func tick_day() -> Array:
+ 		push_error("SimLoop.tick_day called while Clock.is_paused=true (GP-01)")
+ 		return day_errors
+ 
++	## 17-97 PROF: timings only when PROF_PROBE=1.
++	ProfProbe.begin("simloop.tick_day")
+ 	# 2.3-01 步驟 1: 逐 tick 推進一日份（D-14d／13-02）；信號於步驟 6。
+ 	# D-05(b)／D-07: boot day=0 → first day advance → day=1；workshop PRODUCE via BuildingEconomy.daily_step (D-86).
+ 	# 每個 tick 後執行「tick 步驟清單」（本 WP 為空；WP-30 加 ShipRegistry.tick_step）。
+@@ -273,8 +275,10 @@ func tick_day() -> Array:
+ 		day_errors.append_array(IntelLedger.daily_step(Clock.day))
+ 
+ 	# 17.1 F／WP-36: TraderRegistry.daily_step after IntelLedger.
++	ProfProbe.begin("simloop.traders")
+ 	if TraderRegistry.is_enabled() and TraderRegistry.is_loaded():
+ 		day_errors.append_array(TraderRegistry.daily_step(Clock.day))
++	ProfProbe.end("simloop.traders")
+ 
+ 	# 2.3-03 步驟 3: 注入的 ConsumptionProvider 執行 CONSUME，依 (port_id, good_id) 升序
+ 	day_errors.append_array(_run_daily_consume(Clock.day))
+@@ -323,6 +327,7 @@ func tick_day() -> Array:
+ 		# D-05(c): season_index = floori((day−1)/D)；首季 0
+ 		Clock.season_cutoff.emit(Clock.season_index)
+ 
++	ProfProbe.end("simloop.tick_day")
+ 	return day_errors
+ 
+ 
+diff --git a/autoload/trader_registry.gd b/autoload/trader_registry.gd
+index 78c6b4e..4c369dc 100644
+--- a/autoload/trader_registry.gd
++++ b/autoload/trader_registry.gd
+@@ -756,7 +756,11 @@ func _try_sell(tid: StringName, sid: StringName, t: Dictionary, plan: Dictionary
+ func _evaluate_and_maybe_sail(
+ 	tid: StringName, sid: StringName, t: Dictionary, info: Dictionary, explore: bool
+ ) -> Dictionary:
++	## 17-97 PROF: counts/timings only (ProfProbe); outcomes noted before each return.
++	ProfProbe.note_ship_eval()
++	ProfProbe.begin("traders.eval_sail")
+ 	var stats := {"evaluable": 0, "excl_dests": {}, "sailed": 0}
++	var _prof_draft_pass := 0
+ 	var from_port: StringName = StringName(info.get("port_id", &""))
+ 	var acct: StringName = t["account_id"]
+ 	var idle_map: Dictionary = t["idle_days"]
+@@ -775,6 +779,8 @@ func _evaluate_and_maybe_sail(
+ 	var free_cap: int = hold_cap - used
+ 	if free_cap < 1:
+ 		idle_map[String(sid)] = idle + 1
++		ProfProbe.note_ship_outcome(false, false, false, true)
++		ProfProbe.end("traders.eval_sail")
+ 		return stats
+ 	var goods: Array = []
+ 	if GoodCatalog.is_loaded():
+@@ -799,6 +805,7 @@ func _evaluate_and_maybe_sail(
+ 	var mid_by_good: Dictionary = {}
+ 	## Coarse pass then top-3 precise (D-104(c)⑤).
+ 	var coarse: Array = []
++	ProfProbe.begin("traders.candidate_loop")
+ 	for dest_v in ports:
+ 		var dest: StringName = dest_v
+ 		if String(dest) == String(from_port):
+@@ -807,12 +814,14 @@ func _evaluate_and_maybe_sail(
+ 			continue
+ 		if not _draft_ok(sid, dest):
+ 			continue
++		_prof_draft_pass += 1
+ 		var days: int = int(_voyage_days.get("%s|%s" % [String(from_port), String(dest)], 0))
+ 		if days < 1:
+ 			continue
+ 		var dest_had_intel := false
+ 		var dest_saw_good := false
+ 		for good_v in goods:
++			ProfProbe.note_inner()
+ 			var good: StringName = good_v
+ 			if not _can_trade_good(acct, from_port, good, MarketPricer.SIDE_BUY):
+ 				continue
+@@ -884,6 +893,7 @@ func _evaluate_and_maybe_sail(
+ 			})
+ 		if dest_saw_good and not dest_had_intel and not explore:
+ 			excl_dests[String(dest)] = true
++	ProfProbe.end("traders.candidate_loop")
+ 	stats["excl_dests"] = excl_dests
+ 	coarse.sort_custom(func(a, b):
+ 		if int(a["score"]) != int(b["score"]):
+@@ -901,6 +911,9 @@ func _evaluate_and_maybe_sail(
+ 		if coarse.is_empty():
+ 			idle_map[String(sid)] = idle + 1
+ 			_clear_plan(t, sid)
++			var _nd: bool = _prof_draft_pass < 1
++			ProfProbe.note_ship_outcome(false, not _nd, _nd, true)
++			ProfProbe.end("traders.eval_sail")
+ 			return stats
+ 		candidates = _precise_candidates_explore_by_gap(coarse, from_port, acct)
+ 	else:
+@@ -941,6 +954,9 @@ func _evaluate_and_maybe_sail(
+ 	if best.is_empty():
+ 		idle_map[String(sid)] = idle + 1
+ 		_clear_plan(t, sid)
++		var _nd2: bool = _prof_draft_pass < 1
++		ProfProbe.note_ship_outcome(false, not _nd2, _nd2, true)
++		ProfProbe.end("traders.eval_sail")
+ 		return stats
+ 	var decision: Dictionary
+ 	if explore:
+@@ -959,6 +975,8 @@ func _evaluate_and_maybe_sail(
+ 	if not bool(decision["sail"]):
+ 		idle_map[String(sid)] = int(decision["idle_days_after"])
+ 		_clear_plan(t, sid)
++		ProfProbe.note_ship_outcome(false, false, false, true)
++		ProfProbe.end("traders.eval_sail")
+ 		return stats
+ 	## Execute buy + sail (FRM-SYS17-03 via TradeDesk).
+ 	var dest_f: StringName = best["port_id"]
+@@ -973,12 +991,16 @@ func _evaluate_and_maybe_sail(
+ 		_day_errors.append(_wrap_trade_reject(tid, TradeDesk.last_error()))
+ 		_clear_plan(t, sid)
+ 		idle_map[String(sid)] = idle + 1
++		ProfProbe.note_ship_outcome(false, false, false, true)
++		ProfProbe.end("traders.eval_sail")
+ 		return stats
+ 	var arrival: int = ShipRegistry.sail(acct, sid, dest_f)
+ 	if arrival < 1:
+ 		## Rollback not available as single API — leave goods in hold; clear plan; record.
+ 		_day_errors.append(_err(ERR_SYS17_06, "sail", sid, "sail failed after buy"))
+ 		_clear_plan(t, sid)
++		ProfProbe.note_ship_outcome(false, false, false, true)
++		ProfProbe.end("traders.eval_sail")
+ 		return stats
+ 	var new_plan := {
+ 		"phase": TradeEvaluator.PHASE_OUTBOUND,
+@@ -994,6 +1016,8 @@ func _evaluate_and_maybe_sail(
+ 	_queue_signal("trader_plan_set", [tid, sid, new_plan])
+ 	_record_season_sail(from_port, good_f, qty_f, int(best["daily_profit_li"]))
+ 	stats["sailed"] = 1
++	ProfProbe.note_ship_outcome(true, false, false, false)
++	ProfProbe.end("traders.eval_sail")
+ 	return stats
+ 
+ 
+diff --git a/core/demand_model.gd b/core/demand_model.gd
+index e5124dc..8390851 100644
+--- a/core/demand_model.gd
++++ b/core/demand_model.gd
+@@ -150,15 +150,25 @@ func weekly_potential_demand(port_id: StringName, good_id: StringName) -> int:
+ 	## D-96f／FRM-SYS23-04／FRM-SYS04-01（改）：週潛在需求（擔／週，FLOOR）。
+ 	## FRM-SYS08-25／D-109(h)：floori(口徑) ＋ ceili(缺料 ÷ QUEUE_MAT_DEMAND_WEEKS).
+ 	## Provider path allows EX-04-09 fixtures before DemandModel load (R9-65 A2).
++	## 17-97 PROF: count/time only.
++	var _prof: bool = ProfProbe.is_active()
++	if _prof:
++		ProfProbe.begin("weekly_potential_demand")
++		ProfProbe.note_weekly()
++	var out: int = 0
+ 	if _potential_demand_provider != null:
+ 		assert(
+ 			_potential_demand_provider.has_method("weekly_potential_demand"),
+ 			"potential demand provider missing weekly_potential_demand"
+ 		)
+-		return _potential_demand_provider.weekly_potential_demand(port_id, good_id)
+-	assert(_loaded, "DemandModel.weekly_potential_demand before load")
+-	var base: int = weekly_demand(port_id, good_id)
+-	return base + _queue_mat_demand_addon(port_id, good_id)
++		out = _potential_demand_provider.weekly_potential_demand(port_id, good_id)
++	else:
++		assert(_loaded, "DemandModel.weekly_potential_demand before load")
++		var base: int = weekly_demand(port_id, good_id)
++		out = base + _queue_mat_demand_addon(port_id, good_id)
++	if _prof:
++		ProfProbe.end("weekly_potential_demand")
++	return out
+ 
+ 
+ func _queue_mat_demand_addon(port_id: StringName, good_id: StringName) -> int:
+diff --git a/sim/prof_probe.gd b/sim/prof_probe.gd
+new file mode 100644
+index 0000000..e50bf4f
+--- /dev/null
++++ b/sim/prof_probe.gd
+@@ -0,0 +1,562 @@
++class_name ProfProbe
++extends RefCounted
++## 17-97 PROF: decision-loop counts + self timings only.
++## Active when env PROF_PROBE=1. Writes probe CSVs under PROF_PROBE_OUT.
++## Print-only / file-only; must not change sim control flow or product outputs.
++## Delete with branch spd-1797-p after orphan delivery.
++
++const STAGE_DAYS := [1, 2, 10, 20, 27, 28, 29, 60, 90]
++
++static var _checked: bool = false
++static var _active: bool = false
++static var _out_dir: String = ""
++
++## Inclusive / exclusive usec + calls (segment names).
++static var _usec_inc: Dictionary = {}
++static var _usec_exc: Dictionary = {}
++static var _calls: Dictionary = {}
++static var _stack: Array = []
++
++## Day snapshot for deltas.
++static var _day_snap_inc: Dictionary = {}
++static var _day_snap_exc: Dictionary = {}
++static var _day_snap_calls: Dictionary = {}
++static var _current_day: int = 0
++
++## Per-day ship outcome counters (reset each day_begin).
++static var _d_ships_eval: int = 0
++static var _d_sailed: int = 0
++static var _d_no_cand: int = 0
++static var _d_no_cand_draft: int = 0
++static var _d_idle: int = 0
++static var _d_inner: int = 0
++static var _d_board: int = 0
++static var _d_board_empty: int = 0
++static var _d_vis_pairs: int = 0
++static var _d_weekly: int = 0
++static var _d_afford: int = 0
++static var _d_mid: int = 0
++static var _d_get_qty: int = 0
++
++## Job totals (same keys).
++static var _t_ships_eval: int = 0
++static var _t_sailed: int = 0
++static var _t_no_cand: int = 0
++static var _t_no_cand_draft: int = 0
++static var _t_idle: int = 0
++static var _t_inner: int = 0
++static var _t_board: int = 0
++static var _t_board_empty: int = 0
++static var _t_vis_pairs: int = 0
++static var _t_weekly: int = 0
++static var _t_afford: int = 0
++static var _t_mid: int = 0
++static var _t_get_qty: int = 0
++static var _t_eval_usec: int = 0 ## sum exclusive usec of traders.eval_sail
++
++## CSV buffers (header written once).
++static var _days_header_done: bool = false
++static var _calls_header_done: bool = false
++static var _self_header_done: bool = false
++
++## Opening one-shot.
++static var _opening_usec: int = 0
++static var _boot_usec: int = 0
++
++
++static func is_active() -> bool:
++	if not _checked:
++		_checked = true
++		_active = OS.get_environment("PROF_PROBE") == "1"
++		_out_dir = OS.get_environment("PROF_PROBE_OUT").strip_edges()
++	return _active
++
++
++static func reset() -> void:
++	_usec_inc.clear()
++	_usec_exc.clear()
++	_calls.clear()
++	_stack.clear()
++	_day_snap_inc.clear()
++	_day_snap_exc.clear()
++	_day_snap_calls.clear()
++	_current_day = 0
++	_d_ships_eval = 0
++	_d_sailed = 0
++	_d_no_cand = 0
++	_d_no_cand_draft = 0
++	_d_idle = 0
++	_d_inner = 0
++	_d_board = 0
++	_d_board_empty = 0
++	_d_vis_pairs = 0
++	_d_weekly = 0
++	_d_afford = 0
++	_d_mid = 0
++	_d_get_qty = 0
++	_t_ships_eval = 0
++	_t_sailed = 0
++	_t_no_cand = 0
++	_t_no_cand_draft = 0
++	_t_idle = 0
++	_t_inner = 0
++	_t_board = 0
++	_t_board_empty = 0
++	_t_vis_pairs = 0
++	_t_weekly = 0
++	_t_afford = 0
++	_t_mid = 0
++	_t_get_qty = 0
++	_t_eval_usec = 0
++	_days_header_done = false
++	_calls_header_done = false
++	_self_header_done = false
++	_opening_usec = 0
++	_boot_usec = 0
++	_checked = false
++	_active = false
++	_out_dir = ""
++	is_active()
++
++
++static func begin(name: String) -> void:
++	if not is_active():
++		return
++	_stack.append({"name": name, "t0": Time.get_ticks_usec(), "child_wall": 0})
++
++
++static func end(name: String) -> void:
++	if not is_active():
++		return
++	if _stack.is_empty():
++		return
++	var frame: Dictionary = _stack[_stack.size() - 1]
++	_stack.pop_back()
++	var now: int = Time.get_ticks_usec()
++	var wall: int = now - int(frame["t0"])
++	var child_wall: int = int(frame["child_wall"])
++	var exclusive: int = wall - child_wall
++	if exclusive < 0:
++		exclusive = 0
++	var n: String = String(frame["name"])
++	if n != name:
++		n = name
++	_usec_inc[n] = int(_usec_inc.get(n, 0)) + wall
++	_usec_exc[n] = int(_usec_exc.get(n, 0)) + exclusive
++	_calls[n] = int(_calls.get(n, 0)) + 1
++	if not _stack.is_empty():
++		var parent: Dictionary = _stack[_stack.size() - 1]
++		parent["child_wall"] = int(parent["child_wall"]) + wall
++
++
++static func count(name: String, n: int = 1) -> void:
++	if not is_active():
++		return
++	_calls[name] = int(_calls.get(name, 0)) + n
++
++
++static func add_usec(name: String, usec: int, calls: int = 1) -> void:
++	if not is_active():
++		return
++	_usec_inc[name] = int(_usec_inc.get(name, 0)) + usec
++	_usec_exc[name] = int(_usec_exc.get(name, 0)) + usec
++	_calls[name] = int(_calls.get(name, 0)) + calls
++
++
++static func note_opening_usec(usec: int) -> void:
++	if not is_active():
++		return
++	_opening_usec += usec
++	add_usec("opening.place", usec, 1)
++
++
++static func note_boot_usec(usec: int) -> void:
++	if not is_active():
++		return
++	_boot_usec = usec
++	add_usec("engine.boot", usec, 1)
++
++
++static func day_begin(day: int) -> void:
++	if not is_active():
++		return
++	_current_day = day
++	_day_snap_inc = _usec_inc.duplicate()
++	_day_snap_exc = _usec_exc.duplicate()
++	_day_snap_calls = _calls.duplicate()
++	_d_ships_eval = 0
++	_d_sailed = 0
++	_d_no_cand = 0
++	_d_no_cand_draft = 0
++	_d_idle = 0
++	_d_inner = 0
++	_d_board = 0
++	_d_board_empty = 0
++	_d_vis_pairs = 0
++	_d_weekly = 0
++	_d_afford = 0
++	_d_mid = 0
++	_d_get_qty = 0
++
++
++static func day_end(day: int) -> void:
++	if not is_active():
++		return
++	_t_ships_eval += _d_ships_eval
++	_t_sailed += _d_sailed
++	_t_no_cand += _d_no_cand
++	_t_no_cand_draft += _d_no_cand_draft
++	_t_idle += _d_idle
++	_t_inner += _d_inner
++	_t_board += _d_board
++	_t_board_empty += _d_board_empty
++	_t_vis_pairs += _d_vis_pairs
++	_t_weekly += _d_weekly
++	_t_afford += _d_afford
++	_t_mid += _d_mid
++	_t_get_qty += _d_get_qty
++	var eval_usec_day: int = _delta_exc("traders.eval_sail")
++	_t_eval_usec += eval_usec_day
++	_append_days_row(day, eval_usec_day)
++	_append_calls_row(day)
++	_append_self_row(day)
++	var is_stage: bool = day in STAGE_DAYS
++	print(
++		"PROF_DAY day=%d stage=%d ships_eval=%d sailed=%d no_cand=%d no_cand_draft=%d idle=%d inner=%d board=%d board_empty=%d vis_pairs=%d weekly=%d afford=%d mid=%d get_qty=%d eval_usec=%d"
++		% [
++			day,
++			1 if is_stage else 0,
++			_d_ships_eval,
++			_d_sailed,
++			_d_no_cand,
++			_d_no_cand_draft,
++			_d_idle,
++			_d_inner,
++			_d_board,
++			_d_board_empty,
++			_d_vis_pairs,
++			_d_weekly,
++			_d_afford,
++			_d_mid,
++			_d_get_qty,
++			eval_usec_day,
++		]
++	)
++
++
++static func finish_job() -> void:
++	if not is_active():
++		return
++	## Totals rows.
++	_append_days_totals()
++	_append_calls_totals()
++	_append_self_totals()
++	var avg: String = "缺"
++	if _t_ships_eval > 0:
++		avg = "%.6f" % (float(_t_eval_usec) / float(_t_ships_eval))
++	print(
++		"PROF_TOTAL ships_eval=%d sailed=%d no_cand=%d no_cand_draft=%d idle=%d inner=%d board=%d board_empty=%d vis_pairs=%d weekly=%d afford=%d mid=%d get_qty=%d eval_usec=%d avg_usec_per_eval=%s opening_usec=%d boot_usec=%d"
++		% [
++			_t_ships_eval,
++			_t_sailed,
++			_t_no_cand,
++			_t_no_cand_draft,
++			_t_idle,
++			_t_inner,
++			_t_board,
++			_t_board_empty,
++			_t_vis_pairs,
++			_t_weekly,
++			_t_afford,
++			_t_mid,
++			_t_get_qty,
++			_t_eval_usec,
++			avg,
++			_opening_usec,
++			_boot_usec,
++		]
++	)
++	print(
++		"PROF_P4_FORMULA avg_usec_per_eval = sum(traders.eval_sail usec_exc over days) / ships_eval = %d / %d = %s"
++		% [_t_eval_usec, _t_ships_eval, avg]
++	)
++	_write_meta()
++
++
++## --- ship outcome / call notes (decision path) ---
++
++
++static func note_ship_eval() -> void:
++	if not is_active():
++		return
++	_d_ships_eval += 1
++
++
++static func note_ship_outcome(sailed: bool, no_cand: bool, no_cand_draft: bool, idle: bool) -> void:
++	if not is_active():
++		return
++	if sailed:
++		_d_sailed += 1
++	if no_cand:
++		_d_no_cand += 1
++	if no_cand_draft:
++		_d_no_cand_draft += 1
++	if idle:
++		_d_idle += 1
++
++
++static func note_inner() -> void:
++	if not is_active():
++		return
++	_d_inner += 1
++
++
++static func note_board(empty: bool) -> void:
++	## Day counters only; begin/end("board_for") owns call/time tallies.
++	if not is_active():
++		return
++	_d_board += 1
++	if empty:
++		_d_board_empty += 1
++		count("board_for_empty", 1)
++
++
++static func note_vis_pairs(n: int) -> void:
++	## Pair keys scanned in _visible_samples (not the same as begin/end calls).
++	if not is_active():
++		return
++	_d_vis_pairs += n
++	count("visible_pairs", n)
++
++
++static func note_weekly() -> void:
++	## Day counter only; begin/end owns call/time.
++	if not is_active():
++		return
++	_d_weekly += 1
++
++
++static func note_afford() -> void:
++	if not is_active():
++		return
++	_d_afford += 1
++
++
++static func note_mid() -> void:
++	if not is_active():
++		return
++	_d_mid += 1
++
++
++static func note_get_qty() -> void:
++	if not is_active():
++		return
++	_d_get_qty += 1
++
++
++## --- internals ---
++
++
++static func _delta_inc(name: String) -> int:
++	return int(_usec_inc.get(name, 0)) - int(_day_snap_inc.get(name, 0))
++
++
++static func _delta_exc(name: String) -> int:
++	return int(_usec_exc.get(name, 0)) - int(_day_snap_exc.get(name, 0))
++
++
++static func _delta_calls(name: String) -> int:
++	return int(_calls.get(name, 0)) - int(_day_snap_calls.get(name, 0))
++
++
++static func _ensure_out() -> bool:
++	if _out_dir.is_empty():
++		return false
++	DirAccess.make_dir_recursive_absolute(_out_dir)
++	return true
++
++
++static func _append_line(path: String, line: String) -> void:
++	if not _ensure_out():
++		return
++	var full: String = "%s/%s" % [_out_dir, path]
++	var f: FileAccess = FileAccess.open(full, FileAccess.READ_WRITE)
++	if f == null:
++		f = FileAccess.open(full, FileAccess.WRITE)
++		if f == null:
++			return
++	else:
++		f.seek_end()
++	f.store_string(line + "\n")
++	f.close()
++
++
++static func _append_days_row(day: int, eval_usec: int) -> void:
++	if not _days_header_done:
++		_append_line(
++			"prof_days.csv",
++			"day,stage,ships_eval,sailed,no_cand,no_cand_after_draft,idle,inner_loop,eval_usec_exc"
++		)
++		_days_header_done = true
++	var stage: int = 1 if day in STAGE_DAYS else 0
++	_append_line(
++		"prof_days.csv",
++		"%d,%d,%d,%d,%d,%d,%d,%d,%d"
++		% [
++			day,
++			stage,
++			_d_ships_eval,
++			_d_sailed,
++			_d_no_cand,
++			_d_no_cand_draft,
++			_d_idle,
++			_d_inner,
++			eval_usec,
++		]
++	)
++
++
++static func _append_days_totals() -> void:
++	_append_line(
++		"prof_days.csv",
++		"TOTAL,0,%d,%d,%d,%d,%d,%d,%d"
++		% [
++			_t_ships_eval,
++			_t_sailed,
++			_t_no_cand,
++			_t_no_cand_draft,
++			_t_idle,
++			_t_inner,
++			_t_eval_usec,
++		]
++	)
++
++
++static func _append_calls_row(day: int) -> void:
++	if not _calls_header_done:
++		_append_line(
++			"prof_calls.csv",
++			"day,stage,board_for,board_for_empty,visible_pairs,weekly_potential_demand,max_affordable_qty,mid_price,get_qty,inner_loop"
++		)
++		_calls_header_done = true
++	var stage: int = 1 if day in STAGE_DAYS else 0
++	_append_line(
++		"prof_calls.csv",
++		"%d,%d,%d,%d,%d,%d,%d,%d,%d,%d"
++		% [
++			day,
++			stage,
++			_d_board,
++			_d_board_empty,
++			_d_vis_pairs,
++			_d_weekly,
++			_d_afford,
++			_d_mid,
++			_d_get_qty,
++			_d_inner,
++		]
++	)
++
++
++static func _append_calls_totals() -> void:
++	_append_line(
++		"prof_calls.csv",
++		"TOTAL,0,%d,%d,%d,%d,%d,%d,%d,%d"
++		% [
++			_t_board,
++			_t_board_empty,
++			_t_vis_pairs,
++			_t_weekly,
++			_t_afford,
++			_t_mid,
++			_t_get_qty,
++			_t_inner,
++		]
++	)
++
++
++static func _append_self_row(day: int) -> void:
++	if not _self_header_done:
++		_append_line(
++			"prof_self.csv",
++			"day,stage,seg,usec_inc,usec_exc,calls"
++		)
++		_self_header_done = true
++	var stage: int = 1 if day in STAGE_DAYS else 0
++	## Only emit stage days + always emit key segs; for non-stage emit eval_sail only to keep size down.
++	var names: Array = [
++		"traders.eval_sail",
++		"traders.candidate_loop",
++		"board_for",
++		"visible_samples",
++		"weekly_potential_demand",
++		"max_affordable_qty",
++		"mid_price",
++		"GoodsLedger.get_qty",
++		"simloop.traders",
++		"simloop.tick_day",
++		"opening.place",
++		"engine.boot",
++	]
++	for nm in names:
++		var di: int = _delta_inc(String(nm))
++		var de: int = _delta_exc(String(nm))
++		var dc: int = _delta_calls(String(nm))
++		if di == 0 and de == 0 and dc == 0:
++			continue
++		if stage == 0 and String(nm) != "traders.eval_sail":
++			continue
++		_append_line(
++			"prof_self.csv",
++			"%d,%d,%s,%d,%d,%d" % [day, stage, String(nm), di, de, dc]
++		)
++
++
++static func _append_self_totals() -> void:
++	var names: Array = [
++		"traders.eval_sail",
++		"traders.candidate_loop",
++		"board_for",
++		"visible_samples",
++		"weekly_potential_demand",
++		"max_affordable_qty",
++		"mid_price",
++		"GoodsLedger.get_qty",
++		"simloop.traders",
++		"simloop.tick_day",
++		"opening.place",
++		"engine.boot",
++	]
++	for nm in names:
++		var inc: int = int(_usec_inc.get(String(nm), 0))
++		var exc: int = int(_usec_exc.get(String(nm), 0))
++		var c: int = int(_calls.get(String(nm), 0))
++		if inc == 0 and exc == 0 and c == 0:
++			continue
++		_append_line(
++			"prof_self.csv",
++			"TOTAL,0,%s,%d,%d,%d" % [String(nm), inc, exc, c]
++		)
++
++
++static func _write_meta() -> void:
++	if not _ensure_out():
++		return
++	var avg: String = "缺"
++	if _t_ships_eval > 0:
++		avg = "%.6f" % (float(_t_eval_usec) / float(_t_ships_eval))
++	var lines: PackedStringArray = PackedStringArray([
++		"PROF_PROBE=1",
++		"opening_usec=%d" % _opening_usec,
++		"boot_usec=%d" % _boot_usec,
++		"ships_eval=%d" % _t_ships_eval,
++		"eval_usec_exc_sum=%d" % _t_eval_usec,
++		"avg_usec_per_eval=%s" % avg,
++		"P4_formula=avg_usec_per_eval = sum(traders.eval_sail usec_exc) / ships_eval",
++	])
++	var f: FileAccess = FileAccess.open("%s/prof_meta.txt" % _out_dir, FileAccess.WRITE)
++	if f == null:
++		return
++	for ln in lines:
++		f.store_string(String(ln) + "\n")
++	f.close()
+diff --git a/sim/prof_probe.gd.uid b/sim/prof_probe.gd.uid
+new file mode 100644
+index 0000000..f101a8e
+--- /dev/null
++++ b/sim/prof_probe.gd.uid
+@@ -0,0 +1 @@
++uid://bq7prof1797p01
+diff --git a/sim/sim_engine.gd b/sim/sim_engine.gd
+index 72ae877..02d9cc3 100644
+--- a/sim/sim_engine.gd
++++ b/sim/sim_engine.gd
+@@ -123,6 +123,9 @@ func _run_one_job(
+ 	var seed: int = _job_int(job["seed"])
+ 	var combo: Dictionary = job["combo"]
+ 	var t0: int = Time.get_ticks_msec()
++	## 17-97 PROF: counts/timings only when PROF_PROBE=1; no product-output change.
++	ProfProbe.reset()
++	ProfProbe.begin("engine.job_total")
+ 
+ 	var merged_path: String = "%srun_%d.json" % [MERGED_PARAMS_DIR, run_id]
+ 	var merge_res: Dictionary = SimParamsMerge.merge_to_user(
+@@ -180,6 +183,8 @@ func _run_one_job(
+ 	diag_z.record_boot(traders_on, qual_open, qual_fixture_name)
+ 	if not TradeDesk.has_trade_observers():
+ 		TradeDesk.set_trade_observers([SimTradeObserverFixture.new()])
++	var _prof_boot0: int = Time.get_ticks_usec()
++	ProfProbe.begin("engine.boot")
+ 	var boot_errors: Array = SimLoop.boot(
+ 		String(merge_res["path"]),
+ 		goods_dir,
+@@ -190,12 +195,16 @@ func _run_one_job(
+ 		sea_lanes_dir,
+ 		demand_tables_path
+ 	)
++	ProfProbe.end("engine.boot")
++	ProfProbe.note_boot_usec(Time.get_ticks_usec() - _prof_boot0)
+ 	if not boot_errors.is_empty() or not SimLoop.is_booted():
+ 		diag_z.record_roster_after_boot()
+ 		diag_z.finish()
+ 		TraderRegistry.set_diag_z(null)
+ 		acc.disconnect_ledger()
+ 		sampler.disconnect_unmet()
++		ProfProbe.end("engine.job_total")
++		ProfProbe.finish_job()
+ 		var reason: String = "%s: boot failed: %s" % [ERR_SYS23_07, str(boot_errors)]
+ 		return {
+ 			"summary": _abort_summary(run_id, combo_index, seed, combo, reason, t0),
+@@ -253,12 +262,15 @@ func _run_one_job(
+ 	if not Clock.season_cutoff.is_connected(on_cutoff):
+ 		Clock.season_cutoff.connect(on_cutoff)
+ 
++	ProfProbe.begin("engine.day_loop")
+ 	for day_i in range(total_days):
+ 		var day_num: int = day_i + 1 ## first advance yields day=1
+ 		if _before_day.is_valid():
+ 			_before_day.call(combo_index, day_num)
+ 		## A31／H8／ERR-SYS23-07: collect tick_day errors; do not discard.
++		ProfProbe.day_begin(day_num)
+ 		var day_errors: Array = SimLoop.tick_day()
++		ProfProbe.day_end(day_num)
+ 		if bool(run_state["aborted"]):
+ 			break
+ 		## Explicit SimEngine daily relocate step (after tick_day; R9-65 B1).
+@@ -286,6 +298,7 @@ func _run_one_job(
+ 		## 17-85 B: after day's writes／signals／relocate／sample_daily — day+total only.
+ 		if print_day_progress and not bool(run_state["aborted"]):
+ 			_emit_day_progress(int(Clock.day), total_days)
++	ProfProbe.end("engine.day_loop")
+ 
+ 	if Clock.season_cutoff.is_connected(on_cutoff):
+ 		Clock.season_cutoff.disconnect(on_cutoff)
+@@ -318,6 +331,8 @@ func _run_one_job(
+ 		combo,
+ 		sid
+ 	)
++	ProfProbe.end("engine.job_total")
++	ProfProbe.finish_job()
+ 	return {"summary": summary, "sampler": sampler}
+ 
+ 
+diff --git a/tools/prof_1797/README.txt b/tools/prof_1797/README.txt
+new file mode 100644
+index 0000000..5bbc113
+--- /dev/null
++++ b/tools/prof_1797/README.txt
+@@ -0,0 +1,9 @@
++tools/prof_1797/README.txt
++17-97 PROF probe helpers for spd-1797-p (temporary; delete with branch).
++
++probe-main.patch — apply on top of main 25a3984 to add ProfProbe instrumentation
++identical in intent to the INT tip working tree (counts/timings only).
++
++Env:
++  PROF_PROBE=1
++  PROF_PROBE_OUT=<dir>  # writes prof_days.csv / prof_calls.csv / prof_self.csv / prof_meta.txt
