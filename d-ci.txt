@@ -1,0 +1,34 @@
+# d-ci.txt PACK=17-94 LANE=D
+ASOF_HKT=2026-11-29 09:46:00 Asia/Hong_Kong
+BRANCH=fix-draft-1794-d
+HEAD=abcce0e0ad0e6bbe08236012226d5f8a7f8d4510
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+PRODUCT_TREE=5478c367f45e4e1280fd157e0cefb8bc5a437da3
+PR=https://github.com/wayung0217/Project-Patrician/pull/107
+PR_TITLE=17-94 D / D-149: unify UNIT-DRAFT 0/1/2 → 1/2/3
+PR_STATE=OPEN
+MERGED=no
+WORKFLOW_ON_BRANCH=no
+CI_RUN=https://github.com/wayung0217/Project-Patrician/actions/runs/46211253444
+CI_CONCLUSION=success
+CI_CHECKS=10/10 no failures
+# jobs
+JOB_gut-unit-0=https://github.com/wayung0217/Project-Patrician/actions/runs/46211253444/job/141185247959 success Passing=17
+JOB_gut-unit-1=https://github.com/wayung0217/Project-Patrician/actions/runs/46211253444/job/141185247914 success Passing=16
+JOB_gut-unit-2=https://github.com/wayung0217/Project-Patrician/actions/runs/46211253444/job/141185248015 success Passing=15
+JOB_gut-unit-3=https://github.com/wayung0217/Project-Patrician/actions/runs/46211253444/job/141185248061 success Passing=572
+JOB_gut-unit-gate=https://github.com/wayung0217/Project-Patrician/actions/runs/46211253444/job/141189197135 success
+JOB_gut-ui=https://github.com/wayung0217/Project-Patrician/actions/runs/46211253444/job/141185248005 success Passing=6
+JOB_golden-30d-compare=https://github.com/wayung0217/Project-Patrician/actions/runs/46211253444/job/141185247784 success
+# GUT counts
+GUT_BASELINE_NAMES_FILE=555
+GUT_UNIT_PROPERTY_TOTAL_PASSING_AFTER=620
+GUT_UNIT_PROPERTY_TOTAL_PASSING_BEFORE_EST=619
+GUT_DELTA_THIS_PR=+1
+GUT_ADDED_THIS_PR=test_D149_draft_unify_proofs
+GUT_REMOVED_NAMES=無
+GUT_UI_PASSING=6
+GUT_UNIT_PROPERTY_COUNT_OK=>=555 actual=620
+ORIGIN_MAIN_AT_REPORT=e3f84aa7597bf7f7335ef7cdd587f0c76bfae320
+MERGED_FORWARD=no
+D4_PROOF_TEST=test_D149_draft_unify_proofs passed in CI shard

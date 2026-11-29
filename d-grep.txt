@@ -1,0 +1,141 @@
+# d-grep.txt PACK=17-94 LANE=D
+# PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+# ASOF_HKT=2026-11-29 09:25:13 Asia/Hong_Kong
+# pattern=DRAFT_SHALLOW|DRAFT_MEDIUM|DRAFT_DEEP|SHIP_DRAFT|draft_limit_class|port_draft
+
+tools/csv_import.gd:179:## draft_limit_class: enum UNIT-DRAFT stored as int cell pending SYS-13 (TechSpec D83).
+tools/csv_import.gd:185:	{"name": "draft_limit_class", "type": COL_TYPE_INT},
+tools/csv_import.gd:2281:		def.draft_limit_class = int(row["draft_limit_class"])
+docs/spec/ports.csv:1:port_id,name_zh,is_free_port,draft_limit_class,regime_id
+tests/unit/test_opening_wp24.gd:777:		def.draft_limit_class = 0
+tests/unit/test_lane_f_wp36_1758.gd:173:	## F4②／C-06: type missing from SHIP_DRAFT → error, no silent default 2.
+tests/unit/test_lane_f_wp36_1758.gd:181:	assert_false(ShipRegistry.SHIP_DRAFT.has("SH-NOPE"))
+tests/unit/test_lane_f_wp36_1758.gd:184:	assert_push_error("SHIP_DRAFT missing type")
+tests/unit/test_building_economy_wp23.gd:1128:		def.draft_limit_class = 0
+core/types/port_def.gd:4:## draft_limit_class: stored only; not validated / not used until SYS-13 (Owner B3 / 1-A5).
+core/types/port_def.gd:13:@export var draft_limit_class: int = 0
+docs/spec/05_TechSpec.csv:38:1-A5,SYS-02 PortRegistry,全部（第 3.3 節），含角色變更佇列於 cutoff 生效。,draft_limit_class 屬 SYS-13 船隊：SYS-13 開工前只存不驗，不參與任何邏輯。（Owner 2026-11-17 確認）,03_Systems §2,可做,,,,
+docs/spec/05_TechSpec.csv:98:D 欄位 PortDef,draft_limit_class,港口可容吃水等級,[待審]：欄位照存，不驗證、不參與任何邏輯，直到 SYS-13 船隊開工。（Owner 2026-11-17 確認）,03_Systems D 欄位 PortDef,可做,,,,
+docs/spec/05_TechSpec.csv:605:D-47c,新增匯出 sheet：goods、ports、price_curve（模擬器試跑值，Owner 審，2026-11-20）,盤點發現七類正式資料在 main 皆無；goods、ports、price_curve 在工作簿沒有匯出表。已建三張整張可匯出的 sheet：goods（欄位照 03_Systems 3.2；值取 03A_Goods，價格×1000 轉厘；is_staple 取用途摘要含「剛需」者＝GD-001、002、003、014；is_build_material 取 03A「造船與建築」打勾者＝GD-003、004、010、017、021、024；is_strategic 全部 false，名單未定；season_mask＝15 全年）、ports（port_id、name_zh、is_free_port、draft_limit_class 淺／中／深＝1／2／3、regime_id＝04_Content 政權欄原文、ladder_id 依 03_Systems r2173 對應）、price_curve（weeks、mult 五點，取 03_Systems 附錄 A 預設值）。,三張表的值全部是模擬器試跑值，Owner 審過才匯出；布林寫 true／false、draft_limit_class 的 1／2／3 編碼是暫定，待 17-33 B(1) 回報匯入器實際接受的寫法後對齊。價格與 is_build_material 範圍仍屬 [待審]。,WP-26,R9-15；D-08i；D-45b；03_Systems 3.2、4,,,,
+docs/spec/05_TechSpec.csv:608:D-48a,匯出表對齊匯入器格式（依 Cursor 補查 R9-17，2026-11-20）,goods：布林只接受小寫 true／false，已符合；is_strategic 全 false 可過；season_mask 取 15。ports：欄位只能是 port_id、name_zh、is_free_port、draft_limit_class、regime_id，多欄會被表頭檢查擋下，因此已刪除 ladder_id 欄（WP-35 實作 D-26a 後再加）；draft_limit_class 為整數，PortRegistry 不驗，暫用淺 1／中 2／深 3。price_curve：weeks、mult 兩欄 float，已符合。更正 D-47c 中 ports 含 ladder_id 的描述。,整張匯出時不得加標題或註解列（D-19e 同）；三張仍屬試跑值，匯出後只供模擬器用。,WP-26,R9-17；D-47c；D-26a；D-19e,,,,
+docs/spec/05_TechSpec.csv:1562:R9-17,WP-26 唯讀補查（wp26-followup，main 9d512e1）：全部證實,Cursor 回報（唯讀，指令＋完整原始輸出）：(1) goods 表頭 good_id、name_zh、tier、is_staple、is_build_material、is_strategic、base_price_li、season_mask；ports 表頭 port_id、name_zh、is_free_port、draft_limit_class、regime_id；price_curve 表頭 weeks、mult；布林只接受字面 true／false，draft_limit_class 為 int；ladder_id 在 csv_import 與 PortDef 皆不存在；(2) 其餘 11 種表頭逐欄列出；(3) PortRegistry 不驗 draft_limit_class，GoodCatalog 從不讀 is_strategic 與 is_build_material，全 false 可過；(4) ZONE_POP_MIN、ZONE_OPEN_COST_LI 的 schema 無 length，Params 不因區數報錯；執行期超出索引靜默略過。,D-48a、b、c。三張匯出表已對齊（ports 刪 ladder_id）；ZONE 陣列記 TD-05；階段 2 派工單草稿 17-34 已備，等 Owner 說「確認盤點、開工」。,有證據；無異議；階段 2 待 Owner,2026-11-20,,,,
+docs/spec/05_TechSpec.csv:1606:L6 算術字面量規避：1 + 1、1.0 + 1.0、0 - 1 等寫法出現在 CashLedger、MarketPricer、IntelLedger、SimMetrics、各介面，形同繞過 C-03；不核准為例外，改具名常數（D-84f，併 A2）。L7 ShipRegistry.tick_step 用 arrival_tick ＝＝ tick 判定到港，任何一個 tick 被跳過該船永遠不到港且無錯誤（A28）。L8 PortRegistry.queue_role_change 對 PRODUCER、TERMINAL 的 payload 含 downstream_terminals 鍵靜默放行，規格要求拒絕（A30）。L9 TradeDesk 步驟 6 失敗的反向分錄，對有欠款的行為者不成立（賣出款先抵欠，反向扣款不足）而報 ERR-SYS05-13（A23）。L10 SimCsvOut 寫檔失敗仍回 ok：true；數值近整數時輸出成整數（A34）。L11 Params 的 JSON 數字經 float，超過 2 的 53 次方的金額會失真；SimTransferAcc 的 produced 含開局 GENESIS 入庫（只記錄，不派工）。L12 ShipRegistry 內 SHIP_DRAFT 以船型字串對應吃水等級，規格第 10 節沒有對應表（規格側補）。L13 03_Systems r264 的 FRM-SYS02-01 (2) 仍留原文，15.1 附錄已刪除該驗證（規格側加註）。
+docs/spec/05_TechSpec.csv:1880:◆ 中-2 線 A 規範：int(floor(float × rate ＋ 1e-9))（C-09、N-01）；SHIP_DRAFT 查無時預設 2（N-05 靜默預設）；梯形面積複製一份（N-04，已列缺口）；TOP_N_PRECISE＝3 須列為參數或核准例外。
+docs/spec/05_TechSpec.csv:2638:13-07,WP-30 範圍（待派）,"Autoload ShipRegistry：開局船（FRM-SYS13-06）、hire_crew／fire_crew（04、05，經 SailorPoolProvider，D-14b）、sail（FRM-SYS14-03）、reroute（05）、position（04）、tick_step 抵港（06）、port_draft（FRM-SYS13-11）、HOLD 容量（10）、can_trade(ship_id, port_id)、日結工資累計與季末工資、維修（07、08）；Params 登錄 03_Systems 10.7 全部 PRM。SimLoop：tick 步驟清單加入 ShipRegistry.tick_step(tick)；日結加工資累計；季末在 2.3-05 (b) close_season() 之前加 (1) 工資 (2) 維修。","不做：order_ship、船廠排隊、賣船（WP-31）；交易指令層（航行中不得交易以 can_trade() 提供查詢）。｜★ D-19f（2026-11-19）：日結工資接在 BuildingEconomy.daily_step 與 PopulationModel.daily_step 之後；季末 BuildingEconomy.season_step() → (1) 工資 (2) 維修 → close_season()；sailor_pool_provider.gd＋PopulationModel adapter 由本 WP 交付。｜★ D-20a（2026-11-19）：出航成功後呼叫 GoodsLedger.container_departed(HOLD)，抵港呼叫 set_container_port(HOLD, port_id)；WP-32 合併後才派。",03_Systems 10.5–10.8,待派（Round 8 全合、WP-32 合併後；D-20a）,,,,
+docs/spec/05_TechSpec.csv:3008:17-33,#37 授權合併＋WP-26 唯讀補查匯入器格式（一則訊息，2026-11-20）,【A. #37 授權合併】#37（head a59f4bb）的修正我已審，全部證實，授權以 merge commit 合併。合併前確認 head 仍是 a59f4bb 且 CI 綠；合併後刪除分支 cursor/wp34-formal-demand-7d90，貼 git ls-remote --heads origin 與 git branch -a --list 的完整輸出；回報 merge commit SHA、main 的 GUT 數（預期 353）與 main CI 結果。 【B. 唯讀補查（不寫碼、不開 PR、不改任何檔）】WP-26 階段 1 盤點我已審，全部接受。請再回答四點，每點附原始碼位置與完整原始輸出：(1) csv_import 目前對 goods、ports、price_curve 三種資源的 CSV 表頭、每欄型別，以及布林與列舉欄（is_staple、is_build_material、is_strategic、is_free_port、draft_limit_class、ladder_id）接受的寫法；(2) csv_import 對 role_cells、nodes、regions、lanes、zones、buildings、opening_workshops、build_queue、city_center、opening_public、opening_population 的表頭，同樣逐欄列出；(3) GoodCatalog 與 PortRegistry 對 draft_limit_class、is_strategic 實際驗證什麼（範圍、可否全為 false）；(4) PRM-SYS08-ZONE_POP_MIN 與 ZONE_OPEN_COST_LI 的 params 驗證現在如何檢查陣列長度，是否因各港區數不同而報錯。依 AI_README S9a 逐點回覆。階段 2（寫 sim/）先不開始，Owner 會另說「確認盤點、開工」。,,兩件事一則訊息、各自回報；B 為唯讀，A、B 可並行。合併後刪分支（S9b）。階段 2 須等 Owner commit 最新 docs/spec（v6.99.47）、匯出正式資料並說「確認盤點、開工」。,R9-14；R9-15；D-47a；S9a,已轉發、Cursor 已回報（R9-16、R9-17）,,,
+docs/spec/05_TechSpec.csv:3708: F4 規範（R9-71 中-2）：① int(floor(float(n)*rate+1e-9)) 改成規格的整數算法（ppm 整數相乘後以 floori 整數除法；規格沒寫精度就列缺口停該項，不得自定）；② ShipRegistry.SHIP_DRAFT.get(…, 2) 的預設值刪除：查無船型 → 依 C-06 回報錯誤，不補預設；③ 散商自帶的梯形面積（TRAPEZOID_DENOM 2.0）刪除，改呼叫 MarketPricer 的批量面積函數：把現有 _batch_area 改名為公開 batch_area，參數與回傳不變，原呼叫者一併改名（C-14：PR 描述逐字列出簽章；這是 D-120(b)④ 已核准的介面變更；結果必須與改名前逐格相同，以黃金證明）；④ TOP_N_PRECISE＝3 改讀 PRM-SYS17-TOP_N_PRECISE（03_Systems 17.1 附錄 A；試驗值 3 只寫入情境檔，缺鍵拒絕啟動）。四項各交 diff 與 S9a E 掃描。
+tests/unit/test_port_registry.gd:337:	# draft_limit_class stored, unused (B3).
+tests/unit/test_port_registry.gd:338:	assert_true(port.get("draft_limit_class") != null)
+autoload/ship_registry.gd:72:const DRAFT_SHALLOW := 0
+autoload/ship_registry.gd:73:const DRAFT_MEDIUM := 1
+autoload/ship_registry.gd:74:const DRAFT_DEEP := 2
+autoload/ship_registry.gd:76:const SHIP_DRAFT := {
+autoload/ship_registry.gd:77:	"SH-01": DRAFT_SHALLOW,
+autoload/ship_registry.gd:78:	"SH-02": DRAFT_MEDIUM,
+autoload/ship_registry.gd:79:	"SH-03": DRAFT_MEDIUM,
+autoload/ship_registry.gd:80:	"SH-04": DRAFT_DEEP,
+autoload/ship_registry.gd:298:	var ship_draft: int = int(SHIP_DRAFT.get(String(s.type), DRAFT_DEEP))
+autoload/ship_registry.gd:299:	var dest_draft: int = port_draft(dest_port)
+autoload/ship_registry.gd:301:		_record(ERR_SYS14_02, "draft", ship_draft, "ship draft exceeds dest port_draft")
+autoload/ship_registry.gd:349:	var ship_draft: int = int(SHIP_DRAFT.get(String(s.type), DRAFT_DEEP))
+autoload/ship_registry.gd:350:	if ship_draft > port_draft(dest_port):
+autoload/ship_registry.gd:351:		_record(ERR_SYS14_02, "draft", ship_draft, "ship draft exceeds dest port_draft")
+autoload/ship_registry.gd:465:func port_draft(port_id: StringName) -> int:
+autoload/ship_registry.gd:467:	assert(_loaded, "ShipRegistry.port_draft before load")
+autoload/ship_registry.gd:472:	var base: int = int(port.draft_limit_class)
+autoload/ship_registry.gd:477:	return mini(DRAFT_DEEP, boosted)
+tests/unit/test_offtake_wp32.gd:548:		def.draft_limit_class = 0
+docs/spec/03_Systems.csv:261:D 欄位 PortDef,draft_limit_class,港口可容吃水等級,enum UNIT-DRAFT,[待審],供 SYS-13 吃水比對（OQ-04）,,,,,,,,,,,,,,,
+docs/spec/03_Systems.csv:1715:上游,SYS-02（PortDef.draft_limit_class）、SYS-03（HOLD 容器、TRADE／LOAD／UNLOAD、CapacityProvider）、SYS-04（報價）、SYS-05（現金、ChargeSchedule）、SYS-07（待聘人口）、SYS-08（船廠、碼頭等級）；D-07 子日 tick,,,,,,,,,,,,,,,,,,,
+docs/spec/03_Systems.csv:1744:CF-67,港口吃水是靜態還是動態,PortDef.draft_limit_class 載入後唯讀（SYS-02）,碼頭升級會改寫吃水（CB-06）,OQ-16g,已裁決（OQ-16）,,,,,,,,,,,,,,,
+docs/spec/03_Systems.csv:1789:B 輸入,—,"航道圖 nodes／regions／lanes.csv（04_Content 第 8 節，Owner 2026-11-18 審定）｜船型表（10.6）與 PRM（10.7）｜港口基本吃水 PortDef.draft_limit_class｜碼頭與船廠等級 BuildingEconomy.public_level(port, CB-06／CB-08)｜乞丐（待聘）經注入的 SailorPoolProvider（D-14b：beggars／hire_sailors／release_sailors，PopulationModel 於 WP-21 實作）｜現金 SYS-05｜船艙庫存 SYS-03｜當前 tick SYS-00",—,Draft,OQ-16g、16n,,,,,,,,,,,,,,,
+docs/spec/03_Systems.csv:1799:H 可觀察性,Autoload ShipRegistry（D-14c 定名）,"ship_ids(owner) -> Array；ship_info(ship_id) -> Dictionary；order_ship(actor, port_id, type) -> int（成功回 order_id、失敗 0）；hire_crew(actor, ship_id, n) -> int；fire_crew(actor, ship_id, n) -> int；sail(actor, ship_id, dest_port) -> int（成功回 arrival_tick、失敗 0）；reroute(actor, ship_id, dest_port) -> int；sell_ship(actor, ship_id) -> int（成功回回收款、失敗 0）；position(ship_id) -> Dictionary；port_draft(port_id) -> int；can_trade(ship_id, port_id) -> bool（DOCKED 且同港才為 true，OQ-16h）；tick_step(tick)；daily_step(day)；cutoff_step(season)；validate() -> Array；last_error() -> Dictionary",GDScript,Owner 定名（D-14c）,R2-05 回傳約定,,,,,,,,,,,,,,,
+docs/spec/03_Systems.csv:1841:FRM-SYS13-11,SYS-13,"港口現行吃水：port_draft ＝ MIN(DEEP, PortDef.draft_limit_class ＋ MAX(0, 碼頭等級 − 1))；無碼頭以 0 級計（OQ-16g；04A CB-06「松江由淺升深要連升兩級」）；進港條件：船吃水 ≤ port_draft",PortDef、CB-06 等級,級距,查詢,Draft,,,,,,,,,,,,,,
+docs/spec/03_Systems.csv:1844:FRM-SYS14-03,SYS-14,出航：驗（DOCKED、dest ≠ port、crew ≥ CREW[type]、船吃水 ≤ port_draft(dest)、有路）→ path ＝ FRM-02；leg_start_tick ＝ depart_tick ＝ 當前 tick；arrival_tick ＝ depart_tick ＋ Σ waypoints × TICKS_PER_WAYPOINT[type]；state SAILING、port_id null；last_port_departure_tick ＝ depart_tick；發 ship_departed,ship、dest,arrival_tick／ERR,即時,Draft,,,,,,,,,,,,,,
+docs/spec/03_Systems.csv:1864:ERR-SYS14-02,目的港吃水不足（船吃水 > port_draft）,拒絕出航／改道,U-56,,,,,,,,,,,,,,,,,
+docs/spec/03_Systems.csv:1893:TST-SYS13-14,松江無碼頭 → 碼頭一、二、三級,port_draft,淺 → 淺 → 中 → 深,,,,,,,,,,,,,,,,,
+autoload/trader_registry.gd:1039:	if not ShipRegistry.SHIP_DRAFT.has(type_s):
+autoload/trader_registry.gd:1041:			_err(ERR_SYS17_04, "ship_type", type_s, "SHIP_DRAFT missing type (C-06; no default)")
+autoload/trader_registry.gd:1043:		push_error("TraderRegistry: SHIP_DRAFT missing type %s (C-06)" % type_s)
+autoload/trader_registry.gd:1045:	var ship_draft: int = int(ShipRegistry.SHIP_DRAFT[type_s])
+autoload/trader_registry.gd:1046:	return ship_draft <= ShipRegistry.port_draft(dest)
+tests/unit/test_building_economy_wp19.gd:836:		def.draft_limit_class = 0
+autoload/port_registry.gd:4:## draft_limit_class stored on PortDef only — no validation / no logic (Owner B3 / 1-A5).
+tests/unit/test_perf_afford_1787.gd:291:		def.draft_limit_class = 0
+docs/spec/AI_README.csv:118:ports,★ CSV 匯出專用（整張匯出為 ports.csv）：16 港，欄位只有 port_id、name_zh、is_free_port、draft_limit_class（淺 1／中 2／深 3，暫定）、regime_id；不含 ladder_id（WP-35 後再加）；試跑值（D-47c、D-48a）,Draft（待 Owner 審）,2026-11-20,,
+docs/spec/AI_README.csv:308:2026-11-17,v6.41,05_TechSpec 升 v0.4，回應 Cursor 規格檢查：A1 CI 做法（GitHub Actions＋Godot 4.7.2 headless＋GUT）寫入 D48；A2 WP-00 不登錄 Autoload、不寫 stub（D23、E271）；B1 03_Systems D515／D516 引用勘誤（B467、B470）；B2 weekly_consumption 統一為 int（D177）；B3 draft_limit_class 與 HOLD 容量歸屬改為 SYS-13 船隊（D27／D28／D83）；B8 CSV 對帳規則（D7）；B-06 舊狀態清理。B4–B7 屬 Phase 0 不適用或已有規定，不改。,05_TechSpec、03_Systems、AI_README,,
+tests/unit/test_r972_cash_stock_cap_1769.gd:266:		def.draft_limit_class = 0
+data/ports/PT-09.tres:152:draft_limit_class = 2
+tests/unit/test_building_economy_wp63.gd:552:		def.draft_limit_class = 0
+data/ports/PT-02.tres:155:draft_limit_class = 2
+tests/unit/test_goods_ledger.gd:802:		def.draft_limit_class = 0
+data/ports/PT-06.tres:155:draft_limit_class = 2
+tests/unit/test_population_model_wp21.gd:806:		def.draft_limit_class = 0
+tests/unit/test_perf_afford_1788.gd:350:		def.draft_limit_class = 0
+data/ports/PT-07.tres:158:draft_limit_class = 2
+tests/unit/test_trade_desk_wp33.gd:773:		def.draft_limit_class = 0
+data/ports/PT-12.tres:157:draft_limit_class = 3
+tests/unit/test_sim_loop.gd:897:		def.draft_limit_class = 0
+data/ports/PT-10.tres:155:draft_limit_class = 1
+data/ports/PT-13.tres:157:draft_limit_class = 2
+tests/unit/test_market_pricer.gd:685:		def.draft_limit_class = 0
+data/ports/PT-04.tres:158:draft_limit_class = 2
+tests/unit/test_building_economy_wp18.gd:469:		def.draft_limit_class = 0
+tests/unit/test_ship_registry_wp30.gd:182:	# PT-10 draft_limit_class=0 (淺); SH-04 draft=DEEP=2.
+tests/unit/test_ship_registry_wp30.gd:283:	assert_eq(int(port.draft_limit_class), 0)
+tests/unit/test_ship_registry_wp30.gd:287:	assert_eq(ShipRegistry.port_draft(StringName(PT_SONG)), ShipRegistry.DRAFT_SHALLOW)
+tests/unit/test_ship_registry_wp30.gd:289:	assert_eq(ShipRegistry.port_draft(StringName(PT_SONG)), ShipRegistry.DRAFT_SHALLOW)
+tests/unit/test_ship_registry_wp30.gd:291:	assert_eq(ShipRegistry.port_draft(StringName(PT_SONG)), ShipRegistry.DRAFT_MEDIUM)
+tests/unit/test_ship_registry_wp30.gd:293:	assert_eq(ShipRegistry.port_draft(StringName(PT_SONG)), ShipRegistry.DRAFT_DEEP)
+tests/unit/test_ship_registry_wp30.gd:603:			def.draft_limit_class = 0
+tests/unit/test_ship_registry_wp30.gd:605:			def.draft_limit_class = 2
+tests/unit/test_ship_registry_wp30.gd:607:			def.draft_limit_class = 1
+data/ports/PT-14.tres:158:draft_limit_class = 2
+data/ports/PT-08.tres:153:draft_limit_class = 3
+tests/unit/test_sys23_wp26_b.gd:692:		def.draft_limit_class = 0
+tests/unit/test_population_model_wp55.gd:359:		def.draft_limit_class = 0
+data/ports/PT-05.tres:158:draft_limit_class = 1
+tests/property/test_PROP_transfer_all_or_nothing.gd:185:		def.draft_limit_class = 0
+tests/unit/test_population_model_wp51.gd:435:		def.draft_limit_class = 0
+data/ports/PT-16.tres:155:draft_limit_class = 2
+tests/property/test_PROP_goods_conservation.gd:176:		def.draft_limit_class = 0
+tests/unit/test_wp56_cash_market_trade.gd:374:		def.draft_limit_class = 0
+data/ports/PT-11.tres:156:draft_limit_class = 2
+tests/property/test_PROP_determinism.gd:240:		def.draft_limit_class = 0
+data/ports/PT-15.tres:156:draft_limit_class = 3
+tests/unit/test_sys23_wp26_a.gd:551:		def.draft_limit_class = 0
+tests/property/test_PROP_market_quote_bounds.gd:171:		def.draft_limit_class = 0
+data/ports/PT-03.tres:157:draft_limit_class = 3
+tests/helpers/fixture_builders.gd:57:	draft_limit_class: int = 0
+tests/helpers/fixture_builders.gd:72:		def.draft_limit_class = draft_limit_class
+data/ports/PT-01.tres:157:draft_limit_class = 2
+tests/fixtures/d08i_import_ok/ports.csv:1:port_id,name_zh,is_free_port,draft_limit_class,regime_id
+tests/fixtures/wp17_bad_fk/ports.csv:1:port_id,name_zh,is_free_port,draft_limit_class,regime_id
+tests/fixtures/port_def_valid.csv:1:port_id,name_zh,is_free_port,draft_limit_class,regime_id
+tests/fixtures/d08i_import_bad_goods/ports.csv:1:port_id,name_zh,is_free_port,draft_limit_class,regime_id
+tests/fixtures/wp18_import_ok/ports.csv:1:port_id,name_zh,is_free_port,draft_limit_class,regime_id
+tests/fixtures/wp17_bad_all_or_nothing/ports.csv:1:port_id,name_zh,is_free_port,draft_limit_class,regime_id
+tests/fixtures/wp17_import_ok/ports.csv:1:port_id,name_zh,is_free_port,draft_limit_class,regime_id
+tests/fixtures/wp24_pop_ok/ports.csv:1:port_id,name_zh,is_free_port,draft_limit_class,regime_id
+tests/fixtures/wp21_d18a_recipe/ports.csv:1:port_id,name_zh,is_free_port,draft_limit_class,regime_id
+tests/fixtures/sim_loop_opening/ports.csv:1:port_id,name_zh,is_free_port,draft_limit_class,regime_id
+tests/fixtures/wp21_bad_qty_neg/ports.csv:1:port_id,name_zh,is_free_port,draft_limit_class,regime_id
+tests/fixtures/wp18_bad_public_slots/ports.csv:1:port_id,name_zh,is_free_port,draft_limit_class,regime_id
+tests/fixtures/wp17_bad_build_class/ports.csv:1:port_id,name_zh,is_free_port,draft_limit_class,regime_id
+tests/fixtures/wp17_bad_open_at_start/ports.csv:1:port_id,name_zh,is_free_port,draft_limit_class,regime_id
+tests/fixtures/wp17_bad_unique/ports.csv:1:port_id,name_zh,is_free_port,draft_limit_class,regime_id
+tests/fixtures/wp17_bad_cb_id/ports.csv:1:port_id,name_zh,is_free_port,draft_limit_class,regime_id
+tests/fixtures/wp17_bad_int_negative/ports.csv:1:port_id,name_zh,is_free_port,draft_limit_class,regime_id
+
+## UNAUTHORIZED (listed; not changed) D1/D3
+core/types/port_def.gd:13 @export var draft_limit_class: int = 0  # PortDef silent export default; D3 gap
+autoload/ship_registry.gd:298/349 SHIP_DRAFT.get(..., DRAFT_DEEP)  # silent default; D3 gap leave
+autoload/port_registry.gd comments draft_limit_class store-only
+tools/csv_import.gd draft_limit_class COL_TYPE_INT import (no encode change)
+docs/spec/** ports.csv AI_README 03_Systems 05_TechSpec draft mentions — D3 no docs/spec
+data/ports/*.tres already {1,2,3} — no change
+docs/spec/ports.csv already {1,2,3} — no change
+CB-06 / BuildingEconomy.public_level dock boost — D3 no CB-06 change
+PRM / scenarios / sim/ — D3 no
+tests/unit/test_lane_f_wp36_1758.gd SHIP_DRAFT missing-type C-06 probe — no draft encode change
+tests/unit/test_port_registry.gd draft_limit_class stored assert — no literal 0/1/2 encode

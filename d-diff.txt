@@ -1,0 +1,483 @@
+diff --git a/autoload/ship_registry.gd b/autoload/ship_registry.gd
+index 73e90c6..3ad2d79 100644
+--- a/autoload/ship_registry.gd
++++ b/autoload/ship_registry.gd
+@@ -68,10 +68,10 @@ const PLAYER_ACTOR := &"ACT-PLAYER"
+ 
+ const SHIP_ID_FMT := "SHIP:%04d"
+ 
+-## UNIT-DRAFT ints (fixtures use 0=淺; TST-SYS13-14 ladder).
+-const DRAFT_SHALLOW := 0
+-const DRAFT_MEDIUM := 1
+-const DRAFT_DEEP := 2
++## UNIT-DRAFT ints（1 淺／2 中／3 深，D-149）。
++const DRAFT_SHALLOW := 1
++const DRAFT_MEDIUM := 2
++const DRAFT_DEEP := 3
+ 
+ const SHIP_DRAFT := {
+ 	"SH-01": DRAFT_SHALLOW,
+diff --git a/tests/fixtures/sim_loop_opening/ports.csv b/tests/fixtures/sim_loop_opening/ports.csv
+index 854115c..10f5ac0 100644
+--- a/tests/fixtures/sim_loop_opening/ports.csv
++++ b/tests/fixtures/sim_loop_opening/ports.csv
+@@ -1,17 +1,17 @@
+ port_id,name_zh,is_free_port,draft_limit_class,regime_id
+-PT-01,港1,true,0,RG-TEST
+-PT-02,港2,true,0,RG-TEST
+-PT-03,港3,true,0,RG-TEST
+-PT-04,港4,true,0,RG-TEST
+-PT-05,港5,true,0,RG-TEST
+-PT-06,港6,true,0,RG-TEST
+-PT-07,港7,true,0,RG-TEST
+-PT-08,港8,true,0,RG-TEST
+-PT-09,港9,false,0,RG-TEST
+-PT-10,港10,false,0,RG-TEST
+-PT-11,港11,false,0,RG-TEST
+-PT-12,港12,false,0,RG-TEST
+-PT-13,港13,false,0,RG-TEST
+-PT-14,港14,false,0,RG-TEST
+-PT-15,港15,false,0,RG-TEST
+-PT-16,港16,false,0,RG-TEST
++PT-01,港1,true,3,RG-TEST
++PT-02,港2,true,3,RG-TEST
++PT-03,港3,true,3,RG-TEST
++PT-04,港4,true,3,RG-TEST
++PT-05,港5,true,3,RG-TEST
++PT-06,港6,true,3,RG-TEST
++PT-07,港7,true,3,RG-TEST
++PT-08,港8,true,3,RG-TEST
++PT-09,港9,false,3,RG-TEST
++PT-10,港10,false,3,RG-TEST
++PT-11,港11,false,3,RG-TEST
++PT-12,港12,false,3,RG-TEST
++PT-13,港13,false,3,RG-TEST
++PT-14,港14,false,3,RG-TEST
++PT-15,港15,false,3,RG-TEST
++PT-16,港16,false,3,RG-TEST
+diff --git a/tests/fixtures/wp24_pop_ok/ports.csv b/tests/fixtures/wp24_pop_ok/ports.csv
+index b4f96f9..cbf9d41 100644
+--- a/tests/fixtures/wp24_pop_ok/ports.csv
++++ b/tests/fixtures/wp24_pop_ok/ports.csv
+@@ -1,3 +1,3 @@
+ port_id,name_zh,is_free_port,draft_limit_class,regime_id
+ PT-01,月港,true,1,RG-MING
+-PT-10,魍港,false,0,RG-MING
++PT-10,魍港,false,3,RG-MING
+diff --git a/tests/helpers/fixture_builders.gd b/tests/helpers/fixture_builders.gd
+index dac2f2f..fb1233d 100644
+--- a/tests/helpers/fixture_builders.gd
++++ b/tests/helpers/fixture_builders.gd
+@@ -54,7 +54,7 @@ static func build_valid_ports(
+ 	port_count: int,
+ 	dir: String,
+ 	free_count: int = -1,
+-	draft_limit_class: int = 0
++	draft_limit_class: int = 3  ## D-149 unrelated default→DEEP
+ ) -> String:
+ 	## Minimal valid PortRegistry fixture: PT-01 PRODUCER, others TERMINAL.
+ 	wipe_dir(dir)
+diff --git a/tests/property/test_PROP_determinism.gd b/tests/property/test_PROP_determinism.gd
+index 8a918db..2eacd1b 100644
+--- a/tests/property/test_PROP_determinism.gd
++++ b/tests/property/test_PROP_determinism.gd
+@@ -237,7 +237,7 @@ func _build_valid_ports(port_count: int, dir: String) -> String:
+ 		def.port_id = port_id
+ 		def.name_zh = "港%d" % n
+ 		def.is_free_port = i < free_count
+-		def.draft_limit_class = 0
++		def.draft_limit_class = 3  ## D-149 unrelated→DEEP
+ 		def.regime_id = "RG-TEST"
+ 		def.role_cells = {}
+ 		for good_variant in good_ids:
+diff --git a/tests/property/test_PROP_goods_conservation.gd b/tests/property/test_PROP_goods_conservation.gd
+index d5ca9bf..aa7a0ee 100644
+--- a/tests/property/test_PROP_goods_conservation.gd
++++ b/tests/property/test_PROP_goods_conservation.gd
+@@ -173,7 +173,7 @@ func _build_valid_ports(port_count: int, dir: String) -> String:
+ 		def.port_id = port_id
+ 		def.name_zh = "港%d" % n
+ 		def.is_free_port = i < free_count
+-		def.draft_limit_class = 0
++		def.draft_limit_class = 3  ## D-149 unrelated→DEEP
+ 		def.regime_id = "RG-TEST"
+ 		def.role_cells = {}
+ 		for good_variant in good_ids:
+diff --git a/tests/property/test_PROP_market_quote_bounds.gd b/tests/property/test_PROP_market_quote_bounds.gd
+index 8fd82f2..ff9932e 100644
+--- a/tests/property/test_PROP_market_quote_bounds.gd
++++ b/tests/property/test_PROP_market_quote_bounds.gd
+@@ -168,7 +168,7 @@ func _build_valid_ports(port_count: int, dir: String) -> String:
+ 		def.port_id = port_id
+ 		def.name_zh = "港%d" % n
+ 		def.is_free_port = i < free_count
+-		def.draft_limit_class = 0
++		def.draft_limit_class = 3  ## D-149 unrelated→DEEP
+ 		def.regime_id = "RG-TEST"
+ 		def.role_cells = {}
+ 		for good_variant in good_ids:
+diff --git a/tests/property/test_PROP_transfer_all_or_nothing.gd b/tests/property/test_PROP_transfer_all_or_nothing.gd
+index 3ac8805..f3d6d2a 100644
+--- a/tests/property/test_PROP_transfer_all_or_nothing.gd
++++ b/tests/property/test_PROP_transfer_all_or_nothing.gd
+@@ -182,7 +182,7 @@ func _build_valid_ports(port_count: int, dir: String) -> String:
+ 		def.port_id = port_id
+ 		def.name_zh = "港%d" % n
+ 		def.is_free_port = i < free_count
+-		def.draft_limit_class = 0
++		def.draft_limit_class = 3  ## D-149 unrelated→DEEP
+ 		def.regime_id = "RG-TEST"
+ 		def.role_cells = {}
+ 		for good_variant in good_ids:
+diff --git a/tests/unit/test_building_economy_wp18.gd b/tests/unit/test_building_economy_wp18.gd
+index d048d3b..7b385b7 100644
+--- a/tests/unit/test_building_economy_wp18.gd
++++ b/tests/unit/test_building_economy_wp18.gd
+@@ -466,7 +466,7 @@ func _build_valid_ports(port_count: int, dir: String) -> String:
+ 		def.port_id = port_id
+ 		def.name_zh = "港%d" % n
+ 		def.is_free_port = i < free_count
+-		def.draft_limit_class = 0
++		def.draft_limit_class = 3  ## D-149 unrelated→DEEP
+ 		def.regime_id = "RG-TEST"
+ 		def.role_cells = {}
+ 		for good_variant in good_ids:
+diff --git a/tests/unit/test_building_economy_wp19.gd b/tests/unit/test_building_economy_wp19.gd
+index 82cc506..62e4394 100644
+--- a/tests/unit/test_building_economy_wp19.gd
++++ b/tests/unit/test_building_economy_wp19.gd
+@@ -833,7 +833,7 @@ func _build_valid_ports(port_count: int, dir: String) -> String:
+ 		def.port_id = port_id
+ 		def.name_zh = "港%d" % n
+ 		def.is_free_port = i < free_count
+-		def.draft_limit_class = 0
++		def.draft_limit_class = 3  ## D-149 unrelated→DEEP
+ 		def.regime_id = "RG-TEST"
+ 		def.role_cells = {}
+ 		for good_variant in good_ids:
+diff --git a/tests/unit/test_building_economy_wp23.gd b/tests/unit/test_building_economy_wp23.gd
+index 2c2dc3e..9e36533 100644
+--- a/tests/unit/test_building_economy_wp23.gd
++++ b/tests/unit/test_building_economy_wp23.gd
+@@ -1125,7 +1125,7 @@ func _build_valid_ports(port_count: int, dir: String) -> String:
+ 		def.port_id = port_id
+ 		def.name_zh = "港%d" % (i + 1)
+ 		def.is_free_port = i < free_count
+-		def.draft_limit_class = 0
++		def.draft_limit_class = 3  ## D-149 unrelated→DEEP
+ 		def.regime_id = "RG-TEST"
+ 		def.role_cells = {}
+ 		for gv in good_ids:
+diff --git a/tests/unit/test_building_economy_wp63.gd b/tests/unit/test_building_economy_wp63.gd
+index 0ec017c..a0cec93 100644
+--- a/tests/unit/test_building_economy_wp63.gd
++++ b/tests/unit/test_building_economy_wp63.gd
+@@ -549,7 +549,7 @@ func _build_valid_ports(port_count: int, dir: String) -> String:
+ 		def.port_id = port_id
+ 		def.name_zh = "港%d" % (i + 1)
+ 		def.is_free_port = i < free_count
+-		def.draft_limit_class = 0
++		def.draft_limit_class = 3  ## D-149 unrelated→DEEP
+ 		def.regime_id = "RG-TEST"
+ 		def.role_cells = {}
+ 		for gv in good_ids:
+diff --git a/tests/unit/test_goods_ledger.gd b/tests/unit/test_goods_ledger.gd
+index fb41cb1..70e2dc6 100644
+--- a/tests/unit/test_goods_ledger.gd
++++ b/tests/unit/test_goods_ledger.gd
+@@ -799,7 +799,7 @@ func _build_valid_ports(port_count: int, dir: String, free_count: int = -1) -> S
+ 		def.port_id = port_id
+ 		def.name_zh = "港%d" % n
+ 		def.is_free_port = i < free_count
+-		def.draft_limit_class = 0
++		def.draft_limit_class = 3  ## D-149 unrelated→DEEP
+ 		def.regime_id = "RG-TEST"
+ 		def.role_cells = {}
+ 		for good_variant in good_ids:
+diff --git a/tests/unit/test_market_pricer.gd b/tests/unit/test_market_pricer.gd
+index 62a32ba..55a5054 100644
+--- a/tests/unit/test_market_pricer.gd
++++ b/tests/unit/test_market_pricer.gd
+@@ -682,7 +682,7 @@ func _build_valid_ports(port_count: int, dir: String, free_count: int = -1) -> S
+ 		def.port_id = port_id
+ 		def.name_zh = "港%d" % n
+ 		def.is_free_port = i < free_count
+-		def.draft_limit_class = 0
++		def.draft_limit_class = 3  ## D-149 unrelated→DEEP
+ 		def.regime_id = "RG-TEST"
+ 		def.role_cells = {}
+ 		for good_variant in good_ids:
+diff --git a/tests/unit/test_offtake_wp32.gd b/tests/unit/test_offtake_wp32.gd
+index c6148ab..abe4fa2 100644
+--- a/tests/unit/test_offtake_wp32.gd
++++ b/tests/unit/test_offtake_wp32.gd
+@@ -545,7 +545,7 @@ func _build_valid_ports(port_count: int, dir: String) -> String:
+ 		def.port_id = port_id
+ 		def.name_zh = "港%d" % n
+ 		def.is_free_port = i < free_count
+-		def.draft_limit_class = 0
++		def.draft_limit_class = 3  ## D-149 unrelated→DEEP
+ 		def.regime_id = "RG-TEST"
+ 		def.role_cells = {}
+ 		for good_variant in good_ids:
+diff --git a/tests/unit/test_opening_wp24.gd b/tests/unit/test_opening_wp24.gd
+index a75bf23..5734c8a 100644
+--- a/tests/unit/test_opening_wp24.gd
++++ b/tests/unit/test_opening_wp24.gd
+@@ -774,7 +774,7 @@ func _build_ports(port_count: int, dir: String) -> String:
+ 		if port_id == PORT_HOME:
+ 			def.name_zh = "魍港"
+ 		def.is_free_port = i < free_count
+-		def.draft_limit_class = 0
++		def.draft_limit_class = 3  ## D-149 unrelated→DEEP
+ 		def.regime_id = "RG-TEST"
+ 		def.role_cells = {}
+ 		for gv in good_ids:
+diff --git a/tests/unit/test_perf_afford_1787.gd b/tests/unit/test_perf_afford_1787.gd
+index c9d2409..9effba2 100644
+--- a/tests/unit/test_perf_afford_1787.gd
++++ b/tests/unit/test_perf_afford_1787.gd
+@@ -288,7 +288,7 @@ func _build_ports(port_count: int, dir: String) -> String:
+ 		def.port_id = port_id
+ 		def.name_zh = "港%d" % n
+ 		def.is_free_port = i < free_count
+-		def.draft_limit_class = 0
++		def.draft_limit_class = 3  ## D-149 unrelated→DEEP
+ 		def.regime_id = "RG-TEST"
+ 		def.role_cells = {}
+ 		for good_variant in good_ids:
+diff --git a/tests/unit/test_perf_afford_1788.gd b/tests/unit/test_perf_afford_1788.gd
+index 35d4222..137bcdd 100644
+--- a/tests/unit/test_perf_afford_1788.gd
++++ b/tests/unit/test_perf_afford_1788.gd
+@@ -347,7 +347,7 @@ func _build_ports(port_count: int, dir: String) -> String:
+ 		def.port_id = port_id
+ 		def.name_zh = "港%d" % n
+ 		def.is_free_port = i < free_count
+-		def.draft_limit_class = 0
++		def.draft_limit_class = 3  ## D-149 unrelated→DEEP
+ 		def.regime_id = "RG-TEST"
+ 		def.role_cells = {}
+ 		for good_variant in good_ids:
+diff --git a/tests/unit/test_population_model_wp21.gd b/tests/unit/test_population_model_wp21.gd
+index 220f1c9..958d406 100644
+--- a/tests/unit/test_population_model_wp21.gd
++++ b/tests/unit/test_population_model_wp21.gd
+@@ -803,7 +803,7 @@ func _build_valid_ports(port_count: int, dir: String) -> String:
+ 		def.port_id = port_id
+ 		def.name_zh = "港%d" % n
+ 		def.is_free_port = i < free_count
+-		def.draft_limit_class = 0
++		def.draft_limit_class = 3  ## D-149 unrelated→DEEP
+ 		def.regime_id = "RG-TEST"
+ 		def.role_cells = {}
+ 		for good_variant in good_ids:
+diff --git a/tests/unit/test_population_model_wp51.gd b/tests/unit/test_population_model_wp51.gd
+index 28c491c..bacf4b8 100644
+--- a/tests/unit/test_population_model_wp51.gd
++++ b/tests/unit/test_population_model_wp51.gd
+@@ -432,7 +432,7 @@ func _build_valid_ports(port_count: int, dir: String) -> String:
+ 		def.port_id = port_id
+ 		def.name_zh = "港%d" % n
+ 		def.is_free_port = i < free_count
+-		def.draft_limit_class = 0
++		def.draft_limit_class = 3  ## D-149 unrelated→DEEP
+ 		def.regime_id = "RG-TEST"
+ 		def.role_cells = {}
+ 		for good_variant in good_ids:
+diff --git a/tests/unit/test_population_model_wp55.gd b/tests/unit/test_population_model_wp55.gd
+index a4523bc..9873605 100644
+--- a/tests/unit/test_population_model_wp55.gd
++++ b/tests/unit/test_population_model_wp55.gd
+@@ -356,7 +356,7 @@ func _build_valid_ports(port_count: int, dir: String) -> String:
+ 		def.port_id = port_id
+ 		def.name_zh = "港%d" % n
+ 		def.is_free_port = i < free_count
+-		def.draft_limit_class = 0
++		def.draft_limit_class = 3  ## D-149 unrelated→DEEP
+ 		def.regime_id = "RG-TEST"
+ 		def.role_cells = {}
+ 		for good_variant in good_ids:
+diff --git a/tests/unit/test_r972_cash_stock_cap_1769.gd b/tests/unit/test_r972_cash_stock_cap_1769.gd
+index a9cbfef..8c5f3cc 100644
+--- a/tests/unit/test_r972_cash_stock_cap_1769.gd
++++ b/tests/unit/test_r972_cash_stock_cap_1769.gd
+@@ -263,7 +263,7 @@ func _build_ports(port_count: int, dir: String) -> String:
+ 		def.port_id = port_id
+ 		def.name_zh = "港%d" % n
+ 		def.is_free_port = i < free_count
+-		def.draft_limit_class = 0
++		def.draft_limit_class = 3  ## D-149 unrelated→DEEP
+ 		def.regime_id = "RG-TEST"
+ 		def.role_cells = {}
+ 		for good_variant in good_ids:
+diff --git a/tests/unit/test_ship_registry_wp30.gd b/tests/unit/test_ship_registry_wp30.gd
+index e9ad804..0d62d48 100644
+--- a/tests/unit/test_ship_registry_wp30.gd
++++ b/tests/unit/test_ship_registry_wp30.gd
+@@ -179,7 +179,7 @@ func test_TST_SYS14_05_fuzhou_naha_arrival_tick() -> void:
+ 
+ func test_TST_SYS14_07_deep_ship_shallow_port_err02() -> void:
+ 	_boot_ship_registry()
+-	# PT-10 draft_limit_class=0 (淺); SH-04 draft=DEEP=2.
++	# PT-10 draft_limit_class=DRAFT_SHALLOW (淺); SH-04 draft=DRAFT_DEEP. D-149.
+ 	var cap: int = int(Params.get_value(StringName(PRM_CREW))["SH-04"])
+ 	var sid: StringName = ShipRegistry.spawn_docked_ship(&"SH-04", ACTOR, StringName(PT_FUZHOU), cap)
+ 	var before: Dictionary = ShipRegistry.ship_info(sid)
+@@ -277,10 +277,10 @@ func test_TST_SYS13_13_hold_trade_while_sailing_err03() -> void:
+ 
+ func test_TST_SYS13_14_songjiang_dock_draft_ladder() -> void:
+ 	_boot_ship_registry()
+-	# Ensure Songjiang base draft = 淺 (0).
++	# Ensure Songjiang base draft = 淺（DRAFT_SHALLOW）. D-149.
+ 	var port: PortDef = PortRegistry.get_port(PT_SONG)
+ 	assert_true(port != null)
+-	assert_eq(int(port.draft_limit_class), 0)
++	assert_eq(int(port.draft_limit_class), ShipRegistry.DRAFT_SHALLOW)
+ 	# Force BuildingEconomy loaded flag so public_level is consulted.
+ 	BuildingEconomy._loaded = true
+ 	BuildingEconomy._buildings_by_port[PT_SONG] = []
+@@ -295,6 +295,55 @@ func test_TST_SYS13_14_songjiang_dock_draft_ladder() -> void:
+ 	BuildingEconomy._buildings_by_port = {}
+ 
+ 
++func test_D149_draft_unify_proofs() -> void:
++	## D-149／D4: SH-03→淺拒、SH-04→中拒、SH-01任何港可、碼頭升級解除。
++	_boot_ship_registry()
++	assert_eq(ShipRegistry.DRAFT_SHALLOW, 1)
++	assert_eq(ShipRegistry.DRAFT_MEDIUM, 2)
++	assert_eq(ShipRegistry.DRAFT_DEEP, 3)
++	assert_eq(int(ShipRegistry.SHIP_DRAFT["SH-01"]), ShipRegistry.DRAFT_SHALLOW)
++	assert_eq(int(ShipRegistry.SHIP_DRAFT["SH-03"]), ShipRegistry.DRAFT_MEDIUM)
++	assert_eq(int(ShipRegistry.SHIP_DRAFT["SH-04"]), ShipRegistry.DRAFT_DEEP)
++	# Fixture ladder: SONG/WANG=淺, FUZHOU=中, NAHA=深.
++	assert_eq(ShipRegistry.port_draft(StringName(PT_SONG)), ShipRegistry.DRAFT_SHALLOW)
++	assert_eq(ShipRegistry.port_draft(StringName(PT_WANG)), ShipRegistry.DRAFT_SHALLOW)
++	assert_eq(ShipRegistry.port_draft(StringName(PT_FUZHOU)), ShipRegistry.DRAFT_MEDIUM)
++	assert_eq(ShipRegistry.port_draft(StringName(PT_NAHA)), ShipRegistry.DRAFT_DEEP)
++
++	var crew01: int = int(Params.get_value(StringName(PRM_CREW))["SH-01"])
++	var crew03: int = int(Params.get_value(StringName(PRM_CREW))["SH-03"])
++	var crew04: int = int(Params.get_value(StringName(PRM_CREW))["SH-04"])
++
++	# SH-03 → 淺港拒（ERR-SYS14-02）.
++	var sid03: StringName = ShipRegistry.spawn_docked_ship(&"SH-03", ACTOR, StringName(PT_FUZHOU), crew03)
++	assert_eq(ShipRegistry.sail(ACTOR, sid03, StringName(PT_WANG)), 0)
++	assert_eq(StringName(ShipRegistry.last_error().get(ErrorInfoUtil.KEY_CODE, &"")), ShipRegistry.ERR_SYS14_02)
++
++	# SH-04 → 中港拒（ERR-SYS14-02）.
++	var sid04: StringName = ShipRegistry.spawn_docked_ship(&"SH-04", ACTOR, StringName(PT_NAHA), crew04)
++	assert_eq(ShipRegistry.sail(ACTOR, sid04, StringName(PT_FUZHOU)), 0)
++	assert_eq(StringName(ShipRegistry.last_error().get(ErrorInfoUtil.KEY_CODE, &"")), ShipRegistry.ERR_SYS14_02)
++
++	# SH-01 → 淺／中／深 皆可.
++	var sid01a: StringName = ShipRegistry.spawn_docked_ship(&"SH-01", ACTOR, StringName(PT_FUZHOU), crew01)
++	assert_gt(ShipRegistry.sail(ACTOR, sid01a, StringName(PT_WANG)), 0)
++	var sid01b: StringName = ShipRegistry.spawn_docked_ship(&"SH-01", ACTOR, StringName(PT_WANG), crew01)
++	assert_gt(ShipRegistry.sail(ACTOR, sid01b, StringName(PT_FUZHOU)), 0)
++	var sid01c: StringName = ShipRegistry.spawn_docked_ship(&"SH-01", ACTOR, StringName(PT_FUZHOU), crew01)
++	assert_gt(ShipRegistry.sail(ACTOR, sid01c, StringName(PT_NAHA)), 0)
++
++	# 碼頭升級解除：松江升至二級 → port_draft=中 → SH-03 可進.
++	BuildingEconomy._loaded = true
++	BuildingEconomy._buildings_by_port[PT_SONG] = []
++	_set_dock_level(PT_SONG, 2)
++	assert_eq(ShipRegistry.port_draft(StringName(PT_SONG)), ShipRegistry.DRAFT_MEDIUM)
++	var sid03b: StringName = ShipRegistry.spawn_docked_ship(&"SH-03", ACTOR, StringName(PT_FUZHOU), crew03)
++	assert_gt(ShipRegistry.sail(ACTOR, sid03b, StringName(PT_SONG)), 0)
++	BuildingEconomy._loaded = false
++	BuildingEconomy._buildings_by_port = {}
++	assert_push_error_count(2)
++
++
+ func test_TST_SYS13_08_season_wage_arrears() -> void:
+ 	## TST-SYS13-08／Z3: due ＝ CEIL(n × WAGE × DAYS ÷ DAYS_PER_WEEK) with A3 integer ceil.
+ 	_boot_ship_registry()
+@@ -593,18 +642,18 @@ func _build_valid_goods(dir: String) -> String:
+ 
+ 
+ func _build_valid_ports(port_count: int, dir: String) -> String:
+-	## T6: shared builder + ship-specific draft ladder overrides.
++	## T6: shared builder + ship-specific draft ladder overrides. D-149 1/2/3.
+ 	FixtureBuilders.build_valid_ports(port_count, dir)
+ 	for i in range(port_count):
+ 		var port_id := "PT-%02d" % (i + 1)
+ 		var path := dir + "%s.tres" % port_id
+ 		var def: PortDef = load(path) as PortDef
+ 		if port_id == PT_SONG or port_id == PT_WANG:
+-			def.draft_limit_class = 0
++			def.draft_limit_class = ShipRegistry.DRAFT_SHALLOW
+ 		elif port_id == PT_NAHA:
+-			def.draft_limit_class = 2
++			def.draft_limit_class = ShipRegistry.DRAFT_DEEP
+ 		else:
+-			def.draft_limit_class = 1
++			def.draft_limit_class = ShipRegistry.DRAFT_MEDIUM
+ 		ResourceSaver.save(def, path)
+ 	return dir
+ 
+diff --git a/tests/unit/test_sim_loop.gd b/tests/unit/test_sim_loop.gd
+index 76b81d6..3520b8b 100644
+--- a/tests/unit/test_sim_loop.gd
++++ b/tests/unit/test_sim_loop.gd
+@@ -894,7 +894,7 @@ func _build_valid_ports(port_count: int, dir: String) -> String:
+ 		def.port_id = port_id
+ 		def.name_zh = "港%d" % n
+ 		def.is_free_port = i < free_count
+-		def.draft_limit_class = 0
++		def.draft_limit_class = 3  ## D-149 unrelated→DEEP
+ 		def.regime_id = "RG-TEST"
+ 		def.role_cells = {}
+ 		for good_variant in good_ids:
+diff --git a/tests/unit/test_sys23_wp26_a.gd b/tests/unit/test_sys23_wp26_a.gd
+index 8242f26..ea88059 100644
+--- a/tests/unit/test_sys23_wp26_a.gd
++++ b/tests/unit/test_sys23_wp26_a.gd
+@@ -548,7 +548,7 @@ func _build_ports(dir: String) -> void:
+ 		def.port_id = port_id
+ 		def.name_zh = "港%d" % n
+ 		def.is_free_port = i < free_count
+-		def.draft_limit_class = 0
++		def.draft_limit_class = 3  ## D-149 unrelated→DEEP
+ 		def.regime_id = "RG-TEST"
+ 		def.role_cells = {}
+ 		for g_v in good_ids:
+diff --git a/tests/unit/test_sys23_wp26_b.gd b/tests/unit/test_sys23_wp26_b.gd
+index 03a106b..84d9c2c 100644
+--- a/tests/unit/test_sys23_wp26_b.gd
++++ b/tests/unit/test_sys23_wp26_b.gd
+@@ -689,7 +689,7 @@ func _build_ports(dir: String) -> void:
+ 		def.port_id = port_id
+ 		def.name_zh = "港%d" % n
+ 		def.is_free_port = i < free_count
+-		def.draft_limit_class = 0
++		def.draft_limit_class = 3  ## D-149 unrelated→DEEP
+ 		def.regime_id = "RG-TEST"
+ 		def.role_cells = {}
+ 		for g_v in good_ids:
+diff --git a/tests/unit/test_trade_desk_wp33.gd b/tests/unit/test_trade_desk_wp33.gd
+index c184560..f7bb51f 100644
+--- a/tests/unit/test_trade_desk_wp33.gd
++++ b/tests/unit/test_trade_desk_wp33.gd
+@@ -770,7 +770,7 @@ func _build_ports(port_count: int, dir: String) -> String:
+ 		def.port_id = port_id
+ 		def.name_zh = "港%d" % n
+ 		def.is_free_port = i < free_count
+-		def.draft_limit_class = 0
++		def.draft_limit_class = 3  ## D-149 unrelated→DEEP
+ 		def.regime_id = "RG-TEST"
+ 		def.role_cells = {}
+ 		if GoodCatalog.is_loaded():
+diff --git a/tests/unit/test_wp56_cash_market_trade.gd b/tests/unit/test_wp56_cash_market_trade.gd
+index be52c24..f75d428 100644
+--- a/tests/unit/test_wp56_cash_market_trade.gd
++++ b/tests/unit/test_wp56_cash_market_trade.gd
+@@ -371,7 +371,7 @@ func _build_ports(port_count: int, dir: String) -> String:
+ 		def.port_id = port_id
+ 		def.name_zh = "港%d" % n
+ 		def.is_free_port = i < free_count
+-		def.draft_limit_class = 0
++		def.draft_limit_class = 3  ## D-149 unrelated→DEEP
+ 		def.regime_id = "RG-TEST"
+ 		def.role_cells = {}
+ 		for good_variant in good_ids:

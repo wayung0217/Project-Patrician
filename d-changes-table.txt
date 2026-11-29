@@ -1,0 +1,42 @@
+# d-changes-table.txt PACK=17-94 LANE=D D-149
+# format: 檔｜舊｜新｜為何
+autoload/ship_registry.gd:DRAFT_SHALLOW｜0｜1｜D2(a) D-149 unify
+autoload/ship_registry.gd:DRAFT_MEDIUM｜1｜2｜D2(a) D-149 unify
+autoload/ship_registry.gd:DRAFT_DEEP｜2｜3｜D2(a) D-149 unify
+autoload/ship_registry.gd:L71 comment｜fixtures use 0=淺; TST-SYS13-14 ladder｜1 淺／2 中／3 深，D-149｜D2(a)
+autoload/ship_registry.gd:SHIP_DRAFT table｜names SH-01..04 → DRAFT_*｜unchanged names｜D2(a) keep
+autoload/ship_registry.gd:port_draft mini(DRAFT_DEEP)｜unchanged写法｜unchanged｜D2(a) keep
+tests/fixtures/sim_loop_opening/ports.csv:PT-01..16 draft｜0｜3｜D2(b) unrelated→3
+tests/fixtures/wp24_pop_ok/ports.csv:PT-10 draft｜0｜3｜D2(b) unrelated→3
+tests/fixtures/wp24_pop_ok/ports.csv:PT-01 draft｜1｜1｜unchanged (already 1)
+tests/helpers/fixture_builders.gd:default draft_limit_class｜0｜3｜D2(b) unrelated default→3
+tests/unit/test_opening_wp24.gd:def.draft_limit_class｜0｜3｜D2(b) unrelated→3
+tests/unit/test_building_economy_wp23.gd:def.draft_limit_class｜0｜3｜D2(b) unrelated→3
+tests/unit/test_offtake_wp32.gd:def.draft_limit_class｜0｜3｜D2(b) unrelated→3
+tests/unit/test_building_economy_wp19.gd:def.draft_limit_class｜0｜3｜D2(b) unrelated→3
+tests/unit/test_perf_afford_1787.gd:def.draft_limit_class｜0｜3｜D2(b) unrelated→3
+tests/unit/test_r972_cash_stock_cap_1769.gd:def.draft_limit_class｜0｜3｜D2(b) unrelated→3
+tests/unit/test_building_economy_wp63.gd:def.draft_limit_class｜0｜3｜D2(b) unrelated→3
+tests/unit/test_goods_ledger.gd:def.draft_limit_class｜0｜3｜D2(b) unrelated→3
+tests/unit/test_population_model_wp21.gd:def.draft_limit_class｜0｜3｜D2(b) unrelated→3
+tests/unit/test_perf_afford_1788.gd:def.draft_limit_class｜0｜3｜D2(b) unrelated→3
+tests/unit/test_trade_desk_wp33.gd:def.draft_limit_class｜0｜3｜D2(b) unrelated→3
+tests/unit/test_sim_loop.gd:def.draft_limit_class｜0｜3｜D2(b) unrelated→3
+tests/unit/test_building_economy_wp18.gd:def.draft_limit_class｜0｜3｜D2(b) unrelated→3
+tests/unit/test_sys23_wp26_b.gd:def.draft_limit_class｜0｜3｜D2(b) unrelated→3
+tests/unit/test_population_model_wp55.gd:def.draft_limit_class｜0｜3｜D2(b) unrelated→3
+tests/unit/test_population_model_wp51.gd:def.draft_limit_class｜0｜3｜D2(b) unrelated→3
+tests/unit/test_wp56_cash_market_trade.gd:def.draft_limit_class｜0｜3｜D2(b) unrelated→3
+tests/unit/test_sys23_wp26_a.gd:def.draft_limit_class｜0｜3｜D2(b) unrelated→3
+tests/unit/test_market_pricer.gd:def.draft_limit_class｜0｜3｜D2(b) unrelated→3
+tests/property/test_PROP_transfer_all_or_nothing.gd:def.draft_limit_class｜0｜3｜D2(b) unrelated→3
+tests/property/test_PROP_goods_conservation.gd:def.draft_limit_class｜0｜3｜D2(b) unrelated→3
+tests/property/test_PROP_determinism.gd:def.draft_limit_class｜0｜3｜D2(b) unrelated→3
+tests/property/test_PROP_market_quote_bounds.gd:def.draft_limit_class｜0｜3｜D2(b) unrelated→3
+tests/unit/test_ship_registry_wp30.gd:comment L182｜0=淺 DEEP=2｜DRAFT_SHALLOW/DRAFT_DEEP named｜D2(c)
+tests/unit/test_ship_registry_wp30.gd:L283 assert draft_limit_class｜0｜ShipRegistry.DRAFT_SHALLOW｜D2(c) intentional 淺
+tests/unit/test_ship_registry_wp30.gd:L287-293｜named DRAFT_* asserts｜unchanged｜D2(c) verify no change
+tests/unit/test_ship_registry_wp30.gd:_build_valid_ports SONG/WANG｜0｜DRAFT_SHALLOW｜D2(c) intentional 淺
+tests/unit/test_ship_registry_wp30.gd:_build_valid_ports else｜1｜DRAFT_MEDIUM｜D2(c) intentional 中
+tests/unit/test_ship_registry_wp30.gd:_build_valid_ports NAHA｜2｜DRAFT_DEEP｜D2(c) intentional 深
+tests/unit/test_ship_registry_wp30.gd:test_D149_draft_unify_proofs｜(none)｜added｜D4 prove SH-03淺拒 SH-04中拒 SH-01可 碼頭升級
