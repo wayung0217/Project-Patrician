@@ -23,8 +23,13 @@ def _read_csv(path: Path) -> list[dict]:
 def _load_base_prices(repo: Path) -> dict[str, float]:
     goods = repo / "docs" / "spec" / "goods.csv"
     out: dict[str, float] = {}
-    for r in _read_csv(goods):
-        gid = r.get("good_id") or ""
+    if not goods.is_file():
+        return out
+    # BOM-tolerant header (docs/spec/goods.csv may start with \ufeff)
+    text = goods.read_text(encoding="utf-8-sig")
+    rows = list(csv.DictReader(text.splitlines()))
+    for r in rows:
+        gid = (r.get("good_id") or "").strip()
         try:
             out[gid] = float(r.get("base_price_li") or "nan")
         except ValueError:
@@ -83,9 +88,10 @@ def score_season(
     spreads = [max(ratios) - min(ratios) for ratios in by_good.values() if ratios]
     price_spread = sum(spreads) / len(spreads) if spreads else float("nan")
 
-    total_sails = sum(_i(r, "sail_count") for r in sports)
-    ports_with_sails = sum(1 for r in sports if _i(r, "sail_count") >= 1)
-    cold5 = sum(_i(r, "sail_count") for r in sports if r.get("port_id") in COLD5)
+    # SC5: sail_count lives on trader_summary.csv (not season_ports).
+    total_sails = sum(_i(r, "sail_count") for r in straders)
+    ports_with_sails = sum(1 for r in straders if _i(r, "sail_count") >= 1)
+    cold5 = sum(_i(r, "sail_count") for r in straders if r.get("port_id") in COLD5)
 
     frozen_sum = sum(_i(r, "frozen_traders") for r in straders)
 
@@ -167,12 +173,12 @@ def score_run(out_dir: Path, days: int, cpu: str, repo: Path) -> list[dict]:
         last = dict(rows[-1])
         last["season"] = -1
         last["scope"] = "full"
-        last["SC5_total_sails"] = sum(_i(r, "sail_count") for r in ports)
+        last["SC5_total_sails"] = sum(_i(r, "sail_count") for r in traders)
         last["SC5_cold5_sails"] = sum(
-            _i(r, "sail_count") for r in ports if r.get("port_id") in COLD5
+            _i(r, "sail_count") for r in traders if r.get("port_id") in COLD5
         )
         last["SC5_ports_with_sails"] = len(
-            {r.get("port_id") for r in ports if _i(r, "sail_count") >= 1}
+            {r.get("port_id") for r in traders if _i(r, "sail_count") >= 1}
         )
         rows.append(last)
     return rows
