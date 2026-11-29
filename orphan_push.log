@@ -1,6 +1,20 @@
 === orphan push review/overnight-17-94-D 2026-11-29 09:46:39 Asia/Hong_Kong ===
 orphan_sha.txt=0188003e5ecc6bc7054a2a1153fb91d7e7599f50
-branch_tip=PENDING_PUSH
+branch_tip=62398c023f2004fdc161cf1b0ef24bee5cbd2199
 NO_PR_ON_ORPHAN=yes
 NO_MERGE=yes
 NOTE=B-13 independent orphan for overnight-17-94-D
+=== git ls-tree -r -l ===
+100644 blob 873a1feb8b41678166d426042fcbe9194eb2ff70    3832	d-changes-table.txt
+100644 blob aed5a879f2e97e8d3096bdb5c655089b6819542e    1821	d-ci.txt
+100644 blob e67950ba4dcddcb8f583aebf9e8bb808ac4de19e   20847	d-diff.txt
+100644 blob b9b6ef1b453d3d7481889df177810465b53b7988   21991	d-grep.txt
+100644 blob b04b7914dc5fd46e13dbb7e4783f3b8ea4108fb3     664	lane.txt
+100644 blob 24676ed37fc272b0358b82ee1e938d9b865f4efb     626	ls-tree.txt
+100644 blob ed37e1e0344e40d942f3046bd10bb79f747543b1     244	orphan_push.log
+100644 blob 4fd53f8a2952a92f1cfe647dab66997b04728ac0      41	orphan_sha.txt
+100644 blob 6555566d0b2bf1ef2573b40927106fd61c402aa6     300	pin.txt
+100644 blob dc8966f9178e220dea3d7c6fd23e85c84bac250d    3936	report.md
+FILES_TOTAL=10
+=== ls-remote after push ===
+62398c023f2004fdc161cf1b0ef24bee5cbd2199	refs/heads/review/overnight-17-94-D
