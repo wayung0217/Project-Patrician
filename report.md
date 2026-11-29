@@ -197,7 +197,10 @@ summary MET/OBS and obs_ext: no TraderRegistry token in sim/metrics.gd.
 ## Orphan (S9d)
 
 - Branch: `review/overnight-17-97-MAP`
-- SHA: orphan_sha.txt / orphan_tip.txt after push
+- Content tree (orphan_sha.txt): `6c6fc883bca71093e18831aa1cd61f101937e338`
+- Content commit: `964333c5f95ab84835a12ac8deb6dc927d3c9c2d`
+- Tip (orphan_tip.txt): `8f79f4c22abd55daaf1ec1aa9f8b47fa9a4c390d`
+- URL: https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-97-MAP
 
 ## 執行者觀察
 
