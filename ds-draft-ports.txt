@@ -1,0 +1,53 @@
+ds-draft-ports.txt
+ASOF_HKT=2026-11-29 10:17:18 Asia/Hong_Kong
+SOURCE=integ-dm-1794 (D-149); RULE ship_draft <= port draft_limit_class
+DRAFT_CONSTS={'DRAFT_SHALLOW': 1, 'DRAFT_MEDIUM': 2, 'DRAFT_DEEP': 3}
+SHIP_DRAFT={'SH-01': 1, 'SH-02': 2, 'SH-03': 2, 'SH-04': 3}
+## ports
+PT-01	2
+PT-02	2
+PT-03	3
+PT-04	2
+PT-05	1
+PT-06	2
+PT-07	2
+PT-08	3
+PT-09	2
+PT-10	1
+PT-11	2
+PT-12	3
+PT-13	2
+PT-14	2
+PT-15	3
+PT-16	2
+## matrix port	limit	SH-01	SH-02	SH-03	SH-04
+PT-01	2	OK	OK	OK	REJECT
+PT-02	2	OK	OK	OK	REJECT
+PT-03	3	OK	OK	OK	OK
+PT-04	2	OK	OK	OK	REJECT
+PT-05	1	OK	REJECT	REJECT	REJECT
+PT-06	2	OK	OK	OK	REJECT
+PT-07	2	OK	OK	OK	REJECT
+PT-08	3	OK	OK	OK	OK
+PT-09	2	OK	OK	OK	REJECT
+PT-10	1	OK	REJECT	REJECT	REJECT
+PT-11	2	OK	OK	OK	REJECT
+PT-12	3	OK	OK	OK	OK
+PT-13	2	OK	OK	OK	REJECT
+PT-14	2	OK	OK	OK	REJECT
+PT-15	3	OK	OK	OK	OK
+PT-16	2	OK	OK	OK	REJECT
+## shallow PT-05/PT-10
+PT-05 limit=1 enterable=['SH-01'] reject=['SH-02', 'SH-03', 'SH-04']
+PT-10 limit=1 enterable=['SH-01'] reject=['SH-02', 'SH-03', 'SH-04']
+## mid ports (limit=2): reject SH-04 only
+PT-01 reject=['SH-04']
+PT-02 reject=['SH-04']
+PT-04 reject=['SH-04']
+PT-06 reject=['SH-04']
+PT-07 reject=['SH-04']
+PT-09 reject=['SH-04']
+PT-11 reject=['SH-04']
+PT-13 reject=['SH-04']
+PT-14 reject=['SH-04']
+PT-16 reject=['SH-04']

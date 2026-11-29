@@ -1,0 +1,16 @@
+ds-fleet.txt
+ASOF_HKT=2026-11-29 10:17:46 Asia/Hong_Kong
+SOURCE=integ-dm-1794 docs/spec/scenario_M1b_G0.json overrides
+EXPECT_Owner: N=191 SH-01×115 SH-03×76 capacity_dan=36250
+SHIP_DRAFT={'SH-01': 1, 'SH-02': 2, 'SH-03': 2, 'SH-04': 3}
+PRM-SYS13-CAPACITY(scenario_override)={'SH-01': 150, 'SH-02': 100, 'SH-03': 250, 'SH-04': 600}
+PRM-SYS17-SHALLOW_SHARE_PPM=600000
+PRM-SYS17-SHIP_MIX=[4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3]
+SHIP_MIX_traders=48 SHIP_MIX_sum=191
+ceili_assign SH-01=115 SH-03=76
+capacity_dan=115×150+76×250=36250
+T_owner_D127丙=121×250+10×600=36250
+verify_N=True verify_SH01=True verify_SH03=True verify_cap=True
+scenario_M1b_G0H.json: SHIP_MIX_sum=191 SHALLOW=600000 CAPACITY_eq=True mix_eq=True
+scenario_M1b_G1.json: SHIP_MIX_sum=191 SHALLOW=600000 CAPACITY_eq=True mix_eq=True
+scenario_M1b_G2.json: SHIP_MIX_sum=191 SHALLOW=600000 CAPACITY_eq=True mix_eq=True

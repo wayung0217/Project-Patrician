@@ -1,0 +1,146 @@
+ds-runs.txt
+ASOF_HKT=2026-11-29 14:09:09 Asia/Hong_Kong
+STATUS=ALL_SUCCESS
+DM_RUN=46214921158 https://github.com/wayung0217/Project-Patrician/actions/runs/46214921158
+DM_HEAD=48ef3a2e35b7052bf3530016e140c9f04c9fb946 conclusion=success 3/3
+DMX_RUN=46214972177 https://github.com/wayung0217/Project-Patrician/actions/runs/46214972177
+DMX_HEAD=e07ff8cd4121ee403bb6862932d8ece061c11ba5 conclusion=success 6/6
+TIMEOUT_MIN=345
+RETRIES=0
+COMMAND=./godot --headless --path . -s res://sim/sim_runner.gd -- --scenario <json> --inline --season-progress --day-progress --days <N> --out-dir <out>
+
+| integ | days | seed | status | duration_s | elapsed_ms | cpu_model | MET-01 | MET-04 | season_ports_sha256 |
+|---|---:|---:|---|---:|---:|---|---|---:|---|
+| dm | 360 | 1 | ok | 3714 | 3712749 | AMD EPYC 7763 64-Core Processor |  |  | 9035ffdce06c6b7910ce27b7a3c77bdf026b4d569cb0e9fe44b39c9f1f48bffd |
+| dm | 360 | 2 | ok | 3826 | 3824297 | AMD EPYC 7763 64-Core Processor |  |  | 6edf10f4e4745015cab925ae717adbef34c9129f7af33b1cf94a304b7b354239 |
+| dm | 360 | 3 | ok | 3736 | 3734905 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz |  |  | 6105def46b730fc45b7f04f47737e99e5e913e808af435d067eb620e452721ea |
+| dmx | 360 | 1 | ok | 1822 | 1820292 | AMD EPYC 9V74 80-Core Processor |  |  | 6e6f0b7c0858af60be7de7c30f34ae844d0e294af4bd0a1762b496694fce37d0 |
+| dmx | 360 | 2 | ok | 2664 | 2662104 | AMD EPYC 7763 64-Core Processor |  |  | 367e173f4b275d7f73ff28f3bed1a06184037b046ed78730d7ce6c5f0993eded |
+| dmx | 360 | 3 | ok | 1880 | 1878628 | Intel(R) Xeon(R) 6975P-C |  |  | 6bd0d900853fb04e84347cfec93d6fda33ec80696edbf4f7249256501159b617 |
+| dmx | 3600 | 1 | ok | 13423 | 13420627 | AMD EPYC 7763 64-Core Processor | 0.07818647349029 | 366 | aaad4ef2427441c528e78139e4ebd455c413c3cd013c3e540da985931e66f466 |
+| dmx | 3600 | 2 | ok | 10510 | 10508104 | AMD EPYC 9V74 80-Core Processor | 0.08032479700187 | 267 | 33b2905cf0fbb203c8abf9286c744a4a8eb4ad5a9bdd8dc243ae853a924f6332 |
+| dmx | 3600 | 3 | ok | 10880 | 10877326 | AMD EPYC 9V74 80-Core Processor | 0.07887341535003 | 269 | 0f5aa73c79b20ee038fcedd9eab8f1bd86d19435ebe56bf0f09f0814dfb43ed8 |
+
+## sha256 key outputs
+### dm-d360-s1
+season_ports.csv bytes=17915 sha256=9035ffdce06c6b7910ce27b7a3c77bdf026b4d569cb0e9fe44b39c9f1f48bffd
+trader_summary.csv bytes=15793 sha256=d51de79d43035060fae278b129844ff7e2952bf66aedfaefb96421318a54c555
+summary.csv bytes=316 sha256=7b69f2ab5e9f9b018056204b761ea08f0ef7a41ceeb86c769d44dc535d68173d
+season_cells.csv bytes=90117 sha256=a70443de3694473e03e0e87cecbbf56e9f39fc2f7ed3c163fa7d6736abf9d53d
+obs_ext.csv bytes=75 sha256=03fe2f27fc38c62c16911064754a47774bddf80b5e1d1321c392e5a339ab852b
+### dm-d360-s2
+season_ports.csv bytes=17930 sha256=6edf10f4e4745015cab925ae717adbef34c9129f7af33b1cf94a304b7b354239
+trader_summary.csv bytes=15754 sha256=3b058efb86f99bd0e23d30a4a4688289d70e12f8dc8084bade2a74debc6f0013
+summary.csv bytes=316 sha256=5b21b4142a6ac24c51402538ccd20b10a96bb96428c21afc7a9966800001ca36
+season_cells.csv bytes=89974 sha256=52a6f4e9dde91cde5dfbff06351c0b0898a9bb8b87b35994841964f53559d1d6
+obs_ext.csv bytes=75 sha256=03fe2f27fc38c62c16911064754a47774bddf80b5e1d1321c392e5a339ab852b
+### dm-d360-s3
+season_ports.csv bytes=17879 sha256=6105def46b730fc45b7f04f47737e99e5e913e808af435d067eb620e452721ea
+trader_summary.csv bytes=16046 sha256=2fb1e8f385bb056f0907ec6045c867ae1b12bb269ae8e11ed0c61c1af085817f
+summary.csv bytes=316 sha256=ab98fb9b9cc086396a828e0ef572d91ec8075d393f0d84f93d36a2ab4fba212a
+season_cells.csv bytes=89862 sha256=e7efdf649114767022dff57e4c446393c4e4bf62bcd6cbb354b894a4b217636f
+obs_ext.csv bytes=75 sha256=03fe2f27fc38c62c16911064754a47774bddf80b5e1d1321c392e5a339ab852b
+### dmx-d360-s1
+season_ports.csv bytes=17990 sha256=6e6f0b7c0858af60be7de7c30f34ae844d0e294af4bd0a1762b496694fce37d0
+trader_summary.csv bytes=16498 sha256=57bf5b8db0cdccf703690e752ebd0570b9db874e5662f74499d8f3dca29e7d17
+summary.csv bytes=316 sha256=8be7426f61980705f0f525fee78884221f760dc63c703e2c240419b1a11d4b79
+season_cells.csv bytes=89886 sha256=44877ad18a380ad8eaa7d27bd580e02af95748f528d8ba3a91041a0cbab90054
+obs_ext.csv bytes=75 sha256=03fe2f27fc38c62c16911064754a47774bddf80b5e1d1321c392e5a339ab852b
+### dmx-d360-s2
+season_ports.csv bytes=17961 sha256=367e173f4b275d7f73ff28f3bed1a06184037b046ed78730d7ce6c5f0993eded
+trader_summary.csv bytes=17129 sha256=bcc0d2fb9bcdfd2c9ad919a94097a7cea2ad7ec465102e70cf398a4a1ea7c94e
+summary.csv bytes=316 sha256=b85d28f3e6932e9d6df8aa1f59cf7fb5e8a70759bf4821ab8ce1fa99e21ac468
+season_cells.csv bytes=90110 sha256=9b15bdb9ad8137edaf4894be13b8bcaa53c81c1183b72d4c09b1eb306d2a05ac
+obs_ext.csv bytes=75 sha256=03fe2f27fc38c62c16911064754a47774bddf80b5e1d1321c392e5a339ab852b
+### dmx-d360-s3
+season_ports.csv bytes=18006 sha256=6bd0d900853fb04e84347cfec93d6fda33ec80696edbf4f7249256501159b617
+trader_summary.csv bytes=16636 sha256=01bfdb432e2507e514cc7d2c7f4b7a0b88cd56958190c443def6d3204a8aa4ad
+summary.csv bytes=316 sha256=0ca98233620ac34cf74dff20955ba4a512da0ccb18086801e0eed79f6e71b928
+season_cells.csv bytes=89856 sha256=9794f43411d086c529dd30b17b6aad3dc7304814965d98ed47e6c6676e63a82d
+obs_ext.csv bytes=75 sha256=03fe2f27fc38c62c16911064754a47774bddf80b5e1d1321c392e5a339ab852b
+### dmx-d3600-s1
+season_ports.csv bytes=177861 sha256=aaad4ef2427441c528e78139e4ebd455c413c3cd013c3e540da985931e66f466
+trader_summary.csv bytes=144038 sha256=34b5c0dcd53a5f3ae06cfd7bc80bb04b53120caf8b89f47292b5ed8fe947b077
+summary.csv bytes=495 sha256=87e6c3954e12ed8025044282e7821de3b9718dbd586a976191d4c9e6a45a591f
+season_cells.csv bytes=893043 sha256=b61dc01334aa45ae8947a3e727351bf99b5f99694514295a02bd30ed7d07fa6e
+obs_ext.csv bytes=158970 sha256=2c05c1ac19768685952d1490f64c08e6a1c8c2d089d8f6ca1a2a833103e81910
+### dmx-d3600-s2
+season_ports.csv bytes=177698 sha256=33b2905cf0fbb203c8abf9286c744a4a8eb4ad5a9bdd8dc243ae853a924f6332
+trader_summary.csv bytes=149383 sha256=9884bc14d1f615d86546653e526e16ae2b4a41ac4563362bb81a9cc20bd0070f
+summary.csv bytes=496 sha256=906a3dd819539a63f97e0c618e36fc4d720c44920511094f7504bd091b70937d
+season_cells.csv bytes=894333 sha256=4fbb6e1046b865f3233592a5bfdfd13294266f0a906ca7421f625c763be4fd79
+obs_ext.csv bytes=158554 sha256=7dee8a0b115f4a5c6fef1b38e1669b0658fb2967ba15db58705568e177a6a13d
+### dmx-d3600-s3
+season_ports.csv bytes=177785 sha256=0f5aa73c79b20ee038fcedd9eab8f1bd86d19435ebe56bf0f09f0814dfb43ed8
+trader_summary.csv bytes=145475 sha256=daa6e3fbcd8d6e2d3f1c39cecd3fcda9581ed226cee26842ba4d3744cc556d66
+summary.csv bytes=479 sha256=3b385420db0f75f8ea7c90f5adee9f93b21b21a4bea8161c421d2c72fa52ab04
+season_cells.csv bytes=893894 sha256=06754a0ff5f375d6bff536ec6996cc86e7d3f55afcb2f9aca26e4894ade90ae4
+obs_ext.csv bytes=159080 sha256=d62312211d6b105355df01e67e4d7ceb4cb8e99c180e31543467918d34e8257a
+
+## vs overnight-17-92-P A0_d360 (season_ports sha256 equal?)
+s1 baseline=f03e27e62acc24df55fec03fd880bfb465466ae10ce4d66a4442f6a6c3f76d8d dm_eq=False dmx_eq=False
+s2 baseline=bd7ac09326395ca690c33f29291c1b26743c51f437a997fe11f2746d3ceac74c dm_eq=False dmx_eq=False
+s3 baseline=66fec41fd19f7dc22e81b5d065f26afa1afa700546ef7f18cc5be314bdd656b1 dm_eq=False dmx_eq=False
+NOTE: inequality expected (D+M / D+M+X change product); facts only. Baselines not re-run.
+
+## vs overnight-17-93-L d3600 (season_ports sha256 equal?)
+s1 baseline=d35b44bf606fd95275b028082760dd935da45e86e1706556f5770d3724cd4477 dmx3600_eq=False
+s2 baseline=9bb74d3366a280f90b4e22566d660d96458df8194b58b556a8f6552bb5bc4e97 dmx3600_eq=False
+s3 baseline=7f49b0c277c13028c8a9bb08f575e4a3c49ecc7d6f2db10d5f72b1240d443220 dmx3600_eq=False
+NOTE: inequality expected (D+M+X change product); facts only. Baselines not re-run.
+
+## PROGRESS snips (dm/dmx d360 s1; dmx d3600 s1)
+### dm-d360-s1
+PROGRESS pct=25 all_pct=25 group=1/1 Za_G0_A0 y=1 q=1 elapsed=0:16 eta=0:48 pop=34450 sails_cum=1951
+PROGRESS pct=50 all_pct=50 group=1/1 Za_G0_A0 y=1 q=2 elapsed=0:30 eta=0:30 pop=34406 sails_cum=4060
+PROGRESS pct=75 all_pct=75 group=1/1 Za_G0_A0 y=1 q=3 elapsed=0:45 eta=0:15 pop=34074 sails_cum=7050
+PROGRESS pct=100 all_pct=100 group=1/1 Za_G0_A0 y=1 q=4 elapsed=1:01 eta=0:00 pop=33691 sails_cum=10075
+PROGRESS pct=100 all_pct=100 group=1/1 Za_G0_A0 y=1 q=4 elapsed=1:01 eta=0:00 pop=33691 sails_cum=10075
+### dmx-d360-s1
+PROGRESS pct=25 all_pct=25 group=1/1 Za_G0_A0 y=1 q=1 elapsed=0:10 eta=0:30 pop=34451 sails_cum=1579
+PROGRESS pct=50 all_pct=50 group=1/1 Za_G0_A0 y=1 q=2 elapsed=0:16 eta=0:16 pop=34470 sails_cum=3278
+PROGRESS pct=75 all_pct=75 group=1/1 Za_G0_A0 y=1 q=3 elapsed=0:23 eta=0:07 pop=34113 sails_cum=4961
+PROGRESS pct=100 all_pct=100 group=1/1 Za_G0_A0 y=1 q=4 elapsed=0:30 eta=0:00 pop=33707 sails_cum=6631
+PROGRESS pct=100 all_pct=100 group=1/1 Za_G0_A0 y=1 q=4 elapsed=0:30 eta=0:00 pop=33707 sails_cum=6631
+### dmx-d3600-s1
+PROGRESS pct=2 all_pct=2 group=1/1 Za_G0_A0 y=1 q=1 elapsed=0:14 eta=9:13 pop=34451 sails_cum=1579
+PROGRESS pct=5 all_pct=5 group=1/1 Za_G0_A0 y=1 q=2 elapsed=0:23 eta=7:21 pop=34470 sails_cum=3278
+PROGRESS pct=8 all_pct=8 group=1/1 Za_G0_A0 y=1 q=3 elapsed=0:32 eta=6:35 pop=34113 sails_cum=4961
+PROGRESS pct=10 all_pct=10 group=1/1 Za_G0_A0 y=1 q=4 elapsed=0:41 eta=6:15 pop=33707 sails_cum=6631
+PROGRESS pct=12 all_pct=12 group=1/1 Za_G0_A0 y=2 q=1 elapsed=0:51 eta=5:58 pop=33381 sails_cum=8827
+PROGRESS pct=15 all_pct=15 group=1/1 Za_G0_A0 y=2 q=2 elapsed=1:01 eta=5:46 pop=33176 sails_cum=11142
+PROGRESS pct=18 all_pct=18 group=1/1 Za_G0_A0 y=2 q=3 elapsed=1:11 eta=5:36 pop=33071 sails_cum=14418
+PROGRESS pct=20 all_pct=20 group=1/1 Za_G0_A0 y=2 q=4 elapsed=1:22 eta=5:29 pop=33021 sails_cum=17412
+PROGRESS pct=22 all_pct=22 group=1/1 Za_G0_A0 y=3 q=1 elapsed=1:30 eta=5:13 pop=32991 sails_cum=19646
+PROGRESS pct=25 all_pct=25 group=1/1 Za_G0_A0 y=3 q=2 elapsed=1:38 eta=4:55 pop=32974 sails_cum=21956
+PROGRESS pct=28 all_pct=28 group=1/1 Za_G0_A0 y=3 q=3 elapsed=1:44 eta=4:35 pop=32962 sails_cum=23763
+PROGRESS pct=30 all_pct=30 group=1/1 Za_G0_A0 y=3 q=4 elapsed=1:50 eta=4:18 pop=32957 sails_cum=26168
+PROGRESS pct=32 all_pct=32 group=1/1 Za_G0_A0 y=4 q=1 elapsed=1:56 eta=4:01 pop=32950 sails_cum=28098
+PROGRESS pct=35 all_pct=35 group=1/1 Za_G0_A0 y=4 q=2 elapsed=2:01 eta=3:46 pop=32952 sails_cum=29825
+PROGRESS pct=38 all_pct=38 group=1/1 Za_G0_A0 y=4 q=3 elapsed=2:07 eta=3:31 pop=32956 sails_cum=31745
+PROGRESS pct=40 all_pct=40 group=1/1 Za_G0_A0 y=4 q=4 elapsed=2:11 eta=3:17 pop=32969 sails_cum=33259
+PROGRESS pct=42 all_pct=42 group=1/1 Za_G0_A0 y=5 q=1 elapsed=2:16 eta=3:04 pop=32984 sails_cum=34688
+PROGRESS pct=45 all_pct=45 group=1/1 Za_G0_A0 y=5 q=2 elapsed=2:20 eta=2:51 pop=33002 sails_cum=36003
+PROGRESS pct=48 all_pct=48 group=1/1 Za_G0_A0 y=5 q=3 elapsed=2:24 eta=2:39 pop=33013 sails_cum=37117
+PROGRESS pct=50 all_pct=50 group=1/1 Za_G0_A0 y=5 q=4 elapsed=2:28 eta=2:28 pop=33036 sails_cum=38296
+PROGRESS pct=52 all_pct=52 group=1/1 Za_G0_A0 y=6 q=1 elapsed=2:32 eta=2:18 pop=33060 sails_cum=39475
+PROGRESS pct=55 all_pct=55 group=1/1 Za_G0_A0 y=6 q=2 elapsed=2:36 eta=2:08 pop=33056 sails_cum=40642
+PROGRESS pct=58 all_pct=58 group=1/1 Za_G0_A0 y=6 q=3 elapsed=2:40 eta=1:58 pop=33069 sails_cum=41933
+PROGRESS pct=60 all_pct=60 group=1/1 Za_G0_A0 y=6 q=4 elapsed=2:44 eta=1:49 pop=33091 sails_cum=43259
+PROGRESS pct=62 all_pct=62 group=1/1 Za_G0_A0 y=7 q=1 elapsed=2:48 eta=1:41 pop=33115 sails_cum=44522
+PROGRESS pct=65 all_pct=65 group=1/1 Za_G0_A0 y=7 q=2 elapsed=2:52 eta=1:33 pop=33154 sails_cum=45814
+PROGRESS pct=68 all_pct=68 group=1/1 Za_G0_A0 y=7 q=3 elapsed=2:56 eta=1:24 pop=33183 sails_cum=46985
+PROGRESS pct=70 all_pct=70 group=1/1 Za_G0_A0 y=7 q=4 elapsed=3:00 eta=1:17 pop=33179 sails_cum=48374
+PROGRESS pct=72 all_pct=72 group=1/1 Za_G0_A0 y=8 q=1 elapsed=3:04 eta=1:10 pop=33189 sails_cum=49498
+PROGRESS pct=75 all_pct=75 group=1/1 Za_G0_A0 y=8 q=2 elapsed=3:08 eta=1:02 pop=33204 sails_cum=50499
+PROGRESS pct=78 all_pct=78 group=1/1 Za_G0_A0 y=8 q=3 elapsed=3:12 eta=0:55 pop=33226 sails_cum=51597
+PROGRESS pct=80 all_pct=80 group=1/1 Za_G0_A0 y=8 q=4 elapsed=3:15 eta=0:48 pop=33267 sails_cum=52584
+PROGRESS pct=82 all_pct=82 group=1/1 Za_G0_A0 y=9 q=1 elapsed=3:19 eta=0:42 pop=33291 sails_cum=53661
+PROGRESS pct=85 all_pct=85 group=1/1 Za_G0_A0 y=9 q=2 elapsed=3:22 eta=0:35 pop=33296 sails_cum=54795
+PROGRESS pct=88 all_pct=88 group=1/1 Za_G0_A0 y=9 q=3 elapsed=3:26 eta=0:29 pop=33323 sails_cum=55801
+PROGRESS pct=90 all_pct=90 group=1/1 Za_G0_A0 y=9 q=4 elapsed=3:30 eta=0:23 pop=33346 sails_cum=56700
+PROGRESS pct=92 all_pct=92 group=1/1 Za_G0_A0 y=10 q=1 elapsed=3:33 eta=0:17 pop=33360 sails_cum=57595
+PROGRESS pct=95 all_pct=95 group=1/1 Za_G0_A0 y=10 q=2 elapsed=3:37 eta=0:11 pop=33367 sails_cum=58449
+PROGRESS pct=98 all_pct=98 group=1/1 Za_G0_A0 y=10 q=3 elapsed=3:40 eta=0:05 pop=33364 sails_cum=59278
+PROGRESS pct=100 all_pct=100 group=1/1 Za_G0_A0 y=10 q=4 elapsed=3:43 eta=0:00 pop=33398 sails_cum=60205
+PROGRESS pct=100 all_pct=100 group=1/1 Za_G0_A0 y=10 q=4 elapsed=3:43 eta=0:00 pop=33398 sails_cum=60205
