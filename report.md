@@ -99,6 +99,6 @@ A0 logs sourced from `overnight-17-92-P/artifacts/A0_d360_s*_full.zip!sim_runner
 
 - Branch: `review/overnight-17-96-L`
 - Full SHA (orphan_sha.txt / payload): `ba02ba242682f78334209784ae1e22d160e85793`
-- Branch tip (ls-remote): `9ae83bf903a75abe746188b52a109710dd25bdf5`
+- Branch tip (ls-remote): `75c14755bd99ade97f2cc295e229582fb0e2733b`
 - URL: https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-96-L
 - FILES_TOTAL=16

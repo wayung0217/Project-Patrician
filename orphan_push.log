@@ -1,7 +1,7 @@
 orphan_push.log
-=== orphan push review/overnight-17-96-L 2026-11-29 13:44:25 Asia/Hong_Kong ===
+=== orphan push review/overnight-17-96-L 2026-11-29 13:44:28 Asia/Hong_Kong ===
 orphan_sha.txt=ba02ba242682f78334209784ae1e22d160e85793
-branch_tip=bf12eebf85d6f50556805b1b45210d96136513aa
+branch_tip=75c14755bd99ade97f2cc295e229582fb0e2733b
 === git ls-tree -r -l ===
 100644 blob d8f9baee6d6cba1996b7d143e8c447e7742184e8    1295	l-c04.txt
 100644 blob 18d13027d61289c4989353032645a678fd8f3ead    8860	l-c07.txt
@@ -15,12 +15,12 @@ branch_tip=bf12eebf85d6f50556805b1b45210d96136513aa
 100644 blob bce8df23b40b26c65eb8b9626c7c7dec792940d7    2429	l-method.txt
 100644 blob 266d8d96797a6513d193d6068a9b7f653404b6d9     855	l-summary.txt
 100644 blob 034458fae8d85d56a6b55a5b87493dc3aefeb108     674	lane.txt
-100644 blob 8663ddde192a92cbd0f89e10c6f89098d8f68de7    1198	ls-tree.txt
-100644 blob 777f51179389f1b17071d78f0402d5077c594a20    1731	orphan_push.log
+100644 blob 83b117ab59c25d0b177929702ab478f8c957e0b0    1198	ls-tree.txt
+100644 blob 8b08ac7bdfc3c13cd420b58a212fe0ce175eaf0f    1694	orphan_push.log
 100644 blob ffb292a2ce84c09453fc3afc19ed607d1fffba74      41	orphan_sha.txt
 100644 blob dc8e06551458ac073fd299f49549a21dc232d2d1    3465	report.md
 NO_PR=yes
 NO_MERGE=yes
-NOTE=B-6: orphan_sha.txt=ba02ba242682f78334209784ae1e22d160e85793 matches orphan_sha.txt. tip after report sync=bf12eebf85d6f50556805b1b45210d96136513aa. FILES_TOTAL=16.
+NOTE=B-6: orphan_sha.txt=ba02ba242682f78334209784ae1e22d160e85793 matches orphan_sha.txt. tip after store-sync push=75c14755bd99ade97f2cc295e229582fb0e2733b. FILES_TOTAL=16.
 === ls-remote after push ===
-PENDING	refs/heads/review/overnight-17-96-L
+75c14755bd99ade97f2cc295e229582fb0e2733b	refs/heads/review/overnight-17-96-L
