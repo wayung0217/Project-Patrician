@@ -1,10 +1,10 @@
 === orphan push review/overnight-17-97-OPT 2026-11-29 23:17:30 Asia/Hong_Kong ===
 orphan_sha.txt=ba5a9ff4c007b6584b4bdd9bcd303f3868b48f0b
-branch_tip=PENDING
+branch_tip=847c4f2628d10c836e3b61d569f41ae202cc7a56
 NO_PR_ON_ORPHAN=yes
 NO_MERGE=yes
 KEEP_PR_BRANCH=opt-1797-o
-NOTE=B-6: orphan_sha=payload root; tip=ls-remote after tip sync.
+NOTE=B-6: orphan_sha=payload root; tip=ls-remote. FILES_TOTAL=13.
 URL=https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-97-OPT
 PR_URL=https://github.com/wayung0217/Project-Patrician/pull/111
 CI_RUN=https://github.com/wayung0217/Project-Patrician/actions/runs/46275478928
@@ -12,3 +12,4 @@ CI_STATUS=success
 CI_JOBS=7_success_3_skipped_0_failed
 === FILES_TOTAL ===
 13
+=== pack tip-final 2026-11-29 23:17:33 Asia/Hong_Kong ===
