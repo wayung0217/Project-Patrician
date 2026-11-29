@@ -1,0 +1,72 @@
+h-stats.txt
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+BRANCH_SHA=570075cfd28e972c8596fdd1134d839cf6f1319e
+AUTHORITATIVE_RUN=46228898727
+RUN_URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46228898727
+MATRIX_CELLS=53
+JOB_CONCLUSIONS=success:53
+NOTE_JOB_SUCCESS=workflow forces exit 0 after capture; use exit_code/all_passed/failing columns
+MAX_PARALLEL=3
+TIMEOUT_MINUTES=345
+SCOPE=tests/unit/test_*.gd (n=49); reverse via -gtest desc_name
+
+=== suite ×3 ===
+n=3
+passing=[614, 614, 614]
+failing_raw=[-1, -1, -1]
+exit_code=[0, 0, 0]
+script_error=[0, 0, 0]
+all_passed=[1, 1, 1]
+wall_s=[2298, 2258, 2690]
+wall_s_min=2258
+wall_s_max=2690
+wall_s_mean=2415.333
+wall_s_sample_sd=238.708
+cpu=['AMD EPYC 9V74 80-Core Processor', 'AMD EPYC 9V74 80-Core Processor', 'Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz']
+NOTE_B11=do not cross-CPU compare
+
+=== standalone ===
+n=49
+all_passed_sum=48
+exit_nonzero=1
+script_error_sum=0
+failing_gt0=1
+wall_s_min=1
+wall_s_max=769
+wall_s_mean=43.082
+wall_s_sample_sd=152.828
+wall_s_p10=2
+wall_s_p50=2
+wall_s_p90=4
+passing_sum=612
+solo_bad_n=1
+solo_bad_files=test_trader_registry_wp36.gd
+
+=== reverse ===
+rep=1
+exit_code=1
+wall_s=1671
+passing=608
+failing=6
+names_n=614
+script_error=1
+all_passed=0
+cpu=AMD EPYC 9V45 96-Core Processor
+reverse_unique_failed_tests_n=6
+reverse_unique_failed_tests=test_TST_SYS04_02_mid_multiplier_platform,test_TST_SYS04_04_split_vs_batch_extra_in_0_1,test_TST_SYS04_05_roundtrip_loss,test_TST_SYS04_06_min_half_spread_still_loss,test_TST_SYS04_07_zero_consumption_floor,test_TST_SYS04_10_qty_rejects_no_state_change
+suite_r1_vs_reverse_only_in_suite_n=0
+suite_r1_vs_reverse_only_in_reverse_n=0
+suite_r1_vs_reverse_only_in_suite=
+
+=== cpu histogram (all cells) ===
+15	AMD EPYC 7763 64-Core Processor
+11	AMD EPYC 9V74 80-Core Processor
+9	Intel(R) Xeon(R) 6975P-C
+8	INTEL(R) XEON(R) PLATINUM 8573C
+6	AMD EPYC 9V45 96-Core Processor
+3	Intel(R) Xeon(R) 6973P-C
+1	Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+
+=== suite×3 equality ===
+passing_all_equal=True
+all_passed_all_true=True

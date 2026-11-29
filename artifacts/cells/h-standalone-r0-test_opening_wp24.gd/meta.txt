@@ -1,0 +1,16 @@
+mode=standalone
+rep=0
+file=test_opening_wp24.gd
+exit_code=0
+wall_s=2
+start_utc=2026-11-29T06:05:54Z
+end_utc=2026-11-29T06:05:56Z
+passing=21
+failing=-1
+names_n=21
+script_error=0
+all_passed=1
+cpu=AMD EPYC 9V45 96-Core Processor
+head_sha=570075cfd28e972c8596fdd1134d839cf6f1319e
+run_id=46228898727
+job=h2

@@ -1,0 +1,88 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/home/runner/.local/share/godot/app_userdata/Project Patrician] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/unit/test_sim_runner_win_1758.gd
+[0m* test_W1_job_path_is_user_scheme_single_argv_elem
+W1 job_user=user://sim_jobs/job_42.json globalized=/home/runner/.local/share/godot/app_userdata/Project Patrician/sim_jobs/job_42.json
+* test_W1_spaced_path_still_one_element
+* test_W2_missing_args_exits_nonzero_with_reason
+W2 missing_args rc=1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: sim_runner: argv=[] reason=require --scenario <path> or --job <path>
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _main (res://sim/sim_runner.gd:65)
+       [1] _process (res://sim/sim_runner.gd:42)
+
+* test_W2_missing_job_file_reports_argv
+W2 missing_job rc=1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: sim_runner: argv=[--job user://sim_jobs/job_MISSING_W2.json] reason=job file missing /home/runner/.local/share/godot/app_userdata/Project Patrician/sim_jobs/job_MISSING_W2.json
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _run_job_file (res://sim/sim_runner.gd:294)
+       [1] _main (res://sim/sim_runner.gd:60)
+       [2] _process (res://sim/sim_runner.gd:42)
+
+* test_W3_log_file_tail_on_forced_fail
+* test_W4_inline_flag_present_and_cli_cmp_contract
+W4 sub rc=0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+sim_runner: scenario_id=sys23_w4_inline jobs=1 inline=false
+sim_runner_child_argv: /home/runner/work/Project-Patrician/Project-Patrician/godot --headless --path /home/runner/work/Project-Patrician/Project-Patrician --log-file /home/runner/.local/share/godot/app_userdata/Project Patrician/sim_jobs/job_0.log -s res://sim/sim_runner.gd -- --job user://sim_jobs/job_0.json
+sim_runner_job_argv_elem: user://sim_jobs/job_0.json
+sim_runner: wrote outputs under user://sim_out/sys23_w4_inline/
+
+W4 inline rc=0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+sim_runner: scenario_id=sys23_w4_inline jobs=1 inline=true
+sim_runner_inline_job: user://sim_jobs/job_0.json
+PROGRESS pct=100 all_pct=100 group=1/1 job y=1 q=1 elapsed=0:01 eta=0:00 pop=0 sails_cum=0
+sim_runner: wrote outputs under user://sim_out/sys23_w4_inline/
+
+W4_CMP season_cells.csv equal=true
+W4_CMP season_ports.csv equal=true
+W4_CMP summary.csv equal=true
+W4_CMP combos.csv equal=true
+* test_W5_season_progress_print_only_source
+[1m7/7 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                 7
+Passing Tests         7
+Asserts              48
+Time              145.54s
+
+
+[32m---- All tests passed! ----
+[0m
+WARNING: 175 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 65 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketLargeE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketSmallE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

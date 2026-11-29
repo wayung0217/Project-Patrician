@@ -1,0 +1,564 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/home/runner/.local/share/godot/app_userdata/Project Patrician] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[33m[GUT WARNING]:  [0mIgnoring Inner Class TestCons because it does not extend GutTest
+[33m[GUT WARNING]:  [0mIgnoring Inner Class TestSat because it does not extend GutTest
+[4m
+
+res://tests/unit/test_opening_wp24.gd
+[0m* test_TST_SYS08_18_opening_workshops_city_active
+* test_WP24_14_09_1_opening_population_beggar_zero
+* test_WP24_14_09_2_opening_public_level_1
+* test_WP24_14_09_3_player_kontor_warehouse
+* test_WP24_14_09_residences_match_pop
+* test_TST_SYS08_17_season_conservation_clean
+* test_WP24_csv_import_opening_population_ok
+* test_WP59_G4_boot_with_formal_populated_opening
+* test_WP24_opening_pop_missing_file_refuses
+ERROR: opening_population.csv: 2.1-04: CSV not found: res://tests/fixtures/wp24_pop_missing/opening_population.csv
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_batch (res://tools/csv_import.gd:2163)
+       [1] run_batch_opening_population (res://tools/csv_import.gd:1087)
+       [2] test_WP24_opening_pop_missing_file_refuses (res://tests/unit/test_opening_wp24.gd:230)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_WP24_opening_pop_duplicate_port_refuses
+ERROR: opening_population.csv: duplicate port_id PT-01 row 2
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_batch (res://tools/csv_import.gd:2163)
+       [1] run_batch_opening_population (res://tools/csv_import.gd:1087)
+       [2] test_WP24_opening_pop_duplicate_port_refuses (res://tests/unit/test_opening_wp24.gd:239)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_WP24_opening_pop_unknown_port_refuses
+ERROR: opening_population.csv: unknown port_id PT-99 row 2
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_batch (res://tools/csv_import.gd:2163)
+       [1] run_batch_opening_population (res://tools/csv_import.gd:1087)
+       [2] test_WP24_opening_pop_unknown_port_refuses (res://tests/unit/test_opening_wp24.gd:247)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_WP24_ERR_SYS07_09_empty_opening_pop_dir
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "opening_population", "value": "user://wp24_open/empty_pop/", "message": "opening population dir empty or missing" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_empty_opening_pop_dir (res://tests/unit/test_opening_wp24.gd:256)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-01", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_empty_opening_pop_dir (res://tests/unit/test_opening_wp24.gd:256)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-02", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_empty_opening_pop_dir (res://tests/unit/test_opening_wp24.gd:256)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-03", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_empty_opening_pop_dir (res://tests/unit/test_opening_wp24.gd:256)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-04", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_empty_opening_pop_dir (res://tests/unit/test_opening_wp24.gd:256)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-05", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_empty_opening_pop_dir (res://tests/unit/test_opening_wp24.gd:256)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-06", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_empty_opening_pop_dir (res://tests/unit/test_opening_wp24.gd:256)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-07", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_empty_opening_pop_dir (res://tests/unit/test_opening_wp24.gd:256)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-08", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_empty_opening_pop_dir (res://tests/unit/test_opening_wp24.gd:256)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-09", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_empty_opening_pop_dir (res://tests/unit/test_opening_wp24.gd:256)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-10", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_empty_opening_pop_dir (res://tests/unit/test_opening_wp24.gd:256)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-11", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_empty_opening_pop_dir (res://tests/unit/test_opening_wp24.gd:256)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-12", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_empty_opening_pop_dir (res://tests/unit/test_opening_wp24.gd:256)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-13", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_empty_opening_pop_dir (res://tests/unit/test_opening_wp24.gd:256)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-14", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_empty_opening_pop_dir (res://tests/unit/test_opening_wp24.gd:256)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_WP24_ERR_SYS07_09_missing_port
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-02", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_missing_port (res://tests/unit/test_opening_wp24.gd:271)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-03", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_missing_port (res://tests/unit/test_opening_wp24.gd:271)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-04", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_missing_port (res://tests/unit/test_opening_wp24.gd:271)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-05", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_missing_port (res://tests/unit/test_opening_wp24.gd:271)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-06", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_missing_port (res://tests/unit/test_opening_wp24.gd:271)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-07", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_missing_port (res://tests/unit/test_opening_wp24.gd:271)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-08", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_missing_port (res://tests/unit/test_opening_wp24.gd:271)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-09", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_missing_port (res://tests/unit/test_opening_wp24.gd:271)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-10", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_missing_port (res://tests/unit/test_opening_wp24.gd:271)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-11", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_missing_port (res://tests/unit/test_opening_wp24.gd:271)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-12", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_missing_port (res://tests/unit/test_opening_wp24.gd:271)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-13", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_missing_port (res://tests/unit/test_opening_wp24.gd:271)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-14", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_missing_port (res://tests/unit/test_opening_wp24.gd:271)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_WP24_ERR_SYS07_09_duplicate_port
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-01", "message": "duplicate opening population port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_duplicate_port (res://tests/unit/test_opening_wp24.gd:284)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-02", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_duplicate_port (res://tests/unit/test_opening_wp24.gd:284)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-03", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_duplicate_port (res://tests/unit/test_opening_wp24.gd:284)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-04", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_duplicate_port (res://tests/unit/test_opening_wp24.gd:284)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-05", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_duplicate_port (res://tests/unit/test_opening_wp24.gd:284)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-06", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_duplicate_port (res://tests/unit/test_opening_wp24.gd:284)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-07", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_duplicate_port (res://tests/unit/test_opening_wp24.gd:284)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-08", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_duplicate_port (res://tests/unit/test_opening_wp24.gd:284)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-09", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_duplicate_port (res://tests/unit/test_opening_wp24.gd:284)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-10", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_duplicate_port (res://tests/unit/test_opening_wp24.gd:284)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-11", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_duplicate_port (res://tests/unit/test_opening_wp24.gd:284)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-12", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_duplicate_port (res://tests/unit/test_opening_wp24.gd:284)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-13", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_duplicate_port (res://tests/unit/test_opening_wp24.gd:284)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PopulationModel: { "code": &"ERR-SYS07-09", "sys": &"SYS-07", "detail": { "file": "res://autoload/population_model.gd", "field": "port_id", "value": "PT-14", "message": "missing opening population for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://autoload/population_model.gd:1492)
+       [1] apply_opening_init (res://autoload/population_model.gd:372)
+       [2] test_WP24_ERR_SYS07_09_duplicate_port (res://tests/unit/test_opening_wp24.gd:284)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_WP24_ERR_SYS08_10_empty_workshops_no_writes
+ERROR: BuildingEconomy: { "code": &"ERR-SYS08-10", "sys": &"SYS-08", "detail": { "file": "res://autoload/building_economy.gd", "field": "opening_workshops", "value": "user://wp24_open/empty_ws/", "message": "opening workshops dir empty or missing" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/building_economy.gd:3403)
+       [1] apply_opening_init (res://autoload/building_economy.gd:1833)
+       [2] test_WP24_ERR_SYS08_10_empty_workshops_no_writes (res://tests/unit/test_opening_wp24.gd:296)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_WP24_ERR_SYS08_10_empty_public_no_writes
+ERROR: BuildingEconomy: { "code": &"ERR-SYS08-10", "sys": &"SYS-08", "detail": { "file": "res://autoload/building_economy.gd", "field": "opening_public", "value": "user://wp24_open/empty_pub/", "message": "opening public dir empty or missing" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/building_economy.gd:3403)
+       [1] apply_opening_init (res://autoload/building_economy.gd:1833)
+       [2] test_WP24_ERR_SYS08_10_empty_public_no_writes (res://tests/unit/test_opening_wp24.gd:317)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_WP24_ERR_SYS08_10_missing_port_in_workshops_no_writes
+ERROR: BuildingEconomy: { "code": &"ERR-SYS08-10", "sys": &"SYS-08", "detail": { "file": "res://autoload/building_economy.gd", "field": "opening_workshops", "value": "PT-02", "message": "missing opening workshop for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/building_economy.gd:3403)
+       [1] apply_opening_init (res://autoload/building_economy.gd:1833)
+       [2] test_WP24_ERR_SYS08_10_missing_port_in_workshops_no_writes (res://tests/unit/test_opening_wp24.gd:343)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: BuildingEconomy: { "code": &"ERR-SYS08-10", "sys": &"SYS-08", "detail": { "file": "res://autoload/building_economy.gd", "field": "opening_workshops", "value": "PT-03", "message": "missing opening workshop for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/building_economy.gd:3403)
+       [1] apply_opening_init (res://autoload/building_economy.gd:1833)
+       [2] test_WP24_ERR_SYS08_10_missing_port_in_workshops_no_writes (res://tests/unit/test_opening_wp24.gd:343)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: BuildingEconomy: { "code": &"ERR-SYS08-10", "sys": &"SYS-08", "detail": { "file": "res://autoload/building_economy.gd", "field": "opening_workshops", "value": "PT-04", "message": "missing opening workshop for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/building_economy.gd:3403)
+       [1] apply_opening_init (res://autoload/building_economy.gd:1833)
+       [2] test_WP24_ERR_SYS08_10_missing_port_in_workshops_no_writes (res://tests/unit/test_opening_wp24.gd:343)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: BuildingEconomy: { "code": &"ERR-SYS08-10", "sys": &"SYS-08", "detail": { "file": "res://autoload/building_economy.gd", "field": "opening_workshops", "value": "PT-05", "message": "missing opening workshop for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/building_economy.gd:3403)
+       [1] apply_opening_init (res://autoload/building_economy.gd:1833)
+       [2] test_WP24_ERR_SYS08_10_missing_port_in_workshops_no_writes (res://tests/unit/test_opening_wp24.gd:343)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: BuildingEconomy: { "code": &"ERR-SYS08-10", "sys": &"SYS-08", "detail": { "file": "res://autoload/building_economy.gd", "field": "opening_workshops", "value": "PT-06", "message": "missing opening workshop for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/building_economy.gd:3403)
+       [1] apply_opening_init (res://autoload/building_economy.gd:1833)
+       [2] test_WP24_ERR_SYS08_10_missing_port_in_workshops_no_writes (res://tests/unit/test_opening_wp24.gd:343)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: BuildingEconomy: { "code": &"ERR-SYS08-10", "sys": &"SYS-08", "detail": { "file": "res://autoload/building_economy.gd", "field": "opening_workshops", "value": "PT-07", "message": "missing opening workshop for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/building_economy.gd:3403)
+       [1] apply_opening_init (res://autoload/building_economy.gd:1833)
+       [2] test_WP24_ERR_SYS08_10_missing_port_in_workshops_no_writes (res://tests/unit/test_opening_wp24.gd:343)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: BuildingEconomy: { "code": &"ERR-SYS08-10", "sys": &"SYS-08", "detail": { "file": "res://autoload/building_economy.gd", "field": "opening_workshops", "value": "PT-08", "message": "missing opening workshop for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/building_economy.gd:3403)
+       [1] apply_opening_init (res://autoload/building_economy.gd:1833)
+       [2] test_WP24_ERR_SYS08_10_missing_port_in_workshops_no_writes (res://tests/unit/test_opening_wp24.gd:343)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: BuildingEconomy: { "code": &"ERR-SYS08-10", "sys": &"SYS-08", "detail": { "file": "res://autoload/building_economy.gd", "field": "opening_workshops", "value": "PT-09", "message": "missing opening workshop for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/building_economy.gd:3403)
+       [1] apply_opening_init (res://autoload/building_economy.gd:1833)
+       [2] test_WP24_ERR_SYS08_10_missing_port_in_workshops_no_writes (res://tests/unit/test_opening_wp24.gd:343)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: BuildingEconomy: { "code": &"ERR-SYS08-10", "sys": &"SYS-08", "detail": { "file": "res://autoload/building_economy.gd", "field": "opening_workshops", "value": "PT-10", "message": "missing opening workshop for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/building_economy.gd:3403)
+       [1] apply_opening_init (res://autoload/building_economy.gd:1833)
+       [2] test_WP24_ERR_SYS08_10_missing_port_in_workshops_no_writes (res://tests/unit/test_opening_wp24.gd:343)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: BuildingEconomy: { "code": &"ERR-SYS08-10", "sys": &"SYS-08", "detail": { "file": "res://autoload/building_economy.gd", "field": "opening_workshops", "value": "PT-11", "message": "missing opening workshop for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/building_economy.gd:3403)
+       [1] apply_opening_init (res://autoload/building_economy.gd:1833)
+       [2] test_WP24_ERR_SYS08_10_missing_port_in_workshops_no_writes (res://tests/unit/test_opening_wp24.gd:343)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: BuildingEconomy: { "code": &"ERR-SYS08-10", "sys": &"SYS-08", "detail": { "file": "res://autoload/building_economy.gd", "field": "opening_workshops", "value": "PT-12", "message": "missing opening workshop for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/building_economy.gd:3403)
+       [1] apply_opening_init (res://autoload/building_economy.gd:1833)
+       [2] test_WP24_ERR_SYS08_10_missing_port_in_workshops_no_writes (res://tests/unit/test_opening_wp24.gd:343)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: BuildingEconomy: { "code": &"ERR-SYS08-10", "sys": &"SYS-08", "detail": { "file": "res://autoload/building_economy.gd", "field": "opening_workshops", "value": "PT-13", "message": "missing opening workshop for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/building_economy.gd:3403)
+       [1] apply_opening_init (res://autoload/building_economy.gd:1833)
+       [2] test_WP24_ERR_SYS08_10_missing_port_in_workshops_no_writes (res://tests/unit/test_opening_wp24.gd:343)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: BuildingEconomy: { "code": &"ERR-SYS08-10", "sys": &"SYS-08", "detail": { "file": "res://autoload/building_economy.gd", "field": "opening_workshops", "value": "PT-14", "message": "missing opening workshop for port" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/building_economy.gd:3403)
+       [1] apply_opening_init (res://autoload/building_economy.gd:1833)
+       [2] test_WP24_ERR_SYS08_10_missing_port_in_workshops_no_writes (res://tests/unit/test_opening_wp24.gd:343)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_WP54_V1_opening_residence_before_workshop_rings
+* test_WP54_V1_opening_processing_outermost_ring
+* test_WP54_A11_bad_opening_workshop_tres_reported
+ERROR: BuildingEconomy: { "code": &"ERR-SYS08-10", "sys": &"SYS-08", "detail": { "file": "res://autoload/building_economy.gd", "field": "user://wp24_open/opening/ZZ_BAD.tres", "value": "ZZ_BAD.tres", "message": "not OpeningWorkshop" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/building_economy.gd:3403)
+       [1] apply_opening_init (res://autoload/building_economy.gd:1833)
+       [2] test_WP54_A11_bad_opening_workshop_tres_reported (res://tests/unit/test_opening_wp24.gd:448)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_WP24_csv_only_opening_resources
+[1m21/21 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Warnings              2
+
+Scripts               1
+Tests                21
+Passing Tests        21
+Asserts             284
+Time              1.284s
+
+
+[32m---- All tests passed! ----
+[0m
+WARNING: 302 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 68 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketLargeE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketSmallE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

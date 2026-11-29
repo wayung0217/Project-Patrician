@@ -1,0 +1,2 @@
+mode,rep,file,exit_code,wall_s,start_utc,end_utc,passing,failing,names_n,script_error,all_passed,cpu,head_sha,run_id,job
+standalone,0,test_building_economy_wp19.gd,0,3,2026-11-29T06:01:27Z,2026-11-29T06:01:30Z,19,-1,19,0,1,Intel(R) Xeon(R) 6975P-C,570075cfd28e972c8596fdd1134d839cf6f1319e,46228898727,h2

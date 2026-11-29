@@ -1,0 +1,10 @@
+ASOF_HKT=2026-11-29 13:23:15 Asia/Hong_Kong
+ORIGIN_MAIN=e3f84aa7597bf7f7335ef7cdd587f0c76bfae320
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+PIN_TREE=adc21ebce033a02bd00f5225dca1d5a717fe0dc9
+BRANCH=tests-1796-h
+BRANCH_SHA=570075cfd28e972c8596fdd1134d839cf6f1319e
+BRANCH_TREE=f1cb9bcad852c543da90a4b2cf8535dd1f61cca4
+DIFF_VS_PIN=A	.github/workflows/tests-1796-h.yml;
+--- git log PIN..origin/main ---
+e3f84aa 20261129 - 09:21 - docs

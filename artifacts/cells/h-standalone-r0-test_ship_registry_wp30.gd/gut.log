@@ -1,0 +1,255 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/home/runner/.local/share/godot/app_userdata/Project Patrician] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[33m[GUT WARNING]:  [0mIgnoring Inner Class TestCapUnlimited because it does not extend GutTest
+[4m
+
+res://tests/unit/test_ship_registry_wp30.gd
+[0m* test_WP30_13_08_missing_sailor_pool_boot_error
+ERROR: GoodsLedger: { "code": &"PARAMS_NOT_LOADED", "sys": &"SYS-03", "detail": { "file": "res://autoload/goods_ledger.gd", "field": "Params", "value": <null>, "message": "Params must load_and_validate before GoodsLedger" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/goods_ledger.gd:1170)
+       [1] load_and_validate (res://autoload/goods_ledger.gd:133)
+       [2] _reset_autoloads (res://tests/unit/test_ship_registry_wp30.gd:739)
+       [3] before_each (res://tests/unit/test_ship_registry_wp30.gd:83)
+       [4] _run_test (res://addons/gut/gut.gd:612)
+       [5] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [6] test_scripts (res://addons/gut/gut.gd:1047)
+       [7] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [8] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [9] main (res://addons/gut/cli/gut_cli.gd:297)
+       [10] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: ShipRegistry: { "code": &"ERR-SYS13-POOL_MISSING", "sys": &"SYS-13", "detail": { "file": "res://autoload/ship_registry.gd", "field": "SailorPoolProvider", "value": <null>, "message": "SailorPoolProvider must be injected before load (D-14b)" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/ship_registry.gd:860)
+       [1] load_and_validate (res://autoload/ship_registry.gd:153)
+       [2] test_WP30_13_08_missing_sailor_pool_boot_error (res://tests/unit/test_ship_registry_wp30.gd:97)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_TST_SYS13_15_missing_prm_err12
+ERROR: ShipRegistry: { "code": &"ERR-SYS13-12", "sys": &"SYS-13", "detail": { "file": "res://autoload/ship_registry.gd", "field": "PRM-SYS13-CAPACITY", "value": <null>, "message": "required §10.7 無值 PRM missing" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/ship_registry.gd:860)
+       [1] load_and_validate (res://autoload/ship_registry.gd:153)
+       [2] test_TST_SYS13_15_missing_prm_err12 (res://tests/unit/test_ship_registry_wp30.gd:111)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: ShipRegistry: { "code": &"ERR-SYS13-12", "sys": &"SYS-13", "detail": { "file": "res://autoload/ship_registry.gd", "field": "PRM-SYS13-TICKS_PER_WAYPOINT", "value": <null>, "message": "required §10.7 無值 PRM missing" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/ship_registry.gd:860)
+       [1] load_and_validate (res://autoload/ship_registry.gd:153)
+       [2] test_TST_SYS13_15_missing_prm_err12 (res://tests/unit/test_ship_registry_wp30.gd:111)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: ShipRegistry: { "code": &"ERR-SYS13-12", "sys": &"SYS-13", "detail": { "file": "res://autoload/ship_registry.gd", "field": "PRM-SYS13-CREW", "value": <null>, "message": "required §10.7 無值 PRM missing" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/ship_registry.gd:860)
+       [1] load_and_validate (res://autoload/ship_registry.gd:153)
+       [2] test_TST_SYS13_15_missing_prm_err12 (res://tests/unit/test_ship_registry_wp30.gd:111)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: ShipRegistry: { "code": &"ERR-SYS13-12", "sys": &"SYS-13", "detail": { "file": "res://autoload/ship_registry.gd", "field": "PRM-SYS13-PRICE_CASH", "value": <null>, "message": "required §10.7 無值 PRM missing" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/ship_registry.gd:860)
+       [1] load_and_validate (res://autoload/ship_registry.gd:153)
+       [2] test_TST_SYS13_15_missing_prm_err12 (res://tests/unit/test_ship_registry_wp30.gd:111)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: ShipRegistry: { "code": &"ERR-SYS13-12", "sys": &"SYS-13", "detail": { "file": "res://autoload/ship_registry.gd", "field": "PRM-SYS13-BUILD_MATERIALS", "value": <null>, "message": "required §10.7 無值 PRM missing" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/ship_registry.gd:860)
+       [1] load_and_validate (res://autoload/ship_registry.gd:153)
+       [2] test_TST_SYS13_15_missing_prm_err12 (res://tests/unit/test_ship_registry_wp30.gd:111)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: ShipRegistry: { "code": &"ERR-SYS13-12", "sys": &"SYS-13", "detail": { "file": "res://autoload/ship_registry.gd", "field": "PRM-SYS13-BUILD_DAYS", "value": <null>, "message": "required §10.7 無值 PRM missing" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/ship_registry.gd:860)
+       [1] load_and_validate (res://autoload/ship_registry.gd:153)
+       [2] test_TST_SYS13_15_missing_prm_err12 (res://tests/unit/test_ship_registry_wp30.gd:111)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: ShipRegistry: { "code": &"ERR-SYS13-12", "sys": &"SYS-13", "detail": { "file": "res://autoload/ship_registry.gd", "field": "PRM-SYS13-CREW_WAGE_WK", "value": <null>, "message": "required §10.7 無值 PRM missing" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/ship_registry.gd:860)
+       [1] load_and_validate (res://autoload/ship_registry.gd:153)
+       [2] test_TST_SYS13_15_missing_prm_err12 (res://tests/unit/test_ship_registry_wp30.gd:111)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: ShipRegistry: { "code": &"ERR-SYS13-12", "sys": &"SYS-13", "detail": { "file": "res://autoload/ship_registry.gd", "field": "PRM-SYS13-REPAIR_RATE_SEASON", "value": <null>, "message": "required §10.7 無值 PRM missing" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/ship_registry.gd:860)
+       [1] load_and_validate (res://autoload/ship_registry.gd:153)
+       [2] test_TST_SYS13_15_missing_prm_err12 (res://tests/unit/test_ship_registry_wp30.gd:111)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_TST_SYS13_01_opening_sh01_wanggang
+* test_TST_SYS13_06_hire_crew_insufficient_beggars
+ERROR: ShipRegistry: { "code": &"ERR-SYS13-06", "sys": &"SYS-13", "detail": { "file": "res://autoload/ship_registry.gd", "field": "beggars", "value": 0, "message": "insufficient beggars (ERR-SYS13-06)" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _record (res://autoload/ship_registry.gd:851)
+       [1] hire_crew (res://autoload/ship_registry.gd:242)
+       [2] test_TST_SYS13_06_hire_crew_insufficient_beggars (res://tests/unit/test_ship_registry_wp30.gd:148)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_TST_SYS13_07_sail_crew_short_err04
+ERROR: ShipRegistry: { "code": &"ERR-SYS13-04", "sys": &"SYS-13", "detail": { "file": "res://autoload/ship_registry.gd", "field": "crew", "value": 19, "message": "crew < CREW[type]" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _record (res://autoload/ship_registry.gd:851)
+       [1] sail (res://autoload/ship_registry.gd:296)
+       [2] test_TST_SYS13_07_sail_crew_short_err04 (res://tests/unit/test_ship_registry_wp30.gd:159)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_TST_SYS14_05_fuzhou_naha_arrival_tick
+* test_TST_SYS14_07_deep_ship_shallow_port_err02
+ERROR: ShipRegistry: { "code": &"ERR-SYS14-02", "sys": &"SYS-13", "detail": { "file": "res://autoload/ship_registry.gd", "field": "draft", "value": 2, "message": "ship draft exceeds dest port_draft" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _record (res://autoload/ship_registry.gd:851)
+       [1] sail (res://autoload/ship_registry.gd:301)
+       [2] test_TST_SYS14_07_deep_ship_shallow_port_err02 (res://tests/unit/test_ship_registry_wp30.gd:186)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_TST_SYS14_06_reroute_next_waypoint
+ERROR: ShipRegistry: { "code": &"ERR-SYS14-05", "sys": &"SYS-13", "detail": { "file": "res://autoload/ship_registry.gd", "field": "state", "value": &"DOCKED", "message": "reroute requires SAILING" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _record (res://autoload/ship_registry.gd:851)
+       [1] reroute (res://autoload/ship_registry.gd:346)
+       [2] test_TST_SYS14_06_reroute_next_waypoint (res://tests/unit/test_ship_registry_wp30.gd:218)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_TST_SYS14_08_same_tick_arrival_ship_id_order
+* test_TST_SYS14_09_deterministic_twice
+* test_TST_SYS13_13_hold_trade_while_sailing_err03
+ERROR: ShipRegistry: { "code": &"ERR-SYS13-03", "sys": &"SYS-13", "detail": { "file": "res://autoload/ship_registry.gd", "field": "state", "value": &"SAILING", "message": "HOLD transfer while SAILING" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _record (res://autoload/ship_registry.gd:851)
+       [1] hold_transfer_allowed (res://autoload/ship_registry.gd:500)
+       [2] _hold_sailing_blocked (res://autoload/goods_ledger.gd:716)
+       [3] _validate_transfer_preconditions (res://autoload/goods_ledger.gd:308)
+       [4] transfer (res://autoload/goods_ledger.gd:222)
+       [5] test_TST_SYS13_13_hold_trade_while_sailing_err03 (res://tests/unit/test_ship_registry_wp30.gd:270)
+       [6] _run_test (res://addons/gut/gut.gd:622)
+       [7] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_TST_SYS13_14_songjiang_dock_draft_ladder
+* test_TST_SYS13_08_season_wage_arrears
+* test_TST_SYS13_09_repair_prorata_mid_season
+* test_WP59_D20a_sail_depart_arrive_container_port
+* test_WP57_A24_M22_signals_only_at_flush
+* test_WP57_A28_skipped_tick_still_arrives
+ERROR: ShipRegistry: { "code": &"ERR-SYS13-01", "sys": &"SYS-13", "detail": { "file": "res://autoload/ship_registry.gd", "field": "arrival_tick", "value": 192, "message": "tick_step skipped arrival_tick; catching up at tick=197" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _record (res://autoload/ship_registry.gd:851)
+       [1] tick_step (res://autoload/ship_registry.gd:522)
+       [2] test_WP57_A28_skipped_tick_still_arrives (res://tests/unit/test_ship_registry_wp30.gd:448)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_WP57_A29_missing_tpw_type_errors
+ERROR: ShipRegistry: { "code": &"ERR-SYS13-12", "sys": &"SYS-13", "detail": { "file": "res://autoload/ship_registry.gd", "field": "PRM-SYS13-TICKS_PER_WAYPOINT", "value": &"SH-01", "message": "TPW[type] missing" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _record (res://autoload/ship_registry.gd:851)
+       [1] _tpw (res://autoload/ship_registry.gd:702)
+       [2] sail (res://autoload/ship_registry.gd:307)
+       [3] test_WP57_A29_missing_tpw_type_errors (res://tests/unit/test_ship_registry_wp30.gd:465)
+       [4] _run_test (res://addons/gut/gut.gd:622)
+       [5] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+[1m18/18 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Warnings              1
+
+Scripts               1
+Tests                18
+Passing Tests        18
+Asserts             289
+Time              1.875s
+
+
+[32m---- All tests passed! ----
+[0m

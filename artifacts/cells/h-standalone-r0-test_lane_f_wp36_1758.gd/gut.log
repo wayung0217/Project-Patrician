@@ -1,0 +1,81 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/home/runner/.local/share/godot/app_userdata/Project Patrician] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/unit/test_lane_f_wp36_1758.gd
+[0m* test_F1_set_layers_traders_off_skips_load
+* test_F1_open_fixture_allows_when_qual_open
+* test_F1_deny_fixture_blocks_when_qual_closed
+ERROR: QualificationProvider: { "code": &"ERR-SYS09-08", "sys": &"SYS-09", "detail": { "file": "res://core/interfaces/qualification_provider.gd", "field": "port_id", "value": &"PT-01", "message": "SimQualificationFixture.can_enter denied (D-63b)" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _fail (res://core/interfaces/qualification_provider.gd:58)
+       [1] can_enter (res://sim/sim_qualification_fixture.gd:9)
+       [2] test_F1_deny_fixture_blocks_when_qual_closed (res://tests/unit/test_lane_f_wp36_1758.gd:53)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: QualificationProvider: { "code": &"ERR-SYS09-09", "sys": &"SYS-09", "detail": { "file": "res://core/interfaces/qualification_provider.gd", "field": "good_id", "value": &"GD-001", "message": "SimQualificationFixture.can_trade denied (D-63b)" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _fail (res://core/interfaces/qualification_provider.gd:58)
+       [1] can_trade (res://sim/sim_qualification_fixture.gd:21)
+       [2] test_F1_deny_fixture_blocks_when_qual_closed (res://tests/unit/test_lane_f_wp36_1758.gd:58)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_F1_open_fixture_only_referenced_from_sim_engine_qual_branch
+* test_F2_dest_intel_uses_board_for_present_port_origin
+* test_F2_intel_override_set_sites_tests_only_contract
+* test_F3_same_seed_explore_identical
+* test_F3_seeds_1_vs_2_explore_differ_some_day
+* test_F4_batch_area_public_matches_ex_brick
+* test_F4_top_n_missing_refuses_trader_load
+* test_F4_draft_unknown_type_errors_no_default
+ERROR: TraderRegistry: SHIP_DRAFT missing type SH-NOPE (C-06)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _draft_ok (res://autoload/trader_registry.gd:1043)
+       [1] test_F4_draft_unknown_type_errors_no_default (res://tests/unit/test_lane_f_wp36_1758.gd:182)
+       [2] _run_test (res://addons/gut/gut.gd:622)
+       [3] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [4] test_scripts (res://addons/gut/gut.gd:1047)
+       [5] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [6] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [7] main (res://addons/gut/cli/gut_cli.gd:297)
+       [8] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0mExpected push_error error containing 'SHIP_DRAFT missing type'.  
+* test_F5_m1b_scenarios_validate_zero_err_and_abund_grid_only
+[1m12/12 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                12
+Passing Tests        12
+Asserts              81
+Time              0.493s
+
+
+[32m---- All tests passed! ----
+[0m

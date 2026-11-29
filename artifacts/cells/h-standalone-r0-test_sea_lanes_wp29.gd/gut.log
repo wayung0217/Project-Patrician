@@ -1,0 +1,270 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/home/runner/.local/share/godot/app_userdata/Project Patrician] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/unit/test_sea_lanes_wp29.gd
+[0m* test_TST_WP62_D95d_lane_ids_ascending_full_chart
+* test_TST_SYS14_01_55_lanes_zero_errors_16_ports_reachable
+* test_TST_SYS14_02_unknown_node_and_waypoints_zero_both_listed
+ERROR: SeaLanes: { "code": &"ERR-SYS14-01", "sys": &"SYS-14", "detail": { "file": "res://data/sea/lanes/", "field": "waypoints", "value": 0, "message": "waypoints must be int ≥ 1 (LN-98)" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/sea_lanes.gd:679)
+       [1] load_and_validate (res://autoload/sea_lanes.gd:115)
+       [2] test_TST_SYS14_02_unknown_node_and_waypoints_zero_both_listed (res://tests/unit/test_sea_lanes_wp29.gd:103)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: SeaLanes: { "code": &"ERR-SYS14-01", "sys": &"SYS-14", "detail": { "file": "res://data/sea/lanes/", "field": "lane_id", "value": "LN-99", "message": "lane endpoint node missing" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/sea_lanes.gd:679)
+       [1] load_and_validate (res://autoload/sea_lanes.gd:115)
+       [2] test_TST_SYS14_02_unknown_node_and_waypoints_zero_both_listed (res://tests/unit/test_sea_lanes_wp29.gd:103)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_TST_SYS14_03_fuzhou_to_naha_path
+* test_TST_SYS14_04_yuegang_to_dayuan_avoids_penghu_port
+* test_TST_SYS14_09_path_deterministic_twice
+* test_WP29_13_06_1_csv_headers_missing_extra_type_abort
+ERROR: 2.1-04 ③ missing column: y
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP29_13_06_1_csv_headers_missing_extra_type_abort (res://tests/unit/test_sea_lanes_wp29.gd:201)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: 2.1-04 ③ extra column: extra
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP29_13_06_1_csv_headers_missing_extra_type_abort (res://tests/unit/test_sea_lanes_wp29.gd:208)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: 2.1-04 ③ type mismatch row 1 field x type int value 'not_int'
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:500)
+       [2] test_WP29_13_06_1_csv_headers_missing_extra_type_abort (res://tests/unit/test_sea_lanes_wp29.gd:214)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_WP29_13_06_2_port_registry_mismatch_err_sys14_01
+ERROR: SeaLanes: { "code": &"ERR-SYS14-01", "sys": &"SYS-14", "detail": { "file": "res://data/sea/nodes/", "field": "node_id", "value": "PT-15", "message": "PORT node has no matching PortDef" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/sea_lanes.gd:679)
+       [1] load_and_validate (res://autoload/sea_lanes.gd:115)
+       [2] test_WP29_13_06_2_port_registry_mismatch_err_sys14_01 (res://tests/unit/test_sea_lanes_wp29.gd:254)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: SeaLanes: { "code": &"ERR-SYS14-01", "sys": &"SYS-14", "detail": { "file": "res://data/sea/nodes/", "field": "node_id", "value": "PT-16", "message": "PORT node has no matching PortDef" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/sea_lanes.gd:679)
+       [1] load_and_validate (res://autoload/sea_lanes.gd:115)
+       [2] test_WP29_13_06_2_port_registry_mismatch_err_sys14_01 (res://tests/unit/test_sea_lanes_wp29.gd:254)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: SeaLanes: { "code": &"ERR-SYS14-01", "sys": &"SYS-14", "detail": { "file": "res://data/sea/nodes/", "field": "port_count", "value": 16, "message": "expected 14 PORT nodes, got 16" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/sea_lanes.gd:679)
+       [1] load_and_validate (res://autoload/sea_lanes.gd:115)
+       [2] test_WP29_13_06_2_port_registry_mismatch_err_sys14_01 (res://tests/unit/test_sea_lanes_wp29.gd:254)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_WP29_13_06_3_tie_break_fewer_hops
+* test_WP29_13_06_4_tie_break_lane_id_lexicographic
+* test_WP29_13_06_5_ports_not_intermediate
+* test_WP29_13_05_same_origin_dest_err_sys14_04
+ERROR: SeaLanes: { "code": &"ERR-SYS14-04", "sys": &"SYS-14", "detail": { "file": "res://autoload/sea_lanes.gd", "field": "path", "value": "PT-03", "message": "origin equals destination (ERR-SYS14-04)" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _record_fail (res://autoload/sea_lanes.gd:664)
+       [1] path (res://autoload/sea_lanes.gd:209)
+       [2] test_WP29_13_05_same_origin_dest_err_sys14_04 (res://tests/unit/test_sea_lanes_wp29.gd:309)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_WP29_13_05_no_path_err_sys14_03
+ERROR: SeaLanes: { "code": &"ERR-SYS14-03", "sys": &"SYS-14", "detail": { "file": "res://autoload/sea_lanes.gd", "field": "path", "value": "PT-03→PT-99", "message": "no path (unknown node)" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _record_fail (res://autoload/sea_lanes.gd:664)
+       [1] path (res://autoload/sea_lanes.gd:212)
+       [2] test_WP29_13_05_no_path_err_sys14_03 (res://tests/unit/test_sea_lanes_wp29.gd:317)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_WP59_BB2_port_exists_but_unreachable
+ERROR: SeaLanes: { "code": &"ERR-SYS14-01", "sys": &"SYS-14", "detail": { "file": "res://data/sea/", "field": "reachability", "value": "PT-01→PT-02", "message": "ports not mutually reachable under JUNCTION-only intermediates" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/sea_lanes.gd:679)
+       [1] load_and_validate (res://autoload/sea_lanes.gd:115)
+       [2] test_WP59_BB2_port_exists_but_unreachable (res://tests/unit/test_sea_lanes_wp29.gd:328)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: SeaLanes: { "code": &"ERR-SYS14-01", "sys": &"SYS-14", "detail": { "file": "res://data/sea/", "field": "reachability", "value": "PT-02→PT-03", "message": "ports not mutually reachable under JUNCTION-only intermediates" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/sea_lanes.gd:679)
+       [1] load_and_validate (res://autoload/sea_lanes.gd:115)
+       [2] test_WP59_BB2_port_exists_but_unreachable (res://tests/unit/test_sea_lanes_wp29.gd:328)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: SeaLanes: { "code": &"ERR-SYS14-01", "sys": &"SYS-14", "detail": { "file": "res://data/sea/", "field": "reachability", "value": "PT-02→PT-04", "message": "ports not mutually reachable under JUNCTION-only intermediates" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/sea_lanes.gd:679)
+       [1] load_and_validate (res://autoload/sea_lanes.gd:115)
+       [2] test_WP59_BB2_port_exists_but_unreachable (res://tests/unit/test_sea_lanes_wp29.gd:328)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: SeaLanes: { "code": &"ERR-SYS14-01", "sys": &"SYS-14", "detail": { "file": "res://data/sea/", "field": "reachability", "value": "PT-02→PT-05", "message": "ports not mutually reachable under JUNCTION-only intermediates" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/sea_lanes.gd:679)
+       [1] load_and_validate (res://autoload/sea_lanes.gd:115)
+       [2] test_WP59_BB2_port_exists_but_unreachable (res://tests/unit/test_sea_lanes_wp29.gd:328)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: SeaLanes: { "code": &"ERR-SYS14-01", "sys": &"SYS-14", "detail": { "file": "res://data/sea/", "field": "reachability", "value": "PT-02→PT-06", "message": "ports not mutually reachable under JUNCTION-only intermediates" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/sea_lanes.gd:679)
+       [1] load_and_validate (res://autoload/sea_lanes.gd:115)
+       [2] test_WP59_BB2_port_exists_but_unreachable (res://tests/unit/test_sea_lanes_wp29.gd:328)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: SeaLanes: { "code": &"ERR-SYS14-01", "sys": &"SYS-14", "detail": { "file": "res://data/sea/", "field": "reachability", "value": "PT-02→PT-07", "message": "ports not mutually reachable under JUNCTION-only intermediates" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/sea_lanes.gd:679)
+       [1] load_and_validate (res://autoload/sea_lanes.gd:115)
+       [2] test_WP59_BB2_port_exists_but_unreachable (res://tests/unit/test_sea_lanes_wp29.gd:328)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: SeaLanes: { "code": &"ERR-SYS14-01", "sys": &"SYS-14", "detail": { "file": "res://data/sea/", "field": "reachability", "value": "PT-02→PT-08", "message": "ports not mutually reachable under JUNCTION-only intermediates" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/sea_lanes.gd:679)
+       [1] load_and_validate (res://autoload/sea_lanes.gd:115)
+       [2] test_WP59_BB2_port_exists_but_unreachable (res://tests/unit/test_sea_lanes_wp29.gd:328)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: SeaLanes: { "code": &"ERR-SYS14-01", "sys": &"SYS-14", "detail": { "file": "res://data/sea/", "field": "reachability", "value": "PT-02→PT-09", "message": "ports not mutually reachable under JUNCTION-only intermediates" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/sea_lanes.gd:679)
+       [1] load_and_validate (res://autoload/sea_lanes.gd:115)
+       [2] test_WP59_BB2_port_exists_but_unreachable (res://tests/unit/test_sea_lanes_wp29.gd:328)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: SeaLanes: { "code": &"ERR-SYS14-01", "sys": &"SYS-14", "detail": { "file": "res://data/sea/", "field": "reachability", "value": "PT-02→PT-10", "message": "ports not mutually reachable under JUNCTION-only intermediates" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/sea_lanes.gd:679)
+       [1] load_and_validate (res://autoload/sea_lanes.gd:115)
+       [2] test_WP59_BB2_port_exists_but_unreachable (res://tests/unit/test_sea_lanes_wp29.gd:328)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: SeaLanes: { "code": &"ERR-SYS14-01", "sys": &"SYS-14", "detail": { "file": "res://data/sea/", "field": "reachability", "value": "PT-02→PT-11", "message": "ports not mutually reachable under JUNCTION-only intermediates" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/sea_lanes.gd:679)
+       [1] load_and_validate (res://autoload/sea_lanes.gd:115)
+       [2] test_WP59_BB2_port_exists_but_unreachable (res://tests/unit/test_sea_lanes_wp29.gd:328)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: SeaLanes: { "code": &"ERR-SYS14-01", "sys": &"SYS-14", "detail": { "file": "res://data/sea/", "field": "reachability", "value": "PT-02→PT-12", "message": "ports not mutually reachable under JUNCTION-only intermediates" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/sea_lanes.gd:679)
+       [1] load_and_validate (res://autoload/sea_lanes.gd:115)
+       [2] test_WP59_BB2_port_exists_but_unreachable (res://tests/unit/test_sea_lanes_wp29.gd:328)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: SeaLanes: { "code": &"ERR-SYS14-01", "sys": &"SYS-14", "detail": { "file": "res://data/sea/", "field": "reachability", "value": "PT-02→PT-13", "message": "ports not mutually reachable under JUNCTION-only intermediates" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/sea_lanes.gd:679)
+       [1] load_and_validate (res://autoload/sea_lanes.gd:115)
+       [2] test_WP59_BB2_port_exists_but_unreachable (res://tests/unit/test_sea_lanes_wp29.gd:328)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: SeaLanes: { "code": &"ERR-SYS14-01", "sys": &"SYS-14", "detail": { "file": "res://data/sea/", "field": "reachability", "value": "PT-02→PT-14", "message": "ports not mutually reachable under JUNCTION-only intermediates" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/sea_lanes.gd:679)
+       [1] load_and_validate (res://autoload/sea_lanes.gd:115)
+       [2] test_WP59_BB2_port_exists_but_unreachable (res://tests/unit/test_sea_lanes_wp29.gd:328)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: SeaLanes: { "code": &"ERR-SYS14-01", "sys": &"SYS-14", "detail": { "file": "res://data/sea/", "field": "reachability", "value": "PT-02→PT-15", "message": "ports not mutually reachable under JUNCTION-only intermediates" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/sea_lanes.gd:679)
+       [1] load_and_validate (res://autoload/sea_lanes.gd:115)
+       [2] test_WP59_BB2_port_exists_but_unreachable (res://tests/unit/test_sea_lanes_wp29.gd:328)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: SeaLanes: { "code": &"ERR-SYS14-01", "sys": &"SYS-14", "detail": { "file": "res://data/sea/", "field": "reachability", "value": "PT-02→PT-16", "message": "ports not mutually reachable under JUNCTION-only intermediates" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/sea_lanes.gd:679)
+       [1] load_and_validate (res://autoload/sea_lanes.gd:115)
+       [2] test_WP59_BB2_port_exists_but_unreachable (res://tests/unit/test_sea_lanes_wp29.gd:328)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+ERROR: SeaLanes: { "code": &"ERR-SYS14-03", "sys": &"SYS-14", "detail": { "file": "res://autoload/sea_lanes.gd", "field": "path", "value": "PT-03→PT-11", "message": "no path (ERR-SYS14-03)" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _record_fail (res://autoload/sea_lanes.gd:664)
+       [1] path (res://autoload/sea_lanes.gd:216)
+       [2] test_WP59_BB2_port_exists_but_unreachable (res://tests/unit/test_sea_lanes_wp29.gd:339)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+[1m14/14 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                14
+Passing Tests        14
+Asserts             374
+Time              1.395s
+
+
+[32m---- All tests passed! ----
+[0m
+WARNING: 227 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 65 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketLargeE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketSmallE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

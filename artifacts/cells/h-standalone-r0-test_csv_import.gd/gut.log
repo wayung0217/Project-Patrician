@@ -1,0 +1,399 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/home/runner/.local/share/godot/app_userdata/Project Patrician] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/unit/test_csv_import.gd
+[0m* test_WP59_2_1_04_rule1_port_csv_rejected_as_good_def
+ERROR: 2.1-04 ③ missing column: good_id
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP59_2_1_04_rule1_port_csv_rejected_as_good_def (res://tests/unit/test_csv_import.gd:43)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: 2.1-04 ③ missing column: tier
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP59_2_1_04_rule1_port_csv_rejected_as_good_def (res://tests/unit/test_csv_import.gd:43)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: 2.1-04 ③ missing column: is_staple
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP59_2_1_04_rule1_port_csv_rejected_as_good_def (res://tests/unit/test_csv_import.gd:43)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: 2.1-04 ③ missing column: is_build_material
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP59_2_1_04_rule1_port_csv_rejected_as_good_def (res://tests/unit/test_csv_import.gd:43)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: 2.1-04 ③ missing column: is_strategic
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP59_2_1_04_rule1_port_csv_rejected_as_good_def (res://tests/unit/test_csv_import.gd:43)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: 2.1-04 ③ missing column: base_price_li
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP59_2_1_04_rule1_port_csv_rejected_as_good_def (res://tests/unit/test_csv_import.gd:43)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: 2.1-04 ③ missing column: season_mask
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP59_2_1_04_rule1_port_csv_rejected_as_good_def (res://tests/unit/test_csv_import.gd:43)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: 2.1-04 ③ extra column: port_id
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP59_2_1_04_rule1_port_csv_rejected_as_good_def (res://tests/unit/test_csv_import.gd:43)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: 2.1-04 ③ extra column: is_free_port
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP59_2_1_04_rule1_port_csv_rejected_as_good_def (res://tests/unit/test_csv_import.gd:43)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: 2.1-04 ③ extra column: draft_limit_class
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP59_2_1_04_rule1_port_csv_rejected_as_good_def (res://tests/unit/test_csv_import.gd:43)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: 2.1-04 ③ extra column: regime_id
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP59_2_1_04_rule1_port_csv_rejected_as_good_def (res://tests/unit/test_csv_import.gd:43)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0msource 2.1-04 ③: push_error once per collected error
+* test_WP59_2_1_04_rule1_good_csv_rejected_as_port_def
+ERROR: 2.1-04 ③ missing column: port_id
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP59_2_1_04_rule1_good_csv_rejected_as_port_def (res://tests/unit/test_csv_import.gd:58)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: 2.1-04 ③ missing column: is_free_port
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP59_2_1_04_rule1_good_csv_rejected_as_port_def (res://tests/unit/test_csv_import.gd:58)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: 2.1-04 ③ missing column: draft_limit_class
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP59_2_1_04_rule1_good_csv_rejected_as_port_def (res://tests/unit/test_csv_import.gd:58)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: 2.1-04 ③ missing column: regime_id
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP59_2_1_04_rule1_good_csv_rejected_as_port_def (res://tests/unit/test_csv_import.gd:58)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: 2.1-04 ③ extra column: good_id
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP59_2_1_04_rule1_good_csv_rejected_as_port_def (res://tests/unit/test_csv_import.gd:58)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: 2.1-04 ③ extra column: tier
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP59_2_1_04_rule1_good_csv_rejected_as_port_def (res://tests/unit/test_csv_import.gd:58)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: 2.1-04 ③ extra column: is_staple
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP59_2_1_04_rule1_good_csv_rejected_as_port_def (res://tests/unit/test_csv_import.gd:58)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: 2.1-04 ③ extra column: is_build_material
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP59_2_1_04_rule1_good_csv_rejected_as_port_def (res://tests/unit/test_csv_import.gd:58)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: 2.1-04 ③ extra column: is_strategic
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP59_2_1_04_rule1_good_csv_rejected_as_port_def (res://tests/unit/test_csv_import.gd:58)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: 2.1-04 ③ extra column: base_price_li
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP59_2_1_04_rule1_good_csv_rejected_as_port_def (res://tests/unit/test_csv_import.gd:58)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: 2.1-04 ③ extra column: season_mask
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP59_2_1_04_rule1_good_csv_rejected_as_port_def (res://tests/unit/test_csv_import.gd:58)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0msource 2.1-04 ③: push_error once per collected error
+* test_WP59_2_1_04_rule1_matching_kind_imports
+* test_WP59_2_1_04_rule2_headers_match_field_names
+* test_WP59_2_1_04_rule3_missing_column_aborts
+ERROR: 2.1-04 ③ missing column: season_mask
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP59_2_1_04_rule3_missing_column_aborts (res://tests/unit/test_csv_import.gd:103)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0msource 2.1-04 ③: push_error per error
+* test_WP59_2_1_04_rule3_extra_column_aborts
+ERROR: 2.1-04 ③ extra column: extra_field
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:490)
+       [2] test_WP59_2_1_04_rule3_extra_column_aborts (res://tests/unit/test_csv_import.gd:118)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0msource 2.1-04 ③: push_error per error
+* test_WP59_2_1_04_rule3_type_mismatch_aborts
+ERROR: 2.1-04 ③ type mismatch row 1 field tier type int value 'not_an_int'
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_with_errors (res://tools/csv_import.gd:2154)
+       [1] import_csv (res://tools/csv_import.gd:500)
+       [2] test_WP59_2_1_04_rule3_type_mismatch_aborts (res://tests/unit/test_csv_import.gd:133)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0msource 2.1-04 ③: push_error per error
+* test_WP59_2_1_04_rule4_tests_use_fixtures_only
+* test_WP59_2_1_04_rule5_no_formal_data_csv
+* test_WP59_D08i_role_values_match_port_registry_role_enum
+* test_WP59_D08i_fixed_in_out_paths
+* test_WP59_D08i_all_or_nothing_no_write_on_error
+ERROR: goods.csv: 2.1-04 ③ missing column: season_mask
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_batch (res://tools/csv_import.gd:2163)
+       [1] run_batch (res://tools/csv_import.gd:553)
+       [2] test_WP59_D08i_all_or_nothing_no_write_on_error (res://tests/unit/test_csv_import.gd:248)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0msource D-08i: push_error once per collected error
+* test_WP59_D08i_batch_writes_all_outputs
+* test_WP59_D08i_clears_old_outputs_before_write
+[1m14/14 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                14
+Passing Tests        14
+Asserts             814
+Time              0.399s
+
+
+[32m---- All tests passed! ----
+[0m
+WARNING: 227 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 65 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketLargeE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketSmallE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

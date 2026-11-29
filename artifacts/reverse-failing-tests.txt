@@ -1,0 +1,10 @@
+n_unique_failed_tests=6
+parsed_failing_count_from_summary=6
+test_TST_SYS04_02_mid_multiplier_platform	script=res://tests/unit/test_market_pricer.gd	first_msg=[Failed]:  Unexpected Errors:
+test_TST_SYS04_04_split_vs_batch_extra_in_0_1	script=res://tests/unit/test_market_pricer.gd	first_msg=[Failed]:  Unexpected Errors:
+test_TST_SYS04_05_roundtrip_loss	script=res://tests/unit/test_market_pricer.gd	first_msg=[Failed]:  Unexpected Errors:
+test_TST_SYS04_06_min_half_spread_still_loss	script=res://tests/unit/test_market_pricer.gd	first_msg=[Failed]:  Unexpected Errors:
+test_TST_SYS04_07_zero_consumption_floor	script=res://tests/unit/test_market_pricer.gd	first_msg=[Failed]:  Unexpected Errors:
+test_TST_SYS04_10_qty_rejects_no_state_change	script=res://tests/unit/test_market_pricer.gd	first_msg=[Failed]:  Expected 2 push_error errors.  Got 3.
+
+all_fail_events_n=14

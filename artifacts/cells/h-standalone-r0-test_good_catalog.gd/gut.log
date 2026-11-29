@@ -1,0 +1,223 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/home/runner/.local/share/godot/app_userdata/Project Patrician] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/unit/test_good_catalog.gd
+[0m* test_TST_SYS01_01_duplicate_good_id_rejects
+ERROR: GoodCatalog: { "code": &"ERR-SYS01-01", "sys": &"SYS-01", "detail": { "file": "user://goods_fixtures/dup/dup_extra.tres", "field": "good_id", "value": "GD-001", "message": "duplicate good_id" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/good_catalog.gd:288)
+       [1] load_and_validate (res://autoload/good_catalog.gd:106)
+       [2] test_TST_SYS01_01_duplicate_good_id_rejects (res://tests/unit/test_good_catalog.gd:49)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_TST_SYS01_02_tier_zero_rejects
+ERROR: GoodCatalog: { "code": &"ERR-SYS01-02", "sys": &"SYS-01", "detail": { "file": "user://goods_fixtures/tier0/bad_tier.tres", "field": "tier", "value": 0, "message": "tier out of [1, PRM-SYS01-TIER_MAX]" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/good_catalog.gd:288)
+       [1] load_and_validate (res://autoload/good_catalog.gd:106)
+       [2] test_TST_SYS01_02_tier_zero_rejects (res://tests/unit/test_good_catalog.gd:65)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_TST_SYS01_02_tier_above_max_rejects
+ERROR: GoodCatalog: { "code": &"ERR-SYS01-02", "sys": &"SYS-01", "detail": { "file": "user://goods_fixtures/tier_hi/bad_tier_hi.tres", "field": "tier", "value": 5, "message": "tier out of [1, PRM-SYS01-TIER_MAX]" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/good_catalog.gd:288)
+       [1] load_and_validate (res://autoload/good_catalog.gd:106)
+       [2] test_TST_SYS01_02_tier_above_max_rejects (res://tests/unit/test_good_catalog.gd:80)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_ERR_SYS01_03_non_positive_price_rejects
+ERROR: GoodCatalog: { "code": &"ERR-SYS01-03", "sys": &"SYS-01", "detail": { "file": "user://goods_fixtures/price0/bad_price.tres", "field": "base_price_li", "value": 0, "message": "base_price_li must be > 0" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/good_catalog.gd:288)
+       [1] load_and_validate (res://autoload/good_catalog.gd:106)
+       [2] test_ERR_SYS01_03_non_positive_price_rejects (res://tests/unit/test_good_catalog.gd:95)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_TST_SYS01_03_count_below_min_rejects
+ERROR: GoodCatalog: { "code": &"ERR-SYS01-04", "sys": &"SYS-01", "detail": { "file": "res://data/goods/", "field": "goods_count", "value": 23, "message": "goods count out of PRM-SYS01 range" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/good_catalog.gd:288)
+       [1] load_and_validate (res://autoload/good_catalog.gd:106)
+       [2] test_TST_SYS01_03_count_below_min_rejects (res://tests/unit/test_good_catalog.gd:108)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_TST_SYS01_04_missing_dried_fish_staple_rejects
+ERROR: GoodCatalog: { "code": &"ERR-SYS01-05", "sys": &"SYS-01", "detail": { "file": "res://data/goods/", "field": "is_staple", "value": "魚乾", "message": "staple must appear exactly once: 魚乾" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/good_catalog.gd:288)
+       [1] load_and_validate (res://autoload/good_catalog.gd:106)
+       [2] test_TST_SYS01_04_missing_dried_fish_staple_rejects (res://tests/unit/test_good_catalog.gd:120)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_WP59_valid_catalog_loads_sorted_ids_and_derives_scale
+* test_WP59_count_above_max_rejects
+ERROR: GoodCatalog: { "code": &"ERR-SYS01-04", "sys": &"SYS-01", "detail": { "file": "res://data/goods/", "field": "goods_count", "value": 31, "message": "goods count out of PRM-SYS01 range" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/good_catalog.gd:288)
+       [1] load_and_validate (res://autoload/good_catalog.gd:106)
+       [2] test_WP59_count_above_max_rejects (res://tests/unit/test_good_catalog.gd:170)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_WP59_D04_error_info_shape_not_int_codes
+ERROR: GoodCatalog: { "code": &"ERR-SYS01-04", "sys": &"SYS-01", "detail": { "file": "res://data/goods/", "field": "goods_count", "value": 23, "message": "goods count out of PRM-SYS01 range" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/good_catalog.gd:288)
+       [1] load_and_validate (res://autoload/good_catalog.gd:106)
+       [2] test_WP59_D04_error_info_shape_not_int_codes (res://tests/unit/test_good_catalog.gd:287)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_D08a_TST_season_mask_not_full_year_rejects
+ERROR: GoodCatalog: { "code": &"ERR-SYS01-06", "sys": &"SYS-01", "detail": { "file": "user://goods_fixtures/d08a_mask/bad_mask.tres", "field": "season_mask", "value": 0, "message": "season_mask must be year-full (2^SEASONS_PER_YEAR - 1)" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/good_catalog.gd:288)
+       [1] load_and_validate (res://autoload/good_catalog.gd:106)
+       [2] test_D08a_TST_season_mask_not_full_year_rejects (res://tests/unit/test_good_catalog.gd:305)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_D08b_TST_good_id_format_rejects
+ERROR: GoodCatalog: { "code": &"ERR-SYS01-07", "sys": &"SYS-01", "detail": { "file": "user://goods_fixtures/d08b_id/bad_id.tres", "field": "good_id", "value": "GD-9", "message": "good_id must match ^GD-[0-9]{3}$" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/good_catalog.gd:288)
+       [1] load_and_validate (res://autoload/good_catalog.gd:106)
+       [2] test_D08b_TST_good_id_format_rejects (res://tests/unit/test_good_catalog.gd:320)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_D08b_TST_name_zh_empty_rejects
+ERROR: GoodCatalog: { "code": &"ERR-SYS01-08", "sys": &"SYS-01", "detail": { "file": "user://goods_fixtures/d08b_name/bad_name.tres", "field": "name_zh", "value": "   ", "message": "name_zh must be non-empty after strip_edges" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/good_catalog.gd:288)
+       [1] load_and_validate (res://autoload/good_catalog.gd:106)
+       [2] test_D08b_TST_name_zh_empty_rejects (res://tests/unit/test_good_catalog.gd:335)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_D08c_TST_get_good_unknown_id_null_last_error
+ERROR: GoodCatalog: { "code": &"ERR-SYS01-09", "sys": &"SYS-01", "detail": { "file": "res://data/goods/", "field": "good_id", "value": "GD-999", "message": "unknown good_id" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _set_last_error (res://autoload/good_catalog.gd:278)
+       [1] get_good (res://autoload/good_catalog.gd:142)
+       [2] test_D08c_TST_get_good_unknown_id_null_last_error (res://tests/unit/test_good_catalog.gd:350)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_D08f_TST_catalog_loaded_emits_count
+[1m14/14 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                14
+Passing Tests        14
+Asserts             149
+Time              0.465s
+
+
+[32m---- All tests passed! ----
+[0m
+WARNING: 199 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 65 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketLargeE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketSmallE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

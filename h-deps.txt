@@ -1,0 +1,72 @@
+h-deps.txt
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+SCOPE=tests/unit/test_*.gd static scan (extends/preload/load/autoload refs)
+
+AUTOLOADS=Params,Clock,GoodCatalog,PortRegistry,SeaLanes,GoodsLedger,MarketPricer,CashLedger,TradeDesk,BuildingEconomy,PopulationModel,DemandModel,ShipRegistry,IntelLedger,TraderRegistry,SimLoop
+
+file\extends	preloads	loads	autoload_refs
+test_building_economy_wp18.gd	GutTest	res://tools/csv_import.gd	-	BuildingEconomy;CashLedger;DemandModel;GoodCatalog;GoodsLedger;IntelLedger;Params;PopulationModel;PortRegistry;SeaLanes;SimLoop
+test_building_economy_wp19.gd	GutTest	-	-	BuildingEconomy;CashLedger;Clock;GoodCatalog;GoodsLedger;MarketPricer;Params;PopulationModel;PortRegistry;SimLoop
+test_building_economy_wp20.gd	GutTest	-	-	BuildingEconomy;CashLedger;GoodCatalog;GoodsLedger;MarketPricer;Params;PortRegistry;SimLoop
+test_building_economy_wp23.gd	GutTest	-	-	BuildingEconomy;CashLedger;Clock;GoodCatalog;GoodsLedger;MarketPricer;Params;PopulationModel;PortRegistry;SimLoop
+test_building_economy_wp63.gd	GutTest	-	-	BuildingEconomy;CashLedger;Clock;GoodCatalog;GoodsLedger;MarketPricer;Params;PopulationModel;PortRegistry
+test_cash_ledger.gd	GutTest	-	-	CashLedger;GoodsLedger;MarketPricer;Params
+test_clock.gd	GutTest	-	-	Clock;Params;SimLoop
+test_csv_import.gd	GutTest	res://tools/csv_import.gd	-	PortRegistry
+test_csv_import_wp17.gd	GutTest	res://tools/csv_import.gd	-	-
+test_csv_import_wp18.gd	GutTest	res://tools/csv_import.gd	res://tests/fixtures/wp18_out/zones/PT-01__0.tres	-
+test_csv_import_wp29.gd	GutTest	res://tools/csv_import.gd	-	-
+test_csv_import_wp34.gd	GutTest	res://tools/csv_import.gd	-	-
+test_d110_lane_c_queue_outputs.gd	GutTest	-	-	BuildingEconomy;CashLedger;DemandModel;GoodCatalog;GoodsLedger;Params;PopulationModel;PortRegistry
+test_d123_opening_board_1766.gd	GutTest	-	-	CashLedger;Clock;DemandModel;GoodCatalog;GoodsLedger;IntelLedger;MarketPricer;Params;PortRegistry;SeaLanes;ShipRegistry;TradeDesk;TraderRegistry
+test_demand_model_wp22.gd	GutTest	res://tools/csv_import.gd	-	BuildingEconomy;CashLedger;DemandModel;GoodCatalog;GoodsLedger;MarketPricer;Params;PopulationModel;PortRegistry;SimLoop
+test_golden_fnv_e2.gd	GutTest	-	res://tools/golden_harness.gd	-
+test_good_catalog.gd	GutTest	-	-	GoodCatalog;Params
+test_goods_ledger.gd	GutTest	-	-	BuildingEconomy;CashLedger;Clock;GoodCatalog;GoodsLedger;MarketPricer;Params;PortRegistry;ShipRegistry
+test_intel_ledger_wp40.gd	GutTest	res://tools/csv_import.gd	-	BuildingEconomy;CashLedger;Clock;GoodCatalog;GoodsLedger;IntelLedger;MarketPricer;Params;PortRegistry;SeaLanes;ShipRegistry
+test_lane_b_pop_demand_1755.gd	GutTest	-	-	BuildingEconomy;CashLedger;DemandModel;GoodCatalog;GoodsLedger;MarketPricer;Params;PopulationModel;PortRegistry
+test_lane_f_wp36_1758.gd	GutTest	-	-	CashLedger;Clock;GoodCatalog;GoodsLedger;IntelLedger;MarketPricer;Params;PortRegistry;SeaLanes;ShipRegistry;TraderRegistry
+test_market_pricer.gd	GutTest	-	-	DemandModel;GoodCatalog;GoodsLedger;MarketPricer;Params;PortRegistry;ShipRegistry
+test_offtake_wp32.gd	GutTest	-	-	GoodCatalog;GoodsLedger;MarketPricer;Params;PortRegistry;ShipRegistry;SimLoop
+test_opening_stock_wp62b.gd	GutTest	-	-	BuildingEconomy;CashLedger;DemandModel;GoodCatalog;GoodsLedger;MarketPricer;Params;PortRegistry
+test_opening_wp24.gd	GutTest	res://tools/csv_import.gd	-	BuildingEconomy;CashLedger;Clock;GoodCatalog;GoodsLedger;MarketPricer;Params;PopulationModel;PortRegistry;SeaLanes;SimLoop
+test_params.gd	GutTest	-	-	Params
+test_params_wp16.gd	GutTest	-	-	Params
+test_perf_afford_1787.gd	GutTest	-	-	CashLedger;DemandModel;GoodCatalog;GoodsLedger;MarketPricer;Params;PortRegistry;TraderRegistry
+test_perf_afford_1788.gd	GutTest	-	-	CashLedger;DemandModel;GoodCatalog;GoodsLedger;MarketPricer;Params;PortRegistry;TraderRegistry
+test_population_model_wp21.gd	GutTest	res://tools/csv_import.gd	res://tests/fixtures/wp21_out_d18a/buildings/WS-CHARCOAL.tres	BuildingEconomy;CashLedger;GoodCatalog;GoodsLedger;MarketPricer;Params;PopulationModel;PortRegistry
+test_population_model_wp51.gd	GutTest	-	-	BuildingEconomy;CashLedger;GoodCatalog;GoodsLedger;MarketPricer;Params;PopulationModel;PortRegistry
+test_population_model_wp55.gd	GutTest	-	-	BuildingEconomy;CashLedger;Clock;GoodCatalog;GoodsLedger;MarketPricer;Params;PopulationModel;PortRegistry
+test_port_registry.gd	GutTest	-	-	GoodCatalog;Params;PortRegistry;SimLoop
+test_r972_cash_stock_cap_1769.gd	GutTest	-	-	CashLedger;DemandModel;GoodCatalog;GoodsLedger;MarketPricer;Params;PortRegistry
+test_rng_wp25.gd	GutTest	-	-	-
+test_sea_lanes_wp29.gd	GutTest	res://tools/csv_import.gd	-	GoodCatalog;Params;PortRegistry;SeaLanes
+test_ship_registry_wp30.gd	GutTest	res://tools/csv_import.gd	-	BuildingEconomy;CashLedger;Clock;GoodCatalog;GoodsLedger;MarketPricer;Params;PortRegistry;SeaLanes;ShipRegistry
+test_sim_loop.gd	GutTest	res://tools/csv_import.gd	-	BuildingEconomy;CashLedger;Clock;DemandModel;GoodCatalog;GoodsLedger;IntelLedger;MarketPricer;Params;PopulationModel;PortRegistry;SeaLanes;ShipRegistry;SimLoop;TradeDesk;TraderRegistry
+test_sim_runner_win_1758.gd	GutTest	-	-	GoodsLedger;Params;PortRegistry
+test_sys08_wp65_d97a.gd	GutTest	-	-	BuildingEconomy;CashLedger;GoodCatalog;Params;PortRegistry
+test_sys23_wp26_a.gd	GutTest	res://tools/csv_import.gd	-	BuildingEconomy;DemandModel;GoodCatalog;GoodsLedger;MarketPricer;Params;PopulationModel;PortRegistry;SeaLanes;ShipRegistry;SimLoop;TradeDesk
+test_sys23_wp26_b.gd	GutTest	res://tools/csv_import.gd	-	BuildingEconomy;CashLedger;Clock;DemandModel;GoodCatalog;GoodsLedger;Params;PopulationModel;PortRegistry;SeaLanes;ShipRegistry;SimLoop
+test_sys23_wp27.gd	GutTest	-	-	BuildingEconomy;CashLedger;DemandModel;GoodsLedger;MarketPricer;Params
+test_trade_desk_wp33.gd	GutTest	res://tools/csv_import.gd	-	BuildingEconomy;CashLedger;DemandModel;GoodCatalog;GoodsLedger;MarketPricer;Params;PopulationModel;PortRegistry;SeaLanes;ShipRegistry;SimLoop;TradeDesk
+test_trader_registry_wp36.gd	GutTest	-	-	CashLedger;GoodCatalog;GoodsLedger;IntelLedger;MarketPricer;Params;PortRegistry;SeaLanes;ShipRegistry;TradeDesk;TraderRegistry
+test_wp56_cash_market_trade.gd	GutTest	-	-	CashLedger;DemandModel;GoodCatalog;GoodsLedger;MarketPricer;Params;PortRegistry;TradeDesk
+test_wp62_d95d_apis.gd	GutTest	-	-	GoodsLedger;SeaLanes;TradeDesk
+test_wp67_garrison_obs05.gd	GutTest	-	-	BuildingEconomy;CashLedger;Clock;DemandModel;GoodCatalog;GoodsLedger;MarketPricer;Params;PopulationModel;PortRegistry
+test_wp68_city_housing.gd	GutTest	-	-	BuildingEconomy;CashLedger;GoodCatalog;GoodsLedger;Params;PopulationModel;PortRegistry
+
+SHARED_RESOURCE_COUNTS (preload|load path appears in >1 files)
+16	res://tools/csv_import.gd
+
+=== OBSERVED_ORDER_OR_ISOLATION (from H2 runs; facts only) ===
+SUITE_X3_ALL_PASSED=1 passing=614/614 each (failing_raw=-1 means summary used All-tests-passed form)
+REVERSE_ORDER=desc_name via -gtest list; exit_code=1 passing=608 failing=6 script_error=1
+REVERSE_FAILED_TESTS=test_TST_SYS04_02_mid_multiplier_platform,test_TST_SYS04_04_split_vs_batch_extra_in_0_1,test_TST_SYS04_05_roundtrip_loss,test_TST_SYS04_06_min_half_spread_still_loss,test_TST_SYS04_07_zero_consumption_floor,test_TST_SYS04_10_qty_rejects_no_state_change
+REVERSE_FAILED_SCRIPT=test_market_pricer.gd
+STANDALONE_MARKET_PRICER=all_passed=1 exit_code=0 (see h-standalone.csv)
+STANDALONE_FAIL_FILE=test_trader_registry_wp36.gd exit_code=1 passing=19 failing=2 all_passed=0
+STANDALONE_FAIL_TESTS=test_EX_17_02_02_depth_sell_brick,test_EX_17_02_03_depth_sell_silk
+STANDALONE_FAIL_ERROR=PARAMS_NOT_LOADED (MarketPricer)
+STANDALONE_FAIL_DETAIL=artifacts/standalone-trader-registry-fail.txt
+SUITE_VS_REVERSE_NAME_DELTA=only_in_suite_n=0 only_in_reverse_n=0 (gut_names includes failed tests; names_n=614 both)
+NOTE=no product fix applied (facts only)

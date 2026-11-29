@@ -1,0 +1,153 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/home/runner/.local/share/godot/app_userdata/Project Patrician] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/unit/test_csv_import_wp17.gd
+[0m* test_WP17_zones_ok_import
+* test_WP17_buildings_ok_import
+[33m    [GUT WARNING]:  [0mWarn:  Float/Int comparison.  Got FLOAT but expected INT
+* test_WP17_opening_workshops_ok_import
+* test_WP17_build_queue_ok_import
+* test_WP17_10_06_1_port_or_good_id_missing
+ERROR: opening_workshops.csv: 10-06 ① unknown good_id row 1 value 'GD-999'
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_batch (res://tools/csv_import.gd:2163)
+       [1] run_batch_wp17 (res://tools/csv_import.gd:663)
+       [2] test_WP17_10_06_1_port_or_good_id_missing (res://tests/unit/test_csv_import_wp17.gd:105)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0msource C-06: push_error per collected error
+* test_WP17_10_06_2_build_class_invalid
+ERROR: buildings.csv: 10-06 ② build_class row 1 value 'FACTORY'
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_batch (res://tools/csv_import.gd:2163)
+       [1] run_batch_wp17 (res://tools/csv_import.gd:663)
+       [2] test_WP17_10_06_2_build_class_invalid (res://tests/unit/test_csv_import_wp17.gd:124)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0msource C-06: push_error per collected error
+* test_WP17_10_06_3_cb_id_format
+ERROR: build_queue.csv: 10-06 ③ cb_id format row 1 value 'CB-1' (expect ^CB-[0-9]{2}$)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_batch (res://tools/csv_import.gd:2163)
+       [1] run_batch_wp17 (res://tools/csv_import.gd:663)
+       [2] test_WP17_10_06_3_cb_id_format (res://tests/unit/test_csv_import_wp17.gd:142)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0msource C-06: push_error per collected error
+* test_WP17_10_06_4_open_at_start_range
+ERROR: zones.csv: 10-06 ④ open_at_start row 1 value 2 (expect 0／1)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_batch (res://tools/csv_import.gd:2163)
+       [1] run_batch_wp17 (res://tools/csv_import.gd:663)
+       [2] test_WP17_10_06_4_open_at_start_range (res://tests/unit/test_csv_import_wp17.gd:160)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0msource C-06: push_error per collected error
+* test_WP17_10_06_5_int_nonnegative
+ERROR: opening_workshops.csv: 10-06 ⑤ int below zero row 1 field count value -1
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_batch (res://tools/csv_import.gd:2163)
+       [1] run_batch_wp17 (res://tools/csv_import.gd:663)
+       [2] test_WP17_10_06_5_int_nonnegative (res://tests/unit/test_csv_import_wp17.gd:178)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0msource C-06: push_error per collected error
+* test_WP17_10_06_6_unique_keys
+ERROR: zones.csv: 10-06 ⑥ duplicate key row 2 (port_id, zone)=(PT-01, 0)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_batch (res://tools/csv_import.gd:2163)
+       [1] run_batch_wp17 (res://tools/csv_import.gd:663)
+       [2] test_WP17_10_06_6_unique_keys (res://tests/unit/test_csv_import_wp17.gd:196)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0msource C-06: push_error per collected error
+* test_WP17_all_or_nothing
+ERROR: buildings.csv: 2.1-04 ③ missing column: build_class
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_batch (res://tools/csv_import.gd:2163)
+       [1] run_batch_wp17 (res://tools/csv_import.gd:663)
+       [2] test_WP17_all_or_nothing (res://tests/unit/test_csv_import_wp17.gd:226)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0msource C-06: push_error per collected error
+[1m11/11 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Warnings              1
+
+Scripts               1
+Tests                11
+Passing Tests        11
+Asserts              61
+Time              0.42s
+
+
+[32m---- All tests passed! ----
+[0m
+WARNING: 189 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 65 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketLargeE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketSmallE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

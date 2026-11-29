@@ -1,0 +1,134 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/home/runner/.local/share/godot/app_userdata/Project Patrician] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/unit/test_sys23_wp26_a.gd
+[0m* test_TST_SYS23_03_unknown_scenario_key
+TST-SYS23-03 errors:
+ERR-SYS23-02: unknown scenario key 'extra_forbidden'
+* test_WP26_bad_missing_required_key_errors
+bad_missing errors:
+ERR-SYS23-02: missing required key 'warmup_years'
+* test_WP26_bad_override_grid_clash_errors
+bad_clash errors:
+ERR-SYS23-04: key 'PRM-SYS05-START_CASH' appears in both overrides and grid
+* test_TST_SYS23_04_grid_cartesian_run_id_order
+TST-SYS23-04 jobs:
+run_id=0 combo_index=0 seed=1 combo={ "PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT": 1, "PRM-SYS05-START_CASH": 1 }
+run_id=1 combo_index=0 seed=0 combo={ "PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT": 1, "PRM-SYS05-START_CASH": 1 }
+run_id=2 combo_index=1 seed=1 combo={ "PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT": 1, "PRM-SYS05-START_CASH": 0 }
+run_id=3 combo_index=1 seed=0 combo={ "PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT": 1, "PRM-SYS05-START_CASH": 0 }
+run_id=4 combo_index=2 seed=1 combo={ "PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT": 1, "PRM-SYS05-START_CASH": 1 }
+run_id=5 combo_index=2 seed=0 combo={ "PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT": 1, "PRM-SYS05-START_CASH": 1 }
+run_id=6 combo_index=3 seed=1 combo={ "PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT": 0, "PRM-SYS05-START_CASH": 1 }
+run_id=7 combo_index=3 seed=0 combo={ "PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT": 0, "PRM-SYS05-START_CASH": 1 }
+run_id=8 combo_index=4 seed=1 combo={ "PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT": 0, "PRM-SYS05-START_CASH": 0 }
+run_id=9 combo_index=4 seed=0 combo={ "PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT": 0, "PRM-SYS05-START_CASH": 0 }
+run_id=10 combo_index=5 seed=1 combo={ "PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT": 0, "PRM-SYS05-START_CASH": 1 }
+run_id=11 combo_index=5 seed=0 combo={ "PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT": 0, "PRM-SYS05-START_CASH": 1 }
+* test_TST_SYS23_08_fnv_vectors
+* test_TST_SYS23_11_missing_threshold_pass_na
+TST-SYS23-11 MET-03=0.0 pass=N/A
+* test_WP26_obs03_blank_not_zero
+WP26 OBS-03 blank ok; summary cell empty; combos has no OBS-03
+* test_TST_SYS23_10_met_hand_fixture
+TST-SYS23-10 MET-01=1.0
+* test_TST_SYS23_02_formal_params_unchanged_sha256
+sim_engine: combos=1 seeds=1 jobs=1
+TST-SYS23-02 sha256 before=96fc3afc37bd38cf3e64620f2daf0a5ec91fb7c30ad3af99a87b5f4592c40a0c after=96fc3afc37bd38cf3e64620f2daf0a5ec91fb7c30ad3af99a87b5f4592c40a0c
+* test_TST_SYS23_01_two_runs_csv_match_except_elapsed
+sim_engine: combos=1 seeds=1 jobs=1
+sim_engine: combos=1 seeds=1 jobs=1
+TST-SYS23-01 cmp empty (elapsed stripped on summary)
+season_cells.csv header=run_id,seed,season_index,port_id,good_id,stock,mid_li,stock_weeks,band,produced,consumed,relocated_in,relocated_out,excess_consumed rows=3585
+season_ports.csv header=run_id,seed,season_index,port_id,rich,citizen,poor,beggar,sat_weighted,workplaces,beds,city_balance_li,queue_position,land_rent_li,vacancy_tax_li,city_spend_json,queue_state,sat_poor,sat_citizen,sat_rich,job_cap,cap_sat_up1,cap_sat_up2,pf1,pf2,pf3,pf4,pf5,pf6,unmet_poor_top3,unmet_citizen_top3,unmet_rich_top3,city_auto_housing rows=129
+summary.csv header=run_id,combo_index,seed,combo,aborted,abort_reason,MET-01,MET-01_pass,MET-02,MET-02_pass,MET-03,MET-03_pass,MET-04,MET-04_pass,MET-05a,MET-05a_pass,MET-05b,MET-05b_pass,MET-06,MET-06_pass,OBS-01,OBS-02,OBS-03,elapsed_ms rows=2
+combos.csv header=combo_index,combo,MET-01_avg,MET-01_min,MET-01_max,MET-02_avg,MET-02_min,MET-02_max,MET-03_avg,MET-03_min,MET-03_max,MET-04_avg,MET-04_min,MET-04_max,MET-05a_avg,MET-05a_min,MET-05a_max,MET-05b_avg,MET-05b_min,MET-05b_max,MET-06_avg,MET-06_min,MET-06_max,combo_pass rows=2
+daily_PT-01.csv: (missing)
+* test_TST_SYS23_09_one_combo_aborts_on_conservation
+sim_engine: combos=2 seeds=1 jobs=2
+ERROR: GoodsLedger: { "code": &"ERR-SYS03-05", "sys": &"SYS-03", "detail": { "file": "res://autoload/goods_ledger.gd", "field": "good_id", "value": { "good": "GD-001", "actual": 16813, "expected": 16812 }, "message": "conservation violated" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _record_error (res://autoload/goods_ledger.gd:1160)
+       [1] check_conservation (res://autoload/goods_ledger.gd:409)
+       [2] maybe_check_conservation_on_tick (res://autoload/goods_ledger.gd:423)
+       [3] tick_day (res://autoload/sim_loop.gd:283)
+       [4] _run_one_job (res://sim/sim_engine.gd:261)
+       [5] run_scenario_dict (res://sim/sim_engine.gd:75)
+       [6] test_TST_SYS23_09_one_combo_aborts_on_conservation (res://tests/unit/test_sys23_wp26_a.gd:291)
+       [7] _run_test (res://addons/gut/gut.gd:622)
+       [8] _test_the_scripts (res://addons/gut/gut.gd:835)
+TST-SYS23-09 summary combo=0 aborted=0 reason=
+TST-SYS23-09 summary combo=1 aborted=1 reason=ERR-SYS23-07: conservation violated
+[34m[ExpectedError][0m
+* test_WP58_Y1_A31_day_error_aborts_summary
+sim_engine: combos=1 seeds=1 jobs=1
+WP58_Y1 summary aborted=1 reason=ERR-SYS23-07: day_errors: ERR-SYS05-01 (WP-58 Y1 injected day error)
+* test_WP58_A32_missing_job_exits_nonzero
+WP58_A32 missing_job rc=1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: sim_runner: argv=[--job /tmp/wp58_missing_job_DOES_NOT_EXIST.json] reason=job file missing /tmp/wp58_missing_job_DOES_NOT_EXIST.json
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _run_job_file (res://sim/sim_runner.gd:294)
+       [1] _main (res://sim/sim_runner.gd:60)
+       [2] _process (res://sim/sim_runner.gd:42)
+
+* test_WP58_A32_bad_job_json_exits_nonzero
+WP58_A32 bad_json rc=1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Parse JSON failed. Error at line 0: Expected 'true', 'false', or 'null', got 'not'
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] _run_job_file (res://sim/sim_runner.gd:301)
+       [1] _main (res://sim/sim_runner.gd:60)
+       [2] _process (res://sim/sim_runner.gd:42)
+ERROR: sim_runner: argv=[--job /home/runner/.local/share/godot/app_userdata/Project Patrician/wp58_bad_job.json] reason=bad job JSON path=/home/runner/.local/share/godot/app_userdata/Project Patrician/wp58_bad_job.json
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _run_job_file (res://sim/sim_runner.gd:303)
+       [1] _main (res://sim/sim_runner.gd:60)
+       [2] _process (res://sim/sim_runner.gd:42)
+
+* test_WP58_A33_sampler_uses_market_pricer_stock_weeks
+sim_engine: combos=1 seeds=1 jobs=1
+sim_engine: combos=1 seeds=1 jobs=1
+[1m15/15 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                15
+Passing Tests        15
+Asserts             144
+Time              615.258s
+
+
+[32m---- All tests passed! ----
+[0m
+WARNING: 177 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 65 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketLargeE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketSmallE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

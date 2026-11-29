@@ -1,0 +1,46 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/home/runner/.local/share/godot/app_userdata/Project Patrician] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/unit/test_d123_opening_board_1766.gd
+[0m* test_K1a_seed_opening_board_n1_mid_matches_origin
+* test_K1b_opening_trimmed_at_window_days
+* test_K1c_real_arrival_coexists_with_opening
+* test_K1d_seed_does_not_write_own_contact_ship_snap
+* test_K1e_pricing_failure_collects_all_refuses
+ERROR: IntelLedger: { "code": &"ERR-SYS15-05", "sys": &"SYS-15", "detail": { "file": "res://autoload/intel_ledger.gd", "field": "seed_opening_board", "value": <null>, "message": "PortRegistry/GoodCatalog/MarketPricer required" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/intel_ledger.gd:502)
+       [1] seed_opening_board (res://autoload/intel_ledger.gd:198)
+       [2] test_K1e_pricing_failure_collects_all_refuses (res://tests/unit/test_d123_opening_board_1766.gd:124)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_K2_explore_sails_without_opening_board
+* test_K4_formal_boot_30d_sail_buy_sell_no_manual_board
+* test_K4_f1_note_prior_green_used_intel_override
+[1m8/8 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                 8
+Passing Tests         8
+Asserts             133
+Time              1.037s
+
+
+[32m---- All tests passed! ----
+[0m

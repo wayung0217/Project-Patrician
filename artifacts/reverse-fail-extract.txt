@@ -1,0 +1,92 @@
+summary_hits=
+Passing Tests       608
+Failing Tests         6
+
+script_errors_n=1
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+
+failed_tests=Expected,Unexpected
+failed_tests_raw=
+Expected
+Unexpected
+fail_lines_sample=
+ERROR: TradeDesk: can_transfer failed: { "code": &"ERR-SYS03-03", "sys": &"SYS-03", "detail": { "file": "res://autoload/goods_ledger.gd", "field": "qty", "value": 10, "message": "insufficient capacity" } }
+WP58_A34 write_all={ "ok": false, "paths": [], "failed_paths": ["user://sim_out/wp58_a34_block/season_cells.csv", "user://sim_out/wp58_a34_block/season_ports.csv", "user://sim_out/wp58_a34_block/summary.csv", "user://sim_out/wp58_a34_block/combos.csv", "user://sim_out/wp58_a34_block/obs_ext.csv", "user://sim_out/wp58_a34_block/trader_summary.csv"] }
+0,0,1,{},1,ERR-SYS23-07: boot failed: [],,N/A,,N/A,,N/A,,N/A,,N/A,,N/A,,N/A,,,,0
+ERROR: Parse JSON failed. Error at line 0: Expected 'true', 'false', or 'null', got 'not'
+ERROR: SimLoop CONSUME transfer failed port=PT-01 good=GD-001 qty=3 info={ "code": &"ERR-SYS03-02", "sys": &"SYS-03", "detail": { "file": "res://autoload/goods_ledger.gd", "field": "qty", "value": 3, "message": "insufficient balance" } }
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+[Failed]:  Unexpected Errors:
+[1] <engine-2>Assertion failed: PopulationModel.population before load
+[2] <engine-2>Assertion failed: PopulationModel.population before load
+[3] <engine-2>Assertion failed: PopulationModel.population before load
+[4] <engine-2>Assertion failed: PopulationModel.population before load
+[5] <engine-2>Assertion failed: PopulationModel.population before load
+[6] <engine-2>Assertion failed: PopulationModel.population before load
+[7] <engine-2>Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+[Failed]:  Unexpected Errors:
+[1] <engine-2>Assertion failed: PopulationModel.population before load
+[2] <engine-2>Assertion failed: PopulationModel.population before load
+[3] <engine-2>Assertion failed: PopulationModel.population before load
+[4] <engine-2>Assertion failed: PopulationModel.population before load
+[5] <engine-2>Assertion failed: PopulationModel.population before load
+[6] <engine-2>Assertion failed: PopulationModel.population before load
+[7] <engine-2>Assertion failed: PopulationModel.population before load
+[9] <engine-2>Assertion failed: PopulationModel.population before load
+[10] <engine-2>Assertion failed: PopulationModel.population before load
+[11] <engine-2>Assertion failed: PopulationModel.population before load
+[12] <engine-2>Assertion failed: PopulationModel.population before load
+[13] <engine-2>Assertion failed: PopulationModel.population before load
+[14] <engine-2>Assertion failed: PopulationModel.population before load
+[15] <engine-2>Assertion failed: PopulationModel.population before load
+[17] <engine-2>Assertion failed: PopulationModel.population before load
+[18] <engine-2>Assertion failed: PopulationModel.population before load
+[19] <engine-2>Assertion failed: PopulationModel.population before load
+[20] <engine-2>Assertion failed: PopulationModel.population before load
+[21] <engine-2>Assertion failed: PopulationModel.population before load
+[22] <engine-2>Assertion failed: PopulationModel.population before load
+[23] <engine-2>Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+SCRIPT ERROR: Assertion failed: PopulationModel.population before load
+[Failed]:  Unexpected Errors:
+[1] <engine-2>Assertion failed: PopulationModel.population before load
+[2] <engine-2>Assertion failed: PopulationModel.population before load

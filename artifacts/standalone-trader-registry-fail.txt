@@ -1,0 +1,51 @@
+solo=test_trader_registry_wp36.gd
+failing_unique_n=2
+--- test_EX_17_02_02_depth_sell_brick ---
+    [Failed]:  [1] expected to equal [0]:  
+          at line 51
+    [Failed]:  [0] expected to equal [255000]:  
+          at line 53
+    [Failed]:  Unexpected Errors:
+    [1] <push_error>MarketPricer: { "code": &"PARAMS_NOT_LOADED", "sys": &"SYS-04", "detail": { "file": "res://autoload/market_pricer.gd", "field": "Params", "value": <null>, "message": "Params must load_and_validate before MarketPricer" } }
+          at line -1
+- test_EX_17_02_03_depth_sell_silk
+--- test_EX_17_02_03_depth_sell_silk ---
+    [Failed]:  [1] expected to equal [0]:  
+          at line 58
+    [Failed]:  [0] expected to equal [2280000]:  
+          at line 60
+    [Failed]:  Unexpected Errors:
+    [1] <push_error>MarketPricer: { "code": &"PARAMS_NOT_LOADED", "sys": &"SYS-04", "detail": { "file": "res://autoload/market_pricer.gd", "field": "Params", "value": <null>, "message": "Params must load_and_validate before MarketPricer" } }
+          at line -1
+
+--- totals tail ---
+res://tests/unit/test_trader_registry_wp36.gd
+- test_EX_17_02_02_depth_sell_brick
+    [Failed]:  [1] expected to equal [0]:  
+          at line 51
+    [Failed]:  [0] expected to equal [255000]:  
+          at line 53
+    [Failed]:  Unexpected Errors:
+    [1] <push_error>MarketPricer: { "code": &"PARAMS_NOT_LOADED", "sys": &"SYS-04", "detail": { "file": "res://autoload/market_pricer.gd", "field": "Params", "value": <null>, "message": "Params must load_and_validate before MarketPricer" } }
+          at line -1
+- test_EX_17_02_03_depth_sell_silk
+    [Failed]:  [1] expected to equal [0]:  
+          at line 58
+    [Failed]:  [0] expected to equal [2280000]:  
+          at line 60
+    [Failed]:  Unexpected Errors:
+    [1] <push_error>MarketPricer: { "code": &"PARAMS_NOT_LOADED", "sys": &"SYS-04", "detail": { "file": "res://autoload/market_pricer.gd", "field": "Params", "value": <null>, "message": "Params must load_and_validate before MarketPricer" } }
+          at line -1
+
+Totals
+------
+Scripts               1
+Tests                21
+Passing Tests        19
+Failing Tests         2
+Asserts           191/197
+Time              1.173s
+
+
+---- 2 failing tests ----
+

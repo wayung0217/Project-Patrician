@@ -1,0 +1,16 @@
+mode=standalone
+rep=0
+file=test_trader_registry_wp36.gd
+exit_code=1
+wall_s=3
+start_utc=2026-11-29T06:17:14Z
+end_utc=2026-11-29T06:17:17Z
+passing=19
+failing=2
+names_n=21
+script_error=0
+all_passed=0
+cpu=AMD EPYC 9V74 80-Core Processor
+head_sha=570075cfd28e972c8596fdd1134d839cf6f1319e
+run_id=46228898727
+job=h2

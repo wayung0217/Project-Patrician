@@ -1,0 +1,85 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/home/runner/.local/share/godot/app_userdata/Project Patrician] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/unit/test_sys23_wp27.gd
+[0m* test_EX_23_04_01_plan_three_ports
+EX-23-04-01 moves ok: A→B 6 A→C 4
+* test_EX_23_04_02_TST_SYS23_06_f_zero_no_move
+EX-23-04-02／TST-SYS23-06 f=0 → no moves
+* test_EX_23_04_03_no_consumer_ports
+EX-23-04-03 W=0 → no moves
+* test_TST_SYS23_05_transfer_matches_EX_23_04_01
+TST-SYS23-05 EX-23-04-01 ledger apply ok
+* test_TST_SYS23_07_sim_relocate_rejected_when_disabled
+ERROR: GoodsLedger: { "code": &"ERR-SYS03-04", "sys": &"SYS-03", "detail": { "file": "res://autoload/goods_ledger.gd", "field": "reason", "value": &"SIM_RELOCATE", "message": "SIM_RELOCATE disabled (non-sim)" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _record_error (res://autoload/goods_ledger.gd:1160)
+       [1] _fail (res://autoload/goods_ledger.gd:1153)
+       [2] _validate_transfer_preconditions (res://autoload/goods_ledger.gd:273)
+       [3] transfer (res://autoload/goods_ledger.gd:222)
+       [4] test_TST_SYS23_07_sim_relocate_rejected_when_disabled (res://tests/unit/test_sys23_wp27.gd:158)
+       [5] _run_test (res://addons/gut/gut.gd:622)
+       [6] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [7] test_scripts (res://addons/gut/gut.gd:1047)
+       [8] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [9] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [10] main (res://addons/gut/cli/gut_cli.gd:297)
+       [11] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+TST-SYS23-07 SIM_RELOCATE rejected offline
+* test_WP27_MET01_TH01b_upper_bound
+WP27 MET-01 TH-01b upper reject ok
+* test_WP27_MET05b_no_pass
+WP27 MET-05b pass=N/A ok value=1.0
+* test_WP27_OBS02_longest_zero_beggar_streak
+WP27 OBS-02 streak=3 ok
+* test_WP27_relocate_f_C02_float_snap
+WP27 relocate_f C-02: 0.1→100000 0.05→50000 0.2→200000 bad_ok=false
+* test_WP27_weekly_potential_demand_D96f
+WP27 D-96f weekly_potential_demand present
+* test_WP27_scenario_list_dir_sorted_R9_64
+WP27 R9-64 scenario_L2_f010 validates
+* test_R9_65_B2_e_p_overflow_boundary
+R9-65 B2 e_p overflow → error ok
+* test_R9_65_B6_e_p_exceeds_stock_errors
+R9-65 B6 e_p>stock_p → error ok: ERR-SYS23-07: e_p 2 exceeds stock_p 1 at A (no clamp)
+* test_R9_65_B3_OBS04_unable_to_judge
+R9-65 B3 OBS-04 無法判定 ok
+[1m14/14 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                14
+Passing Tests        14
+Asserts              75
+Time              0.462s
+
+
+[32m---- All tests passed! ----
+[0m
+WARNING: 177 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 65 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketLargeE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketSmallE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

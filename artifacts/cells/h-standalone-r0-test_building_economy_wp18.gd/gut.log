@@ -1,0 +1,142 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/home/runner/.local/share/godot/app_userdata/Project Patrician] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[33m[GUT WARNING]:  [0mIgnoring Inner Class TestPop because it does not extend GutTest
+[33m[GUT WARNING]:  [0mIgnoring Inner Class TestWorkforce because it does not extend GutTest
+[4m
+
+res://tests/unit/test_building_economy_wp18.gd
+[0m* test_TST_SYS08_01_land_price_calibration
+* test_TST_SYS08_02_closed_zone_buy_land
+ERROR: BuildingEconomy: { "code": &"ERR-SYS08-01", "sys": &"SYS-08", "detail": { "file": "res://autoload/building_economy.gd", "field": "zone_open", "value": 0, "message": "zone not open" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _record_fail (res://autoload/building_economy.gd:3394)
+       [1] _fail (res://autoload/building_economy.gd:3382)
+       [2] buy_land (res://autoload/building_economy.gd:428)
+       [3] test_TST_SYS08_02_closed_zone_buy_land (res://tests/unit/test_building_economy_wp18.gd:131)
+       [4] _run_test (res://addons/gut/gut.gd:622)
+       [5] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [6] test_scripts (res://addons/gut/gut.gd:1047)
+       [7] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [8] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [9] main (res://addons/gut/cli/gut_cli.gd:297)
+       [10] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_WP18_11_07_1_zone_slot_totals
+* test_WP18_11_07_2_97_slots_four_rings_25_24_24_24
+* test_WP18_11_07_3_slot_id_format_order
+* test_WP18_11_07_4_public_kontor_counts
+* test_WP18_11_07_5_ring_scarcity_price_direction
+* test_WP18_11_07_6_buy_land_post_and_owner
+* test_WP18_11_07_7_err08_err02_err07
+ERROR: BuildingEconomy: { "code": &"ERR-SYS08-08", "sys": &"SYS-08", "detail": { "file": "res://autoload/building_economy.gd", "field": "slot_id", "value": &"SLOT:PT-01:9999", "message": "unknown slot" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _record_fail (res://autoload/building_economy.gd:3394)
+       [1] _fail (res://autoload/building_economy.gd:3382)
+       [2] buy_land (res://autoload/building_economy.gd:424)
+       [3] test_WP18_11_07_7_err08_err02_err07 (res://tests/unit/test_building_economy_wp18.gd:262)
+       [4] _run_test (res://addons/gut/gut.gd:622)
+       [5] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: BuildingEconomy: { "code": &"ERR-SYS08-02", "sys": &"SYS-08", "detail": { "file": "res://autoload/building_economy.gd", "field": "land_owner", "value": &"ACT-PLAYER", "message": "not city-owned" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _record_fail (res://autoload/building_economy.gd:3394)
+       [1] _fail (res://autoload/building_economy.gd:3382)
+       [2] buy_land (res://autoload/building_economy.gd:432)
+       [3] test_WP18_11_07_7_err08_err02_err07 (res://tests/unit/test_building_economy_wp18.gd:273)
+       [4] _run_test (res://addons/gut/gut.gd:622)
+       [5] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: CashLedger: { "code": &"ERR-SYS05-01", "sys": &"SYS-05", "detail": { "file": "res://autoload/cash_ledger.gd", "field": "amount", "value": -252112, "message": "insufficient cash" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _record_error (res://autoload/cash_ledger.gd:1019)
+       [1] _fail (res://autoload/cash_ledger.gd:1012)
+       [2] post (res://autoload/cash_ledger.gd:288)
+       [3] buy_land (res://autoload/building_economy.gd:444)
+       [4] test_WP18_11_07_7_err08_err02_err07 (res://tests/unit/test_building_economy_wp18.gd:288)
+       [5] _run_test (res://addons/gut/gut.gd:622)
+       [6] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: BuildingEconomy: { "code": &"ERR-SYS08-07", "sys": &"SYS-08", "detail": { "file": "res://autoload/building_economy.gd", "field": "post", "value": 252112, "message": "land purchase post failed" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _record_fail (res://autoload/building_economy.gd:3394)
+       [1] _fail (res://autoload/building_economy.gd:3382)
+       [2] buy_land (res://autoload/building_economy.gd:453)
+       [3] test_WP18_11_07_7_err08_err02_err07 (res://tests/unit/test_building_economy_wp18.gd:288)
+       [4] _run_test (res://addons/gut/gut.gd:622)
+       [5] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_WP18_11_07_8_no_population_provider_boot_error
+ERROR: DemandModel: { "code": &"ERR-SYS06-01", "sys": &"SYS-06", "detail": { "file": "res://core/demand_model.gd", "field": "user://wp18_be/no_demand_dir_wp18/", "value": <null>, "message": "demand tables dir missing (D-25b／D-30a)" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit (res://core/demand_model.gd:799)
+       [1] load_and_validate (res://core/demand_model.gd:116)
+       [2] boot (res://autoload/sim_loop.gd:127)
+       [3] test_WP18_11_07_8_no_population_provider_boot_error (res://tests/unit/test_building_economy_wp18.gd:317)
+       [4] _run_test (res://addons/gut/gut.gd:622)
+       [5] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: SimLoop: { "code": "ERR-SIMLOOP-PROVIDER_MISSING", "file": "res://autoload/sim_loop.gd", "field": "ConsumptionProvider", "value": <null>, "message": "ConsumptionProvider must be injected before boot (2.3-03)" }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] boot (res://autoload/sim_loop.gd:172)
+       [1] test_WP18_11_07_8_no_population_provider_boot_error (res://tests/unit/test_building_economy_wp18.gd:317)
+       [2] _run_test (res://addons/gut/gut.gd:622)
+       [3] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: TradeDesk: { "code": &"ERR-SYS05-12", "file": "res://autoload/trade_desk.gd", "field": "qualification_provider", "value": <null>, "message": "QualificationProvider must be injected before boot (ERR-SYS05-12)" }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] boot_gate_errors (res://autoload/trade_desk.gd:378)
+       [1] boot (res://autoload/sim_loop.gd:177)
+       [2] test_WP18_11_07_8_no_population_provider_boot_error (res://tests/unit/test_building_economy_wp18.gd:317)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: TradeDesk: { "code": &"ERR-SYS05-14", "file": "res://autoload/trade_desk.gd", "field": "trade_observers", "value": <null>, "message": "TradeObserver list must be injected before boot (ERR-SYS05-14)" }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] boot_gate_errors (res://autoload/trade_desk.gd:388)
+       [1] boot (res://autoload/sim_loop.gd:177)
+       [2] test_WP18_11_07_8_no_population_provider_boot_error (res://tests/unit/test_building_economy_wp18.gd:317)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_WP18_11_07_9_warehouse_capacity_empty
+[1m11/11 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Warnings              2
+
+Scripts               1
+Tests                11
+Passing Tests        11
+Asserts             122
+Time              1.157s
+
+
+[32m---- All tests passed! ----
+[0m
+WARNING: 202 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 70 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketLargeE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketSmallE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

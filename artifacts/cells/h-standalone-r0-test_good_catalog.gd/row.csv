@@ -1,0 +1,2 @@
+mode,rep,file,exit_code,wall_s,start_utc,end_utc,passing,failing,names_n,script_error,all_passed,cpu,head_sha,run_id,job
+standalone,0,test_good_catalog.gd,0,2,2026-11-29T06:04:30Z,2026-11-29T06:04:32Z,14,-1,14,0,1,AMD EPYC 9V45 96-Core Processor,570075cfd28e972c8596fdd1134d839cf6f1319e,46228898727,h2

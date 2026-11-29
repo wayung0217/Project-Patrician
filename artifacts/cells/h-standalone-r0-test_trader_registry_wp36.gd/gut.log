@@ -1,0 +1,123 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/home/runner/.local/share/godot/app_userdata/Project Patrician] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/unit/test_trader_registry_wp36.gd
+[0m* test_EX_17_02_01_daily_marginal_profit_picks_B
+* test_EX_17_02_02_depth_sell_brick
+ERROR: MarketPricer: { "code": &"PARAMS_NOT_LOADED", "sys": &"SYS-04", "detail": { "file": "res://autoload/market_pricer.gd", "field": "Params", "value": <null>, "message": "Params must load_and_validate before MarketPricer" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/market_pricer.gd:555)
+       [1] load_and_validate (res://autoload/market_pricer.gd:105)
+       [2] test_EX_17_02_02_depth_sell_brick (res://tests/unit/test_trader_registry_wp36.gd:51)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[31m    [Failed]:  [0m[1] expected to equal [0]:  
+      at line 51
+[31m    [Failed]:  [0m[0] expected to equal [255000]:  
+      at line 53
+[31m    [Failed]:  [0mUnexpected Errors:
+    [1] <push_error>MarketPricer: { "code": &"PARAMS_NOT_LOADED", "sys": &"SYS-04", "detail": { "file": "res://autoload/market_pricer.gd", "field": "Params", "value": <null>, "message": "Params must load_and_validate before MarketPricer" } }
+      at line -1
+* test_EX_17_02_03_depth_sell_silk
+ERROR: MarketPricer: { "code": &"PARAMS_NOT_LOADED", "sys": &"SYS-04", "detail": { "file": "res://autoload/market_pricer.gd", "field": "Params", "value": <null>, "message": "Params must load_and_validate before MarketPricer" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/market_pricer.gd:555)
+       [1] load_and_validate (res://autoload/market_pricer.gd:105)
+       [2] test_EX_17_02_03_depth_sell_silk (res://tests/unit/test_trader_registry_wp36.gd:58)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[31m    [Failed]:  [0m[1] expected to equal [0]:  
+      at line 58
+[31m    [Failed]:  [0m[0] expected to equal [2280000]:  
+      at line 60
+[31m    [Failed]:  [0mUnexpected Errors:
+    [1] <push_error>MarketPricer: { "code": &"PARAMS_NOT_LOADED", "sys": &"SYS-04", "detail": { "file": "res://autoload/market_pricer.gd", "field": "Params", "value": <null>, "message": "Params must load_and_validate before MarketPricer" } }
+      at line -1
+* test_EX_17_03_01_idle_below_max_stays
+* test_EX_17_03_02_idle_max_loss_within_tol_sails
+* test_EX_17_03_03_idle_max_loss_over_tol_stays
+* test_TST_SYS17_01_same_quote_path_player_and_trader
+* test_TST_SYS17_06_genesis_twice_rejects
+ERROR: TraderRegistry: { "code": &"ERR-SYS17-02", "sys": &"SYS-17", "detail": { "file": "res://autoload/trader_registry.gd", "field": "grant_genesis_cash", "value": true, "message": "GENESIS_ALREADY_GRANTED" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _record (res://autoload/trader_registry.gd:1143)
+       [1] grant_genesis_cash (res://autoload/trader_registry.gd:300)
+       [2] test_TST_SYS17_06_genesis_twice_rejects (res://tests/unit/test_trader_registry_wp36.gd:102)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_TST_SYS17_07_ships_full_crew_no_beggar_drain
+* test_TST_SYS17_11_profit_below_min_stays_idle
+* test_TST_SYS17_12_tie_breaks_port_good_asc
+* test_WP36_per_ship_plan_dictionary
+* test_WP36_idle_days_counter
+* test_WP36_freeze_skip_daily
+* test_TST_SYS17_04_insufficient_cash_rejects_whole
+* test_TST_SYS17_02_decision_uses_override_not_foreign_stock
+* test_TST_SYS17_03_qual_open_allows_ports
+* test_TST_SYS17_05_deterministic_explore_pick
+* test_TST_SYS17_08_retire_sets_retired_only
+* test_TST_SYS17_09_genesis_entries_sum_zero
+* test_TST_SYS17_10_explore_rate_positive_selects
+[1m19/21 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m[4m
+res://tests/unit/test_trader_registry_wp36.gd
+[0m- test_EX_17_02_02_depth_sell_brick
+[31m    [Failed]:  [0m[1] expected to equal [0]:  
+          at line 51
+[31m    [Failed]:  [0m[0] expected to equal [255000]:  
+          at line 53
+[31m    [Failed]:  [0mUnexpected Errors:
+    [1] <push_error>MarketPricer: { "code": &"PARAMS_NOT_LOADED", "sys": &"SYS-04", "detail": { "file": "res://autoload/market_pricer.gd", "field": "Params", "value": <null>, "message": "Params must load_and_validate before MarketPricer" } }
+          at line -1
+- test_EX_17_02_03_depth_sell_silk
+[31m    [Failed]:  [0m[1] expected to equal [0]:  
+          at line 58
+[31m    [Failed]:  [0m[0] expected to equal [2280000]:  
+          at line 60
+[31m    [Failed]:  [0mUnexpected Errors:
+    [1] <push_error>MarketPricer: { "code": &"PARAMS_NOT_LOADED", "sys": &"SYS-04", "detail": { "file": "res://autoload/market_pricer.gd", "field": "Params", "value": <null>, "message": "Params must load_and_validate before MarketPricer" } }
+          at line -1
+
+Totals
+------
+Scripts               1
+Tests                21
+Passing Tests        19
+Failing Tests         2
+Asserts           191/197
+Time              1.173s
+
+
+[31m---- 2 failing tests ----
+[0m

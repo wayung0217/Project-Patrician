@@ -1,0 +1,122 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/home/runner/.local/share/godot/app_userdata/Project Patrician] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[33m[GUT WARNING]:  [0mIgnoring Inner Class TestCapUnlimited because it does not extend GutTest
+[4m
+
+res://tests/unit/test_offtake_wp32.gd
+[0m* test_WP59_15_08_01_missing_offtake_window_days_refuses_boot
+ERROR: Params: { "code": "MISSING_KEY", "file": "user://offtake_wp32_params/missing_offtake.json", "field": "PRM-SYS03-OFFTAKE_WINDOW_DAYS", "value": <null>, "message": "required PRM key missing" }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/params.gd:626)
+       [1] load_and_validate (res://autoload/params.gd:104)
+       [2] test_WP59_15_08_01_missing_offtake_window_days_refuses_boot (res://tests/unit/test_offtake_wp32.gd:55)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_ERR_SYS03_07_unknown_port_or_good
+ERROR: GoodsLedger: { "code": &"ERR-SYS03-07", "sys": &"SYS-03", "detail": { "file": "res://autoload/goods_ledger.gd", "field": "port_id", "value": "PT-99", "message": "offtake_snapshot unknown port_id or good_id" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _record_error (res://autoload/goods_ledger.gd:1160)
+       [1] offtake_snapshot (res://autoload/goods_ledger.gd:483)
+       [2] test_ERR_SYS03_07_unknown_port_or_good (res://tests/unit/test_offtake_wp32.gd:75)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: GoodsLedger: { "code": &"ERR-SYS03-07", "sys": &"SYS-03", "detail": { "file": "res://autoload/goods_ledger.gd", "field": "good_id", "value": "GD-999", "message": "offtake_snapshot unknown port_id or good_id" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _record_error (res://autoload/goods_ledger.gd:1160)
+       [1] offtake_snapshot (res://autoload/goods_ledger.gd:483)
+       [2] test_ERR_SYS03_07_unknown_port_or_good (res://tests/unit/test_offtake_wp32.gd:78)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_ERR_SYS03_08_container_departed_invalid
+ERROR: GoodsLedger: { "code": &"ERR-SYS03-08", "sys": &"SYS-03", "detail": { "file": "res://autoload/goods_ledger.gd", "field": "container_id", "value": "HOLD:MISSING", "message": "container_departed: not registered" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _record_error (res://autoload/goods_ledger.gd:1160)
+       [1] container_departed (res://autoload/goods_ledger.gd:588)
+       [2] test_ERR_SYS03_08_container_departed_invalid (res://tests/unit/test_offtake_wp32.gd:86)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_ERR_SYS03_09_hold_missing_owner
+ERROR: GoodsLedger: { "code": &"ERR-SYS03-09", "sys": &"SYS-03", "detail": { "file": "res://autoload/goods_ledger.gd", "field": "owner_id", "value": { "kind": "HOLD", "ship": "SHIP-X" }, "message": "HOLD registration requires owner_id" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _record_error (res://autoload/goods_ledger.gd:1160)
+       [1] _container_key (res://autoload/goods_ledger.gd:850)
+       [2] _validate_transfer_preconditions (res://autoload/goods_ledger.gd:288)
+       [3] transfer (res://autoload/goods_ledger.gd:222)
+       [4] test_ERR_SYS03_09_hold_missing_owner (res://tests/unit/test_offtake_wp32.gd:102)
+       [5] _run_test (res://addons/gut/gut.gd:622)
+       [6] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [7] test_scripts (res://addons/gut/gut.gd:1047)
+       [8] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [9] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [10] main (res://addons/gut/cli/gut_cli.gd:297)
+       [11] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_TST_SYS03_07_cross_owner_export_counts
+* test_TST_SYS03_08_same_owner_offsets
+* test_TST_SYS03_09_warehouse_roundtrip_zero
+* test_TST_SYS03_10_depart_after_berth_days
+* test_TST_SYS03_11_local_consume
+* test_TST_SYS03_12_warehouse_consume_clears_pending
+* test_TST_SYS03_13_window_prunes_old_days
+* test_TST_SYS03_14_foreign_cargo_depart_no_export
+* test_TST_SYS03_15_same_day_quotes_use_prior_snapshot
+* test_TST_SYS03_16_pending_invariant_debug
+* test_WP59_15_08_04_cross_day_resale_red_team_60
+WP32-15-08-04 snap_after_depart={ "window_qty": 100, "local_qty": 0, "window_days": 1, "day": 1 } window_after_sellin=0
+WP32-15-08-04 single trade_pnl=51642 net_pnl=51642
+WP32-15-08-04 multi trade_pnl2=69547 net_pnl2=69547
+WP32-15-08-04 single_round_profit=true multi_round_profit=true repeatable=true
+[1m15/15 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Warnings              1
+
+Scripts               1
+Tests                15
+Passing Tests        15
+Asserts             180
+Time              0.635s
+
+
+[32m---- All tests passed! ----
+[0m

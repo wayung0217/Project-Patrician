@@ -1,0 +1,149 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/home/runner/.local/share/godot/app_userdata/Project Patrician] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/unit/test_params_wp16.gd
+[0m* test_WP16_10_07_scalar_loads
+* test_WP16_10_07_object_loads
+* test_WP16_10_07_array_loads
+* test_WP16_10_07_missing_key_rejects
+ERROR: Params: { "code": "MISSING_KEY", "file": "user://params_wp16_without_PRM-SYS07-SAT_IN_MIN.json", "field": "PRM-SYS07-SAT_IN_MIN", "value": <null>, "message": "required PRM key missing" }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/params.gd:626)
+       [1] load_and_validate (res://autoload/params.gd:104)
+       [2] test_WP16_10_07_missing_key_rejects (res://tests/unit/test_params_wp16.gd:63)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_WP16_10_07_object_extra_key_rejects
+ERROR: Params: { "code": "UNKNOWN_KEY", "file": "user://params_wp16_object_extra.json", "field": "PRM-SYS08-BUILD_CASH_LI.EXTRA_CLASS", "value": 1.0, "message": "object has extra key" }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/params.gd:626)
+       [1] load_and_validate (res://autoload/params.gd:104)
+       [2] test_WP16_10_07_object_extra_key_rejects (res://tests/unit/test_params_wp16.gd:77)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_WP16_10_07_type_mismatch_rejects
+ERROR: Params: { "code": "TYPE", "file": "user://params_wp16_bad_type.json", "field": "PRM-SYS07-LAMBDA_RING", "value": true, "message": "expected float/定點數" }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/params.gd:626)
+       [1] load_and_validate (res://autoload/params.gd:104)
+       [2] test_WP16_10_07_type_mismatch_rejects (res://tests/unit/test_params_wp16.gd:89)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_WP16_10_07_below_min_rejects
+ERROR: Params: { "code": "RANGE", "file": "user://params_wp16_below_min.json", "field": "PRM-SYS08-POP_UNIT", "value": 0, "message": "int out of TechSpec range" }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/params.gd:626)
+       [1] load_and_validate (res://autoload/params.gd:104)
+       [2] test_WP16_10_07_below_min_rejects (res://tests/unit/test_params_wp16.gd:103)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_WP16_10_07_enum_rejects
+ERROR: Params: { "code": "ENUM", "file": "user://params_wp16_enum.json", "field": "PRM-SYS08-DEMAND_BASIS", "value": 0, "message": "int not in allowed enum set" }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/params.gd:626)
+       [1] load_and_validate (res://autoload/params.gd:104)
+       [2] test_WP16_10_07_enum_rejects (res://tests/unit/test_params_wp16.gd:115)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_WP16_10_07_novalue_key_missing_rejects
+ERROR: Params: { "code": "MISSING_KEY", "file": "user://params_wp16_without_PRM-SYS07-SAT_MAX_STEP.json", "field": "PRM-SYS07-SAT_MAX_STEP", "value": <null>, "message": "required PRM key missing" }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/params.gd:626)
+       [1] load_and_validate (res://autoload/params.gd:104)
+       [2] test_WP16_10_07_novalue_key_missing_rejects (res://tests/unit/test_params_wp16.gd:125)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_WP16_brief_empty_value_rejects
+ERROR: Params: { "code": "EMPTY_VALUE", "file": "user://params_wp16_empty.json", "field": "PRM-SYS07-SAT_IN_MIN", "value": <null>, "message": "required PRM value empty" }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/params.gd:626)
+       [1] load_and_validate (res://autoload/params.gd:104)
+       [2] test_WP16_brief_empty_value_rejects (res://tests/unit/test_params_wp16.gd:137)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+[1m10/10 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                10
+Passing Tests        10
+Asserts              49
+Time              0.438s
+
+
+[32m---- All tests passed! ----
+[0m
+WARNING: 189 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 65 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketLargeE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketSmallE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

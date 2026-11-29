@@ -1,0 +1,64 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/home/runner/.local/share/godot/app_userdata/Project Patrician] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[33m[GUT WARNING]:  [0mIgnoring Inner Class TestPop because it does not extend GutTest
+[33m[GUT WARNING]:  [0mIgnoring Inner Class TestWorkforce because it does not extend GutTest
+[33m[GUT WARNING]:  [0mIgnoring Inner Class TestCons because it does not extend GutTest
+[4m
+
+res://tests/unit/test_building_economy_wp20.gd
+[0m* test_TST_SYS08_06_seven_day_floor_week_output
+* test_TST_SYS08_07_input_shortfall_and_signal
+* test_TST_SYS08_08_warehouse_cap_limits_out
+* test_TST_SYS08_09_zero_workers_zero_out_wage
+* test_TST_SYS08_17_season_conservation_fixture
+* test_WP20_12_12_2_upstream_same_day_feeds_downstream
+* test_WP20_12_12_3_paused_no_out_no_wage
+* test_WP20_12_12_4_missing_workforce_boot_error
+ERROR: BuildingEconomy: { "code": &"WORKFORCE_PROVIDER_MISSING", "sys": &"SYS-08", "detail": { "file": "res://autoload/building_economy.gd", "field": "WorkforceProvider", "value": <null>, "message": "WorkforceProvider must be injected before load (D-12c)" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/building_economy.gd:3403)
+       [1] load_and_validate (res://autoload/building_economy.gd:282)
+       [2] test_WP20_12_12_4_missing_workforce_boot_error (res://tests/unit/test_building_economy_wp20.gd:234)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_WP20_12_11_wage_accrues_when_starved
+[1m9/9 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Warnings              3
+
+Scripts               1
+Tests                 9
+Passing Tests         9
+Asserts             283
+Time              0.847s
+
+
+[32m---- All tests passed! ----
+[0m
+WARNING: 184 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 69 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketLargeE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketSmallE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

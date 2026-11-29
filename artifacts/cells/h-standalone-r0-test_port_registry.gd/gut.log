@@ -1,0 +1,226 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/home/runner/.local/share/godot/app_userdata/Project Patrician] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/unit/test_port_registry.gd
+[0m* test_TST_SYS02_01_port_count_13_rejects
+ERROR: PortRegistry: { "code": &"ERR-SYS02-05", "sys": &"SYS-02", "detail": { "file": "res://data/ports/", "field": "port_count", "value": 13, "message": "port count out of PRM-SYS02 range" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/port_registry.gd:752)
+       [1] load_and_validate (res://autoload/port_registry.gd:133)
+       [2] test_TST_SYS02_01_port_count_13_rejects (res://tests/unit/test_port_registry.gd:65)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_TST_SYS02_02_free_port_ratio_025_rejects
+ERROR: PortRegistry: { "code": &"ERR-SYS02-06", "sys": &"SYS-02", "detail": { "file": "res://data/ports/", "field": "free_port_ratio", "value": 0.25, "message": "free port ratio out of PRM-SYS02 range" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/port_registry.gd:752)
+       [1] load_and_validate (res://autoload/port_registry.gd:133)
+       [2] test_TST_SYS02_02_free_port_ratio_025_rejects (res://tests/unit/test_port_registry.gd:81)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_TST_SYS02_03_missing_role_cell_rejects
+ERROR: PortRegistry: { "code": &"ERR-SYS02-01", "sys": &"SYS-02", "detail": { "file": "user://port_registry_ports/missing_role/PT-01.tres", "field": "role_cells", "value": "GD-001", "message": "missing RoleCell for good (no NONE)" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/port_registry.gd:752)
+       [1] load_and_validate (res://autoload/port_registry.gd:133)
+       [2] test_TST_SYS02_03_missing_role_cell_rejects (res://tests/unit/test_port_registry.gd:102)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+ERROR: PortRegistry: { "code": &"ERR-SYS02-04", "sys": &"SYS-02", "detail": { "file": "res://data/ports/", "field": "role", "value": "GD-001", "message": "each good needs ≥1 PRODUCER and ≥1 TERMINAL (producers=0 terminals=13)" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/port_registry.gd:752)
+       [1] load_and_validate (res://autoload/port_registry.gd:133)
+       [2] test_TST_SYS02_03_missing_role_cell_rejects (res://tests/unit/test_port_registry.gd:102)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [5] test_scripts (res://addons/gut/gut.gd:1047)
+       [6] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [7] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [8] main (res://addons/gut/cli/gut_cli.gd:297)
+       [9] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_TST_SYS02_05_role_change_queues_until_cutoff
+* test_WP59_D02_queue_producer_payload_applies_output
+* test_WP59_D02_queue_transit_payload_applies_downstream
+* test_WP59_D02_queue_rejects_bad_producer_payload_at_enqueue
+ERROR: PortRegistry: { "code": &"ERR-SYS02-03", "sys": &"SYS-02", "detail": { "file": "res://data/ports/", "field": "base_output_per_season", "value": <null>, "message": "PRODUCER payload requires base_output_per_season > 0" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/port_registry.gd:752)
+       [1] queue_role_change (res://autoload/port_registry.gd:247)
+       [2] test_WP59_D02_queue_rejects_bad_producer_payload_at_enqueue (res://tests/unit/test_port_registry.gd:215)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PortRegistry: { "code": &"ERR-SYS02-03", "sys": &"SYS-02", "detail": { "file": "res://data/ports/", "field": "base_output_per_season", "value": 0, "message": "PRODUCER base_output_per_season must be > 0" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/port_registry.gd:752)
+       [1] queue_role_change (res://autoload/port_registry.gd:247)
+       [2] test_WP59_D02_queue_rejects_bad_producer_payload_at_enqueue (res://tests/unit/test_port_registry.gd:220)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PortRegistry: { "code": &"ERR-SYS02-01", "sys": &"SYS-02", "detail": { "file": "res://data/ports/", "field": "payload", "value": "downstream_terminals", "message": "PRODUCER payload must not contain downstream_terminals" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/port_registry.gd:752)
+       [1] queue_role_change (res://autoload/port_registry.gd:247)
+       [2] test_WP59_D02_queue_rejects_bad_producer_payload_at_enqueue (res://tests/unit/test_port_registry.gd:227)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PortRegistry: { "code": &"ERR-SYS02-03", "sys": &"SYS-02", "detail": { "file": "res://data/ports/", "field": "base_output_per_season", "value": 1.5, "message": "PRODUCER base_output_per_season must be int > 0" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/port_registry.gd:752)
+       [1] queue_role_change (res://autoload/port_registry.gd:247)
+       [2] test_WP59_D02_queue_rejects_bad_producer_payload_at_enqueue (res://tests/unit/test_port_registry.gd:237)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_WP59_D02_queue_rejects_bad_transit_and_terminal_payload_at_enqueue
+ERROR: PortRegistry: { "code": &"ERR-SYS02-03", "sys": &"SYS-02", "detail": { "file": "res://data/ports/", "field": "base_output_per_season", "value": 1, "message": "TRANSIT payload must not contain base_output_per_season" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/port_registry.gd:752)
+       [1] queue_role_change (res://autoload/port_registry.gd:247)
+       [2] test_WP59_D02_queue_rejects_bad_transit_and_terminal_payload_at_enqueue (res://tests/unit/test_port_registry.gd:275)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PortRegistry: { "code": &"ERR-SYS02-03", "sys": &"SYS-02", "detail": { "file": "res://data/ports/", "field": "base_output_per_season", "value": 1, "message": "TERMINAL payload must be empty (no base_output_per_season)" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/port_registry.gd:752)
+       [1] queue_role_change (res://autoload/port_registry.gd:247)
+       [2] test_WP59_D02_queue_rejects_bad_transit_and_terminal_payload_at_enqueue (res://tests/unit/test_port_registry.gd:284)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+ERROR: PortRegistry: { "code": &"ERR-SYS02-01", "sys": &"SYS-02", "detail": { "file": "res://data/ports/", "field": "payload", "value": "downstream_terminals", "message": "TERMINAL payload must be empty (no downstream_terminals)" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/port_registry.gd:752)
+       [1] queue_role_change (res://autoload/port_registry.gd:247)
+       [2] test_WP59_D02_queue_rejects_bad_transit_and_terminal_payload_at_enqueue (res://tests/unit/test_port_registry.gd:291)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_WP59_valid_ports_load_queries_and_warnings
+* test_D08_TST_port_id_format_rejects
+ERROR: PortRegistry: { "code": &"ERR-SYS02-07", "sys": &"SYS-02", "detail": { "file": "user://port_registry_ports/bad_port_id/PT-01.tres", "field": "port_id", "value": "PT-1", "message": "port_id must match PORT_ID_PATTERN" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/port_registry.gd:752)
+       [1] load_and_validate (res://autoload/port_registry.gd:133)
+       [2] test_D08_TST_port_id_format_rejects (res://tests/unit/test_port_registry.gd:354)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_D08_TST_port_id_format_three_digits_rejects
+ERROR: PortRegistry: { "code": &"ERR-SYS02-07", "sys": &"SYS-02", "detail": { "file": "user://port_registry_ports/bad_port_id_long/PT-01.tres", "field": "port_id", "value": "PT-001", "message": "port_id must match PORT_ID_PATTERN" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/port_registry.gd:752)
+       [1] load_and_validate (res://autoload/port_registry.gd:133)
+       [2] test_D08_TST_port_id_format_three_digits_rejects (res://tests/unit/test_port_registry.gd:371)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_D08_TST_name_zh_blank_rejects
+ERROR: PortRegistry: { "code": &"ERR-SYS02-08", "sys": &"SYS-02", "detail": { "file": "user://port_registry_ports/blank_name/PT-01.tres", "field": "name_zh", "value": "   ", "message": "name_zh must be non-empty after strip" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/port_registry.gd:752)
+       [1] load_and_validate (res://autoload/port_registry.gd:133)
+       [2] test_D08_TST_name_zh_blank_rejects (res://tests/unit/test_port_registry.gd:388)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_D08_TST_name_zh_empty_rejects
+ERROR: PortRegistry: { "code": &"ERR-SYS02-08", "sys": &"SYS-02", "detail": { "file": "user://port_registry_ports/empty_name/PT-02.tres", "field": "name_zh", "value": "", "message": "name_zh must be non-empty after strip" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/port_registry.gd:752)
+       [1] load_and_validate (res://autoload/port_registry.gd:133)
+       [2] test_D08_TST_name_zh_empty_rejects (res://tests/unit/test_port_registry.gd:405)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+* test_D08_TST_get_port_unknown_id_null_last_error
+* test_WP59_D08c_get_role_unknown_returns_role_invalid
+* test_WP59_D08c_array_lookups_unknown_empty_last_error
+* test_WP59_D08c_success_clears_last_error_empty_not_failure
+* test_WP59_D08c_queue_role_change_unknown_rejects
+ERROR: PortRegistry: { "code": &"ERR-SYS02-09", "sys": &"SYS-02", "detail": { "file": "res://data/ports/", "field": "port_id", "value": "PT-99", "message": "unknown port_id" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/port_registry.gd:752)
+       [1] queue_role_change (res://autoload/port_registry.gd:236)
+       [2] test_WP59_D08c_queue_role_change_unknown_rejects (res://tests/unit/test_port_registry.gd:527)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+ERROR: PortRegistry: { "code": &"ERR-SYS02-09", "sys": &"SYS-02", "detail": { "file": "res://data/ports/", "field": "good_id", "value": "GD-999", "message": "unknown good_id" } }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_errors (res://autoload/port_registry.gd:752)
+       [1] queue_role_change (res://autoload/port_registry.gd:242)
+       [2] test_WP59_D08c_queue_role_change_unknown_rejects (res://tests/unit/test_port_registry.gd:536)
+       [3] _run_test (res://addons/gut/gut.gd:622)
+       [4] _test_the_scripts (res://addons/gut/gut.gd:835)
+[34m[ExpectedError][0m
+[1m18/18 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                18
+Passing Tests        18
+Asserts             298
+Time              0.754s
+
+
+[32m---- All tests passed! ----
+[0m
+WARNING: 209 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 65 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketLargeE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketSmallE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

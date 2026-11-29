@@ -1,0 +1,176 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/home/runner/.local/share/godot/app_userdata/Project Patrician] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+[4m
+
+res://tests/unit/test_csv_import_wp34.gd
+[0m* test_WP34_headers_match_docs_spec_csv
+* test_WP34_batch_ok_writes_28_28_7
+* test_WP34_row_roundtrip_28_28_7
+* test_WP34_missing_col_aborts
+ERROR: demand_rates.csv: 2.1-04 ③ missing column: rich_jin_per_week
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_batch (res://tools/csv_import.gd:2163)
+       [1] run_batch_demand (res://tools/csv_import.gd:1206)
+       [2] _run (res://tests/unit/test_csv_import_wp34.gd:210)
+       [3] test_WP34_missing_col_aborts (res://tests/unit/test_csv_import_wp34.gd:102)
+       [4] _run_test (res://addons/gut/gut.gd:622)
+       [5] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [6] test_scripts (res://addons/gut/gut.gd:1047)
+       [7] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [8] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [9] main (res://addons/gut/cli/gut_cli.gd:297)
+       [10] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_WP34_extra_col_aborts
+ERROR: demand_rates.csv: 2.1-04 ③ extra column: extra
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_batch (res://tools/csv_import.gd:2163)
+       [1] run_batch_demand (res://tools/csv_import.gd:1206)
+       [2] _run (res://tests/unit/test_csv_import_wp34.gd:210)
+       [3] test_WP34_extra_col_aborts (res://tests/unit/test_csv_import_wp34.gd:109)
+       [4] _run_test (res://addons/gut/gut.gd:622)
+       [5] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [6] test_scripts (res://addons/gut/gut.gd:1047)
+       [7] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [8] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [9] main (res://addons/gut/cli/gut_cli.gd:297)
+       [10] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_WP34_type_mismatch_aborts
+ERROR: demand_rates.csv: 2.1-04 ③ type mismatch row 1 field poor_jin_per_week type decimal_text value 'abc'
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_batch (res://tools/csv_import.gd:2163)
+       [1] run_batch_demand (res://tools/csv_import.gd:1206)
+       [2] _run (res://tests/unit/test_csv_import_wp34.gd:210)
+       [3] test_WP34_type_mismatch_aborts (res://tests/unit/test_csv_import_wp34.gd:116)
+       [4] _run_test (res://addons/gut/gut.gd:622)
+       [5] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [6] test_scripts (res://addons/gut/gut.gd:1047)
+       [7] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [8] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [9] main (res://addons/gut/cli/gut_cli.gd:297)
+       [10] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_WP34_parse_scaled_decimal_examples
+* test_WP59_D40a_scale_not_power_of_10
+* test_WP59_D40a_excess_decimals
+* test_WP59_D40b_non_int_value
+* test_WP34_rate_excess_decimals_aborts
+ERROR: demand_rates.csv: row 1 field poor_jin_per_week parse error: too many fractional digits
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_batch (res://tools/csv_import.gd:2163)
+       [1] run_batch_demand (res://tools/csv_import.gd:1206)
+       [2] _run (res://tests/unit/test_csv_import_wp34.gd:210)
+       [3] test_WP34_rate_excess_decimals_aborts (res://tests/unit/test_csv_import_wp34.gd:167)
+       [4] _run_test (res://addons/gut/gut.gd:622)
+       [5] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [6] test_scripts (res://addons/gut/gut.gd:1047)
+       [7] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [8] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [9] main (res://addons/gut/cli/gut_cli.gd:297)
+       [10] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_WP34_ppm_excess_decimals_aborts
+ERROR: substitutions.csv: row 1 field cap parse error: too many fractional digits
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_batch (res://tools/csv_import.gd:2163)
+       [1] run_batch_demand (res://tools/csv_import.gd:1206)
+       [2] _run (res://tests/unit/test_csv_import_wp34.gd:210)
+       [3] test_WP34_ppm_excess_decimals_aborts (res://tests/unit/test_csv_import_wp34.gd:173)
+       [4] _run_test (res://addons/gut/gut.gd:622)
+       [5] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [6] test_scripts (res://addons/gut/gut.gd:1047)
+       [7] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [8] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [9] main (res://addons/gut/cli/gut_cli.gd:297)
+       [10] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_WP34_weight_non_int_aborts
+ERROR: satisfaction_weights.csv: 2.1-04 ③ type mismatch row 1 field poor_weight_pct type int value '30.5'
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_batch (res://tools/csv_import.gd:2163)
+       [1] run_batch_demand (res://tools/csv_import.gd:1206)
+       [2] _run (res://tests/unit/test_csv_import_wp34.gd:210)
+       [3] test_WP34_weight_non_int_aborts (res://tests/unit/test_csv_import_wp34.gd:179)
+       [4] _run_test (res://addons/gut/gut.gd:622)
+       [5] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [6] test_scripts (res://addons/gut/gut.gd:1047)
+       [7] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [8] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [9] main (res://addons/gut/cli/gut_cli.gd:297)
+       [10] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_WP34_weight_sum_neq_weight_sum_aborts
+ERROR: satisfaction_weights.csv: poor_weight_pct sum 99 != PRM-SYS06-WEIGHT_SUM 100
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_batch (res://tools/csv_import.gd:2163)
+       [1] run_batch_demand (res://tools/csv_import.gd:1206)
+       [2] _run (res://tests/unit/test_csv_import_wp34.gd:210)
+       [3] test_WP34_weight_sum_neq_weight_sum_aborts (res://tests/unit/test_csv_import_wp34.gd:185)
+       [4] _run_test (res://addons/gut/gut.gd:622)
+       [5] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [6] test_scripts (res://addons/gut/gut.gd:1047)
+       [7] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [8] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [9] main (res://addons/gut/cli/gut_cli.gd:297)
+       [10] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+* test_WP34_all_or_nothing_keeps_stale_on_error
+ERROR: demand_rates.csv: 2.1-04 ③ type mismatch row 1 field poor_jin_per_week type decimal_text value 'abc'
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _abort_batch (res://tools/csv_import.gd:2163)
+       [1] run_batch_demand (res://tools/csv_import.gd:1206)
+       [2] _run (res://tests/unit/test_csv_import_wp34.gd:210)
+       [3] test_WP34_all_or_nothing_keeps_stale_on_error (res://tests/unit/test_csv_import_wp34.gd:196)
+       [4] _run_test (res://addons/gut/gut.gd:622)
+       [5] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [6] test_scripts (res://addons/gut/gut.gd:1047)
+       [7] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [8] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [9] main (res://addons/gut/cli/gut_cli.gd:297)
+       [10] _init (res://addons/gut/gut_cmdln.gd:39)
+[34m[ExpectedError][0m
+[1m15/15 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+Totals
+------
+Scripts               1
+Tests                15
+Passing Tests        15
+Asserts             243
+Time              0.405s
+
+
+[32m---- All tests passed! ----
+[0m
+WARNING: 191 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 65 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketLargeE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketSmallE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
