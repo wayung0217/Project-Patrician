@@ -434,6 +434,38 @@ func diag_recorded_report_count(port_id: StringName) -> int:
 	return (board_v as Dictionary).size()
 
 
+func origin_report_stats(port_id: StringName, origin: StringName) -> Dictionary:
+	## FRM-SYS17-04（D-150）：唯讀——港 P 牙行板上 origin_port＝D 的船報筆數與最新日齡。
+	## 回傳 {n, newest_age_days}；newest_age_days＝−1 表示無此類船報。不改狀態、不經可見性過濾。
+	var out := {"n": 0, "newest_age_days": -1}
+	var board_v: Variant = _rec.get(String(port_id), {})
+	if typeof(board_v) != TYPE_DICTIONARY:
+		return out
+	var origin_s: String = String(origin)
+	var today: int = Clock.day if Clock != null else 0
+	var newest_age := -1
+	var n := 0
+	for pair_v in (board_v as Dictionary).keys():
+		var entry_v: Variant = (board_v as Dictionary)[pair_v]
+		if typeof(entry_v) != TYPE_DICTIONARY:
+			continue
+		var entry: Dictionary = entry_v
+		var snap_v: Variant = entry.get(KEY_SNAPSHOT, {})
+		if typeof(snap_v) != TYPE_DICTIONARY:
+			continue
+		var snap: Dictionary = snap_v
+		if String(snap.get(KEY_ORIGIN_PORT, "")) != origin_s:
+			continue
+		n += 1
+		var day_taken: int = _dict_int(snap, KEY_DAY_TAKEN, 0)
+		var age: int = today - day_taken
+		if newest_age < 0 or age < newest_age:
+			newest_age = age
+	out["n"] = n
+	out["newest_age_days"] = newest_age
+	return out
+
+
 func board_samples(
 	actor_id: StringName,
 	port_id: StringName,
