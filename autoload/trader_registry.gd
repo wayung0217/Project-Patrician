@@ -393,10 +393,14 @@ func daily_step(day: int) -> Array:
 		return _day_errors
 	_refresh_freeze_from_arrears()
 	_build_board_cache_day()
+	## 17-97 LINER: when arm L1, skip explore lottery; assign routes once.
+	var liner_on: bool = M1bLiner1797.is_on()
+	if liner_on:
+		M1bLiner1797.ensure_assignments(self)
 	## FRM-SYS17-04（D-150）：gap(D) 於當日散商處理前快取一次。
 	_cache_explore_gaps(day)
-	## Explore lottery once per day (FRM-SYS17-04).
-	var explore_set: Dictionary = _pick_explore_traders(day)
+	## Explore lottery once per day (FRM-SYS17-04). Skipped under LINER L1.
+	var explore_set: Dictionary = {} if liner_on else _pick_explore_traders(day)
 	## Process (trader_id, ship_id) ascending (D-109 plan-per-ship).
 	var pairs: Array = []
 	for tid in all_trader_ids():
@@ -711,9 +715,13 @@ func _process_ship_day(tid: StringName, sid: StringName, day: int, explore: bool
 	var plans: Dictionary = t["plans"]
 	var plan: Dictionary = plans.get(String(sid), TradeEvaluator.empty_plan())
 	var state: StringName = StringName(info.get("state", &""))
-	## FRM-SYS17-05: arrival day → sell.
+	var liner_on: bool = M1bLiner1797.is_on()
+	## FRM-SYS17-05: arrival day → sell. LINER L1 sells all hold goods (design A2).
 	if state == Ship.STATE_DOCKED and StringName(plan.get("phase", &"")) == TradeEvaluator.PHASE_OUTBOUND:
-		_try_sell(tid, sid, t, plan, info)
+		if liner_on:
+			_liner_try_sell_all(tid, sid, t, plan, info)
+		else:
+			_try_sell(tid, sid, t, plan, info)
 		plan = plans.get(String(sid), TradeEvaluator.empty_plan())
 		info = ShipRegistry.ship_info(sid)
 		state = StringName(info.get("state", &""))
@@ -724,6 +732,8 @@ func _process_ship_day(tid: StringName, sid: StringName, day: int, explore: bool
 		if StringName(plan.get("phase", &"")) == TradeEvaluator.PHASE_OUTBOUND:
 			return empty
 	## Idle docked → evaluate.
+	if liner_on:
+		return _liner_evaluate_and_maybe_sail(tid, sid, t, info, day)
 	return _evaluate_and_maybe_sail(tid, sid, t, info, explore)
 
 
@@ -751,6 +761,243 @@ func _try_sell(tid: StringName, sid: StringName, t: Dictionary, plan: Dictionary
 	_clear_plan(t, sid)
 	t["mode"] = MODE_IDLE
 	(t["idle_days"] as Dictionary)[String(sid)] = 0
+
+
+func _liner_try_sell_all(
+	tid: StringName, sid: StringName, t: Dictionary, plan: Dictionary, info: Dictionary
+) -> void:
+	## LINER design A2: sell every hold good (good_id ascending) via TradeDesk.
+	var port: StringName = StringName(info.get("port_id", &""))
+	var acct: StringName = t["account_id"]
+	var hold_id: StringName = StringName(GoodsLedger.CONTAINER_ID_FMT_HOLD % String(sid))
+	var hold_dict: Dictionary = GoodsLedger.make_hold(String(sid), String(acct))
+	var goods: Array = []
+	if GoodCatalog.is_loaded():
+		for g in GoodCatalog.all_ids():
+			goods.append(g)
+	goods.sort_custom(func(a, b): return String(a) < String(b))
+	var any_qty := false
+	var any_reject := false
+	for good_v in goods:
+		var good: StringName = good_v
+		var qty: int = GoodsLedger.get_qty(hold_dict, good)
+		if qty <= 0:
+			continue
+		any_qty = true
+		var quote: Dictionary = MarketPricer.quote(port, good, MarketPricer.SIDE_SELL, qty)
+		var preview: int = int(quote.get(MarketPricer.KEY_TOTAL_LI, 0))
+		var seq: int = TradeDesk.execute_trade(
+			acct, hold_id, port, good, MarketPricer.SIDE_SELL, qty, preview
+		)
+		if seq < 1:
+			any_reject = true
+			_day_errors.append(_wrap_trade_reject(tid, TradeDesk.last_error()))
+			## Continue other goods same day (design A2).
+	if not any_qty:
+		## Empty-sail arrival or already sold.
+		var planned: StringName = plan.get("good_id", &"")
+		if planned != &"":
+			_note_plan_inconsistent(tid, sid, "OUTBOUND but hold empty")
+		_clear_plan(t, sid)
+		t["mode"] = MODE_IDLE
+		(t["idle_days"] as Dictionary)[String(sid)] = 0
+		return
+	if any_reject:
+		## Keep OUTBOUND so next day retries remaining hold.
+		return
+	_clear_plan(t, sid)
+	t["mode"] = MODE_IDLE
+	(t["idle_days"] as Dictionary)[String(sid)] = 0
+
+
+func _liner_evaluate_and_maybe_sail(
+	tid: StringName, sid: StringName, t: Dictionary, info: Dictionary, day: int
+) -> Dictionary:
+	## 17-97 LINER L1: fixed ring dest + deficit goods pick (liner-design.txt).
+	var stats := {"evaluable": 0, "excl_dests": {}, "sailed": 0}
+	var t0: int = Time.get_ticks_usec()
+	var from_port: StringName = StringName(info.get("port_id", &""))
+	var acct: StringName = t["account_id"]
+	var idle_map: Dictionary = t["idle_days"]
+	var idle: int = int(idle_map.get(String(sid), 0))
+	var cap_map: Dictionary = Params.get_value(StringName(PRM_CAPACITY))
+	var type_s: String = String(info.get("type", String(SHIP_TYPE)))
+	var hold_cap: int = int(cap_map.get(type_s, 0))
+	var hold_id: StringName = StringName(GoodsLedger.CONTAINER_ID_FMT_HOLD % String(sid))
+	var hold_dict: Dictionary = GoodsLedger.make_hold(String(sid), String(acct))
+	var used: int = 0
+	if GoodCatalog.is_loaded():
+		for g in GoodCatalog.all_ids():
+			used += GoodsLedger.get_qty(hold_dict, g)
+	var free_cap: int = hold_cap - used
+	var asg: Dictionary = M1bLiner1797.assignment_for(sid)
+	if asg.is_empty():
+		idle_map[String(sid)] = idle + 1
+		M1bLiner1797.record_decision_usec(Time.get_ticks_usec() - t0)
+		return stats
+	var route_i: int = int(asg.get("route", 0))
+	var start_i: int = int(asg.get("start", 0))
+	var last_idx: int = int(asg.get("last_idx", start_i))
+	var route: Array = M1bLiner1797.route_ports(route_i)
+	if route.is_empty():
+		idle_map[String(sid)] = idle + 1
+		M1bLiner1797.record_decision_usec(Time.get_ticks_usec() - t0)
+		return stats
+	var cur_s := String(from_port)
+	var on_idx := -1
+	## Smallest index ≥ last_idx matching current port; else smallest matching index.
+	for off in range(route.size()):
+		var i: int = (last_idx + off) % route.size()
+		if String(route[i]) == cur_s:
+			on_idx = i
+			break
+	if on_idx < 0:
+		for i2 in range(route.size()):
+			if String(route[i2]) == cur_s:
+				on_idx = i2
+				break
+	var first_cand_idx: int
+	if on_idx < 0:
+		first_cand_idx = start_i ## A1: not on route → go to start
+	else:
+		first_cand_idx = (on_idx + 1) % route.size()
+	var next_port := &""
+	var next_idx := first_cand_idx
+	for step in range(route.size()):
+		var cand_i: int = (first_cand_idx + step) % route.size()
+		var cand: StringName = StringName(route[cand_i])
+		if String(cand) == cur_s:
+			continue
+		if not _can_enter(acct, cand):
+			continue
+		if not _draft_ok(sid, cand):
+			continue
+		var days_v: int = int(_voyage_days.get("%s|%s" % [cur_s, String(cand)], 0))
+		if days_v < 1:
+			continue
+		next_port = cand
+		next_idx = cand_i
+		break
+	if next_port == &"":
+		idle_map[String(sid)] = idle + 1
+		_clear_plan(t, sid)
+		M1bLiner1797.record_decision_usec(Time.get_ticks_usec() - t0)
+		return stats
+	## Goods pick among ~28 (design N3).
+	var goods: Array = []
+	if GoodCatalog.is_loaded():
+		for g2 in GoodCatalog.all_ids():
+			goods.append(g2)
+	goods.sort_custom(func(a, b): return String(a) < String(b))
+	var best_good := &""
+	var best_qty := 0
+	var best_deficit := -1
+	var best_surplus := -1.0e30
+	var evaluable := 0
+	var afford_by_good: Dictionary = {}
+	for good_v in goods:
+		var good: StringName = good_v
+		if not _can_trade_good(acct, from_port, good, MarketPricer.SIDE_BUY):
+			continue
+		if not _can_trade_good(acct, next_port, good, MarketPricer.SIDE_SELL):
+			continue
+		var market_qty: int = GoodsLedger.get_qty(GoodsLedger.make_market(String(from_port)), good)
+		if market_qty < 1:
+			continue
+		var weeks_o: Variant = MarketPricer.stock_weeks(from_port, good)
+		if weeks_o == null or typeof(weeks_o) == TYPE_NIL:
+			continue
+		var origin_weeks: float = float(weeks_o)
+		if origin_weeks <= M1bLiner1797.ORIGIN_WEEKS_MIN:
+			continue
+		var weekly: int = 0
+		if DemandModel.is_loaded() or DemandModel.has_potential_demand_provider():
+			weekly = DemandModel.weekly_potential_demand(next_port, good)
+		var dest_stock: int = GoodsLedger.get_qty(GoodsLedger.make_market(String(next_port)), good)
+		var deficit: int = maxi(0, M1bLiner1797.DEST_TARGET_WEEKS * weekly - dest_stock)
+		if deficit < 1:
+			continue
+		var afford: int = _afford_qty_cached(afford_by_good, acct, from_port, good)
+		if afford < 1:
+			continue
+		if free_cap < 1:
+			continue
+		var q: int = mini(mini(afford, free_cap), market_qty)
+		if q < 1:
+			continue
+		evaluable += 1
+		var surplus: float = origin_weeks - M1bLiner1797.ORIGIN_WEEKS_MIN
+		var take := false
+		if deficit > best_deficit:
+			take = true
+		elif deficit == best_deficit:
+			if surplus > best_surplus:
+				take = true
+			elif surplus == best_surplus and (best_good == &"" or String(good) < String(best_good)):
+				take = true
+		if take:
+			best_deficit = deficit
+			best_surplus = surplus
+			best_good = good
+			best_qty = q
+	stats["evaluable"] = evaluable
+	## Buy if any; else empty sail (A7).
+	if best_good != &"" and best_qty > 0:
+		var buy2: Dictionary = MarketPricer.quote(from_port, best_good, MarketPricer.SIDE_BUY, best_qty)
+		if buy2.has(MarketPricer.KEY_ERROR):
+			idle_map[String(sid)] = idle + 1
+			_clear_plan(t, sid)
+			M1bLiner1797.record_decision_usec(Time.get_ticks_usec() - t0)
+			return stats
+		var preview: int = int(buy2.get(MarketPricer.KEY_TOTAL_LI, 0))
+		if preview > CashLedger.balance(acct):
+			idle_map[String(sid)] = idle + 1
+			_clear_plan(t, sid)
+			M1bLiner1797.record_decision_usec(Time.get_ticks_usec() - t0)
+			return stats
+		var seq: int = TradeDesk.execute_trade(
+			acct, hold_id, from_port, best_good, MarketPricer.SIDE_BUY, best_qty, preview
+		)
+		if seq < 1:
+			_day_errors.append(_wrap_trade_reject(tid, TradeDesk.last_error()))
+			idle_map[String(sid)] = idle + 1
+			_clear_plan(t, sid)
+			M1bLiner1797.record_decision_usec(Time.get_ticks_usec() - t0)
+			return stats
+	else:
+		best_good = &""
+		best_qty = 0
+	var arrival: int = ShipRegistry.sail(acct, sid, next_port)
+	if arrival < 1:
+		_day_errors.append(_err(ERR_SYS17_06, "sail", sid, "liner sail failed"))
+		_clear_plan(t, sid)
+		M1bLiner1797.record_decision_usec(Time.get_ticks_usec() - t0)
+		return stats
+	var new_plan := {
+		"phase": TradeEvaluator.PHASE_OUTBOUND,
+		"from_port": from_port,
+		"to_port": next_port,
+		"good_id": best_good,
+		"qty": best_qty,
+		"expected_profit_li": 0,
+	}
+	(t["plans"] as Dictionary)[String(sid)] = new_plan
+	t["mode"] = MODE_SAILING
+	idle_map[String(sid)] = 0
+	M1bLiner1797.mark_last_idx(sid, next_idx)
+	_queue_signal("trader_plan_set", [tid, sid, new_plan])
+	if best_qty > 0 and best_good != &"":
+		_record_season_sail(from_port, best_good, best_qty, 0)
+	else:
+		## Empty sail still counts as a departure for SC5 sail_count.
+		var si: int = Clock.season_index if Clock != null else 0
+		var key := _season_port_key(si, from_port)
+		_season_sails[key] = int(_season_sails.get(key, 0)) + 1
+	stats["sailed"] = 1
+	var _day_i: int = day
+	_day_i = _day_i
+	M1bLiner1797.record_decision_usec(Time.get_ticks_usec() - t0)
+	return stats
 
 
 func _evaluate_and_maybe_sail(
