@@ -1,15 +1,16 @@
-=== orphan push review/overnight-17-96-F 2026-11-29 13:44:23 Asia/Hong_Kong ===
+=== orphan push review/overnight-17-96-F 2026-11-29 13:45:04 Asia/Hong_Kong ===
 orphan_sha.txt=e2d0182313e25295cf014773f5f64027e78be0ed
-branch_tip=466494cd1e4d119f915353b0e9e2ed4b3e3ef8d2
+branch_tip=d477489cae833e3ac5496f9b53d97766eddb9bf1
 NO_PR_ON_ORPHAN=yes
 NO_MERGE=yes
 KEEP_PR_BRANCH=fix-td04-1796-f
-NOTE=B-13 independent orphan; orphan_sha=payload; tip=ls-remote
+NOTE=B-13 independent orphan; orphan_sha=payload root; tip=ls-remote. B-10 no 17-94/95 touch.
 URL=https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-96-F
 PR_URL=https://github.com/wayung0217/Project-Patrician/pull/110
 CI_RUN=https://github.com/wayung0217/Project-Patrician/actions/runs/46228980277
 CI_STATUS=success
+CI_JOBS=7_success_3_skipped_0_failed
 === FILES_TOTAL ===
 12
 === ls-remote after push ===
-466494cd1e4d119f915353b0e9e2ed4b3e3ef8d2	refs/heads/review/overnight-17-96-F
+d477489cae833e3ac5496f9b53d97766eddb9bf1	refs/heads/review/overnight-17-96-F
