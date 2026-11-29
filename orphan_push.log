@@ -1,9 +1,11 @@
 orphan_push.log
-=== orphan push review/overnight-17-95-Q 2026-11-29 11:37:58 Asia/Hong_Kong ===
+=== orphan push review/overnight-17-95-Q 2026-11-29 11:38:01 Asia/Hong_Kong ===
 orphan_sha.txt=17e0e36cb3b5e3d12f3edbe5fa7574ee44c8a218
-branch_tip=e8c4bbd0241a5530ce10a8af02ac912579186717
+branch_tip=7400e823f36ebda6a6410e936f529456f7973c32
 === git ls-tree -r -l ===
 100644 blob 4216e3003d5cf334494bff6d39c6a28da95d28a9     689	lane.txt
+100644 blob 8e4037d4251d270e6616d9cfb5010a3698fa8e0e    1140	ls-tree.txt
+100644 blob 2e64e94b4c0f4cba12571f4bc4505a8e91811fa3    1630	orphan_push.log
 100644 blob 949ff7d30e05db10b774056d828522cd281a0495      56	orphan_sha.txt
 100644 blob 01578a621f10341e0d107ee1092a19a4653a2077    2993	q-method.txt
 100644 blob 542f6194d94edddc543b046a5d45887652bfbdea   19366	q1-err.csv
@@ -20,6 +22,6 @@ branch_tip=e8c4bbd0241a5530ce10a8af02ac912579186717
 100644 blob eb36ac9dcd0dbf3d7a28c10583652bbfe936c269    3442	report.md
 NO_PR=yes
 NO_MERGE=yes
-NOTE=B-6: orphan_sha.txt=17e0e36cb3b5e3d12f3edbe5fa7574ee44c8a218 matches orphan_sha.txt payload. Rebuilt full payload after empty first push.
+NOTE=B-6: orphan_sha.txt=17e0e36cb3b5e3d12f3edbe5fa7574ee44c8a218 matches orphan_sha.txt. tip after store-sync=7400e823f36ebda6a6410e936f529456f7973c32. FILES_TOTAL=17.
 === ls-remote after push ===
-e8c4bbd0241a5530ce10a8af02ac912579186717	refs/heads/review/overnight-17-95-Q
+7400e823f36ebda6a6410e936f529456f7973c32	refs/heads/review/overnight-17-95-Q
