@@ -1,0 +1,3633 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+sim_runner: scenario_id=Za_G0_A0 jobs=1 inline=true
+sim_runner_inline_job: user://sim_jobs/job_0.json
+FLOW_1796: enabled out=out/m1b_liner/L1-d1800-s2-2/probe
+LINER_1797: arm=L1 out=out/m1b_liner/L1-d1800-s2-2/probe routes=8
+LINER_1797: assigned ships=191 routes=8
+LINER_1797_DAY day=1,decisions=191,usec=595828
+DAY_PROGRESS day=1 total=1800
+LINER_1797_DAY day=2,decisions=19,usec=50357
+DAY_PROGRESS day=2 total=1800
+LINER_1797_DAY day=3,decisions=24,usec=76934
+DAY_PROGRESS day=3 total=1800
+LINER_1797_DAY day=4,decisions=23,usec=67550
+DAY_PROGRESS day=4 total=1800
+LINER_1797_DAY day=5,decisions=20,usec=66583
+DAY_PROGRESS day=5 total=1800
+LINER_1797_DAY day=6,decisions=16,usec=43989
+DAY_PROGRESS day=6 total=1800
+LINER_1797_DAY day=7,decisions=17,usec=45575
+DAY_PROGRESS day=7 total=1800
+LINER_1797_DAY day=8,decisions=29,usec=89667
+DAY_PROGRESS day=8 total=1800
+LINER_1797_DAY day=9,decisions=18,usec=71488
+DAY_PROGRESS day=9 total=1800
+LINER_1797_DAY day=10,decisions=49,usec=202900
+DAY_PROGRESS day=10 total=1800
+LINER_1797_DAY day=11,decisions=51,usec=165901
+DAY_PROGRESS day=11 total=1800
+LINER_1797_DAY day=12,decisions=36,usec=122179
+DAY_PROGRESS day=12 total=1800
+LINER_1797_DAY day=13,decisions=36,usec=122149
+DAY_PROGRESS day=13 total=1800
+LINER_1797_DAY day=14,decisions=43,usec=134912
+DAY_PROGRESS day=14 total=1800
+LINER_1797_DAY day=15,decisions=53,usec=179974
+DAY_PROGRESS day=15 total=1800
+LINER_1797_DAY day=16,decisions=40,usec=116044
+DAY_PROGRESS day=16 total=1800
+LINER_1797_DAY day=17,decisions=57,usec=182569
+DAY_PROGRESS day=17 total=1800
+LINER_1797_DAY day=18,decisions=53,usec=157070
+DAY_PROGRESS day=18 total=1800
+LINER_1797_DAY day=19,decisions=47,usec=146455
+DAY_PROGRESS day=19 total=1800
+LINER_1797_DAY day=20,decisions=45,usec=131138
+DAY_PROGRESS day=20 total=1800
+LINER_1797_DAY day=21,decisions=47,usec=139680
+DAY_PROGRESS day=21 total=1800
+LINER_1797_DAY day=22,decisions=53,usec=155910
+DAY_PROGRESS day=22 total=1800
+LINER_1797_DAY day=23,decisions=48,usec=154898
+DAY_PROGRESS day=23 total=1800
+LINER_1797_DAY day=24,decisions=62,usec=187560
+DAY_PROGRESS day=24 total=1800
+LINER_1797_DAY day=25,decisions=49,usec=143427
+DAY_PROGRESS day=25 total=1800
+LINER_1797_DAY day=26,decisions=46,usec=148332
+DAY_PROGRESS day=26 total=1800
+LINER_1797_DAY day=27,decisions=41,usec=113693
+DAY_PROGRESS day=27 total=1800
+LINER_1797_DAY day=28,decisions=47,usec=140648
+DAY_PROGRESS day=28 total=1800
+LINER_1797_DAY day=29,decisions=56,usec=159688
+DAY_PROGRESS day=29 total=1800
+LINER_1797_DAY day=30,decisions=47,usec=123953
+DAY_PROGRESS day=30 total=1800
+LINER_1797_DAY day=31,decisions=49,usec=141104
+DAY_PROGRESS day=31 total=1800
+LINER_1797_DAY day=32,decisions=33,usec=92693
+DAY_PROGRESS day=32 total=1800
+LINER_1797_DAY day=33,decisions=59,usec=167278
+DAY_PROGRESS day=33 total=1800
+LINER_1797_DAY day=34,decisions=44,usec=122630
+DAY_PROGRESS day=34 total=1800
+LINER_1797_DAY day=35,decisions=39,usec=104543
+DAY_PROGRESS day=35 total=1800
+LINER_1797_DAY day=36,decisions=54,usec=149820
+DAY_PROGRESS day=36 total=1800
+LINER_1797_DAY day=37,decisions=57,usec=154670
+DAY_PROGRESS day=37 total=1800
+LINER_1797_DAY day=38,decisions=72,usec=210653
+DAY_PROGRESS day=38 total=1800
+LINER_1797_DAY day=39,decisions=39,usec=120128
+DAY_PROGRESS day=39 total=1800
+LINER_1797_DAY day=40,decisions=65,usec=191938
+DAY_PROGRESS day=40 total=1800
+LINER_1797_DAY day=41,decisions=54,usec=150411
+DAY_PROGRESS day=41 total=1800
+LINER_1797_DAY day=42,decisions=38,usec=115570
+DAY_PROGRESS day=42 total=1800
+LINER_1797_DAY day=43,decisions=48,usec=141820
+DAY_PROGRESS day=43 total=1800
+LINER_1797_DAY day=44,decisions=45,usec=120595
+DAY_PROGRESS day=44 total=1800
+LINER_1797_DAY day=45,decisions=58,usec=172880
+DAY_PROGRESS day=45 total=1800
+LINER_1797_DAY day=46,decisions=46,usec=132241
+DAY_PROGRESS day=46 total=1800
+LINER_1797_DAY day=47,decisions=63,usec=180386
+DAY_PROGRESS day=47 total=1800
+LINER_1797_DAY day=48,decisions=45,usec=123535
+DAY_PROGRESS day=48 total=1800
+LINER_1797_DAY day=49,decisions=54,usec=143490
+DAY_PROGRESS day=49 total=1800
+LINER_1797_DAY day=50,decisions=38,usec=107496
+DAY_PROGRESS day=50 total=1800
+LINER_1797_DAY day=51,decisions=54,usec=151368
+DAY_PROGRESS day=51 total=1800
+LINER_1797_DAY day=52,decisions=56,usec=162054
+DAY_PROGRESS day=52 total=1800
+LINER_1797_DAY day=53,decisions=54,usec=154958
+DAY_PROGRESS day=53 total=1800
+LINER_1797_DAY day=54,decisions=56,usec=159691
+DAY_PROGRESS day=54 total=1800
+LINER_1797_DAY day=55,decisions=34,usec=97455
+DAY_PROGRESS day=55 total=1800
+LINER_1797_DAY day=56,decisions=49,usec=146190
+DAY_PROGRESS day=56 total=1800
+LINER_1797_DAY day=57,decisions=43,usec=122256
+DAY_PROGRESS day=57 total=1800
+LINER_1797_DAY day=58,decisions=44,usec=125732
+DAY_PROGRESS day=58 total=1800
+LINER_1797_DAY day=59,decisions=43,usec=129254
+DAY_PROGRESS day=59 total=1800
+LINER_1797_DAY day=60,decisions=53,usec=143796
+DAY_PROGRESS day=60 total=1800
+LINER_1797_DAY day=61,decisions=59,usec=169126
+DAY_PROGRESS day=61 total=1800
+LINER_1797_DAY day=62,decisions=52,usec=149586
+DAY_PROGRESS day=62 total=1800
+LINER_1797_DAY day=63,decisions=64,usec=177168
+DAY_PROGRESS day=63 total=1800
+LINER_1797_DAY day=64,decisions=36,usec=101183
+DAY_PROGRESS day=64 total=1800
+LINER_1797_DAY day=65,decisions=55,usec=174593
+DAY_PROGRESS day=65 total=1800
+LINER_1797_DAY day=66,decisions=47,usec=125362
+DAY_PROGRESS day=66 total=1800
+LINER_1797_DAY day=67,decisions=58,usec=195649
+DAY_PROGRESS day=67 total=1800
+LINER_1797_DAY day=68,decisions=49,usec=140375
+DAY_PROGRESS day=68 total=1800
+LINER_1797_DAY day=69,decisions=46,usec=140558
+DAY_PROGRESS day=69 total=1800
+LINER_1797_DAY day=70,decisions=60,usec=175814
+DAY_PROGRESS day=70 total=1800
+LINER_1797_DAY day=71,decisions=45,usec=121323
+DAY_PROGRESS day=71 total=1800
+LINER_1797_DAY day=72,decisions=49,usec=141106
+DAY_PROGRESS day=72 total=1800
+LINER_1797_DAY day=73,decisions=54,usec=147987
+DAY_PROGRESS day=73 total=1800
+LINER_1797_DAY day=74,decisions=53,usec=156880
+DAY_PROGRESS day=74 total=1800
+LINER_1797_DAY day=75,decisions=39,usec=112666
+DAY_PROGRESS day=75 total=1800
+LINER_1797_DAY day=76,decisions=58,usec=176105
+DAY_PROGRESS day=76 total=1800
+LINER_1797_DAY day=77,decisions=52,usec=143503
+DAY_PROGRESS day=77 total=1800
+LINER_1797_DAY day=78,decisions=51,usec=162835
+DAY_PROGRESS day=78 total=1800
+LINER_1797_DAY day=79,decisions=36,usec=107307
+DAY_PROGRESS day=79 total=1800
+LINER_1797_DAY day=80,decisions=41,usec=123056
+DAY_PROGRESS day=80 total=1800
+LINER_1797_DAY day=81,decisions=51,usec=145334
+DAY_PROGRESS day=81 total=1800
+LINER_1797_DAY day=82,decisions=52,usec=160705
+DAY_PROGRESS day=82 total=1800
+LINER_1797_DAY day=83,decisions=49,usec=141524
+DAY_PROGRESS day=83 total=1800
+LINER_1797_DAY day=84,decisions=60,usec=171600
+DAY_PROGRESS day=84 total=1800
+LINER_1797_DAY day=85,decisions=56,usec=168372
+DAY_PROGRESS day=85 total=1800
+LINER_1797_DAY day=86,decisions=46,usec=131347
+DAY_PROGRESS day=86 total=1800
+LINER_1797_DAY day=87,decisions=48,usec=143264
+DAY_PROGRESS day=87 total=1800
+LINER_1797_DAY day=88,decisions=52,usec=151441
+DAY_PROGRESS day=88 total=1800
+LINER_1797_DAY day=89,decisions=57,usec=176370
+DAY_PROGRESS day=89 total=1800
+PROGRESS pct=5 all_pct=5 group=1/1 Za_G0_A0 y=1 q=1 elapsed=0:01 eta=0:19 pop=34450 sails_cum=4371
+LINER_1797_DAY day=90,decisions=47,usec=145998
+DAY_PROGRESS day=90 total=1800
+LINER_1797_DAY day=91,decisions=62,usec=201305
+DAY_PROGRESS day=91 total=1800
+LINER_1797_DAY day=92,decisions=48,usec=140899
+DAY_PROGRESS day=92 total=1800
+LINER_1797_DAY day=93,decisions=52,usec=173094
+DAY_PROGRESS day=93 total=1800
+LINER_1797_DAY day=94,decisions=37,usec=108398
+DAY_PROGRESS day=94 total=1800
+LINER_1797_DAY day=95,decisions=45,usec=128720
+DAY_PROGRESS day=95 total=1800
+LINER_1797_DAY day=96,decisions=47,usec=137194
+DAY_PROGRESS day=96 total=1800
+LINER_1797_DAY day=97,decisions=50,usec=148182
+DAY_PROGRESS day=97 total=1800
+LINER_1797_DAY day=98,decisions=52,usec=154416
+DAY_PROGRESS day=98 total=1800
+LINER_1797_DAY day=99,decisions=51,usec=155470
+DAY_PROGRESS day=99 total=1800
+LINER_1797_DAY day=100,decisions=55,usec=170495
+DAY_PROGRESS day=100 total=1800
+LINER_1797_DAY day=101,decisions=53,usec=161408
+DAY_PROGRESS day=101 total=1800
+LINER_1797_DAY day=102,decisions=52,usec=165058
+DAY_PROGRESS day=102 total=1800
+LINER_1797_DAY day=103,decisions=56,usec=174346
+DAY_PROGRESS day=103 total=1800
+LINER_1797_DAY day=104,decisions=48,usec=146555
+DAY_PROGRESS day=104 total=1800
+LINER_1797_DAY day=105,decisions=43,usec=129990
+DAY_PROGRESS day=105 total=1800
+LINER_1797_DAY day=106,decisions=52,usec=158486
+DAY_PROGRESS day=106 total=1800
+LINER_1797_DAY day=107,decisions=50,usec=151748
+DAY_PROGRESS day=107 total=1800
+LINER_1797_DAY day=108,decisions=35,usec=97479
+DAY_PROGRESS day=108 total=1800
+LINER_1797_DAY day=109,decisions=50,usec=142460
+DAY_PROGRESS day=109 total=1800
+LINER_1797_DAY day=110,decisions=54,usec=156380
+DAY_PROGRESS day=110 total=1800
+LINER_1797_DAY day=111,decisions=49,usec=137448
+DAY_PROGRESS day=111 total=1800
+LINER_1797_DAY day=112,decisions=47,usec=136993
+DAY_PROGRESS day=112 total=1800
+LINER_1797_DAY day=113,decisions=60,usec=187801
+DAY_PROGRESS day=113 total=1800
+LINER_1797_DAY day=114,decisions=50,usec=151603
+DAY_PROGRESS day=114 total=1800
+LINER_1797_DAY day=115,decisions=53,usec=154871
+DAY_PROGRESS day=115 total=1800
+LINER_1797_DAY day=116,decisions=49,usec=144259
+DAY_PROGRESS day=116 total=1800
+LINER_1797_DAY day=117,decisions=55,usec=162289
+DAY_PROGRESS day=117 total=1800
+LINER_1797_DAY day=118,decisions=47,usec=132270
+DAY_PROGRESS day=118 total=1800
+LINER_1797_DAY day=119,decisions=46,usec=134679
+DAY_PROGRESS day=119 total=1800
+LINER_1797_DAY day=120,decisions=56,usec=157123
+DAY_PROGRESS day=120 total=1800
+LINER_1797_DAY day=121,decisions=54,usec=160497
+DAY_PROGRESS day=121 total=1800
+LINER_1797_DAY day=122,decisions=42,usec=118978
+DAY_PROGRESS day=122 total=1800
+LINER_1797_DAY day=123,decisions=48,usec=151552
+DAY_PROGRESS day=123 total=1800
+LINER_1797_DAY day=124,decisions=52,usec=154626
+DAY_PROGRESS day=124 total=1800
+LINER_1797_DAY day=125,decisions=48,usec=154571
+DAY_PROGRESS day=125 total=1800
+LINER_1797_DAY day=126,decisions=62,usec=195720
+DAY_PROGRESS day=126 total=1800
+LINER_1797_DAY day=127,decisions=42,usec=126896
+DAY_PROGRESS day=127 total=1800
+LINER_1797_DAY day=128,decisions=51,usec=162741
+DAY_PROGRESS day=128 total=1800
+LINER_1797_DAY day=129,decisions=56,usec=167190
+DAY_PROGRESS day=129 total=1800
+LINER_1797_DAY day=130,decisions=43,usec=135326
+DAY_PROGRESS day=130 total=1800
+LINER_1797_DAY day=131,decisions=42,usec=121666
+DAY_PROGRESS day=131 total=1800
+LINER_1797_DAY day=132,decisions=57,usec=165388
+DAY_PROGRESS day=132 total=1800
+LINER_1797_DAY day=133,decisions=68,usec=202525
+DAY_PROGRESS day=133 total=1800
+LINER_1797_DAY day=134,decisions=45,usec=130654
+DAY_PROGRESS day=134 total=1800
+LINER_1797_DAY day=135,decisions=37,usec=102559
+DAY_PROGRESS day=135 total=1800
+LINER_1797_DAY day=136,decisions=47,usec=141795
+DAY_PROGRESS day=136 total=1800
+LINER_1797_DAY day=137,decisions=49,usec=143464
+DAY_PROGRESS day=137 total=1800
+LINER_1797_DAY day=138,decisions=48,usec=140354
+DAY_PROGRESS day=138 total=1800
+LINER_1797_DAY day=139,decisions=56,usec=171102
+DAY_PROGRESS day=139 total=1800
+LINER_1797_DAY day=140,decisions=55,usec=157835
+DAY_PROGRESS day=140 total=1800
+LINER_1797_DAY day=141,decisions=48,usec=136661
+DAY_PROGRESS day=141 total=1800
+LINER_1797_DAY day=142,decisions=58,usec=181572
+DAY_PROGRESS day=142 total=1800
+LINER_1797_DAY day=143,decisions=43,usec=121323
+DAY_PROGRESS day=143 total=1800
+LINER_1797_DAY day=144,decisions=37,usec=105011
+DAY_PROGRESS day=144 total=1800
+LINER_1797_DAY day=145,decisions=46,usec=131769
+DAY_PROGRESS day=145 total=1800
+LINER_1797_DAY day=146,decisions=51,usec=147830
+DAY_PROGRESS day=146 total=1800
+LINER_1797_DAY day=147,decisions=51,usec=147896
+DAY_PROGRESS day=147 total=1800
+LINER_1797_DAY day=148,decisions=57,usec=163419
+DAY_PROGRESS day=148 total=1800
+LINER_1797_DAY day=149,decisions=54,usec=162132
+DAY_PROGRESS day=149 total=1800
+LINER_1797_DAY day=150,decisions=51,usec=140903
+DAY_PROGRESS day=150 total=1800
+LINER_1797_DAY day=151,decisions=59,usec=175960
+DAY_PROGRESS day=151 total=1800
+LINER_1797_DAY day=152,decisions=47,usec=133075
+DAY_PROGRESS day=152 total=1800
+LINER_1797_DAY day=153,decisions=63,usec=191302
+DAY_PROGRESS day=153 total=1800
+LINER_1797_DAY day=154,decisions=43,usec=126036
+DAY_PROGRESS day=154 total=1800
+LINER_1797_DAY day=155,decisions=53,usec=162197
+DAY_PROGRESS day=155 total=1800
+LINER_1797_DAY day=156,decisions=45,usec=126092
+DAY_PROGRESS day=156 total=1800
+LINER_1797_DAY day=157,decisions=46,usec=127030
+DAY_PROGRESS day=157 total=1800
+LINER_1797_DAY day=158,decisions=47,usec=136326
+DAY_PROGRESS day=158 total=1800
+LINER_1797_DAY day=159,decisions=46,usec=125345
+DAY_PROGRESS day=159 total=1800
+LINER_1797_DAY day=160,decisions=36,usec=113367
+DAY_PROGRESS day=160 total=1800
+LINER_1797_DAY day=161,decisions=61,usec=172246
+DAY_PROGRESS day=161 total=1800
+LINER_1797_DAY day=162,decisions=62,usec=187128
+DAY_PROGRESS day=162 total=1800
+LINER_1797_DAY day=163,decisions=47,usec=136061
+DAY_PROGRESS day=163 total=1800
+LINER_1797_DAY day=164,decisions=52,usec=150623
+DAY_PROGRESS day=164 total=1800
+LINER_1797_DAY day=165,decisions=46,usec=136087
+DAY_PROGRESS day=165 total=1800
+LINER_1797_DAY day=166,decisions=51,usec=146548
+DAY_PROGRESS day=166 total=1800
+LINER_1797_DAY day=167,decisions=43,usec=129058
+DAY_PROGRESS day=167 total=1800
+LINER_1797_DAY day=168,decisions=55,usec=167512
+DAY_PROGRESS day=168 total=1800
+LINER_1797_DAY day=169,decisions=55,usec=156549
+DAY_PROGRESS day=169 total=1800
+LINER_1797_DAY day=170,decisions=50,usec=143781
+DAY_PROGRESS day=170 total=1800
+LINER_1797_DAY day=171,decisions=43,usec=125864
+DAY_PROGRESS day=171 total=1800
+LINER_1797_DAY day=172,decisions=54,usec=157292
+DAY_PROGRESS day=172 total=1800
+LINER_1797_DAY day=173,decisions=48,usec=129256
+DAY_PROGRESS day=173 total=1800
+LINER_1797_DAY day=174,decisions=35,usec=106532
+DAY_PROGRESS day=174 total=1800
+LINER_1797_DAY day=175,decisions=53,usec=156561
+DAY_PROGRESS day=175 total=1800
+LINER_1797_DAY day=176,decisions=62,usec=188298
+DAY_PROGRESS day=176 total=1800
+LINER_1797_DAY day=177,decisions=63,usec=191698
+DAY_PROGRESS day=177 total=1800
+LINER_1797_DAY day=178,decisions=51,usec=155698
+DAY_PROGRESS day=178 total=1800
+LINER_1797_DAY day=179,decisions=49,usec=145857
+DAY_PROGRESS day=179 total=1800
+PROGRESS pct=10 all_pct=10 group=1/1 Za_G0_A0 y=1 q=2 elapsed=0:01 eta=0:12 pop=34422 sails_cum=8882
+LINER_1797_DAY day=180,decisions=44,usec=129191
+DAY_PROGRESS day=180 total=1800
+LINER_1797_DAY day=181,decisions=55,usec=159185
+DAY_PROGRESS day=181 total=1800
+LINER_1797_DAY day=182,decisions=41,usec=120807
+DAY_PROGRESS day=182 total=1800
+LINER_1797_DAY day=183,decisions=51,usec=159240
+DAY_PROGRESS day=183 total=1800
+LINER_1797_DAY day=184,decisions=51,usec=149601
+DAY_PROGRESS day=184 total=1800
+LINER_1797_DAY day=185,decisions=51,usec=158205
+DAY_PROGRESS day=185 total=1800
+LINER_1797_DAY day=186,decisions=56,usec=167417
+DAY_PROGRESS day=186 total=1800
+LINER_1797_DAY day=187,decisions=39,usec=109358
+DAY_PROGRESS day=187 total=1800
+LINER_1797_DAY day=188,decisions=44,usec=135247
+DAY_PROGRESS day=188 total=1800
+LINER_1797_DAY day=189,decisions=41,usec=124404
+DAY_PROGRESS day=189 total=1800
+LINER_1797_DAY day=190,decisions=58,usec=177360
+DAY_PROGRESS day=190 total=1800
+LINER_1797_DAY day=191,decisions=57,usec=167102
+DAY_PROGRESS day=191 total=1800
+LINER_1797_DAY day=192,decisions=50,usec=152987
+DAY_PROGRESS day=192 total=1800
+LINER_1797_DAY day=193,decisions=56,usec=160879
+DAY_PROGRESS day=193 total=1800
+LINER_1797_DAY day=194,decisions=53,usec=151742
+DAY_PROGRESS day=194 total=1800
+LINER_1797_DAY day=195,decisions=54,usec=147856
+DAY_PROGRESS day=195 total=1800
+LINER_1797_DAY day=196,decisions=38,usec=107714
+DAY_PROGRESS day=196 total=1800
+LINER_1797_DAY day=197,decisions=44,usec=138271
+DAY_PROGRESS day=197 total=1800
+LINER_1797_DAY day=198,decisions=47,usec=132069
+DAY_PROGRESS day=198 total=1800
+LINER_1797_DAY day=199,decisions=63,usec=194468
+DAY_PROGRESS day=199 total=1800
+LINER_1797_DAY day=200,decisions=51,usec=145673
+DAY_PROGRESS day=200 total=1800
+LINER_1797_DAY day=201,decisions=56,usec=166946
+DAY_PROGRESS day=201 total=1800
+LINER_1797_DAY day=202,decisions=52,usec=182170
+DAY_PROGRESS day=202 total=1800
+LINER_1797_DAY day=203,decisions=44,usec=129369
+DAY_PROGRESS day=203 total=1800
+LINER_1797_DAY day=204,decisions=46,usec=139935
+DAY_PROGRESS day=204 total=1800
+LINER_1797_DAY day=205,decisions=46,usec=128539
+DAY_PROGRESS day=205 total=1800
+LINER_1797_DAY day=206,decisions=50,usec=156550
+DAY_PROGRESS day=206 total=1800
+LINER_1797_DAY day=207,decisions=45,usec=137884
+DAY_PROGRESS day=207 total=1800
+LINER_1797_DAY day=208,decisions=60,usec=188852
+DAY_PROGRESS day=208 total=1800
+LINER_1797_DAY day=209,decisions=61,usec=191240
+DAY_PROGRESS day=209 total=1800
+LINER_1797_DAY day=210,decisions=36,usec=110904
+DAY_PROGRESS day=210 total=1800
+LINER_1797_DAY day=211,decisions=46,usec=156924
+DAY_PROGRESS day=211 total=1800
+LINER_1797_DAY day=212,decisions=46,usec=137055
+DAY_PROGRESS day=212 total=1800
+LINER_1797_DAY day=213,decisions=67,usec=209743
+DAY_PROGRESS day=213 total=1800
+LINER_1797_DAY day=214,decisions=53,usec=160548
+DAY_PROGRESS day=214 total=1800
+LINER_1797_DAY day=215,decisions=43,usec=128066
+DAY_PROGRESS day=215 total=1800
+LINER_1797_DAY day=216,decisions=57,usec=162379
+DAY_PROGRESS day=216 total=1800
+LINER_1797_DAY day=217,decisions=55,usec=158161
+DAY_PROGRESS day=217 total=1800
+LINER_1797_DAY day=218,decisions=51,usec=150816
+DAY_PROGRESS day=218 total=1800
+LINER_1797_DAY day=219,decisions=35,usec=114969
+DAY_PROGRESS day=219 total=1800
+LINER_1797_DAY day=220,decisions=47,usec=131062
+DAY_PROGRESS day=220 total=1800
+LINER_1797_DAY day=221,decisions=51,usec=143887
+DAY_PROGRESS day=221 total=1800
+LINER_1797_DAY day=222,decisions=56,usec=167176
+DAY_PROGRESS day=222 total=1800
+LINER_1797_DAY day=223,decisions=49,usec=142720
+DAY_PROGRESS day=223 total=1800
+LINER_1797_DAY day=224,decisions=38,usec=112875
+DAY_PROGRESS day=224 total=1800
+LINER_1797_DAY day=225,decisions=52,usec=151095
+DAY_PROGRESS day=225 total=1800
+LINER_1797_DAY day=226,decisions=42,usec=129737
+DAY_PROGRESS day=226 total=1800
+LINER_1797_DAY day=227,decisions=52,usec=154610
+DAY_PROGRESS day=227 total=1800
+LINER_1797_DAY day=228,decisions=60,usec=175539
+DAY_PROGRESS day=228 total=1800
+LINER_1797_DAY day=229,decisions=49,usec=142409
+DAY_PROGRESS day=229 total=1800
+LINER_1797_DAY day=230,decisions=55,usec=158342
+DAY_PROGRESS day=230 total=1800
+LINER_1797_DAY day=231,decisions=57,usec=165430
+DAY_PROGRESS day=231 total=1800
+LINER_1797_DAY day=232,decisions=60,usec=173571
+DAY_PROGRESS day=232 total=1800
+LINER_1797_DAY day=233,decisions=39,usec=105963
+DAY_PROGRESS day=233 total=1800
+LINER_1797_DAY day=234,decisions=46,usec=149386
+DAY_PROGRESS day=234 total=1800
+LINER_1797_DAY day=235,decisions=44,usec=128836
+DAY_PROGRESS day=235 total=1800
+LINER_1797_DAY day=236,decisions=53,usec=183670
+DAY_PROGRESS day=236 total=1800
+LINER_1797_DAY day=237,decisions=44,usec=130839
+DAY_PROGRESS day=237 total=1800
+LINER_1797_DAY day=238,decisions=60,usec=169980
+DAY_PROGRESS day=238 total=1800
+LINER_1797_DAY day=239,decisions=53,usec=154093
+DAY_PROGRESS day=239 total=1800
+LINER_1797_DAY day=240,decisions=33,usec=96985
+DAY_PROGRESS day=240 total=1800
+LINER_1797_DAY day=241,decisions=70,usec=205835
+DAY_PROGRESS day=241 total=1800
+LINER_1797_DAY day=242,decisions=43,usec=122732
+DAY_PROGRESS day=242 total=1800
+LINER_1797_DAY day=243,decisions=57,usec=170452
+DAY_PROGRESS day=243 total=1800
+LINER_1797_DAY day=244,decisions=45,usec=123475
+DAY_PROGRESS day=244 total=1800
+LINER_1797_DAY day=245,decisions=62,usec=179310
+DAY_PROGRESS day=245 total=1800
+LINER_1797_DAY day=246,decisions=48,usec=139819
+DAY_PROGRESS day=246 total=1800
+LINER_1797_DAY day=247,decisions=42,usec=122242
+DAY_PROGRESS day=247 total=1800
+LINER_1797_DAY day=248,decisions=41,usec=126393
+DAY_PROGRESS day=248 total=1800
+LINER_1797_DAY day=249,decisions=46,usec=133604
+DAY_PROGRESS day=249 total=1800
+LINER_1797_DAY day=250,decisions=57,usec=171777
+DAY_PROGRESS day=250 total=1800
+LINER_1797_DAY day=251,decisions=50,usec=149428
+DAY_PROGRESS day=251 total=1800
+LINER_1797_DAY day=252,decisions=64,usec=197086
+DAY_PROGRESS day=252 total=1800
+LINER_1797_DAY day=253,decisions=56,usec=163839
+DAY_PROGRESS day=253 total=1800
+LINER_1797_DAY day=254,decisions=53,usec=162798
+DAY_PROGRESS day=254 total=1800
+LINER_1797_DAY day=255,decisions=40,usec=112244
+DAY_PROGRESS day=255 total=1800
+LINER_1797_DAY day=256,decisions=37,usec=108770
+DAY_PROGRESS day=256 total=1800
+LINER_1797_DAY day=257,decisions=49,usec=147416
+DAY_PROGRESS day=257 total=1800
+LINER_1797_DAY day=258,decisions=41,usec=116756
+DAY_PROGRESS day=258 total=1800
+LINER_1797_DAY day=259,decisions=40,usec=127446
+DAY_PROGRESS day=259 total=1800
+LINER_1797_DAY day=260,decisions=53,usec=147589
+DAY_PROGRESS day=260 total=1800
+LINER_1797_DAY day=261,decisions=59,usec=176269
+DAY_PROGRESS day=261 total=1800
+LINER_1797_DAY day=262,decisions=46,usec=136041
+DAY_PROGRESS day=262 total=1800
+LINER_1797_DAY day=263,decisions=59,usec=174463
+DAY_PROGRESS day=263 total=1800
+LINER_1797_DAY day=264,decisions=58,usec=163843
+DAY_PROGRESS day=264 total=1800
+LINER_1797_DAY day=265,decisions=60,usec=190300
+DAY_PROGRESS day=265 total=1800
+LINER_1797_DAY day=266,decisions=49,usec=150670
+DAY_PROGRESS day=266 total=1800
+LINER_1797_DAY day=267,decisions=51,usec=147441
+DAY_PROGRESS day=267 total=1800
+LINER_1797_DAY day=268,decisions=55,usec=163999
+DAY_PROGRESS day=268 total=1800
+LINER_1797_DAY day=269,decisions=44,usec=120152
+DAY_PROGRESS day=269 total=1800
+PROGRESS pct=15 all_pct=15 group=1/1 Za_G0_A0 y=1 q=3 elapsed=0:01 eta=0:10 pop=34065 sails_cum=13385
+LINER_1797_DAY day=270,decisions=39,usec=131118
+DAY_PROGRESS day=270 total=1800
+LINER_1797_DAY day=271,decisions=52,usec=161296
+DAY_PROGRESS day=271 total=1800
+LINER_1797_DAY day=272,decisions=40,usec=125122
+DAY_PROGRESS day=272 total=1800
+LINER_1797_DAY day=273,decisions=52,usec=157082
+DAY_PROGRESS day=273 total=1800
+LINER_1797_DAY day=274,decisions=47,usec=138660
+DAY_PROGRESS day=274 total=1800
+LINER_1797_DAY day=275,decisions=50,usec=147217
+DAY_PROGRESS day=275 total=1800
+LINER_1797_DAY day=276,decisions=56,usec=165629
+DAY_PROGRESS day=276 total=1800
+LINER_1797_DAY day=277,decisions=53,usec=160560
+DAY_PROGRESS day=277 total=1800
+LINER_1797_DAY day=278,decisions=60,usec=176372
+DAY_PROGRESS day=278 total=1800
+LINER_1797_DAY day=279,decisions=48,usec=144899
+DAY_PROGRESS day=279 total=1800
+LINER_1797_DAY day=280,decisions=61,usec=176431
+DAY_PROGRESS day=280 total=1800
+LINER_1797_DAY day=281,decisions=53,usec=146366
+DAY_PROGRESS day=281 total=1800
+LINER_1797_DAY day=282,decisions=54,usec=149694
+DAY_PROGRESS day=282 total=1800
+LINER_1797_DAY day=283,decisions=45,usec=123454
+DAY_PROGRESS day=283 total=1800
+LINER_1797_DAY day=284,decisions=38,usec=114761
+DAY_PROGRESS day=284 total=1800
+LINER_1797_DAY day=285,decisions=42,usec=122261
+DAY_PROGRESS day=285 total=1800
+LINER_1797_DAY day=286,decisions=44,usec=128764
+DAY_PROGRESS day=286 total=1800
+LINER_1797_DAY day=287,decisions=54,usec=164832
+DAY_PROGRESS day=287 total=1800
+LINER_1797_DAY day=288,decisions=47,usec=136442
+DAY_PROGRESS day=288 total=1800
+LINER_1797_DAY day=289,decisions=59,usec=173752
+DAY_PROGRESS day=289 total=1800
+LINER_1797_DAY day=290,decisions=48,usec=141252
+DAY_PROGRESS day=290 total=1800
+LINER_1797_DAY day=291,decisions=49,usec=142151
+DAY_PROGRESS day=291 total=1800
+LINER_1797_DAY day=292,decisions=44,usec=131299
+DAY_PROGRESS day=292 total=1800
+LINER_1797_DAY day=293,decisions=50,usec=144814
+DAY_PROGRESS day=293 total=1800
+LINER_1797_DAY day=294,decisions=54,usec=153103
+DAY_PROGRESS day=294 total=1800
+LINER_1797_DAY day=295,decisions=35,usec=99473
+DAY_PROGRESS day=295 total=1800
+LINER_1797_DAY day=296,decisions=52,usec=142510
+DAY_PROGRESS day=296 total=1800
+LINER_1797_DAY day=297,decisions=46,usec=136659
+DAY_PROGRESS day=297 total=1800
+LINER_1797_DAY day=298,decisions=61,usec=188263
+DAY_PROGRESS day=298 total=1800
+LINER_1797_DAY day=299,decisions=52,usec=153056
+DAY_PROGRESS day=299 total=1800
+LINER_1797_DAY day=300,decisions=64,usec=191362
+DAY_PROGRESS day=300 total=1800
+LINER_1797_DAY day=301,decisions=69,usec=211882
+DAY_PROGRESS day=301 total=1800
+LINER_1797_DAY day=302,decisions=53,usec=159085
+DAY_PROGRESS day=302 total=1800
+LINER_1797_DAY day=303,decisions=46,usec=139279
+DAY_PROGRESS day=303 total=1800
+LINER_1797_DAY day=304,decisions=39,usec=106286
+DAY_PROGRESS day=304 total=1800
+LINER_1797_DAY day=305,decisions=55,usec=155357
+DAY_PROGRESS day=305 total=1800
+LINER_1797_DAY day=306,decisions=31,usec=79922
+DAY_PROGRESS day=306 total=1800
+LINER_1797_DAY day=307,decisions=47,usec=137698
+DAY_PROGRESS day=307 total=1800
+LINER_1797_DAY day=308,decisions=48,usec=143758
+DAY_PROGRESS day=308 total=1800
+LINER_1797_DAY day=309,decisions=53,usec=166696
+DAY_PROGRESS day=309 total=1800
+LINER_1797_DAY day=310,decisions=46,usec=135023
+DAY_PROGRESS day=310 total=1800
+LINER_1797_DAY day=311,decisions=39,usec=113758
+DAY_PROGRESS day=311 total=1800
+LINER_1797_DAY day=312,decisions=55,usec=174481
+DAY_PROGRESS day=312 total=1800
+LINER_1797_DAY day=313,decisions=60,usec=160107
+DAY_PROGRESS day=313 total=1800
+LINER_1797_DAY day=314,decisions=53,usec=160799
+DAY_PROGRESS day=314 total=1800
+LINER_1797_DAY day=315,decisions=56,usec=155471
+DAY_PROGRESS day=315 total=1800
+LINER_1797_DAY day=316,decisions=65,usec=191135
+DAY_PROGRESS day=316 total=1800
+LINER_1797_DAY day=317,decisions=53,usec=148328
+DAY_PROGRESS day=317 total=1800
+LINER_1797_DAY day=318,decisions=51,usec=149451
+DAY_PROGRESS day=318 total=1800
+LINER_1797_DAY day=319,decisions=41,usec=109715
+DAY_PROGRESS day=319 total=1800
+LINER_1797_DAY day=320,decisions=25,usec=78534
+DAY_PROGRESS day=320 total=1800
+LINER_1797_DAY day=321,decisions=49,usec=154889
+DAY_PROGRESS day=321 total=1800
+LINER_1797_DAY day=322,decisions=50,usec=150883
+DAY_PROGRESS day=322 total=1800
+LINER_1797_DAY day=323,decisions=60,usec=186265
+DAY_PROGRESS day=323 total=1800
+LINER_1797_DAY day=324,decisions=50,usec=133446
+DAY_PROGRESS day=324 total=1800
+LINER_1797_DAY day=325,decisions=50,usec=147501
+DAY_PROGRESS day=325 total=1800
+LINER_1797_DAY day=326,decisions=63,usec=185135
+DAY_PROGRESS day=326 total=1800
+LINER_1797_DAY day=327,decisions=52,usec=140961
+DAY_PROGRESS day=327 total=1800
+LINER_1797_DAY day=328,decisions=44,usec=127758
+DAY_PROGRESS day=328 total=1800
+LINER_1797_DAY day=329,decisions=46,usec=124055
+DAY_PROGRESS day=329 total=1800
+LINER_1797_DAY day=330,decisions=48,usec=151755
+DAY_PROGRESS day=330 total=1800
+LINER_1797_DAY day=331,decisions=60,usec=181814
+DAY_PROGRESS day=331 total=1800
+LINER_1797_DAY day=332,decisions=43,usec=123349
+DAY_PROGRESS day=332 total=1800
+LINER_1797_DAY day=333,decisions=48,usec=135171
+DAY_PROGRESS day=333 total=1800
+LINER_1797_DAY day=334,decisions=42,usec=120953
+DAY_PROGRESS day=334 total=1800
+LINER_1797_DAY day=335,decisions=46,usec=129475
+DAY_PROGRESS day=335 total=1800
+LINER_1797_DAY day=336,decisions=38,usec=106734
+DAY_PROGRESS day=336 total=1800
+LINER_1797_DAY day=337,decisions=69,usec=223214
+DAY_PROGRESS day=337 total=1800
+LINER_1797_DAY day=338,decisions=49,usec=139626
+DAY_PROGRESS day=338 total=1800
+LINER_1797_DAY day=339,decisions=47,usec=141234
+DAY_PROGRESS day=339 total=1800
+LINER_1797_DAY day=340,decisions=56,usec=164140
+DAY_PROGRESS day=340 total=1800
+LINER_1797_DAY day=341,decisions=50,usec=147945
+DAY_PROGRESS day=341 total=1800
+LINER_1797_DAY day=342,decisions=59,usec=179028
+DAY_PROGRESS day=342 total=1800
+LINER_1797_DAY day=343,decisions=42,usec=127249
+DAY_PROGRESS day=343 total=1800
+LINER_1797_DAY day=344,decisions=62,usec=191713
+DAY_PROGRESS day=344 total=1800
+LINER_1797_DAY day=345,decisions=45,usec=132986
+DAY_PROGRESS day=345 total=1800
+LINER_1797_DAY day=346,decisions=61,usec=193495
+DAY_PROGRESS day=346 total=1800
+LINER_1797_DAY day=347,decisions=37,usec=102654
+DAY_PROGRESS day=347 total=1800
+LINER_1797_DAY day=348,decisions=58,usec=156647
+DAY_PROGRESS day=348 total=1800
+LINER_1797_DAY day=349,decisions=49,usec=139469
+DAY_PROGRESS day=349 total=1800
+LINER_1797_DAY day=350,decisions=46,usec=135214
+DAY_PROGRESS day=350 total=1800
+LINER_1797_DAY day=351,decisions=60,usec=180149
+DAY_PROGRESS day=351 total=1800
+LINER_1797_DAY day=352,decisions=47,usec=129984
+DAY_PROGRESS day=352 total=1800
+LINER_1797_DAY day=353,decisions=68,usec=201208
+DAY_PROGRESS day=353 total=1800
+LINER_1797_DAY day=354,decisions=36,usec=108256
+DAY_PROGRESS day=354 total=1800
+LINER_1797_DAY day=355,decisions=47,usec=144398
+DAY_PROGRESS day=355 total=1800
+LINER_1797_DAY day=356,decisions=37,usec=102110
+DAY_PROGRESS day=356 total=1800
+LINER_1797_DAY day=357,decisions=37,usec=103494
+DAY_PROGRESS day=357 total=1800
+LINER_1797_DAY day=358,decisions=35,usec=108435
+DAY_PROGRESS day=358 total=1800
+LINER_1797_DAY day=359,decisions=47,usec=139211
+DAY_PROGRESS day=359 total=1800
+PROGRESS pct=20 all_pct=20 group=1/1 Za_G0_A0 y=1 q=4 elapsed=0:02 eta=0:08 pop=33653 sails_cum=17879
+LINER_1797_DAY day=360,decisions=66,usec=200111
+DAY_PROGRESS day=360 total=1800
+LINER_1797_DAY day=361,decisions=53,usec=159523
+DAY_PROGRESS day=361 total=1800
+LINER_1797_DAY day=362,decisions=61,usec=176195
+DAY_PROGRESS day=362 total=1800
+LINER_1797_DAY day=363,decisions=52,usec=163484
+DAY_PROGRESS day=363 total=1800
+LINER_1797_DAY day=364,decisions=53,usec=157803
+DAY_PROGRESS day=364 total=1800
+LINER_1797_DAY day=365,decisions=45,usec=121221
+DAY_PROGRESS day=365 total=1800
+LINER_1797_DAY day=366,decisions=49,usec=155967
+DAY_PROGRESS day=366 total=1800
+LINER_1797_DAY day=367,decisions=54,usec=170505
+DAY_PROGRESS day=367 total=1800
+LINER_1797_DAY day=368,decisions=48,usec=133631
+DAY_PROGRESS day=368 total=1800
+LINER_1797_DAY day=369,decisions=68,usec=235531
+DAY_PROGRESS day=369 total=1800
+LINER_1797_DAY day=370,decisions=46,usec=131594
+DAY_PROGRESS day=370 total=1800
+LINER_1797_DAY day=371,decisions=54,usec=157573
+DAY_PROGRESS day=371 total=1800
+LINER_1797_DAY day=372,decisions=36,usec=101142
+DAY_PROGRESS day=372 total=1800
+LINER_1797_DAY day=373,decisions=52,usec=143102
+DAY_PROGRESS day=373 total=1800
+LINER_1797_DAY day=374,decisions=53,usec=149688
+DAY_PROGRESS day=374 total=1800
+LINER_1797_DAY day=375,decisions=49,usec=148225
+DAY_PROGRESS day=375 total=1800
+LINER_1797_DAY day=376,decisions=57,usec=171806
+DAY_PROGRESS day=376 total=1800
+LINER_1797_DAY day=377,decisions=45,usec=123070
+DAY_PROGRESS day=377 total=1800
+LINER_1797_DAY day=378,decisions=54,usec=166062
+DAY_PROGRESS day=378 total=1800
+LINER_1797_DAY day=379,decisions=45,usec=126716
+DAY_PROGRESS day=379 total=1800
+LINER_1797_DAY day=380,decisions=40,usec=118556
+DAY_PROGRESS day=380 total=1800
+LINER_1797_DAY day=381,decisions=46,usec=136733
+DAY_PROGRESS day=381 total=1800
+LINER_1797_DAY day=382,decisions=50,usec=146742
+DAY_PROGRESS day=382 total=1800
+LINER_1797_DAY day=383,decisions=50,usec=143586
+DAY_PROGRESS day=383 total=1800
+LINER_1797_DAY day=384,decisions=47,usec=139861
+DAY_PROGRESS day=384 total=1800
+LINER_1797_DAY day=385,decisions=59,usec=163561
+DAY_PROGRESS day=385 total=1800
+LINER_1797_DAY day=386,decisions=45,usec=134102
+DAY_PROGRESS day=386 total=1800
+LINER_1797_DAY day=387,decisions=40,usec=117157
+DAY_PROGRESS day=387 total=1800
+LINER_1797_DAY day=388,decisions=59,usec=167910
+DAY_PROGRESS day=388 total=1800
+LINER_1797_DAY day=389,decisions=58,usec=185481
+DAY_PROGRESS day=389 total=1800
+LINER_1797_DAY day=390,decisions=55,usec=157164
+DAY_PROGRESS day=390 total=1800
+LINER_1797_DAY day=391,decisions=48,usec=146311
+DAY_PROGRESS day=391 total=1800
+LINER_1797_DAY day=392,decisions=68,usec=223604
+DAY_PROGRESS day=392 total=1800
+LINER_1797_DAY day=393,decisions=57,usec=161787
+DAY_PROGRESS day=393 total=1800
+LINER_1797_DAY day=394,decisions=34,usec=103475
+DAY_PROGRESS day=394 total=1800
+LINER_1797_DAY day=395,decisions=33,usec=95740
+DAY_PROGRESS day=395 total=1800
+LINER_1797_DAY day=396,decisions=51,usec=149794
+DAY_PROGRESS day=396 total=1800
+LINER_1797_DAY day=397,decisions=64,usec=186556
+DAY_PROGRESS day=397 total=1800
+LINER_1797_DAY day=398,decisions=54,usec=154944
+DAY_PROGRESS day=398 total=1800
+LINER_1797_DAY day=399,decisions=47,usec=134763
+DAY_PROGRESS day=399 total=1800
+LINER_1797_DAY day=400,decisions=42,usec=124484
+DAY_PROGRESS day=400 total=1800
+LINER_1797_DAY day=401,decisions=64,usec=181078
+DAY_PROGRESS day=401 total=1800
+LINER_1797_DAY day=402,decisions=40,usec=120471
+DAY_PROGRESS day=402 total=1800
+LINER_1797_DAY day=403,decisions=51,usec=150502
+DAY_PROGRESS day=403 total=1800
+LINER_1797_DAY day=404,decisions=41,usec=124874
+DAY_PROGRESS day=404 total=1800
+LINER_1797_DAY day=405,decisions=40,usec=113128
+DAY_PROGRESS day=405 total=1800
+LINER_1797_DAY day=406,decisions=63,usec=176376
+DAY_PROGRESS day=406 total=1800
+LINER_1797_DAY day=407,decisions=46,usec=136353
+DAY_PROGRESS day=407 total=1800
+LINER_1797_DAY day=408,decisions=48,usec=134447
+DAY_PROGRESS day=408 total=1800
+LINER_1797_DAY day=409,decisions=39,usec=109950
+DAY_PROGRESS day=409 total=1800
+LINER_1797_DAY day=410,decisions=50,usec=145411
+DAY_PROGRESS day=410 total=1800
+LINER_1797_DAY day=411,decisions=58,usec=165376
+DAY_PROGRESS day=411 total=1800
+LINER_1797_DAY day=412,decisions=57,usec=154886
+DAY_PROGRESS day=412 total=1800
+LINER_1797_DAY day=413,decisions=56,usec=158088
+DAY_PROGRESS day=413 total=1800
+LINER_1797_DAY day=414,decisions=53,usec=151035
+DAY_PROGRESS day=414 total=1800
+LINER_1797_DAY day=415,decisions=62,usec=184608
+DAY_PROGRESS day=415 total=1800
+LINER_1797_DAY day=416,decisions=38,usec=112137
+DAY_PROGRESS day=416 total=1800
+LINER_1797_DAY day=417,decisions=57,usec=170965
+DAY_PROGRESS day=417 total=1800
+LINER_1797_DAY day=418,decisions=41,usec=122650
+DAY_PROGRESS day=418 total=1800
+LINER_1797_DAY day=419,decisions=51,usec=153461
+DAY_PROGRESS day=419 total=1800
+LINER_1797_DAY day=420,decisions=46,usec=130941
+DAY_PROGRESS day=420 total=1800
+LINER_1797_DAY day=421,decisions=62,usec=186355
+DAY_PROGRESS day=421 total=1800
+LINER_1797_DAY day=422,decisions=43,usec=118512
+DAY_PROGRESS day=422 total=1800
+LINER_1797_DAY day=423,decisions=48,usec=138924
+DAY_PROGRESS day=423 total=1800
+LINER_1797_DAY day=424,decisions=44,usec=130891
+DAY_PROGRESS day=424 total=1800
+LINER_1797_DAY day=425,decisions=51,usec=150363
+DAY_PROGRESS day=425 total=1800
+LINER_1797_DAY day=426,decisions=57,usec=168537
+DAY_PROGRESS day=426 total=1800
+LINER_1797_DAY day=427,decisions=40,usec=121971
+DAY_PROGRESS day=427 total=1800
+LINER_1797_DAY day=428,decisions=59,usec=170967
+DAY_PROGRESS day=428 total=1800
+LINER_1797_DAY day=429,decisions=52,usec=152050
+DAY_PROGRESS day=429 total=1800
+LINER_1797_DAY day=430,decisions=54,usec=180787
+DAY_PROGRESS day=430 total=1800
+LINER_1797_DAY day=431,decisions=43,usec=121249
+DAY_PROGRESS day=431 total=1800
+LINER_1797_DAY day=432,decisions=42,usec=126288
+DAY_PROGRESS day=432 total=1800
+LINER_1797_DAY day=433,decisions=56,usec=157841
+DAY_PROGRESS day=433 total=1800
+LINER_1797_DAY day=434,decisions=54,usec=152672
+DAY_PROGRESS day=434 total=1800
+LINER_1797_DAY day=435,decisions=43,usec=121191
+DAY_PROGRESS day=435 total=1800
+LINER_1797_DAY day=436,decisions=54,usec=152426
+DAY_PROGRESS day=436 total=1800
+LINER_1797_DAY day=437,decisions=48,usec=134724
+DAY_PROGRESS day=437 total=1800
+LINER_1797_DAY day=438,decisions=58,usec=164878
+DAY_PROGRESS day=438 total=1800
+LINER_1797_DAY day=439,decisions=43,usec=124828
+DAY_PROGRESS day=439 total=1800
+LINER_1797_DAY day=440,decisions=55,usec=161644
+DAY_PROGRESS day=440 total=1800
+LINER_1797_DAY day=441,decisions=49,usec=138697
+DAY_PROGRESS day=441 total=1800
+LINER_1797_DAY day=442,decisions=53,usec=150232
+DAY_PROGRESS day=442 total=1800
+LINER_1797_DAY day=443,decisions=49,usec=132640
+DAY_PROGRESS day=443 total=1800
+LINER_1797_DAY day=444,decisions=49,usec=133867
+DAY_PROGRESS day=444 total=1800
+LINER_1797_DAY day=445,decisions=47,usec=125838
+DAY_PROGRESS day=445 total=1800
+LINER_1797_DAY day=446,decisions=36,usec=105157
+DAY_PROGRESS day=446 total=1800
+LINER_1797_DAY day=447,decisions=56,usec=151160
+DAY_PROGRESS day=447 total=1800
+LINER_1797_DAY day=448,decisions=53,usec=145335
+DAY_PROGRESS day=448 total=1800
+LINER_1797_DAY day=449,decisions=53,usec=145762
+DAY_PROGRESS day=449 total=1800
+PROGRESS pct=25 all_pct=25 group=1/1 Za_G0_A0 y=2 q=1 elapsed=0:02 eta=0:07 pop=33339 sails_cum=22401
+LINER_1797_DAY day=450,decisions=49,usec=145649
+DAY_PROGRESS day=450 total=1800
+LINER_1797_DAY day=451,decisions=56,usec=168217
+DAY_PROGRESS day=451 total=1800
+LINER_1797_DAY day=452,decisions=50,usec=146922
+DAY_PROGRESS day=452 total=1800
+LINER_1797_DAY day=453,decisions=52,usec=156350
+DAY_PROGRESS day=453 total=1800
+LINER_1797_DAY day=454,decisions=53,usec=152086
+DAY_PROGRESS day=454 total=1800
+LINER_1797_DAY day=455,decisions=45,usec=131009
+DAY_PROGRESS day=455 total=1800
+LINER_1797_DAY day=456,decisions=55,usec=161524
+DAY_PROGRESS day=456 total=1800
+LINER_1797_DAY day=457,decisions=44,usec=123770
+DAY_PROGRESS day=457 total=1800
+LINER_1797_DAY day=458,decisions=49,usec=140021
+DAY_PROGRESS day=458 total=1800
+LINER_1797_DAY day=459,decisions=48,usec=134895
+DAY_PROGRESS day=459 total=1800
+LINER_1797_DAY day=460,decisions=45,usec=131630
+DAY_PROGRESS day=460 total=1800
+LINER_1797_DAY day=461,decisions=62,usec=179380
+DAY_PROGRESS day=461 total=1800
+LINER_1797_DAY day=462,decisions=48,usec=146234
+DAY_PROGRESS day=462 total=1800
+LINER_1797_DAY day=463,decisions=69,usec=211821
+DAY_PROGRESS day=463 total=1800
+LINER_1797_DAY day=464,decisions=36,usec=101214
+DAY_PROGRESS day=464 total=1800
+LINER_1797_DAY day=465,decisions=57,usec=166317
+DAY_PROGRESS day=465 total=1800
+LINER_1797_DAY day=466,decisions=44,usec=129230
+DAY_PROGRESS day=466 total=1800
+LINER_1797_DAY day=467,decisions=47,usec=130865
+DAY_PROGRESS day=467 total=1800
+LINER_1797_DAY day=468,decisions=38,usec=109175
+DAY_PROGRESS day=468 total=1800
+LINER_1797_DAY day=469,decisions=48,usec=145391
+DAY_PROGRESS day=469 total=1800
+LINER_1797_DAY day=470,decisions=57,usec=161536
+DAY_PROGRESS day=470 total=1800
+LINER_1797_DAY day=471,decisions=37,usec=99309
+DAY_PROGRESS day=471 total=1800
+LINER_1797_DAY day=472,decisions=57,usec=155627
+DAY_PROGRESS day=472 total=1800
+LINER_1797_DAY day=473,decisions=51,usec=138593
+DAY_PROGRESS day=473 total=1800
+LINER_1797_DAY day=474,decisions=51,usec=144288
+DAY_PROGRESS day=474 total=1800
+LINER_1797_DAY day=475,decisions=46,usec=131507
+DAY_PROGRESS day=475 total=1800
+LINER_1797_DAY day=476,decisions=55,usec=164226
+DAY_PROGRESS day=476 total=1800
+LINER_1797_DAY day=477,decisions=65,usec=185838
+DAY_PROGRESS day=477 total=1800
+LINER_1797_DAY day=478,decisions=54,usec=161352
+DAY_PROGRESS day=478 total=1800
+LINER_1797_DAY day=479,decisions=47,usec=136081
+DAY_PROGRESS day=479 total=1800
+LINER_1797_DAY day=480,decisions=45,usec=116510
+DAY_PROGRESS day=480 total=1800
+LINER_1797_DAY day=481,decisions=62,usec=171848
+DAY_PROGRESS day=481 total=1800
+LINER_1797_DAY day=482,decisions=40,usec=115143
+DAY_PROGRESS day=482 total=1800
+LINER_1797_DAY day=483,decisions=50,usec=148810
+DAY_PROGRESS day=483 total=1800
+LINER_1797_DAY day=484,decisions=54,usec=149434
+DAY_PROGRESS day=484 total=1800
+LINER_1797_DAY day=485,decisions=50,usec=143069
+DAY_PROGRESS day=485 total=1800
+LINER_1797_DAY day=486,decisions=43,usec=120130
+DAY_PROGRESS day=486 total=1800
+LINER_1797_DAY day=487,decisions=39,usec=116332
+DAY_PROGRESS day=487 total=1800
+LINER_1797_DAY day=488,decisions=50,usec=148461
+DAY_PROGRESS day=488 total=1800
+LINER_1797_DAY day=489,decisions=44,usec=123509
+DAY_PROGRESS day=489 total=1800
+LINER_1797_DAY day=490,decisions=51,usec=145522
+DAY_PROGRESS day=490 total=1800
+LINER_1797_DAY day=491,decisions=60,usec=167539
+DAY_PROGRESS day=491 total=1800
+LINER_1797_DAY day=492,decisions=63,usec=185796
+DAY_PROGRESS day=492 total=1800
+LINER_1797_DAY day=493,decisions=50,usec=143572
+DAY_PROGRESS day=493 total=1800
+LINER_1797_DAY day=494,decisions=52,usec=148780
+DAY_PROGRESS day=494 total=1800
+LINER_1797_DAY day=495,decisions=38,usec=104636
+DAY_PROGRESS day=495 total=1800
+LINER_1797_DAY day=496,decisions=39,usec=116500
+DAY_PROGRESS day=496 total=1800
+LINER_1797_DAY day=497,decisions=54,usec=144165
+DAY_PROGRESS day=497 total=1800
+LINER_1797_DAY day=498,decisions=53,usec=159650
+DAY_PROGRESS day=498 total=1800
+LINER_1797_DAY day=499,decisions=46,usec=137372
+DAY_PROGRESS day=499 total=1800
+LINER_1797_DAY day=500,decisions=56,usec=166773
+DAY_PROGRESS day=500 total=1800
+LINER_1797_DAY day=501,decisions=54,usec=163923
+DAY_PROGRESS day=501 total=1800
+LINER_1797_DAY day=502,decisions=57,usec=157504
+DAY_PROGRESS day=502 total=1800
+LINER_1797_DAY day=503,decisions=51,usec=151612
+DAY_PROGRESS day=503 total=1800
+LINER_1797_DAY day=504,decisions=44,usec=122511
+DAY_PROGRESS day=504 total=1800
+LINER_1797_DAY day=505,decisions=52,usec=152000
+DAY_PROGRESS day=505 total=1800
+LINER_1797_DAY day=506,decisions=53,usec=154344
+DAY_PROGRESS day=506 total=1800
+LINER_1797_DAY day=507,decisions=60,usec=177047
+DAY_PROGRESS day=507 total=1800
+LINER_1797_DAY day=508,decisions=46,usec=125110
+DAY_PROGRESS day=508 total=1800
+LINER_1797_DAY day=509,decisions=49,usec=140807
+DAY_PROGRESS day=509 total=1800
+LINER_1797_DAY day=510,decisions=43,usec=128278
+DAY_PROGRESS day=510 total=1800
+LINER_1797_DAY day=511,decisions=54,usec=155506
+DAY_PROGRESS day=511 total=1800
+LINER_1797_DAY day=512,decisions=34,usec=103949
+DAY_PROGRESS day=512 total=1800
+LINER_1797_DAY day=513,decisions=58,usec=166891
+DAY_PROGRESS day=513 total=1800
+LINER_1797_DAY day=514,decisions=50,usec=145738
+DAY_PROGRESS day=514 total=1800
+LINER_1797_DAY day=515,decisions=45,usec=139401
+DAY_PROGRESS day=515 total=1800
+LINER_1797_DAY day=516,decisions=60,usec=164524
+DAY_PROGRESS day=516 total=1800
+LINER_1797_DAY day=517,decisions=51,usec=148378
+DAY_PROGRESS day=517 total=1800
+LINER_1797_DAY day=518,decisions=41,usec=117325
+DAY_PROGRESS day=518 total=1800
+LINER_1797_DAY day=519,decisions=38,usec=110839
+DAY_PROGRESS day=519 total=1800
+LINER_1797_DAY day=520,decisions=53,usec=152659
+DAY_PROGRESS day=520 total=1800
+LINER_1797_DAY day=521,decisions=54,usec=163054
+DAY_PROGRESS day=521 total=1800
+LINER_1797_DAY day=522,decisions=50,usec=155312
+DAY_PROGRESS day=522 total=1800
+LINER_1797_DAY day=523,decisions=49,usec=143732
+DAY_PROGRESS day=523 total=1800
+LINER_1797_DAY day=524,decisions=58,usec=170201
+DAY_PROGRESS day=524 total=1800
+LINER_1797_DAY day=525,decisions=48,usec=146324
+DAY_PROGRESS day=525 total=1800
+LINER_1797_DAY day=526,decisions=53,usec=170019
+DAY_PROGRESS day=526 total=1800
+LINER_1797_DAY day=527,decisions=49,usec=136280
+DAY_PROGRESS day=527 total=1800
+LINER_1797_DAY day=528,decisions=57,usec=188070
+DAY_PROGRESS day=528 total=1800
+LINER_1797_DAY day=529,decisions=69,usec=205760
+DAY_PROGRESS day=529 total=1800
+LINER_1797_DAY day=530,decisions=51,usec=155327
+DAY_PROGRESS day=530 total=1800
+LINER_1797_DAY day=531,decisions=45,usec=131907
+DAY_PROGRESS day=531 total=1800
+LINER_1797_DAY day=532,decisions=47,usec=134428
+DAY_PROGRESS day=532 total=1800
+LINER_1797_DAY day=533,decisions=44,usec=119987
+DAY_PROGRESS day=533 total=1800
+LINER_1797_DAY day=534,decisions=34,usec=102314
+DAY_PROGRESS day=534 total=1800
+LINER_1797_DAY day=535,decisions=44,usec=128558
+DAY_PROGRESS day=535 total=1800
+LINER_1797_DAY day=536,decisions=48,usec=140237
+DAY_PROGRESS day=536 total=1800
+LINER_1797_DAY day=537,decisions=48,usec=148970
+DAY_PROGRESS day=537 total=1800
+LINER_1797_DAY day=538,decisions=56,usec=174555
+DAY_PROGRESS day=538 total=1800
+LINER_1797_DAY day=539,decisions=55,usec=163819
+DAY_PROGRESS day=539 total=1800
+PROGRESS pct=30 all_pct=30 group=1/1 Za_G0_A0 y=2 q=2 elapsed=0:03 eta=0:07 pop=33158 sails_cum=26911
+LINER_1797_DAY day=540,decisions=53,usec=153149
+DAY_PROGRESS day=540 total=1800
+LINER_1797_DAY day=541,decisions=51,usec=161978
+DAY_PROGRESS day=541 total=1800
+LINER_1797_DAY day=542,decisions=52,usec=174849
+DAY_PROGRESS day=542 total=1800
+LINER_1797_DAY day=543,decisions=58,usec=184442
+DAY_PROGRESS day=543 total=1800
+LINER_1797_DAY day=544,decisions=53,usec=167690
+DAY_PROGRESS day=544 total=1800
+LINER_1797_DAY day=545,decisions=46,usec=140719
+DAY_PROGRESS day=545 total=1800
+LINER_1797_DAY day=546,decisions=53,usec=152340
+DAY_PROGRESS day=546 total=1800
+LINER_1797_DAY day=547,decisions=45,usec=149393
+DAY_PROGRESS day=547 total=1800
+LINER_1797_DAY day=548,decisions=36,usec=103783
+DAY_PROGRESS day=548 total=1800
+LINER_1797_DAY day=549,decisions=51,usec=153461
+DAY_PROGRESS day=549 total=1800
+LINER_1797_DAY day=550,decisions=45,usec=135663
+DAY_PROGRESS day=550 total=1800
+LINER_1797_DAY day=551,decisions=62,usec=194860
+DAY_PROGRESS day=551 total=1800
+LINER_1797_DAY day=552,decisions=53,usec=159181
+DAY_PROGRESS day=552 total=1800
+LINER_1797_DAY day=553,decisions=72,usec=211701
+DAY_PROGRESS day=553 total=1800
+LINER_1797_DAY day=554,decisions=43,usec=127452
+DAY_PROGRESS day=554 total=1800
+LINER_1797_DAY day=555,decisions=35,usec=94012
+DAY_PROGRESS day=555 total=1800
+LINER_1797_DAY day=556,decisions=34,usec=101357
+DAY_PROGRESS day=556 total=1800
+LINER_1797_DAY day=557,decisions=41,usec=117760
+DAY_PROGRESS day=557 total=1800
+LINER_1797_DAY day=558,decisions=57,usec=168483
+DAY_PROGRESS day=558 total=1800
+LINER_1797_DAY day=559,decisions=42,usec=124631
+DAY_PROGRESS day=559 total=1800
+LINER_1797_DAY day=560,decisions=50,usec=145466
+DAY_PROGRESS day=560 total=1800
+LINER_1797_DAY day=561,decisions=56,usec=169669
+DAY_PROGRESS day=561 total=1800
+LINER_1797_DAY day=562,decisions=49,usec=174224
+DAY_PROGRESS day=562 total=1800
+LINER_1797_DAY day=563,decisions=47,usec=137001
+DAY_PROGRESS day=563 total=1800
+LINER_1797_DAY day=564,decisions=49,usec=137236
+DAY_PROGRESS day=564 total=1800
+LINER_1797_DAY day=565,decisions=59,usec=204941
+DAY_PROGRESS day=565 total=1800
+LINER_1797_DAY day=566,decisions=57,usec=170264
+DAY_PROGRESS day=566 total=1800
+LINER_1797_DAY day=567,decisions=50,usec=155238
+DAY_PROGRESS day=567 total=1800
+LINER_1797_DAY day=568,decisions=54,usec=165638
+DAY_PROGRESS day=568 total=1800
+LINER_1797_DAY day=569,decisions=57,usec=160148
+DAY_PROGRESS day=569 total=1800
+LINER_1797_DAY day=570,decisions=32,usec=101220
+DAY_PROGRESS day=570 total=1800
+LINER_1797_DAY day=571,decisions=46,usec=148281
+DAY_PROGRESS day=571 total=1800
+LINER_1797_DAY day=572,decisions=46,usec=135649
+DAY_PROGRESS day=572 total=1800
+LINER_1797_DAY day=573,decisions=53,usec=159001
+DAY_PROGRESS day=573 total=1800
+LINER_1797_DAY day=574,decisions=51,usec=147643
+DAY_PROGRESS day=574 total=1800
+LINER_1797_DAY day=575,decisions=52,usec=151215
+DAY_PROGRESS day=575 total=1800
+LINER_1797_DAY day=576,decisions=62,usec=192281
+DAY_PROGRESS day=576 total=1800
+LINER_1797_DAY day=577,decisions=59,usec=167019
+DAY_PROGRESS day=577 total=1800
+LINER_1797_DAY day=578,decisions=51,usec=150379
+DAY_PROGRESS day=578 total=1800
+LINER_1797_DAY day=579,decisions=42,usec=127195
+DAY_PROGRESS day=579 total=1800
+LINER_1797_DAY day=580,decisions=45,usec=120565
+DAY_PROGRESS day=580 total=1800
+LINER_1797_DAY day=581,decisions=46,usec=129504
+DAY_PROGRESS day=581 total=1800
+LINER_1797_DAY day=582,decisions=55,usec=156726
+DAY_PROGRESS day=582 total=1800
+LINER_1797_DAY day=583,decisions=39,usec=110376
+DAY_PROGRESS day=583 total=1800
+LINER_1797_DAY day=584,decisions=35,usec=111033
+DAY_PROGRESS day=584 total=1800
+LINER_1797_DAY day=585,decisions=44,usec=136912
+DAY_PROGRESS day=585 total=1800
+LINER_1797_DAY day=586,decisions=55,usec=170264
+DAY_PROGRESS day=586 total=1800
+LINER_1797_DAY day=587,decisions=43,usec=145592
+DAY_PROGRESS day=587 total=1800
+LINER_1797_DAY day=588,decisions=57,usec=184099
+DAY_PROGRESS day=588 total=1800
+LINER_1797_DAY day=589,decisions=43,usec=137291
+DAY_PROGRESS day=589 total=1800
+LINER_1797_DAY day=590,decisions=64,usec=201609
+DAY_PROGRESS day=590 total=1800
+LINER_1797_DAY day=591,decisions=55,usec=158850
+DAY_PROGRESS day=591 total=1800
+LINER_1797_DAY day=592,decisions=42,usec=129926
+DAY_PROGRESS day=592 total=1800
+LINER_1797_DAY day=593,decisions=52,usec=153211
+DAY_PROGRESS day=593 total=1800
+LINER_1797_DAY day=594,decisions=39,usec=124499
+DAY_PROGRESS day=594 total=1800
+LINER_1797_DAY day=595,decisions=62,usec=193674
+DAY_PROGRESS day=595 total=1800
+LINER_1797_DAY day=596,decisions=53,usec=148276
+DAY_PROGRESS day=596 total=1800
+LINER_1797_DAY day=597,decisions=47,usec=140599
+DAY_PROGRESS day=597 total=1800
+LINER_1797_DAY day=598,decisions=50,usec=147183
+DAY_PROGRESS day=598 total=1800
+LINER_1797_DAY day=599,decisions=53,usec=153522
+DAY_PROGRESS day=599 total=1800
+LINER_1797_DAY day=600,decisions=45,usec=134755
+DAY_PROGRESS day=600 total=1800
+LINER_1797_DAY day=601,decisions=63,usec=189671
+DAY_PROGRESS day=601 total=1800
+LINER_1797_DAY day=602,decisions=51,usec=147752
+DAY_PROGRESS day=602 total=1800
+LINER_1797_DAY day=603,decisions=45,usec=133871
+DAY_PROGRESS day=603 total=1800
+LINER_1797_DAY day=604,decisions=51,usec=145536
+DAY_PROGRESS day=604 total=1800
+LINER_1797_DAY day=605,decisions=46,usec=123496
+DAY_PROGRESS day=605 total=1800
+LINER_1797_DAY day=606,decisions=40,usec=122227
+DAY_PROGRESS day=606 total=1800
+LINER_1797_DAY day=607,decisions=33,usec=102006
+DAY_PROGRESS day=607 total=1800
+LINER_1797_DAY day=608,decisions=42,usec=128082
+DAY_PROGRESS day=608 total=1800
+LINER_1797_DAY day=609,decisions=61,usec=178867
+DAY_PROGRESS day=609 total=1800
+LINER_1797_DAY day=610,decisions=47,usec=144347
+DAY_PROGRESS day=610 total=1800
+LINER_1797_DAY day=611,decisions=48,usec=158211
+DAY_PROGRESS day=611 total=1800
+LINER_1797_DAY day=612,decisions=63,usec=182901
+DAY_PROGRESS day=612 total=1800
+LINER_1797_DAY day=613,decisions=75,usec=244022
+DAY_PROGRESS day=613 total=1800
+LINER_1797_DAY day=614,decisions=48,usec=139519
+DAY_PROGRESS day=614 total=1800
+LINER_1797_DAY day=615,decisions=51,usec=147153
+DAY_PROGRESS day=615 total=1800
+LINER_1797_DAY day=616,decisions=49,usec=136860
+DAY_PROGRESS day=616 total=1800
+LINER_1797_DAY day=617,decisions=46,usec=137644
+DAY_PROGRESS day=617 total=1800
+LINER_1797_DAY day=618,decisions=44,usec=134096
+DAY_PROGRESS day=618 total=1800
+LINER_1797_DAY day=619,decisions=42,usec=122333
+DAY_PROGRESS day=619 total=1800
+LINER_1797_DAY day=620,decisions=42,usec=129427
+DAY_PROGRESS day=620 total=1800
+LINER_1797_DAY day=621,decisions=40,usec=112363
+DAY_PROGRESS day=621 total=1800
+LINER_1797_DAY day=622,decisions=53,usec=158296
+DAY_PROGRESS day=622 total=1800
+LINER_1797_DAY day=623,decisions=57,usec=168002
+DAY_PROGRESS day=623 total=1800
+LINER_1797_DAY day=624,decisions=44,usec=137964
+DAY_PROGRESS day=624 total=1800
+LINER_1797_DAY day=625,decisions=49,usec=149369
+DAY_PROGRESS day=625 total=1800
+LINER_1797_DAY day=626,decisions=46,usec=135283
+DAY_PROGRESS day=626 total=1800
+LINER_1797_DAY day=627,decisions=51,usec=148190
+DAY_PROGRESS day=627 total=1800
+LINER_1797_DAY day=628,decisions=56,usec=162900
+DAY_PROGRESS day=628 total=1800
+LINER_1797_DAY day=629,decisions=49,usec=141691
+DAY_PROGRESS day=629 total=1800
+PROGRESS pct=35 all_pct=35 group=1/1 Za_G0_A0 y=2 q=3 elapsed=0:03 eta=0:06 pop=33073 sails_cum=31362
+LINER_1797_DAY day=630,decisions=44,usec=129752
+DAY_PROGRESS day=630 total=1800
+LINER_1797_DAY day=631,decisions=56,usec=179045
+DAY_PROGRESS day=631 total=1800
+LINER_1797_DAY day=632,decisions=55,usec=160569
+DAY_PROGRESS day=632 total=1800
+LINER_1797_DAY day=633,decisions=41,usec=126501
+DAY_PROGRESS day=633 total=1800
+LINER_1797_DAY day=634,decisions=42,usec=124769
+DAY_PROGRESS day=634 total=1800
+LINER_1797_DAY day=635,decisions=41,usec=112149
+DAY_PROGRESS day=635 total=1800
+LINER_1797_DAY day=636,decisions=44,usec=133381
+DAY_PROGRESS day=636 total=1800
+LINER_1797_DAY day=637,decisions=47,usec=139982
+DAY_PROGRESS day=637 total=1800
+LINER_1797_DAY day=638,decisions=61,usec=185823
+DAY_PROGRESS day=638 total=1800
+LINER_1797_DAY day=639,decisions=57,usec=178840
+DAY_PROGRESS day=639 total=1800
+LINER_1797_DAY day=640,decisions=45,usec=141002
+DAY_PROGRESS day=640 total=1800
+LINER_1797_DAY day=641,decisions=63,usec=181533
+DAY_PROGRESS day=641 total=1800
+LINER_1797_DAY day=642,decisions=46,usec=142289
+DAY_PROGRESS day=642 total=1800
+LINER_1797_DAY day=643,decisions=45,usec=135459
+DAY_PROGRESS day=643 total=1800
+LINER_1797_DAY day=644,decisions=33,usec=99896
+DAY_PROGRESS day=644 total=1800
+LINER_1797_DAY day=645,decisions=56,usec=174423
+DAY_PROGRESS day=645 total=1800
+LINER_1797_DAY day=646,decisions=48,usec=142070
+DAY_PROGRESS day=646 total=1800
+LINER_1797_DAY day=647,decisions=31,usec=92090
+DAY_PROGRESS day=647 total=1800
+LINER_1797_DAY day=648,decisions=57,usec=176237
+DAY_PROGRESS day=648 total=1800
+LINER_1797_DAY day=649,decisions=44,usec=124024
+DAY_PROGRESS day=649 total=1800
+LINER_1797_DAY day=650,decisions=50,usec=162767
+DAY_PROGRESS day=650 total=1800
+LINER_1797_DAY day=651,decisions=45,usec=141884
+DAY_PROGRESS day=651 total=1800
+LINER_1797_DAY day=652,decisions=58,usec=186651
+DAY_PROGRESS day=652 total=1800
+LINER_1797_DAY day=653,decisions=41,usec=121494
+DAY_PROGRESS day=653 total=1800
+LINER_1797_DAY day=654,decisions=48,usec=143049
+DAY_PROGRESS day=654 total=1800
+LINER_1797_DAY day=655,decisions=36,usec=103279
+DAY_PROGRESS day=655 total=1800
+LINER_1797_DAY day=656,decisions=32,usec=96570
+DAY_PROGRESS day=656 total=1800
+LINER_1797_DAY day=657,decisions=54,usec=171870
+DAY_PROGRESS day=657 total=1800
+LINER_1797_DAY day=658,decisions=37,usec=113240
+DAY_PROGRESS day=658 total=1800
+LINER_1797_DAY day=659,decisions=58,usec=188749
+DAY_PROGRESS day=659 total=1800
+LINER_1797_DAY day=660,decisions=42,usec=125403
+DAY_PROGRESS day=660 total=1800
+LINER_1797_DAY day=661,decisions=66,usec=206575
+DAY_PROGRESS day=661 total=1800
+LINER_1797_DAY day=662,decisions=47,usec=147084
+DAY_PROGRESS day=662 total=1800
+LINER_1797_DAY day=663,decisions=46,usec=138506
+DAY_PROGRESS day=663 total=1800
+LINER_1797_DAY day=664,decisions=51,usec=146287
+DAY_PROGRESS day=664 total=1800
+LINER_1797_DAY day=665,decisions=47,usec=122535
+DAY_PROGRESS day=665 total=1800
+LINER_1797_DAY day=666,decisions=53,usec=160701
+DAY_PROGRESS day=666 total=1800
+LINER_1797_DAY day=667,decisions=45,usec=131381
+DAY_PROGRESS day=667 total=1800
+LINER_1797_DAY day=668,decisions=58,usec=180928
+DAY_PROGRESS day=668 total=1800
+LINER_1797_DAY day=669,decisions=34,usec=102167
+DAY_PROGRESS day=669 total=1800
+LINER_1797_DAY day=670,decisions=51,usec=156389
+DAY_PROGRESS day=670 total=1800
+LINER_1797_DAY day=671,decisions=41,usec=116638
+DAY_PROGRESS day=671 total=1800
+LINER_1797_DAY day=672,decisions=38,usec=110646
+DAY_PROGRESS day=672 total=1800
+LINER_1797_DAY day=673,decisions=52,usec=151935
+DAY_PROGRESS day=673 total=1800
+LINER_1797_DAY day=674,decisions=45,usec=131584
+DAY_PROGRESS day=674 total=1800
+LINER_1797_DAY day=675,decisions=56,usec=167424
+DAY_PROGRESS day=675 total=1800
+LINER_1797_DAY day=676,decisions=56,usec=166370
+DAY_PROGRESS day=676 total=1800
+LINER_1797_DAY day=677,decisions=50,usec=151400
+DAY_PROGRESS day=677 total=1800
+LINER_1797_DAY day=678,decisions=53,usec=183436
+DAY_PROGRESS day=678 total=1800
+LINER_1797_DAY day=679,decisions=37,usec=104084
+DAY_PROGRESS day=679 total=1800
+LINER_1797_DAY day=680,decisions=39,usec=119249
+DAY_PROGRESS day=680 total=1800
+LINER_1797_DAY day=681,decisions=41,usec=123905
+DAY_PROGRESS day=681 total=1800
+LINER_1797_DAY day=682,decisions=53,usec=160528
+DAY_PROGRESS day=682 total=1800
+LINER_1797_DAY day=683,decisions=46,usec=145931
+DAY_PROGRESS day=683 total=1800
+LINER_1797_DAY day=684,decisions=49,usec=145556
+DAY_PROGRESS day=684 total=1800
+LINER_1797_DAY day=685,decisions=48,usec=143609
+DAY_PROGRESS day=685 total=1800
+LINER_1797_DAY day=686,decisions=45,usec=135568
+DAY_PROGRESS day=686 total=1800
+LINER_1797_DAY day=687,decisions=47,usec=139208
+DAY_PROGRESS day=687 total=1800
+LINER_1797_DAY day=688,decisions=33,usec=90917
+DAY_PROGRESS day=688 total=1800
+LINER_1797_DAY day=689,decisions=62,usec=195842
+DAY_PROGRESS day=689 total=1800
+LINER_1797_DAY day=690,decisions=47,usec=147296
+DAY_PROGRESS day=690 total=1800
+LINER_1797_DAY day=691,decisions=57,usec=192747
+DAY_PROGRESS day=691 total=1800
+LINER_1797_DAY day=692,decisions=46,usec=143080
+DAY_PROGRESS day=692 total=1800
+LINER_1797_DAY day=693,decisions=51,usec=159753
+DAY_PROGRESS day=693 total=1800
+LINER_1797_DAY day=694,decisions=47,usec=149418
+DAY_PROGRESS day=694 total=1800
+LINER_1797_DAY day=695,decisions=35,usec=99615
+DAY_PROGRESS day=695 total=1800
+LINER_1797_DAY day=696,decisions=50,usec=148771
+DAY_PROGRESS day=696 total=1800
+LINER_1797_DAY day=697,decisions=46,usec=127944
+DAY_PROGRESS day=697 total=1800
+LINER_1797_DAY day=698,decisions=49,usec=153046
+DAY_PROGRESS day=698 total=1800
+LINER_1797_DAY day=699,decisions=41,usec=127277
+DAY_PROGRESS day=699 total=1800
+LINER_1797_DAY day=700,decisions=56,usec=171698
+DAY_PROGRESS day=700 total=1800
+LINER_1797_DAY day=701,decisions=60,usec=178568
+DAY_PROGRESS day=701 total=1800
+LINER_1797_DAY day=702,decisions=33,usec=103669
+DAY_PROGRESS day=702 total=1800
+LINER_1797_DAY day=703,decisions=53,usec=170974
+DAY_PROGRESS day=703 total=1800
+LINER_1797_DAY day=704,decisions=41,usec=130041
+DAY_PROGRESS day=704 total=1800
+LINER_1797_DAY day=705,decisions=59,usec=189385
+DAY_PROGRESS day=705 total=1800
+LINER_1797_DAY day=706,decisions=35,usec=105124
+DAY_PROGRESS day=706 total=1800
+LINER_1797_DAY day=707,decisions=50,usec=147009
+DAY_PROGRESS day=707 total=1800
+LINER_1797_DAY day=708,decisions=45,usec=131611
+DAY_PROGRESS day=708 total=1800
+LINER_1797_DAY day=709,decisions=41,usec=126103
+DAY_PROGRESS day=709 total=1800
+LINER_1797_DAY day=710,decisions=42,usec=123552
+DAY_PROGRESS day=710 total=1800
+LINER_1797_DAY day=711,decisions=41,usec=116046
+DAY_PROGRESS day=711 total=1800
+LINER_1797_DAY day=712,decisions=65,usec=199989
+DAY_PROGRESS day=712 total=1800
+LINER_1797_DAY day=713,decisions=52,usec=156130
+DAY_PROGRESS day=713 total=1800
+LINER_1797_DAY day=714,decisions=64,usec=203014
+DAY_PROGRESS day=714 total=1800
+LINER_1797_DAY day=715,decisions=40,usec=126103
+DAY_PROGRESS day=715 total=1800
+LINER_1797_DAY day=716,decisions=38,usec=119322
+DAY_PROGRESS day=716 total=1800
+LINER_1797_DAY day=717,decisions=39,usec=131916
+DAY_PROGRESS day=717 total=1800
+LINER_1797_DAY day=718,decisions=48,usec=151892
+DAY_PROGRESS day=718 total=1800
+LINER_1797_DAY day=719,decisions=50,usec=155912
+DAY_PROGRESS day=719 total=1800
+PROGRESS pct=40 all_pct=40 group=1/1 Za_G0_A0 y=2 q=4 elapsed=0:03 eta=0:05 pop=33027 sails_cum=35628
+LINER_1797_DAY day=720,decisions=43,usec=133485
+DAY_PROGRESS day=720 total=1800
+LINER_1797_DAY day=721,decisions=59,usec=200615
+DAY_PROGRESS day=721 total=1800
+LINER_1797_DAY day=722,decisions=48,usec=148222
+DAY_PROGRESS day=722 total=1800
+LINER_1797_DAY day=723,decisions=50,usec=158083
+DAY_PROGRESS day=723 total=1800
+LINER_1797_DAY day=724,decisions=39,usec=117301
+DAY_PROGRESS day=724 total=1800
+LINER_1797_DAY day=725,decisions=36,usec=109580
+DAY_PROGRESS day=725 total=1800
+LINER_1797_DAY day=726,decisions=53,usec=171246
+DAY_PROGRESS day=726 total=1800
+LINER_1797_DAY day=727,decisions=47,usec=158527
+DAY_PROGRESS day=727 total=1800
+LINER_1797_DAY day=728,decisions=56,usec=186215
+DAY_PROGRESS day=728 total=1800
+LINER_1797_DAY day=729,decisions=37,usec=116353
+DAY_PROGRESS day=729 total=1800
+LINER_1797_DAY day=730,decisions=49,usec=165401
+DAY_PROGRESS day=730 total=1800
+LINER_1797_DAY day=731,decisions=42,usec=135180
+DAY_PROGRESS day=731 total=1800
+LINER_1797_DAY day=732,decisions=35,usec=123330
+DAY_PROGRESS day=732 total=1800
+LINER_1797_DAY day=733,decisions=47,usec=143022
+DAY_PROGRESS day=733 total=1800
+LINER_1797_DAY day=734,decisions=45,usec=135626
+DAY_PROGRESS day=734 total=1800
+LINER_1797_DAY day=735,decisions=39,usec=123790
+DAY_PROGRESS day=735 total=1800
+LINER_1797_DAY day=736,decisions=45,usec=141931
+DAY_PROGRESS day=736 total=1800
+LINER_1797_DAY day=737,decisions=58,usec=184928
+DAY_PROGRESS day=737 total=1800
+LINER_1797_DAY day=738,decisions=43,usec=134164
+DAY_PROGRESS day=738 total=1800
+LINER_1797_DAY day=739,decisions=36,usec=113843
+DAY_PROGRESS day=739 total=1800
+LINER_1797_DAY day=740,decisions=47,usec=149680
+DAY_PROGRESS day=740 total=1800
+LINER_1797_DAY day=741,decisions=47,usec=152922
+DAY_PROGRESS day=741 total=1800
+LINER_1797_DAY day=742,decisions=58,usec=182447
+DAY_PROGRESS day=742 total=1800
+LINER_1797_DAY day=743,decisions=41,usec=119340
+DAY_PROGRESS day=743 total=1800
+LINER_1797_DAY day=744,decisions=57,usec=180966
+DAY_PROGRESS day=744 total=1800
+LINER_1797_DAY day=745,decisions=43,usec=131889
+DAY_PROGRESS day=745 total=1800
+LINER_1797_DAY day=746,decisions=38,usec=123429
+DAY_PROGRESS day=746 total=1800
+LINER_1797_DAY day=747,decisions=48,usec=153663
+DAY_PROGRESS day=747 total=1800
+LINER_1797_DAY day=748,decisions=39,usec=129666
+DAY_PROGRESS day=748 total=1800
+LINER_1797_DAY day=749,decisions=54,usec=183126
+DAY_PROGRESS day=749 total=1800
+LINER_1797_DAY day=750,decisions=45,usec=152275
+DAY_PROGRESS day=750 total=1800
+LINER_1797_DAY day=751,decisions=64,usec=210094
+DAY_PROGRESS day=751 total=1800
+LINER_1797_DAY day=752,decisions=26,usec=86573
+DAY_PROGRESS day=752 total=1800
+LINER_1797_DAY day=753,decisions=59,usec=190102
+DAY_PROGRESS day=753 total=1800
+LINER_1797_DAY day=754,decisions=31,usec=109856
+DAY_PROGRESS day=754 total=1800
+LINER_1797_DAY day=755,decisions=37,usec=128472
+DAY_PROGRESS day=755 total=1800
+LINER_1797_DAY day=756,decisions=48,usec=149393
+DAY_PROGRESS day=756 total=1800
+LINER_1797_DAY day=757,decisions=42,usec=143568
+DAY_PROGRESS day=757 total=1800
+LINER_1797_DAY day=758,decisions=52,usec=160881
+DAY_PROGRESS day=758 total=1800
+LINER_1797_DAY day=759,decisions=42,usec=135707
+DAY_PROGRESS day=759 total=1800
+LINER_1797_DAY day=760,decisions=61,usec=204772
+DAY_PROGRESS day=760 total=1800
+LINER_1797_DAY day=761,decisions=40,usec=127435
+DAY_PROGRESS day=761 total=1800
+LINER_1797_DAY day=762,decisions=47,usec=163672
+DAY_PROGRESS day=762 total=1800
+LINER_1797_DAY day=763,decisions=52,usec=173843
+DAY_PROGRESS day=763 total=1800
+LINER_1797_DAY day=764,decisions=45,usec=144049
+DAY_PROGRESS day=764 total=1800
+LINER_1797_DAY day=765,decisions=37,usec=121951
+DAY_PROGRESS day=765 total=1800
+LINER_1797_DAY day=766,decisions=48,usec=146443
+DAY_PROGRESS day=766 total=1800
+LINER_1797_DAY day=767,decisions=53,usec=163619
+DAY_PROGRESS day=767 total=1800
+LINER_1797_DAY day=768,decisions=28,usec=84151
+DAY_PROGRESS day=768 total=1800
+LINER_1797_DAY day=769,decisions=52,usec=198878
+DAY_PROGRESS day=769 total=1800
+LINER_1797_DAY day=770,decisions=49,usec=156472
+DAY_PROGRESS day=770 total=1800
+LINER_1797_DAY day=771,decisions=48,usec=156654
+DAY_PROGRESS day=771 total=1800
+LINER_1797_DAY day=772,decisions=39,usec=117607
+DAY_PROGRESS day=772 total=1800
+LINER_1797_DAY day=773,decisions=46,usec=143369
+DAY_PROGRESS day=773 total=1800
+LINER_1797_DAY day=774,decisions=53,usec=169413
+DAY_PROGRESS day=774 total=1800
+LINER_1797_DAY day=775,decisions=36,usec=112072
+DAY_PROGRESS day=775 total=1800
+LINER_1797_DAY day=776,decisions=51,usec=156503
+DAY_PROGRESS day=776 total=1800
+LINER_1797_DAY day=777,decisions=44,usec=137349
+DAY_PROGRESS day=777 total=1800
+LINER_1797_DAY day=778,decisions=49,usec=162229
+DAY_PROGRESS day=778 total=1800
+LINER_1797_DAY day=779,decisions=40,usec=134451
+DAY_PROGRESS day=779 total=1800
+LINER_1797_DAY day=780,decisions=54,usec=166868
+DAY_PROGRESS day=780 total=1800
+LINER_1797_DAY day=781,decisions=52,usec=164722
+DAY_PROGRESS day=781 total=1800
+LINER_1797_DAY day=782,decisions=35,usec=112271
+DAY_PROGRESS day=782 total=1800
+LINER_1797_DAY day=783,decisions=48,usec=151676
+DAY_PROGRESS day=783 total=1800
+LINER_1797_DAY day=784,decisions=39,usec=120970
+DAY_PROGRESS day=784 total=1800
+LINER_1797_DAY day=785,decisions=51,usec=159531
+DAY_PROGRESS day=785 total=1800
+LINER_1797_DAY day=786,decisions=37,usec=113313
+DAY_PROGRESS day=786 total=1800
+LINER_1797_DAY day=787,decisions=38,usec=125301
+DAY_PROGRESS day=787 total=1800
+LINER_1797_DAY day=788,decisions=54,usec=159862
+DAY_PROGRESS day=788 total=1800
+LINER_1797_DAY day=789,decisions=50,usec=171898
+DAY_PROGRESS day=789 total=1800
+LINER_1797_DAY day=790,decisions=45,usec=145069
+DAY_PROGRESS day=790 total=1800
+LINER_1797_DAY day=791,decisions=44,usec=142918
+DAY_PROGRESS day=791 total=1800
+LINER_1797_DAY day=792,decisions=57,usec=177349
+DAY_PROGRESS day=792 total=1800
+LINER_1797_DAY day=793,decisions=60,usec=181717
+DAY_PROGRESS day=793 total=1800
+LINER_1797_DAY day=794,decisions=44,usec=132445
+DAY_PROGRESS day=794 total=1800
+LINER_1797_DAY day=795,decisions=34,usec=104388
+DAY_PROGRESS day=795 total=1800
+LINER_1797_DAY day=796,decisions=45,usec=135687
+DAY_PROGRESS day=796 total=1800
+LINER_1797_DAY day=797,decisions=46,usec=143574
+DAY_PROGRESS day=797 total=1800
+LINER_1797_DAY day=798,decisions=38,usec=129879
+DAY_PROGRESS day=798 total=1800
+LINER_1797_DAY day=799,decisions=45,usec=145446
+DAY_PROGRESS day=799 total=1800
+LINER_1797_DAY day=800,decisions=39,usec=126619
+DAY_PROGRESS day=800 total=1800
+LINER_1797_DAY day=801,decisions=48,usec=160406
+DAY_PROGRESS day=801 total=1800
+LINER_1797_DAY day=802,decisions=51,usec=166894
+DAY_PROGRESS day=802 total=1800
+LINER_1797_DAY day=803,decisions=51,usec=161341
+DAY_PROGRESS day=803 total=1800
+LINER_1797_DAY day=804,decisions=44,usec=131960
+DAY_PROGRESS day=804 total=1800
+LINER_1797_DAY day=805,decisions=42,usec=131472
+DAY_PROGRESS day=805 total=1800
+LINER_1797_DAY day=806,decisions=58,usec=181805
+DAY_PROGRESS day=806 total=1800
+LINER_1797_DAY day=807,decisions=45,usec=142709
+DAY_PROGRESS day=807 total=1800
+LINER_1797_DAY day=808,decisions=48,usec=147261
+DAY_PROGRESS day=808 total=1800
+LINER_1797_DAY day=809,decisions=36,usec=118607
+DAY_PROGRESS day=809 total=1800
+PROGRESS pct=45 all_pct=45 group=1/1 Za_G0_A0 y=3 q=1 elapsed=0:04 eta=0:05 pop=33022 sails_cum=39748
+LINER_1797_DAY day=810,decisions=42,usec=129987
+DAY_PROGRESS day=810 total=1800
+LINER_1797_DAY day=811,decisions=46,usec=150467
+DAY_PROGRESS day=811 total=1800
+LINER_1797_DAY day=812,decisions=40,usec=140317
+DAY_PROGRESS day=812 total=1800
+LINER_1797_DAY day=813,decisions=52,usec=180198
+DAY_PROGRESS day=813 total=1800
+LINER_1797_DAY day=814,decisions=41,usec=136721
+DAY_PROGRESS day=814 total=1800
+LINER_1797_DAY day=815,decisions=47,usec=155269
+DAY_PROGRESS day=815 total=1800
+LINER_1797_DAY day=816,decisions=44,usec=133321
+DAY_PROGRESS day=816 total=1800
+LINER_1797_DAY day=817,decisions=55,usec=167752
+DAY_PROGRESS day=817 total=1800
+LINER_1797_DAY day=818,decisions=39,usec=121492
+DAY_PROGRESS day=818 total=1800
+LINER_1797_DAY day=819,decisions=38,usec=113721
+DAY_PROGRESS day=819 total=1800
+LINER_1797_DAY day=820,decisions=45,usec=150132
+DAY_PROGRESS day=820 total=1800
+LINER_1797_DAY day=821,decisions=47,usec=152200
+DAY_PROGRESS day=821 total=1800
+LINER_1797_DAY day=822,decisions=52,usec=166456
+DAY_PROGRESS day=822 total=1800
+LINER_1797_DAY day=823,decisions=44,usec=151344
+DAY_PROGRESS day=823 total=1800
+LINER_1797_DAY day=824,decisions=47,usec=156261
+DAY_PROGRESS day=824 total=1800
+LINER_1797_DAY day=825,decisions=47,usec=150772
+DAY_PROGRESS day=825 total=1800
+LINER_1797_DAY day=826,decisions=54,usec=175983
+DAY_PROGRESS day=826 total=1800
+LINER_1797_DAY day=827,decisions=43,usec=144097
+DAY_PROGRESS day=827 total=1800
+LINER_1797_DAY day=828,decisions=52,usec=172226
+DAY_PROGRESS day=828 total=1800
+LINER_1797_DAY day=829,decisions=55,usec=172928
+DAY_PROGRESS day=829 total=1800
+LINER_1797_DAY day=830,decisions=53,usec=162504
+DAY_PROGRESS day=830 total=1800
+LINER_1797_DAY day=831,decisions=35,usec=118132
+DAY_PROGRESS day=831 total=1800
+LINER_1797_DAY day=832,decisions=37,usec=115868
+DAY_PROGRESS day=832 total=1800
+LINER_1797_DAY day=833,decisions=50,usec=153134
+DAY_PROGRESS day=833 total=1800
+LINER_1797_DAY day=834,decisions=33,usec=99869
+DAY_PROGRESS day=834 total=1800
+LINER_1797_DAY day=835,decisions=41,usec=128547
+DAY_PROGRESS day=835 total=1800
+LINER_1797_DAY day=836,decisions=40,usec=128926
+DAY_PROGRESS day=836 total=1800
+LINER_1797_DAY day=837,decisions=46,usec=162656
+DAY_PROGRESS day=837 total=1800
+LINER_1797_DAY day=838,decisions=48,usec=175215
+DAY_PROGRESS day=838 total=1800
+LINER_1797_DAY day=839,decisions=54,usec=174930
+DAY_PROGRESS day=839 total=1800
+LINER_1797_DAY day=840,decisions=47,usec=150921
+DAY_PROGRESS day=840 total=1800
+LINER_1797_DAY day=841,decisions=56,usec=186604
+DAY_PROGRESS day=841 total=1800
+LINER_1797_DAY day=842,decisions=43,usec=134383
+DAY_PROGRESS day=842 total=1800
+LINER_1797_DAY day=843,decisions=55,usec=171975
+DAY_PROGRESS day=843 total=1800
+LINER_1797_DAY day=844,decisions=44,usec=134137
+DAY_PROGRESS day=844 total=1800
+LINER_1797_DAY day=845,decisions=36,usec=115209
+DAY_PROGRESS day=845 total=1800
+LINER_1797_DAY day=846,decisions=43,usec=146769
+DAY_PROGRESS day=846 total=1800
+LINER_1797_DAY day=847,decisions=35,usec=103870
+DAY_PROGRESS day=847 total=1800
+LINER_1797_DAY day=848,decisions=35,usec=114592
+DAY_PROGRESS day=848 total=1800
+LINER_1797_DAY day=849,decisions=43,usec=138423
+DAY_PROGRESS day=849 total=1800
+LINER_1797_DAY day=850,decisions=51,usec=164380
+DAY_PROGRESS day=850 total=1800
+LINER_1797_DAY day=851,decisions=52,usec=178688
+DAY_PROGRESS day=851 total=1800
+LINER_1797_DAY day=852,decisions=61,usec=199599
+DAY_PROGRESS day=852 total=1800
+LINER_1797_DAY day=853,decisions=49,usec=159148
+DAY_PROGRESS day=853 total=1800
+LINER_1797_DAY day=854,decisions=50,usec=156570
+DAY_PROGRESS day=854 total=1800
+LINER_1797_DAY day=855,decisions=49,usec=158475
+DAY_PROGRESS day=855 total=1800
+LINER_1797_DAY day=856,decisions=35,usec=108786
+DAY_PROGRESS day=856 total=1800
+LINER_1797_DAY day=857,decisions=42,usec=124286
+DAY_PROGRESS day=857 total=1800
+LINER_1797_DAY day=858,decisions=42,usec=140895
+DAY_PROGRESS day=858 total=1800
+LINER_1797_DAY day=859,decisions=48,usec=183073
+DAY_PROGRESS day=859 total=1800
+LINER_1797_DAY day=860,decisions=43,usec=131909
+DAY_PROGRESS day=860 total=1800
+LINER_1797_DAY day=861,decisions=45,usec=133785
+DAY_PROGRESS day=861 total=1800
+LINER_1797_DAY day=862,decisions=54,usec=173827
+DAY_PROGRESS day=862 total=1800
+LINER_1797_DAY day=863,decisions=39,usec=108199
+DAY_PROGRESS day=863 total=1800
+LINER_1797_DAY day=864,decisions=33,usec=103858
+DAY_PROGRESS day=864 total=1800
+LINER_1797_DAY day=865,decisions=55,usec=170617
+DAY_PROGRESS day=865 total=1800
+LINER_1797_DAY day=866,decisions=53,usec=169208
+DAY_PROGRESS day=866 total=1800
+LINER_1797_DAY day=867,decisions=42,usec=142942
+DAY_PROGRESS day=867 total=1800
+LINER_1797_DAY day=868,decisions=54,usec=163803
+DAY_PROGRESS day=868 total=1800
+LINER_1797_DAY day=869,decisions=48,usec=151422
+DAY_PROGRESS day=869 total=1800
+LINER_1797_DAY day=870,decisions=37,usec=113530
+DAY_PROGRESS day=870 total=1800
+LINER_1797_DAY day=871,decisions=41,usec=129287
+DAY_PROGRESS day=871 total=1800
+LINER_1797_DAY day=872,decisions=45,usec=145815
+DAY_PROGRESS day=872 total=1800
+LINER_1797_DAY day=873,decisions=53,usec=162706
+DAY_PROGRESS day=873 total=1800
+LINER_1797_DAY day=874,decisions=48,usec=146271
+DAY_PROGRESS day=874 total=1800
+LINER_1797_DAY day=875,decisions=51,usec=158581
+DAY_PROGRESS day=875 total=1800
+LINER_1797_DAY day=876,decisions=58,usec=175462
+DAY_PROGRESS day=876 total=1800
+LINER_1797_DAY day=877,decisions=43,usec=126868
+DAY_PROGRESS day=877 total=1800
+LINER_1797_DAY day=878,decisions=40,usec=128917
+DAY_PROGRESS day=878 total=1800
+LINER_1797_DAY day=879,decisions=42,usec=122268
+DAY_PROGRESS day=879 total=1800
+LINER_1797_DAY day=880,decisions=37,usec=112813
+DAY_PROGRESS day=880 total=1800
+LINER_1797_DAY day=881,decisions=50,usec=153750
+DAY_PROGRESS day=881 total=1800
+LINER_1797_DAY day=882,decisions=45,usec=144841
+DAY_PROGRESS day=882 total=1800
+LINER_1797_DAY day=883,decisions=42,usec=137006
+DAY_PROGRESS day=883 total=1800
+LINER_1797_DAY day=884,decisions=39,usec=119039
+DAY_PROGRESS day=884 total=1800
+LINER_1797_DAY day=885,decisions=38,usec=118503
+DAY_PROGRESS day=885 total=1800
+LINER_1797_DAY day=886,decisions=33,usec=100570
+DAY_PROGRESS day=886 total=1800
+LINER_1797_DAY day=887,decisions=39,usec=134407
+DAY_PROGRESS day=887 total=1800
+LINER_1797_DAY day=888,decisions=59,usec=182883
+DAY_PROGRESS day=888 total=1800
+LINER_1797_DAY day=889,decisions=53,usec=163043
+DAY_PROGRESS day=889 total=1800
+LINER_1797_DAY day=890,decisions=54,usec=169428
+DAY_PROGRESS day=890 total=1800
+LINER_1797_DAY day=891,decisions=48,usec=144327
+DAY_PROGRESS day=891 total=1800
+LINER_1797_DAY day=892,decisions=61,usec=193255
+DAY_PROGRESS day=892 total=1800
+LINER_1797_DAY day=893,decisions=41,usec=122425
+DAY_PROGRESS day=893 total=1800
+LINER_1797_DAY day=894,decisions=45,usec=145638
+DAY_PROGRESS day=894 total=1800
+LINER_1797_DAY day=895,decisions=39,usec=121684
+DAY_PROGRESS day=895 total=1800
+LINER_1797_DAY day=896,decisions=40,usec=133488
+DAY_PROGRESS day=896 total=1800
+LINER_1797_DAY day=897,decisions=49,usec=155363
+DAY_PROGRESS day=897 total=1800
+LINER_1797_DAY day=898,decisions=53,usec=159074
+DAY_PROGRESS day=898 total=1800
+LINER_1797_DAY day=899,decisions=51,usec=156515
+DAY_PROGRESS day=899 total=1800
+PROGRESS pct=50 all_pct=50 group=1/1 Za_G0_A0 y=3 q=2 elapsed=0:04 eta=0:04 pop=33031 sails_cum=43858
+LINER_1797_DAY day=900,decisions=29,usec=90450
+DAY_PROGRESS day=900 total=1800
+LINER_1797_DAY day=901,decisions=58,usec=202720
+DAY_PROGRESS day=901 total=1800
+LINER_1797_DAY day=902,decisions=52,usec=156228
+DAY_PROGRESS day=902 total=1800
+LINER_1797_DAY day=903,decisions=52,usec=168582
+DAY_PROGRESS day=903 total=1800
+LINER_1797_DAY day=904,decisions=43,usec=130314
+DAY_PROGRESS day=904 total=1800
+LINER_1797_DAY day=905,decisions=43,usec=130354
+DAY_PROGRESS day=905 total=1800
+LINER_1797_DAY day=906,decisions=39,usec=129679
+DAY_PROGRESS day=906 total=1800
+LINER_1797_DAY day=907,decisions=36,usec=111027
+DAY_PROGRESS day=907 total=1800
+LINER_1797_DAY day=908,decisions=36,usec=114223
+DAY_PROGRESS day=908 total=1800
+LINER_1797_DAY day=909,decisions=42,usec=132343
+DAY_PROGRESS day=909 total=1800
+LINER_1797_DAY day=910,decisions=51,usec=174856
+DAY_PROGRESS day=910 total=1800
+LINER_1797_DAY day=911,decisions=52,usec=203645
+DAY_PROGRESS day=911 total=1800
+LINER_1797_DAY day=912,decisions=50,usec=166685
+DAY_PROGRESS day=912 total=1800
+LINER_1797_DAY day=913,decisions=55,usec=165735
+DAY_PROGRESS day=913 total=1800
+LINER_1797_DAY day=914,decisions=39,usec=123924
+DAY_PROGRESS day=914 total=1800
+LINER_1797_DAY day=915,decisions=45,usec=146768
+DAY_PROGRESS day=915 total=1800
+LINER_1797_DAY day=916,decisions=43,usec=131324
+DAY_PROGRESS day=916 total=1800
+LINER_1797_DAY day=917,decisions=47,usec=162041
+DAY_PROGRESS day=917 total=1800
+LINER_1797_DAY day=918,decisions=45,usec=148557
+DAY_PROGRESS day=918 total=1800
+LINER_1797_DAY day=919,decisions=38,usec=122927
+DAY_PROGRESS day=919 total=1800
+LINER_1797_DAY day=920,decisions=49,usec=161019
+DAY_PROGRESS day=920 total=1800
+LINER_1797_DAY day=921,decisions=53,usec=168380
+DAY_PROGRESS day=921 total=1800
+LINER_1797_DAY day=922,decisions=39,usec=121784
+DAY_PROGRESS day=922 total=1800
+LINER_1797_DAY day=923,decisions=39,usec=119302
+DAY_PROGRESS day=923 total=1800
+LINER_1797_DAY day=924,decisions=49,usec=148517
+DAY_PROGRESS day=924 total=1800
+LINER_1797_DAY day=925,decisions=53,usec=174575
+DAY_PROGRESS day=925 total=1800
+LINER_1797_DAY day=926,decisions=52,usec=163060
+DAY_PROGRESS day=926 total=1800
+LINER_1797_DAY day=927,decisions=44,usec=134418
+DAY_PROGRESS day=927 total=1800
+LINER_1797_DAY day=928,decisions=48,usec=150404
+DAY_PROGRESS day=928 total=1800
+LINER_1797_DAY day=929,decisions=55,usec=175150
+DAY_PROGRESS day=929 total=1800
+LINER_1797_DAY day=930,decisions=28,usec=92796
+DAY_PROGRESS day=930 total=1800
+LINER_1797_DAY day=931,decisions=51,usec=170717
+DAY_PROGRESS day=931 total=1800
+LINER_1797_DAY day=932,decisions=35,usec=107603
+DAY_PROGRESS day=932 total=1800
+LINER_1797_DAY day=933,decisions=35,usec=122434
+DAY_PROGRESS day=933 total=1800
+LINER_1797_DAY day=934,decisions=53,usec=167692
+DAY_PROGRESS day=934 total=1800
+LINER_1797_DAY day=935,decisions=48,usec=150309
+DAY_PROGRESS day=935 total=1800
+LINER_1797_DAY day=936,decisions=52,usec=156436
+DAY_PROGRESS day=936 total=1800
+LINER_1797_DAY day=937,decisions=42,usec=129230
+DAY_PROGRESS day=937 total=1800
+LINER_1797_DAY day=938,decisions=59,usec=183807
+DAY_PROGRESS day=938 total=1800
+LINER_1797_DAY day=939,decisions=44,usec=141832
+DAY_PROGRESS day=939 total=1800
+LINER_1797_DAY day=940,decisions=52,usec=177408
+DAY_PROGRESS day=940 total=1800
+LINER_1797_DAY day=941,decisions=41,usec=126032
+DAY_PROGRESS day=941 total=1800
+LINER_1797_DAY day=942,decisions=57,usec=191017
+DAY_PROGRESS day=942 total=1800
+LINER_1797_DAY day=943,decisions=45,usec=149577
+DAY_PROGRESS day=943 total=1800
+LINER_1797_DAY day=944,decisions=37,usec=120590
+DAY_PROGRESS day=944 total=1800
+LINER_1797_DAY day=945,decisions=48,usec=145802
+DAY_PROGRESS day=945 total=1800
+LINER_1797_DAY day=946,decisions=40,usec=129184
+DAY_PROGRESS day=946 total=1800
+LINER_1797_DAY day=947,decisions=44,usec=150974
+DAY_PROGRESS day=947 total=1800
+LINER_1797_DAY day=948,decisions=44,usec=167002
+DAY_PROGRESS day=948 total=1800
+LINER_1797_DAY day=949,decisions=45,usec=147189
+DAY_PROGRESS day=949 total=1800
+LINER_1797_DAY day=950,decisions=39,usec=127044
+DAY_PROGRESS day=950 total=1800
+LINER_1797_DAY day=951,decisions=43,usec=138244
+DAY_PROGRESS day=951 total=1800
+LINER_1797_DAY day=952,decisions=46,usec=166986
+DAY_PROGRESS day=952 total=1800
+LINER_1797_DAY day=953,decisions=52,usec=173544
+DAY_PROGRESS day=953 total=1800
+LINER_1797_DAY day=954,decisions=46,usec=144844
+DAY_PROGRESS day=954 total=1800
+LINER_1797_DAY day=955,decisions=34,usec=109420
+DAY_PROGRESS day=955 total=1800
+LINER_1797_DAY day=956,decisions=47,usec=151149
+DAY_PROGRESS day=956 total=1800
+LINER_1797_DAY day=957,decisions=40,usec=127010
+DAY_PROGRESS day=957 total=1800
+LINER_1797_DAY day=958,decisions=51,usec=164875
+DAY_PROGRESS day=958 total=1800
+LINER_1797_DAY day=959,decisions=41,usec=129838
+DAY_PROGRESS day=959 total=1800
+LINER_1797_DAY day=960,decisions=44,usec=134598
+DAY_PROGRESS day=960 total=1800
+LINER_1797_DAY day=961,decisions=63,usec=198323
+DAY_PROGRESS day=961 total=1800
+LINER_1797_DAY day=962,decisions=39,usec=120482
+DAY_PROGRESS day=962 total=1800
+LINER_1797_DAY day=963,decisions=56,usec=172973
+DAY_PROGRESS day=963 total=1800
+LINER_1797_DAY day=964,decisions=48,usec=145794
+DAY_PROGRESS day=964 total=1800
+LINER_1797_DAY day=965,decisions=57,usec=174411
+DAY_PROGRESS day=965 total=1800
+LINER_1797_DAY day=966,decisions=41,usec=127536
+DAY_PROGRESS day=966 total=1800
+LINER_1797_DAY day=967,decisions=50,usec=167676
+DAY_PROGRESS day=967 total=1800
+LINER_1797_DAY day=968,decisions=45,usec=136738
+DAY_PROGRESS day=968 total=1800
+LINER_1797_DAY day=969,decisions=44,usec=144166
+DAY_PROGRESS day=969 total=1800
+LINER_1797_DAY day=970,decisions=38,usec=127907
+DAY_PROGRESS day=970 total=1800
+LINER_1797_DAY day=971,decisions=42,usec=126397
+DAY_PROGRESS day=971 total=1800
+LINER_1797_DAY day=972,decisions=51,usec=155904
+DAY_PROGRESS day=972 total=1800
+LINER_1797_DAY day=973,decisions=51,usec=143580
+DAY_PROGRESS day=973 total=1800
+LINER_1797_DAY day=974,decisions=45,usec=142947
+DAY_PROGRESS day=974 total=1800
+LINER_1797_DAY day=975,decisions=39,usec=118297
+DAY_PROGRESS day=975 total=1800
+LINER_1797_DAY day=976,decisions=44,usec=136729
+DAY_PROGRESS day=976 total=1800
+LINER_1797_DAY day=977,decisions=45,usec=138713
+DAY_PROGRESS day=977 total=1800
+LINER_1797_DAY day=978,decisions=47,usec=140944
+DAY_PROGRESS day=978 total=1800
+LINER_1797_DAY day=979,decisions=34,usec=111443
+DAY_PROGRESS day=979 total=1800
+LINER_1797_DAY day=980,decisions=37,usec=111783
+DAY_PROGRESS day=980 total=1800
+LINER_1797_DAY day=981,decisions=48,usec=154256
+DAY_PROGRESS day=981 total=1800
+LINER_1797_DAY day=982,decisions=51,usec=156243
+DAY_PROGRESS day=982 total=1800
+LINER_1797_DAY day=983,decisions=46,usec=144709
+DAY_PROGRESS day=983 total=1800
+LINER_1797_DAY day=984,decisions=48,usec=155542
+DAY_PROGRESS day=984 total=1800
+LINER_1797_DAY day=985,decisions=39,usec=114171
+DAY_PROGRESS day=985 total=1800
+LINER_1797_DAY day=986,decisions=47,usec=144427
+DAY_PROGRESS day=986 total=1800
+LINER_1797_DAY day=987,decisions=46,usec=136073
+DAY_PROGRESS day=987 total=1800
+LINER_1797_DAY day=988,decisions=47,usec=151334
+DAY_PROGRESS day=988 total=1800
+LINER_1797_DAY day=989,decisions=48,usec=143911
+DAY_PROGRESS day=989 total=1800
+PROGRESS pct=55 all_pct=55 group=1/1 Za_G0_A0 y=3 q=3 elapsed=0:04 eta=0:04 pop=33047 sails_cum=47988
+LINER_1797_DAY day=990,decisions=64,usec=203042
+DAY_PROGRESS day=990 total=1800
+LINER_1797_DAY day=991,decisions=60,usec=206731
+DAY_PROGRESS day=991 total=1800
+LINER_1797_DAY day=992,decisions=38,usec=126077
+DAY_PROGRESS day=992 total=1800
+LINER_1797_DAY day=993,decisions=46,usec=150879
+DAY_PROGRESS day=993 total=1800
+LINER_1797_DAY day=994,decisions=35,usec=110779
+DAY_PROGRESS day=994 total=1800
+LINER_1797_DAY day=995,decisions=40,usec=125781
+DAY_PROGRESS day=995 total=1800
+LINER_1797_DAY day=996,decisions=31,usec=95045
+DAY_PROGRESS day=996 total=1800
+LINER_1797_DAY day=997,decisions=45,usec=139646
+DAY_PROGRESS day=997 total=1800
+LINER_1797_DAY day=998,decisions=48,usec=150801
+DAY_PROGRESS day=998 total=1800
+LINER_1797_DAY day=999,decisions=36,usec=111283
+DAY_PROGRESS day=999 total=1800
+LINER_1797_DAY day=1000,decisions=57,usec=190258
+DAY_PROGRESS day=1000 total=1800
+LINER_1797_DAY day=1001,decisions=51,usec=163308
+DAY_PROGRESS day=1001 total=1800
+LINER_1797_DAY day=1002,decisions=44,usec=152020
+DAY_PROGRESS day=1002 total=1800
+LINER_1797_DAY day=1003,decisions=43,usec=137781
+DAY_PROGRESS day=1003 total=1800
+LINER_1797_DAY day=1004,decisions=46,usec=155880
+DAY_PROGRESS day=1004 total=1800
+LINER_1797_DAY day=1005,decisions=42,usec=134276
+DAY_PROGRESS day=1005 total=1800
+LINER_1797_DAY day=1006,decisions=45,usec=148233
+DAY_PROGRESS day=1006 total=1800
+LINER_1797_DAY day=1007,decisions=40,usec=130866
+DAY_PROGRESS day=1007 total=1800
+LINER_1797_DAY day=1008,decisions=40,usec=122635
+DAY_PROGRESS day=1008 total=1800
+LINER_1797_DAY day=1009,decisions=55,usec=195298
+DAY_PROGRESS day=1009 total=1800
+LINER_1797_DAY day=1010,decisions=40,usec=121370
+DAY_PROGRESS day=1010 total=1800
+LINER_1797_DAY day=1011,decisions=46,usec=147480
+DAY_PROGRESS day=1011 total=1800
+LINER_1797_DAY day=1012,decisions=42,usec=130559
+DAY_PROGRESS day=1012 total=1800
+LINER_1797_DAY day=1013,decisions=55,usec=189529
+DAY_PROGRESS day=1013 total=1800
+LINER_1797_DAY day=1014,decisions=46,usec=150499
+DAY_PROGRESS day=1014 total=1800
+LINER_1797_DAY day=1015,decisions=43,usec=133602
+DAY_PROGRESS day=1015 total=1800
+LINER_1797_DAY day=1016,decisions=42,usec=141609
+DAY_PROGRESS day=1016 total=1800
+LINER_1797_DAY day=1017,decisions=41,usec=130061
+DAY_PROGRESS day=1017 total=1800
+LINER_1797_DAY day=1018,decisions=42,usec=142823
+DAY_PROGRESS day=1018 total=1800
+LINER_1797_DAY day=1019,decisions=49,usec=148807
+DAY_PROGRESS day=1019 total=1800
+LINER_1797_DAY day=1020,decisions=50,usec=152965
+DAY_PROGRESS day=1020 total=1800
+LINER_1797_DAY day=1021,decisions=42,usec=132992
+DAY_PROGRESS day=1021 total=1800
+LINER_1797_DAY day=1022,decisions=48,usec=143198
+DAY_PROGRESS day=1022 total=1800
+LINER_1797_DAY day=1023,decisions=50,usec=152489
+DAY_PROGRESS day=1023 total=1800
+LINER_1797_DAY day=1024,decisions=34,usec=104800
+DAY_PROGRESS day=1024 total=1800
+LINER_1797_DAY day=1025,decisions=41,usec=131474
+DAY_PROGRESS day=1025 total=1800
+LINER_1797_DAY day=1026,decisions=43,usec=138672
+DAY_PROGRESS day=1026 total=1800
+LINER_1797_DAY day=1027,decisions=55,usec=184969
+DAY_PROGRESS day=1027 total=1800
+LINER_1797_DAY day=1028,decisions=49,usec=157377
+DAY_PROGRESS day=1028 total=1800
+LINER_1797_DAY day=1029,decisions=40,usec=130911
+DAY_PROGRESS day=1029 total=1800
+LINER_1797_DAY day=1030,decisions=51,usec=171340
+DAY_PROGRESS day=1030 total=1800
+LINER_1797_DAY day=1031,decisions=34,usec=107029
+DAY_PROGRESS day=1031 total=1800
+LINER_1797_DAY day=1032,decisions=44,usec=141492
+DAY_PROGRESS day=1032 total=1800
+LINER_1797_DAY day=1033,decisions=46,usec=131874
+DAY_PROGRESS day=1033 total=1800
+LINER_1797_DAY day=1034,decisions=49,usec=147392
+DAY_PROGRESS day=1034 total=1800
+LINER_1797_DAY day=1035,decisions=43,usec=123938
+DAY_PROGRESS day=1035 total=1800
+LINER_1797_DAY day=1036,decisions=54,usec=163711
+DAY_PROGRESS day=1036 total=1800
+LINER_1797_DAY day=1037,decisions=48,usec=144223
+DAY_PROGRESS day=1037 total=1800
+LINER_1797_DAY day=1038,decisions=41,usec=137726
+DAY_PROGRESS day=1038 total=1800
+LINER_1797_DAY day=1039,decisions=40,usec=153815
+DAY_PROGRESS day=1039 total=1800
+LINER_1797_DAY day=1040,decisions=33,usec=104235
+DAY_PROGRESS day=1040 total=1800
+LINER_1797_DAY day=1041,decisions=52,usec=151943
+DAY_PROGRESS day=1041 total=1800
+LINER_1797_DAY day=1042,decisions=47,usec=145029
+DAY_PROGRESS day=1042 total=1800
+LINER_1797_DAY day=1043,decisions=41,usec=124622
+DAY_PROGRESS day=1043 total=1800
+LINER_1797_DAY day=1044,decisions=51,usec=156086
+DAY_PROGRESS day=1044 total=1800
+LINER_1797_DAY day=1045,decisions=42,usec=123717
+DAY_PROGRESS day=1045 total=1800
+LINER_1797_DAY day=1046,decisions=44,usec=133354
+DAY_PROGRESS day=1046 total=1800
+LINER_1797_DAY day=1047,decisions=33,usec=97412
+DAY_PROGRESS day=1047 total=1800
+LINER_1797_DAY day=1048,decisions=47,usec=152721
+DAY_PROGRESS day=1048 total=1800
+LINER_1797_DAY day=1049,decisions=47,usec=142806
+DAY_PROGRESS day=1049 total=1800
+LINER_1797_DAY day=1050,decisions=51,usec=159339
+DAY_PROGRESS day=1050 total=1800
+LINER_1797_DAY day=1051,decisions=48,usec=156871
+DAY_PROGRESS day=1051 total=1800
+LINER_1797_DAY day=1052,decisions=50,usec=147677
+DAY_PROGRESS day=1052 total=1800
+LINER_1797_DAY day=1053,decisions=52,usec=163383
+DAY_PROGRESS day=1053 total=1800
+LINER_1797_DAY day=1054,decisions=30,usec=93351
+DAY_PROGRESS day=1054 total=1800
+LINER_1797_DAY day=1055,decisions=45,usec=141134
+DAY_PROGRESS day=1055 total=1800
+LINER_1797_DAY day=1056,decisions=37,usec=112608
+DAY_PROGRESS day=1056 total=1800
+LINER_1797_DAY day=1057,decisions=66,usec=202383
+DAY_PROGRESS day=1057 total=1800
+LINER_1797_DAY day=1058,decisions=41,usec=113433
+DAY_PROGRESS day=1058 total=1800
+LINER_1797_DAY day=1059,decisions=51,usec=159015
+DAY_PROGRESS day=1059 total=1800
+LINER_1797_DAY day=1060,decisions=43,usec=129282
+DAY_PROGRESS day=1060 total=1800
+LINER_1797_DAY day=1061,decisions=40,usec=130666
+DAY_PROGRESS day=1061 total=1800
+LINER_1797_DAY day=1062,decisions=35,usec=113545
+DAY_PROGRESS day=1062 total=1800
+LINER_1797_DAY day=1063,decisions=42,usec=126273
+DAY_PROGRESS day=1063 total=1800
+LINER_1797_DAY day=1064,decisions=55,usec=158971
+DAY_PROGRESS day=1064 total=1800
+LINER_1797_DAY day=1065,decisions=38,usec=113788
+DAY_PROGRESS day=1065 total=1800
+LINER_1797_DAY day=1066,decisions=51,usec=155418
+DAY_PROGRESS day=1066 total=1800
+LINER_1797_DAY day=1067,decisions=40,usec=132064
+DAY_PROGRESS day=1067 total=1800
+LINER_1797_DAY day=1068,decisions=44,usec=143081
+DAY_PROGRESS day=1068 total=1800
+LINER_1797_DAY day=1069,decisions=40,usec=122973
+DAY_PROGRESS day=1069 total=1800
+LINER_1797_DAY day=1070,decisions=41,usec=124996
+DAY_PROGRESS day=1070 total=1800
+LINER_1797_DAY day=1071,decisions=51,usec=162173
+DAY_PROGRESS day=1071 total=1800
+LINER_1797_DAY day=1072,decisions=46,usec=138353
+DAY_PROGRESS day=1072 total=1800
+LINER_1797_DAY day=1073,decisions=58,usec=181729
+DAY_PROGRESS day=1073 total=1800
+LINER_1797_DAY day=1074,decisions=44,usec=161687
+DAY_PROGRESS day=1074 total=1800
+LINER_1797_DAY day=1075,decisions=42,usec=139537
+DAY_PROGRESS day=1075 total=1800
+LINER_1797_DAY day=1076,decisions=35,usec=115763
+DAY_PROGRESS day=1076 total=1800
+LINER_1797_DAY day=1077,decisions=48,usec=151821
+DAY_PROGRESS day=1077 total=1800
+LINER_1797_DAY day=1078,decisions=48,usec=143040
+DAY_PROGRESS day=1078 total=1800
+LINER_1797_DAY day=1079,decisions=43,usec=133924
+DAY_PROGRESS day=1079 total=1800
+PROGRESS pct=60 all_pct=60 group=1/1 Za_G0_A0 y=3 q=4 elapsed=0:05 eta=0:03 pop=33064 sails_cum=52015
+LINER_1797_DAY day=1080,decisions=45,usec=136436
+DAY_PROGRESS day=1080 total=1800
+LINER_1797_DAY day=1081,decisions=52,usec=173734
+DAY_PROGRESS day=1081 total=1800
+LINER_1797_DAY day=1082,decisions=54,usec=187260
+DAY_PROGRESS day=1082 total=1800
+LINER_1797_DAY day=1083,decisions=40,usec=127856
+DAY_PROGRESS day=1083 total=1800
+LINER_1797_DAY day=1084,decisions=35,usec=111727
+DAY_PROGRESS day=1084 total=1800
+LINER_1797_DAY day=1085,decisions=37,usec=119957
+DAY_PROGRESS day=1085 total=1800
+LINER_1797_DAY day=1086,decisions=48,usec=167655
+DAY_PROGRESS day=1086 total=1800
+LINER_1797_DAY day=1087,decisions=36,usec=127484
+DAY_PROGRESS day=1087 total=1800
+LINER_1797_DAY day=1088,decisions=37,usec=124622
+DAY_PROGRESS day=1088 total=1800
+LINER_1797_DAY day=1089,decisions=51,usec=172016
+DAY_PROGRESS day=1089 total=1800
+LINER_1797_DAY day=1090,decisions=48,usec=172104
+DAY_PROGRESS day=1090 total=1800
+LINER_1797_DAY day=1091,decisions=48,usec=159312
+DAY_PROGRESS day=1091 total=1800
+LINER_1797_DAY day=1092,decisions=51,usec=172221
+DAY_PROGRESS day=1092 total=1800
+LINER_1797_DAY day=1093,decisions=51,usec=163974
+DAY_PROGRESS day=1093 total=1800
+LINER_1797_DAY day=1094,decisions=50,usec=182299
+DAY_PROGRESS day=1094 total=1800
+LINER_1797_DAY day=1095,decisions=39,usec=119754
+DAY_PROGRESS day=1095 total=1800
+LINER_1797_DAY day=1096,decisions=55,usec=182742
+DAY_PROGRESS day=1096 total=1800
+LINER_1797_DAY day=1097,decisions=36,usec=110379
+DAY_PROGRESS day=1097 total=1800
+LINER_1797_DAY day=1098,decisions=40,usec=142090
+DAY_PROGRESS day=1098 total=1800
+LINER_1797_DAY day=1099,decisions=42,usec=133654
+DAY_PROGRESS day=1099 total=1800
+LINER_1797_DAY day=1100,decisions=50,usec=165704
+DAY_PROGRESS day=1100 total=1800
+LINER_1797_DAY day=1101,decisions=48,usec=161489
+DAY_PROGRESS day=1101 total=1800
+LINER_1797_DAY day=1102,decisions=46,usec=148237
+DAY_PROGRESS day=1102 total=1800
+LINER_1797_DAY day=1103,decisions=53,usec=169375
+DAY_PROGRESS day=1103 total=1800
+LINER_1797_DAY day=1104,decisions=41,usec=128623
+DAY_PROGRESS day=1104 total=1800
+LINER_1797_DAY day=1105,decisions=54,usec=175102
+DAY_PROGRESS day=1105 total=1800
+LINER_1797_DAY day=1106,decisions=33,usec=102511
+DAY_PROGRESS day=1106 total=1800
+LINER_1797_DAY day=1107,decisions=40,usec=127877
+DAY_PROGRESS day=1107 total=1800
+LINER_1797_DAY day=1108,decisions=39,usec=124830
+DAY_PROGRESS day=1108 total=1800
+LINER_1797_DAY day=1109,decisions=43,usec=151814
+DAY_PROGRESS day=1109 total=1800
+LINER_1797_DAY day=1110,decisions=45,usec=151967
+DAY_PROGRESS day=1110 total=1800
+LINER_1797_DAY day=1111,decisions=39,usec=127944
+DAY_PROGRESS day=1111 total=1800
+LINER_1797_DAY day=1112,decisions=39,usec=130980
+DAY_PROGRESS day=1112 total=1800
+LINER_1797_DAY day=1113,decisions=46,usec=152861
+DAY_PROGRESS day=1113 total=1800
+LINER_1797_DAY day=1114,decisions=52,usec=185761
+DAY_PROGRESS day=1114 total=1800
+LINER_1797_DAY day=1115,decisions=43,usec=141845
+DAY_PROGRESS day=1115 total=1800
+LINER_1797_DAY day=1116,decisions=45,usec=136762
+DAY_PROGRESS day=1116 total=1800
+LINER_1797_DAY day=1117,decisions=40,usec=128215
+DAY_PROGRESS day=1117 total=1800
+LINER_1797_DAY day=1118,decisions=53,usec=171811
+DAY_PROGRESS day=1118 total=1800
+LINER_1797_DAY day=1119,decisions=55,usec=172173
+DAY_PROGRESS day=1119 total=1800
+LINER_1797_DAY day=1120,decisions=34,usec=110186
+DAY_PROGRESS day=1120 total=1800
+LINER_1797_DAY day=1121,decisions=58,usec=189279
+DAY_PROGRESS day=1121 total=1800
+LINER_1797_DAY day=1122,decisions=41,usec=140295
+DAY_PROGRESS day=1122 total=1800
+LINER_1797_DAY day=1123,decisions=53,usec=179277
+DAY_PROGRESS day=1123 total=1800
+LINER_1797_DAY day=1124,decisions=39,usec=124541
+DAY_PROGRESS day=1124 total=1800
+LINER_1797_DAY day=1125,decisions=42,usec=138708
+DAY_PROGRESS day=1125 total=1800
+LINER_1797_DAY day=1126,decisions=52,usec=178281
+DAY_PROGRESS day=1126 total=1800
+LINER_1797_DAY day=1127,decisions=45,usec=139415
+DAY_PROGRESS day=1127 total=1800
+LINER_1797_DAY day=1128,decisions=53,usec=171091
+DAY_PROGRESS day=1128 total=1800
+LINER_1797_DAY day=1129,decisions=42,usec=126409
+DAY_PROGRESS day=1129 total=1800
+LINER_1797_DAY day=1130,decisions=44,usec=132906
+DAY_PROGRESS day=1130 total=1800
+LINER_1797_DAY day=1131,decisions=33,usec=104265
+DAY_PROGRESS day=1131 total=1800
+LINER_1797_DAY day=1132,decisions=52,usec=161296
+DAY_PROGRESS day=1132 total=1800
+LINER_1797_DAY day=1133,decisions=41,usec=122338
+DAY_PROGRESS day=1133 total=1800
+LINER_1797_DAY day=1134,decisions=34,usec=112514
+DAY_PROGRESS day=1134 total=1800
+LINER_1797_DAY day=1135,decisions=37,usec=120611
+DAY_PROGRESS day=1135 total=1800
+LINER_1797_DAY day=1136,decisions=36,usec=115772
+DAY_PROGRESS day=1136 total=1800
+LINER_1797_DAY day=1137,decisions=56,usec=179783
+DAY_PROGRESS day=1137 total=1800
+LINER_1797_DAY day=1138,decisions=51,usec=154294
+DAY_PROGRESS day=1138 total=1800
+LINER_1797_DAY day=1139,decisions=42,usec=137115
+DAY_PROGRESS day=1139 total=1800
+LINER_1797_DAY day=1140,decisions=51,usec=158980
+DAY_PROGRESS day=1140 total=1800
+LINER_1797_DAY day=1141,decisions=60,usec=186253
+DAY_PROGRESS day=1141 total=1800
+LINER_1797_DAY day=1142,decisions=47,usec=152315
+DAY_PROGRESS day=1142 total=1800
+LINER_1797_DAY day=1143,decisions=40,usec=155680
+DAY_PROGRESS day=1143 total=1800
+LINER_1797_DAY day=1144,decisions=45,usec=137806
+DAY_PROGRESS day=1144 total=1800
+LINER_1797_DAY day=1145,decisions=44,usec=138082
+DAY_PROGRESS day=1145 total=1800
+LINER_1797_DAY day=1146,decisions=37,usec=119528
+DAY_PROGRESS day=1146 total=1800
+LINER_1797_DAY day=1147,decisions=38,usec=117352
+DAY_PROGRESS day=1147 total=1800
+LINER_1797_DAY day=1148,decisions=41,usec=133004
+DAY_PROGRESS day=1148 total=1800
+LINER_1797_DAY day=1149,decisions=42,usec=132983
+DAY_PROGRESS day=1149 total=1800
+LINER_1797_DAY day=1150,decisions=40,usec=138872
+DAY_PROGRESS day=1150 total=1800
+LINER_1797_DAY day=1151,decisions=61,usec=205553
+DAY_PROGRESS day=1151 total=1800
+LINER_1797_DAY day=1152,decisions=49,usec=157231
+DAY_PROGRESS day=1152 total=1800
+LINER_1797_DAY day=1153,decisions=54,usec=171015
+DAY_PROGRESS day=1153 total=1800
+LINER_1797_DAY day=1154,decisions=42,usec=125742
+DAY_PROGRESS day=1154 total=1800
+LINER_1797_DAY day=1155,decisions=40,usec=116698
+DAY_PROGRESS day=1155 total=1800
+LINER_1797_DAY day=1156,decisions=47,usec=147059
+DAY_PROGRESS day=1156 total=1800
+LINER_1797_DAY day=1157,decisions=38,usec=116166
+DAY_PROGRESS day=1157 total=1800
+LINER_1797_DAY day=1158,decisions=47,usec=157932
+DAY_PROGRESS day=1158 total=1800
+LINER_1797_DAY day=1159,decisions=35,usec=116399
+DAY_PROGRESS day=1159 total=1800
+LINER_1797_DAY day=1160,decisions=46,usec=142335
+DAY_PROGRESS day=1160 total=1800
+LINER_1797_DAY day=1161,decisions=37,usec=117473
+DAY_PROGRESS day=1161 total=1800
+LINER_1797_DAY day=1162,decisions=48,usec=149915
+DAY_PROGRESS day=1162 total=1800
+LINER_1797_DAY day=1163,decisions=51,usec=162182
+DAY_PROGRESS day=1163 total=1800
+LINER_1797_DAY day=1164,decisions=41,usec=124637
+DAY_PROGRESS day=1164 total=1800
+LINER_1797_DAY day=1165,decisions=56,usec=169783
+DAY_PROGRESS day=1165 total=1800
+LINER_1797_DAY day=1166,decisions=48,usec=148930
+DAY_PROGRESS day=1166 total=1800
+LINER_1797_DAY day=1167,decisions=56,usec=173796
+DAY_PROGRESS day=1167 total=1800
+LINER_1797_DAY day=1168,decisions=35,usec=101095
+DAY_PROGRESS day=1168 total=1800
+LINER_1797_DAY day=1169,decisions=53,usec=162719
+DAY_PROGRESS day=1169 total=1800
+PROGRESS pct=65 all_pct=65 group=1/1 Za_G0_A0 y=4 q=1 elapsed=0:05 eta=0:03 pop=33084 sails_cum=56063
+LINER_1797_DAY day=1170,decisions=40,usec=123026
+DAY_PROGRESS day=1170 total=1800
+LINER_1797_DAY day=1171,decisions=42,usec=148476
+DAY_PROGRESS day=1171 total=1800
+LINER_1797_DAY day=1172,decisions=35,usec=114400
+DAY_PROGRESS day=1172 total=1800
+LINER_1797_DAY day=1173,decisions=46,usec=155478
+DAY_PROGRESS day=1173 total=1800
+LINER_1797_DAY day=1174,decisions=57,usec=193697
+DAY_PROGRESS day=1174 total=1800
+LINER_1797_DAY day=1175,decisions=36,usec=120719
+DAY_PROGRESS day=1175 total=1800
+LINER_1797_DAY day=1176,decisions=56,usec=177226
+DAY_PROGRESS day=1176 total=1800
+LINER_1797_DAY day=1177,decisions=38,usec=114505
+DAY_PROGRESS day=1177 total=1800
+LINER_1797_DAY day=1178,decisions=41,usec=132687
+DAY_PROGRESS day=1178 total=1800
+LINER_1797_DAY day=1179,decisions=39,usec=118433
+DAY_PROGRESS day=1179 total=1800
+LINER_1797_DAY day=1180,decisions=46,usec=153241
+DAY_PROGRESS day=1180 total=1800
+LINER_1797_DAY day=1181,decisions=41,usec=129752
+DAY_PROGRESS day=1181 total=1800
+LINER_1797_DAY day=1182,decisions=42,usec=141115
+DAY_PROGRESS day=1182 total=1800
+LINER_1797_DAY day=1183,decisions=41,usec=127313
+DAY_PROGRESS day=1183 total=1800
+LINER_1797_DAY day=1184,decisions=38,usec=127284
+DAY_PROGRESS day=1184 total=1800
+LINER_1797_DAY day=1185,decisions=45,usec=138154
+DAY_PROGRESS day=1185 total=1800
+LINER_1797_DAY day=1186,decisions=30,usec=100401
+DAY_PROGRESS day=1186 total=1800
+LINER_1797_DAY day=1187,decisions=43,usec=136642
+DAY_PROGRESS day=1187 total=1800
+LINER_1797_DAY day=1188,decisions=59,usec=196427
+DAY_PROGRESS day=1188 total=1800
+LINER_1797_DAY day=1189,decisions=52,usec=177325
+DAY_PROGRESS day=1189 total=1800
+LINER_1797_DAY day=1190,decisions=60,usec=198921
+DAY_PROGRESS day=1190 total=1800
+LINER_1797_DAY day=1191,decisions=40,usec=126300
+DAY_PROGRESS day=1191 total=1800
+LINER_1797_DAY day=1192,decisions=49,usec=159555
+DAY_PROGRESS day=1192 total=1800
+LINER_1797_DAY day=1193,decisions=40,usec=120829
+DAY_PROGRESS day=1193 total=1800
+LINER_1797_DAY day=1194,decisions=36,usec=112130
+DAY_PROGRESS day=1194 total=1800
+LINER_1797_DAY day=1195,decisions=40,usec=134956
+DAY_PROGRESS day=1195 total=1800
+LINER_1797_DAY day=1196,decisions=40,usec=129292
+DAY_PROGRESS day=1196 total=1800
+LINER_1797_DAY day=1197,decisions=42,usec=142429
+DAY_PROGRESS day=1197 total=1800
+LINER_1797_DAY day=1198,decisions=51,usec=167194
+DAY_PROGRESS day=1198 total=1800
+LINER_1797_DAY day=1199,decisions=49,usec=152347
+DAY_PROGRESS day=1199 total=1800
+LINER_1797_DAY day=1200,decisions=31,usec=98440
+DAY_PROGRESS day=1200 total=1800
+LINER_1797_DAY day=1201,decisions=56,usec=184773
+DAY_PROGRESS day=1201 total=1800
+LINER_1797_DAY day=1202,decisions=41,usec=124170
+DAY_PROGRESS day=1202 total=1800
+LINER_1797_DAY day=1203,decisions=54,usec=182905
+DAY_PROGRESS day=1203 total=1800
+LINER_1797_DAY day=1204,decisions=44,usec=138315
+DAY_PROGRESS day=1204 total=1800
+LINER_1797_DAY day=1205,decisions=41,usec=140011
+DAY_PROGRESS day=1205 total=1800
+LINER_1797_DAY day=1206,decisions=49,usec=154141
+DAY_PROGRESS day=1206 total=1800
+LINER_1797_DAY day=1207,decisions=42,usec=132921
+DAY_PROGRESS day=1207 total=1800
+LINER_1797_DAY day=1208,decisions=35,usec=114225
+DAY_PROGRESS day=1208 total=1800
+LINER_1797_DAY day=1209,decisions=38,usec=130377
+DAY_PROGRESS day=1209 total=1800
+LINER_1797_DAY day=1210,decisions=40,usec=125352
+DAY_PROGRESS day=1210 total=1800
+LINER_1797_DAY day=1211,decisions=52,usec=171499
+DAY_PROGRESS day=1211 total=1800
+LINER_1797_DAY day=1212,decisions=51,usec=181813
+DAY_PROGRESS day=1212 total=1800
+LINER_1797_DAY day=1213,decisions=53,usec=171620
+DAY_PROGRESS day=1213 total=1800
+LINER_1797_DAY day=1214,decisions=41,usec=131807
+DAY_PROGRESS day=1214 total=1800
+LINER_1797_DAY day=1215,decisions=38,usec=118255
+DAY_PROGRESS day=1215 total=1800
+LINER_1797_DAY day=1216,decisions=29,usec=91548
+DAY_PROGRESS day=1216 total=1800
+LINER_1797_DAY day=1217,decisions=54,usec=178677
+DAY_PROGRESS day=1217 total=1800
+LINER_1797_DAY day=1218,decisions=41,usec=132265
+DAY_PROGRESS day=1218 total=1800
+LINER_1797_DAY day=1219,decisions=35,usec=120216
+DAY_PROGRESS day=1219 total=1800
+LINER_1797_DAY day=1220,decisions=48,usec=180219
+DAY_PROGRESS day=1220 total=1800
+LINER_1797_DAY day=1221,decisions=43,usec=134747
+DAY_PROGRESS day=1221 total=1800
+LINER_1797_DAY day=1222,decisions=47,usec=148250
+DAY_PROGRESS day=1222 total=1800
+LINER_1797_DAY day=1223,decisions=34,usec=104408
+DAY_PROGRESS day=1223 total=1800
+LINER_1797_DAY day=1224,decisions=47,usec=147521
+DAY_PROGRESS day=1224 total=1800
+LINER_1797_DAY day=1225,decisions=55,usec=168598
+DAY_PROGRESS day=1225 total=1800
+LINER_1797_DAY day=1226,decisions=56,usec=176892
+DAY_PROGRESS day=1226 total=1800
+LINER_1797_DAY day=1227,decisions=38,usec=118045
+DAY_PROGRESS day=1227 total=1800
+LINER_1797_DAY day=1228,decisions=48,usec=156894
+DAY_PROGRESS day=1228 total=1800
+LINER_1797_DAY day=1229,decisions=43,usec=136203
+DAY_PROGRESS day=1229 total=1800
+LINER_1797_DAY day=1230,decisions=37,usec=120675
+DAY_PROGRESS day=1230 total=1800
+LINER_1797_DAY day=1231,decisions=44,usec=145644
+DAY_PROGRESS day=1231 total=1800
+LINER_1797_DAY day=1232,decisions=37,usec=134184
+DAY_PROGRESS day=1232 total=1800
+LINER_1797_DAY day=1233,decisions=56,usec=187124
+DAY_PROGRESS day=1233 total=1800
+LINER_1797_DAY day=1234,decisions=43,usec=140886
+DAY_PROGRESS day=1234 total=1800
+LINER_1797_DAY day=1235,decisions=43,usec=139594
+DAY_PROGRESS day=1235 total=1800
+LINER_1797_DAY day=1236,decisions=44,usec=138883
+DAY_PROGRESS day=1236 total=1800
+LINER_1797_DAY day=1237,decisions=43,usec=138110
+DAY_PROGRESS day=1237 total=1800
+LINER_1797_DAY day=1238,decisions=40,usec=130711
+DAY_PROGRESS day=1238 total=1800
+LINER_1797_DAY day=1239,decisions=43,usec=142490
+DAY_PROGRESS day=1239 total=1800
+LINER_1797_DAY day=1240,decisions=56,usec=188751
+DAY_PROGRESS day=1240 total=1800
+LINER_1797_DAY day=1241,decisions=44,usec=134038
+DAY_PROGRESS day=1241 total=1800
+LINER_1797_DAY day=1242,decisions=52,usec=170913
+DAY_PROGRESS day=1242 total=1800
+LINER_1797_DAY day=1243,decisions=48,usec=150350
+DAY_PROGRESS day=1243 total=1800
+LINER_1797_DAY day=1244,decisions=41,usec=137058
+DAY_PROGRESS day=1244 total=1800
+LINER_1797_DAY day=1245,decisions=29,usec=101648
+DAY_PROGRESS day=1245 total=1800
+LINER_1797_DAY day=1246,decisions=41,usec=150816
+DAY_PROGRESS day=1246 total=1800
+LINER_1797_DAY day=1247,decisions=37,usec=123064
+DAY_PROGRESS day=1247 total=1800
+LINER_1797_DAY day=1248,decisions=40,usec=125590
+DAY_PROGRESS day=1248 total=1800
+LINER_1797_DAY day=1249,decisions=49,usec=152245
+DAY_PROGRESS day=1249 total=1800
+LINER_1797_DAY day=1250,decisions=46,usec=160010
+DAY_PROGRESS day=1250 total=1800
+LINER_1797_DAY day=1251,decisions=48,usec=150904
+DAY_PROGRESS day=1251 total=1800
+LINER_1797_DAY day=1252,decisions=41,usec=122435
+DAY_PROGRESS day=1252 total=1800
+LINER_1797_DAY day=1253,decisions=52,usec=164149
+DAY_PROGRESS day=1253 total=1800
+LINER_1797_DAY day=1254,decisions=40,usec=129048
+DAY_PROGRESS day=1254 total=1800
+LINER_1797_DAY day=1255,decisions=40,usec=138547
+DAY_PROGRESS day=1255 total=1800
+LINER_1797_DAY day=1256,decisions=40,usec=122856
+DAY_PROGRESS day=1256 total=1800
+LINER_1797_DAY day=1257,decisions=46,usec=143443
+DAY_PROGRESS day=1257 total=1800
+LINER_1797_DAY day=1258,decisions=41,usec=131555
+DAY_PROGRESS day=1258 total=1800
+LINER_1797_DAY day=1259,decisions=46,usec=136876
+DAY_PROGRESS day=1259 total=1800
+PROGRESS pct=70 all_pct=70 group=1/1 Za_G0_A0 y=4 q=2 elapsed=0:06 eta=0:02 pop=33101 sails_cum=60010
+LINER_1797_DAY day=1260,decisions=42,usec=133217
+DAY_PROGRESS day=1260 total=1800
+LINER_1797_DAY day=1261,decisions=50,usec=174519
+DAY_PROGRESS day=1261 total=1800
+LINER_1797_DAY day=1262,decisions=51,usec=164198
+DAY_PROGRESS day=1262 total=1800
+LINER_1797_DAY day=1263,decisions=43,usec=136622
+DAY_PROGRESS day=1263 total=1800
+LINER_1797_DAY day=1264,decisions=42,usec=142638
+DAY_PROGRESS day=1264 total=1800
+LINER_1797_DAY day=1265,decisions=45,usec=144448
+DAY_PROGRESS day=1265 total=1800
+LINER_1797_DAY day=1266,decisions=41,usec=137123
+DAY_PROGRESS day=1266 total=1800
+LINER_1797_DAY day=1267,decisions=39,usec=138422
+DAY_PROGRESS day=1267 total=1800
+LINER_1797_DAY day=1268,decisions=40,usec=131309
+DAY_PROGRESS day=1268 total=1800
+LINER_1797_DAY day=1269,decisions=42,usec=146643
+DAY_PROGRESS day=1269 total=1800
+LINER_1797_DAY day=1270,decisions=47,usec=157615
+DAY_PROGRESS day=1270 total=1800
+LINER_1797_DAY day=1271,decisions=43,usec=139004
+DAY_PROGRESS day=1271 total=1800
+LINER_1797_DAY day=1272,decisions=50,usec=158159
+DAY_PROGRESS day=1272 total=1800
+LINER_1797_DAY day=1273,decisions=47,usec=152129
+DAY_PROGRESS day=1273 total=1800
+LINER_1797_DAY day=1274,decisions=35,usec=111232
+DAY_PROGRESS day=1274 total=1800
+LINER_1797_DAY day=1275,decisions=43,usec=135781
+DAY_PROGRESS day=1275 total=1800
+LINER_1797_DAY day=1276,decisions=43,usec=139106
+DAY_PROGRESS day=1276 total=1800
+LINER_1797_DAY day=1277,decisions=36,usec=121580
+DAY_PROGRESS day=1277 total=1800
+LINER_1797_DAY day=1278,decisions=45,usec=156426
+DAY_PROGRESS day=1278 total=1800
+LINER_1797_DAY day=1279,decisions=43,usec=138564
+DAY_PROGRESS day=1279 total=1800
+LINER_1797_DAY day=1280,decisions=42,usec=137553
+DAY_PROGRESS day=1280 total=1800
+LINER_1797_DAY day=1281,decisions=42,usec=138581
+DAY_PROGRESS day=1281 total=1800
+LINER_1797_DAY day=1282,decisions=35,usec=119318
+DAY_PROGRESS day=1282 total=1800
+LINER_1797_DAY day=1283,decisions=37,usec=124270
+DAY_PROGRESS day=1283 total=1800
+LINER_1797_DAY day=1284,decisions=42,usec=131063
+DAY_PROGRESS day=1284 total=1800
+LINER_1797_DAY day=1285,decisions=39,usec=122189
+DAY_PROGRESS day=1285 total=1800
+LINER_1797_DAY day=1286,decisions=44,usec=137430
+DAY_PROGRESS day=1286 total=1800
+LINER_1797_DAY day=1287,decisions=48,usec=156572
+DAY_PROGRESS day=1287 total=1800
+LINER_1797_DAY day=1288,decisions=57,usec=183531
+DAY_PROGRESS day=1288 total=1800
+LINER_1797_DAY day=1289,decisions=59,usec=198432
+DAY_PROGRESS day=1289 total=1800
+LINER_1797_DAY day=1290,decisions=36,usec=122651
+DAY_PROGRESS day=1290 total=1800
+LINER_1797_DAY day=1291,decisions=46,usec=159361
+DAY_PROGRESS day=1291 total=1800
+LINER_1797_DAY day=1292,decisions=37,usec=130126
+DAY_PROGRESS day=1292 total=1800
+LINER_1797_DAY day=1293,decisions=37,usec=120973
+DAY_PROGRESS day=1293 total=1800
+LINER_1797_DAY day=1294,decisions=41,usec=132175
+DAY_PROGRESS day=1294 total=1800
+LINER_1797_DAY day=1295,decisions=39,usec=127832
+DAY_PROGRESS day=1295 total=1800
+LINER_1797_DAY day=1296,decisions=32,usec=112425
+DAY_PROGRESS day=1296 total=1800
+LINER_1797_DAY day=1297,decisions=47,usec=154124
+DAY_PROGRESS day=1297 total=1800
+LINER_1797_DAY day=1298,decisions=48,usec=162650
+DAY_PROGRESS day=1298 total=1800
+LINER_1797_DAY day=1299,decisions=47,usec=162390
+DAY_PROGRESS day=1299 total=1800
+LINER_1797_DAY day=1300,decisions=37,usec=119681
+DAY_PROGRESS day=1300 total=1800
+LINER_1797_DAY day=1301,decisions=49,usec=177239
+DAY_PROGRESS day=1301 total=1800
+LINER_1797_DAY day=1302,decisions=46,usec=149170
+DAY_PROGRESS day=1302 total=1800
+LINER_1797_DAY day=1303,decisions=50,usec=161992
+DAY_PROGRESS day=1303 total=1800
+LINER_1797_DAY day=1304,decisions=37,usec=121545
+DAY_PROGRESS day=1304 total=1800
+LINER_1797_DAY day=1305,decisions=45,usec=142571
+DAY_PROGRESS day=1305 total=1800
+LINER_1797_DAY day=1306,decisions=43,usec=132433
+DAY_PROGRESS day=1306 total=1800
+LINER_1797_DAY day=1307,decisions=34,usec=107234
+DAY_PROGRESS day=1307 total=1800
+LINER_1797_DAY day=1308,decisions=44,usec=137182
+DAY_PROGRESS day=1308 total=1800
+LINER_1797_DAY day=1309,decisions=34,usec=102302
+DAY_PROGRESS day=1309 total=1800
+LINER_1797_DAY day=1310,decisions=43,usec=146051
+DAY_PROGRESS day=1310 total=1800
+LINER_1797_DAY day=1311,decisions=38,usec=125965
+DAY_PROGRESS day=1311 total=1800
+LINER_1797_DAY day=1312,decisions=51,usec=165187
+DAY_PROGRESS day=1312 total=1800
+LINER_1797_DAY day=1313,decisions=50,usec=154634
+DAY_PROGRESS day=1313 total=1800
+LINER_1797_DAY day=1314,decisions=44,usec=162436
+DAY_PROGRESS day=1314 total=1800
+LINER_1797_DAY day=1315,decisions=38,usec=127530
+DAY_PROGRESS day=1315 total=1800
+LINER_1797_DAY day=1316,decisions=47,usec=148209
+DAY_PROGRESS day=1316 total=1800
+LINER_1797_DAY day=1317,decisions=48,usec=165608
+DAY_PROGRESS day=1317 total=1800
+LINER_1797_DAY day=1318,decisions=34,usec=106723
+DAY_PROGRESS day=1318 total=1800
+LINER_1797_DAY day=1319,decisions=37,usec=122583
+DAY_PROGRESS day=1319 total=1800
+LINER_1797_DAY day=1320,decisions=42,usec=131993
+DAY_PROGRESS day=1320 total=1800
+LINER_1797_DAY day=1321,decisions=58,usec=193302
+DAY_PROGRESS day=1321 total=1800
+LINER_1797_DAY day=1322,decisions=44,usec=131513
+DAY_PROGRESS day=1322 total=1800
+LINER_1797_DAY day=1323,decisions=40,usec=125125
+DAY_PROGRESS day=1323 total=1800
+LINER_1797_DAY day=1324,decisions=43,usec=142246
+DAY_PROGRESS day=1324 total=1800
+LINER_1797_DAY day=1325,decisions=43,usec=129640
+DAY_PROGRESS day=1325 total=1800
+LINER_1797_DAY day=1326,decisions=46,usec=157230
+DAY_PROGRESS day=1326 total=1800
+LINER_1797_DAY day=1327,decisions=33,usec=106189
+DAY_PROGRESS day=1327 total=1800
+LINER_1797_DAY day=1328,decisions=39,usec=134116
+DAY_PROGRESS day=1328 total=1800
+LINER_1797_DAY day=1329,decisions=36,usec=116413
+DAY_PROGRESS day=1329 total=1800
+LINER_1797_DAY day=1330,decisions=44,usec=152154
+DAY_PROGRESS day=1330 total=1800
+LINER_1797_DAY day=1331,decisions=45,usec=150912
+DAY_PROGRESS day=1331 total=1800
+LINER_1797_DAY day=1332,decisions=37,usec=119882
+DAY_PROGRESS day=1332 total=1800
+LINER_1797_DAY day=1333,decisions=48,usec=159033
+DAY_PROGRESS day=1333 total=1800
+LINER_1797_DAY day=1334,decisions=49,usec=152940
+DAY_PROGRESS day=1334 total=1800
+LINER_1797_DAY day=1335,decisions=49,usec=150116
+DAY_PROGRESS day=1335 total=1800
+LINER_1797_DAY day=1336,decisions=47,usec=141403
+DAY_PROGRESS day=1336 total=1800
+LINER_1797_DAY day=1337,decisions=38,usec=115159
+DAY_PROGRESS day=1337 total=1800
+LINER_1797_DAY day=1338,decisions=46,usec=148589
+DAY_PROGRESS day=1338 total=1800
+LINER_1797_DAY day=1339,decisions=36,usec=110584
+DAY_PROGRESS day=1339 total=1800
+LINER_1797_DAY day=1340,decisions=39,usec=134318
+DAY_PROGRESS day=1340 total=1800
+LINER_1797_DAY day=1341,decisions=45,usec=145873
+DAY_PROGRESS day=1341 total=1800
+LINER_1797_DAY day=1342,decisions=49,usec=158404
+DAY_PROGRESS day=1342 total=1800
+LINER_1797_DAY day=1343,decisions=46,usec=145312
+DAY_PROGRESS day=1343 total=1800
+LINER_1797_DAY day=1344,decisions=37,usec=110734
+DAY_PROGRESS day=1344 total=1800
+LINER_1797_DAY day=1345,decisions=51,usec=158765
+DAY_PROGRESS day=1345 total=1800
+LINER_1797_DAY day=1346,decisions=27,usec=88341
+DAY_PROGRESS day=1346 total=1800
+LINER_1797_DAY day=1347,decisions=38,usec=119062
+DAY_PROGRESS day=1347 total=1800
+LINER_1797_DAY day=1348,decisions=38,usec=116079
+DAY_PROGRESS day=1348 total=1800
+LINER_1797_DAY day=1349,decisions=52,usec=180890
+DAY_PROGRESS day=1349 total=1800
+PROGRESS pct=75 all_pct=75 group=1/1 Za_G0_A0 y=4 q=3 elapsed=0:06 eta=0:02 pop=33125 sails_cum=63866
+LINER_1797_DAY day=1350,decisions=42,usec=137492
+DAY_PROGRESS day=1350 total=1800
+LINER_1797_DAY day=1351,decisions=51,usec=178535
+DAY_PROGRESS day=1351 total=1800
+LINER_1797_DAY day=1352,decisions=50,usec=178110
+DAY_PROGRESS day=1352 total=1800
+LINER_1797_DAY day=1353,decisions=43,usec=148803
+DAY_PROGRESS day=1353 total=1800
+LINER_1797_DAY day=1354,decisions=43,usec=153268
+DAY_PROGRESS day=1354 total=1800
+LINER_1797_DAY day=1355,decisions=35,usec=113116
+DAY_PROGRESS day=1355 total=1800
+LINER_1797_DAY day=1356,decisions=42,usec=148530
+DAY_PROGRESS day=1356 total=1800
+LINER_1797_DAY day=1357,decisions=42,usec=143918
+DAY_PROGRESS day=1357 total=1800
+LINER_1797_DAY day=1358,decisions=53,usec=182396
+DAY_PROGRESS day=1358 total=1800
+LINER_1797_DAY day=1359,decisions=38,usec=127690
+DAY_PROGRESS day=1359 total=1800
+LINER_1797_DAY day=1360,decisions=37,usec=123491
+DAY_PROGRESS day=1360 total=1800
+LINER_1797_DAY day=1361,decisions=48,usec=156903
+DAY_PROGRESS day=1361 total=1800
+LINER_1797_DAY day=1362,decisions=29,usec=102914
+DAY_PROGRESS day=1362 total=1800
+LINER_1797_DAY day=1363,decisions=50,usec=166752
+DAY_PROGRESS day=1363 total=1800
+LINER_1797_DAY day=1364,decisions=39,usec=128204
+DAY_PROGRESS day=1364 total=1800
+LINER_1797_DAY day=1365,decisions=48,usec=164959
+DAY_PROGRESS day=1365 total=1800
+LINER_1797_DAY day=1366,decisions=40,usec=133609
+DAY_PROGRESS day=1366 total=1800
+LINER_1797_DAY day=1367,decisions=42,usec=135123
+DAY_PROGRESS day=1367 total=1800
+LINER_1797_DAY day=1368,decisions=53,usec=170605
+DAY_PROGRESS day=1368 total=1800
+LINER_1797_DAY day=1369,decisions=37,usec=111858
+DAY_PROGRESS day=1369 total=1800
+LINER_1797_DAY day=1370,decisions=40,usec=143110
+DAY_PROGRESS day=1370 total=1800
+LINER_1797_DAY day=1371,decisions=39,usec=122379
+DAY_PROGRESS day=1371 total=1800
+LINER_1797_DAY day=1372,decisions=57,usec=179234
+DAY_PROGRESS day=1372 total=1800
+LINER_1797_DAY day=1373,decisions=41,usec=136492
+DAY_PROGRESS day=1373 total=1800
+LINER_1797_DAY day=1374,decisions=46,usec=151454
+DAY_PROGRESS day=1374 total=1800
+LINER_1797_DAY day=1375,decisions=35,usec=121157
+DAY_PROGRESS day=1375 total=1800
+LINER_1797_DAY day=1376,decisions=27,usec=97583
+DAY_PROGRESS day=1376 total=1800
+LINER_1797_DAY day=1377,decisions=45,usec=157469
+DAY_PROGRESS day=1377 total=1800
+LINER_1797_DAY day=1378,decisions=44,usec=148960
+DAY_PROGRESS day=1378 total=1800
+LINER_1797_DAY day=1379,decisions=53,usec=202748
+DAY_PROGRESS day=1379 total=1800
+LINER_1797_DAY day=1380,decisions=46,usec=154770
+DAY_PROGRESS day=1380 total=1800
+LINER_1797_DAY day=1381,decisions=54,usec=206363
+DAY_PROGRESS day=1381 total=1800
+LINER_1797_DAY day=1382,decisions=42,usec=140570
+DAY_PROGRESS day=1382 total=1800
+LINER_1797_DAY day=1383,decisions=40,usec=135106
+DAY_PROGRESS day=1383 total=1800
+LINER_1797_DAY day=1384,decisions=33,usec=111896
+DAY_PROGRESS day=1384 total=1800
+LINER_1797_DAY day=1385,decisions=36,usec=116063
+DAY_PROGRESS day=1385 total=1800
+LINER_1797_DAY day=1386,decisions=43,usec=145910
+DAY_PROGRESS day=1386 total=1800
+LINER_1797_DAY day=1387,decisions=46,usec=183785
+DAY_PROGRESS day=1387 total=1800
+LINER_1797_DAY day=1388,decisions=50,usec=159384
+DAY_PROGRESS day=1388 total=1800
+LINER_1797_DAY day=1389,decisions=38,usec=128399
+DAY_PROGRESS day=1389 total=1800
+LINER_1797_DAY day=1390,decisions=48,usec=176160
+DAY_PROGRESS day=1390 total=1800
+LINER_1797_DAY day=1391,decisions=44,usec=141626
+DAY_PROGRESS day=1391 total=1800
+LINER_1797_DAY day=1392,decisions=34,usec=116435
+DAY_PROGRESS day=1392 total=1800
+LINER_1797_DAY day=1393,decisions=49,usec=159839
+DAY_PROGRESS day=1393 total=1800
+LINER_1797_DAY day=1394,decisions=41,usec=131320
+DAY_PROGRESS day=1394 total=1800
+LINER_1797_DAY day=1395,decisions=43,usec=142095
+DAY_PROGRESS day=1395 total=1800
+LINER_1797_DAY day=1396,decisions=45,usec=145608
+DAY_PROGRESS day=1396 total=1800
+LINER_1797_DAY day=1397,decisions=47,usec=149343
+DAY_PROGRESS day=1397 total=1800
+LINER_1797_DAY day=1398,decisions=38,usec=126374
+DAY_PROGRESS day=1398 total=1800
+LINER_1797_DAY day=1399,decisions=27,usec=91988
+DAY_PROGRESS day=1399 total=1800
+LINER_1797_DAY day=1400,decisions=49,usec=162603
+DAY_PROGRESS day=1400 total=1800
+LINER_1797_DAY day=1401,decisions=48,usec=153037
+DAY_PROGRESS day=1401 total=1800
+LINER_1797_DAY day=1402,decisions=52,usec=170690
+DAY_PROGRESS day=1402 total=1800
+LINER_1797_DAY day=1403,decisions=39,usec=131268
+DAY_PROGRESS day=1403 total=1800
+LINER_1797_DAY day=1404,decisions=52,usec=164776
+DAY_PROGRESS day=1404 total=1800
+LINER_1797_DAY day=1405,decisions=42,usec=135232
+DAY_PROGRESS day=1405 total=1800
+LINER_1797_DAY day=1406,decisions=36,usec=125848
+DAY_PROGRESS day=1406 total=1800
+LINER_1797_DAY day=1407,decisions=39,usec=131257
+DAY_PROGRESS day=1407 total=1800
+LINER_1797_DAY day=1408,decisions=30,usec=100712
+DAY_PROGRESS day=1408 total=1800
+LINER_1797_DAY day=1409,decisions=53,usec=185235
+DAY_PROGRESS day=1409 total=1800
+LINER_1797_DAY day=1410,decisions=39,usec=133702
+DAY_PROGRESS day=1410 total=1800
+LINER_1797_DAY day=1411,decisions=48,usec=171291
+DAY_PROGRESS day=1411 total=1800
+LINER_1797_DAY day=1412,decisions=30,usec=101192
+DAY_PROGRESS day=1412 total=1800
+LINER_1797_DAY day=1413,decisions=44,usec=186315
+DAY_PROGRESS day=1413 total=1800
+LINER_1797_DAY day=1414,decisions=42,usec=150567
+DAY_PROGRESS day=1414 total=1800
+LINER_1797_DAY day=1415,decisions=44,usec=142937
+DAY_PROGRESS day=1415 total=1800
+LINER_1797_DAY day=1416,decisions=50,usec=167257
+DAY_PROGRESS day=1416 total=1800
+LINER_1797_DAY day=1417,decisions=44,usec=143996
+DAY_PROGRESS day=1417 total=1800
+LINER_1797_DAY day=1418,decisions=52,usec=179590
+DAY_PROGRESS day=1418 total=1800
+LINER_1797_DAY day=1419,decisions=40,usec=136944
+DAY_PROGRESS day=1419 total=1800
+LINER_1797_DAY day=1420,decisions=47,usec=163462
+DAY_PROGRESS day=1420 total=1800
+LINER_1797_DAY day=1421,decisions=39,usec=130738
+DAY_PROGRESS day=1421 total=1800
+LINER_1797_DAY day=1422,decisions=43,usec=149614
+DAY_PROGRESS day=1422 total=1800
+LINER_1797_DAY day=1423,decisions=46,usec=156870
+DAY_PROGRESS day=1423 total=1800
+LINER_1797_DAY day=1424,decisions=37,usec=121030
+DAY_PROGRESS day=1424 total=1800
+LINER_1797_DAY day=1425,decisions=45,usec=156574
+DAY_PROGRESS day=1425 total=1800
+LINER_1797_DAY day=1426,decisions=42,usec=142252
+DAY_PROGRESS day=1426 total=1800
+LINER_1797_DAY day=1427,decisions=52,usec=172735
+DAY_PROGRESS day=1427 total=1800
+LINER_1797_DAY day=1428,decisions=39,usec=123886
+DAY_PROGRESS day=1428 total=1800
+LINER_1797_DAY day=1429,decisions=44,usec=146293
+DAY_PROGRESS day=1429 total=1800
+LINER_1797_DAY day=1430,decisions=41,usec=132128
+DAY_PROGRESS day=1430 total=1800
+LINER_1797_DAY day=1431,decisions=35,usec=112957
+DAY_PROGRESS day=1431 total=1800
+LINER_1797_DAY day=1432,decisions=47,usec=143210
+DAY_PROGRESS day=1432 total=1800
+LINER_1797_DAY day=1433,decisions=44,usec=130535
+DAY_PROGRESS day=1433 total=1800
+LINER_1797_DAY day=1434,decisions=41,usec=137464
+DAY_PROGRESS day=1434 total=1800
+LINER_1797_DAY day=1435,decisions=35,usec=116243
+DAY_PROGRESS day=1435 total=1800
+LINER_1797_DAY day=1436,decisions=38,usec=118666
+DAY_PROGRESS day=1436 total=1800
+LINER_1797_DAY day=1437,decisions=42,usec=138593
+DAY_PROGRESS day=1437 total=1800
+LINER_1797_DAY day=1438,decisions=43,usec=141856
+DAY_PROGRESS day=1438 total=1800
+LINER_1797_DAY day=1439,decisions=43,usec=150024
+DAY_PROGRESS day=1439 total=1800
+PROGRESS pct=80 all_pct=80 group=1/1 Za_G0_A0 y=4 q=4 elapsed=0:06 eta=0:01 pop=33139 sails_cum=67714
+LINER_1797_DAY day=1440,decisions=41,usec=136042
+DAY_PROGRESS day=1440 total=1800
+LINER_1797_DAY day=1441,decisions=59,usec=192793
+DAY_PROGRESS day=1441 total=1800
+LINER_1797_DAY day=1442,decisions=39,usec=127272
+DAY_PROGRESS day=1442 total=1800
+LINER_1797_DAY day=1443,decisions=45,usec=157788
+DAY_PROGRESS day=1443 total=1800
+LINER_1797_DAY day=1444,decisions=40,usec=129177
+DAY_PROGRESS day=1444 total=1800
+LINER_1797_DAY day=1445,decisions=34,usec=120600
+DAY_PROGRESS day=1445 total=1800
+LINER_1797_DAY day=1446,decisions=44,usec=141664
+DAY_PROGRESS day=1446 total=1800
+LINER_1797_DAY day=1447,decisions=34,usec=114851
+DAY_PROGRESS day=1447 total=1800
+LINER_1797_DAY day=1448,decisions=49,usec=165894
+DAY_PROGRESS day=1448 total=1800
+LINER_1797_DAY day=1449,decisions=47,usec=154494
+DAY_PROGRESS day=1449 total=1800
+LINER_1797_DAY day=1450,decisions=47,usec=163170
+DAY_PROGRESS day=1450 total=1800
+LINER_1797_DAY day=1451,decisions=49,usec=162243
+DAY_PROGRESS day=1451 total=1800
+LINER_1797_DAY day=1452,decisions=50,usec=158304
+DAY_PROGRESS day=1452 total=1800
+LINER_1797_DAY day=1453,decisions=58,usec=190224
+DAY_PROGRESS day=1453 total=1800
+LINER_1797_DAY day=1454,decisions=41,usec=124636
+DAY_PROGRESS day=1454 total=1800
+LINER_1797_DAY day=1455,decisions=40,usec=129243
+DAY_PROGRESS day=1455 total=1800
+LINER_1797_DAY day=1456,decisions=34,usec=106753
+DAY_PROGRESS day=1456 total=1800
+LINER_1797_DAY day=1457,decisions=44,usec=138929
+DAY_PROGRESS day=1457 total=1800
+LINER_1797_DAY day=1458,decisions=20,usec=71940
+DAY_PROGRESS day=1458 total=1800
+LINER_1797_DAY day=1459,decisions=38,usec=127017
+DAY_PROGRESS day=1459 total=1800
+LINER_1797_DAY day=1460,decisions=44,usec=147899
+DAY_PROGRESS day=1460 total=1800
+LINER_1797_DAY day=1461,decisions=30,usec=100938
+DAY_PROGRESS day=1461 total=1800
+LINER_1797_DAY day=1462,decisions=53,usec=182998
+DAY_PROGRESS day=1462 total=1800
+LINER_1797_DAY day=1463,decisions=45,usec=146254
+DAY_PROGRESS day=1463 total=1800
+LINER_1797_DAY day=1464,decisions=56,usec=183304
+DAY_PROGRESS day=1464 total=1800
+LINER_1797_DAY day=1465,decisions=41,usec=125919
+DAY_PROGRESS day=1465 total=1800
+LINER_1797_DAY day=1466,decisions=48,usec=155527
+DAY_PROGRESS day=1466 total=1800
+LINER_1797_DAY day=1467,decisions=41,usec=139399
+DAY_PROGRESS day=1467 total=1800
+LINER_1797_DAY day=1468,decisions=42,usec=135346
+DAY_PROGRESS day=1468 total=1800
+LINER_1797_DAY day=1469,decisions=46,usec=145579
+DAY_PROGRESS day=1469 total=1800
+LINER_1797_DAY day=1470,decisions=41,usec=129991
+DAY_PROGRESS day=1470 total=1800
+LINER_1797_DAY day=1471,decisions=52,usec=174850
+DAY_PROGRESS day=1471 total=1800
+LINER_1797_DAY day=1472,decisions=25,usec=87651
+DAY_PROGRESS day=1472 total=1800
+LINER_1797_DAY day=1473,decisions=61,usec=198314
+DAY_PROGRESS day=1473 total=1800
+LINER_1797_DAY day=1474,decisions=33,usec=104095
+DAY_PROGRESS day=1474 total=1800
+LINER_1797_DAY day=1475,decisions=36,usec=122254
+DAY_PROGRESS day=1475 total=1800
+LINER_1797_DAY day=1476,decisions=48,usec=156898
+DAY_PROGRESS day=1476 total=1800
+LINER_1797_DAY day=1477,decisions=45,usec=147491
+DAY_PROGRESS day=1477 total=1800
+LINER_1797_DAY day=1478,decisions=52,usec=167702
+DAY_PROGRESS day=1478 total=1800
+LINER_1797_DAY day=1479,decisions=30,usec=87752
+DAY_PROGRESS day=1479 total=1800
+LINER_1797_DAY day=1480,decisions=43,usec=156807
+DAY_PROGRESS day=1480 total=1800
+LINER_1797_DAY day=1481,decisions=38,usec=121005
+DAY_PROGRESS day=1481 total=1800
+LINER_1797_DAY day=1482,decisions=47,usec=157947
+DAY_PROGRESS day=1482 total=1800
+LINER_1797_DAY day=1483,decisions=36,usec=112364
+DAY_PROGRESS day=1483 total=1800
+LINER_1797_DAY day=1484,decisions=40,usec=130183
+DAY_PROGRESS day=1484 total=1800
+LINER_1797_DAY day=1485,decisions=37,usec=129295
+DAY_PROGRESS day=1485 total=1800
+LINER_1797_DAY day=1486,decisions=45,usec=147009
+DAY_PROGRESS day=1486 total=1800
+LINER_1797_DAY day=1487,decisions=48,usec=157142
+DAY_PROGRESS day=1487 total=1800
+LINER_1797_DAY day=1488,decisions=40,usec=126925
+DAY_PROGRESS day=1488 total=1800
+LINER_1797_DAY day=1489,decisions=59,usec=191816
+DAY_PROGRESS day=1489 total=1800
+LINER_1797_DAY day=1490,decisions=47,usec=156043
+DAY_PROGRESS day=1490 total=1800
+LINER_1797_DAY day=1491,decisions=41,usec=135007
+DAY_PROGRESS day=1491 total=1800
+LINER_1797_DAY day=1492,decisions=47,usec=153753
+DAY_PROGRESS day=1492 total=1800
+LINER_1797_DAY day=1493,decisions=39,usec=130900
+DAY_PROGRESS day=1493 total=1800
+LINER_1797_DAY day=1494,decisions=37,usec=118823
+DAY_PROGRESS day=1494 total=1800
+LINER_1797_DAY day=1495,decisions=34,usec=114806
+DAY_PROGRESS day=1495 total=1800
+LINER_1797_DAY day=1496,decisions=53,usec=170117
+DAY_PROGRESS day=1496 total=1800
+LINER_1797_DAY day=1497,decisions=41,usec=140405
+DAY_PROGRESS day=1497 total=1800
+LINER_1797_DAY day=1498,decisions=40,usec=132347
+DAY_PROGRESS day=1498 total=1800
+LINER_1797_DAY day=1499,decisions=46,usec=151518
+DAY_PROGRESS day=1499 total=1800
+LINER_1797_DAY day=1500,decisions=41,usec=126598
+DAY_PROGRESS day=1500 total=1800
+LINER_1797_DAY day=1501,decisions=57,usec=189487
+DAY_PROGRESS day=1501 total=1800
+LINER_1797_DAY day=1502,decisions=37,usec=111899
+DAY_PROGRESS day=1502 total=1800
+LINER_1797_DAY day=1503,decisions=57,usec=176314
+DAY_PROGRESS day=1503 total=1800
+LINER_1797_DAY day=1504,decisions=29,usec=91481
+DAY_PROGRESS day=1504 total=1800
+LINER_1797_DAY day=1505,decisions=48,usec=153489
+DAY_PROGRESS day=1505 total=1800
+LINER_1797_DAY day=1506,decisions=39,usec=124458
+DAY_PROGRESS day=1506 total=1800
+LINER_1797_DAY day=1507,decisions=28,usec=89863
+DAY_PROGRESS day=1507 total=1800
+LINER_1797_DAY day=1508,decisions=29,usec=99275
+DAY_PROGRESS day=1508 total=1800
+LINER_1797_DAY day=1509,decisions=37,usec=130181
+DAY_PROGRESS day=1509 total=1800
+LINER_1797_DAY day=1510,decisions=55,usec=184647
+DAY_PROGRESS day=1510 total=1800
+LINER_1797_DAY day=1511,decisions=38,usec=127240
+DAY_PROGRESS day=1511 total=1800
+LINER_1797_DAY day=1512,decisions=52,usec=180360
+DAY_PROGRESS day=1512 total=1800
+LINER_1797_DAY day=1513,decisions=50,usec=161805
+DAY_PROGRESS day=1513 total=1800
+LINER_1797_DAY day=1514,decisions=47,usec=154473
+DAY_PROGRESS day=1514 total=1800
+LINER_1797_DAY day=1515,decisions=46,usec=141999
+DAY_PROGRESS day=1515 total=1800
+LINER_1797_DAY day=1516,decisions=34,usec=102909
+DAY_PROGRESS day=1516 total=1800
+LINER_1797_DAY day=1517,decisions=41,usec=143446
+DAY_PROGRESS day=1517 total=1800
+LINER_1797_DAY day=1518,decisions=42,usec=137763
+DAY_PROGRESS day=1518 total=1800
+LINER_1797_DAY day=1519,decisions=57,usec=187382
+DAY_PROGRESS day=1519 total=1800
+LINER_1797_DAY day=1520,decisions=37,usec=112174
+DAY_PROGRESS day=1520 total=1800
+LINER_1797_DAY day=1521,decisions=43,usec=135016
+DAY_PROGRESS day=1521 total=1800
+LINER_1797_DAY day=1522,decisions=38,usec=123918
+DAY_PROGRESS day=1522 total=1800
+LINER_1797_DAY day=1523,decisions=46,usec=137855
+DAY_PROGRESS day=1523 total=1800
+LINER_1797_DAY day=1524,decisions=37,usec=110709
+DAY_PROGRESS day=1524 total=1800
+LINER_1797_DAY day=1525,decisions=39,usec=122132
+DAY_PROGRESS day=1525 total=1800
+LINER_1797_DAY day=1526,decisions=55,usec=172320
+DAY_PROGRESS day=1526 total=1800
+LINER_1797_DAY day=1527,decisions=35,usec=109774
+DAY_PROGRESS day=1527 total=1800
+LINER_1797_DAY day=1528,decisions=57,usec=175423
+DAY_PROGRESS day=1528 total=1800
+LINER_1797_DAY day=1529,decisions=41,usec=122266
+DAY_PROGRESS day=1529 total=1800
+PROGRESS pct=85 all_pct=85 group=1/1 Za_G0_A0 y=5 q=1 elapsed=0:07 eta=0:01 pop=33166 sails_cum=71579
+LINER_1797_DAY day=1530,decisions=34,usec=114763
+DAY_PROGRESS day=1530 total=1800
+LINER_1797_DAY day=1531,decisions=37,usec=138789
+DAY_PROGRESS day=1531 total=1800
+LINER_1797_DAY day=1532,decisions=45,usec=145589
+DAY_PROGRESS day=1532 total=1800
+LINER_1797_DAY day=1533,decisions=50,usec=172029
+DAY_PROGRESS day=1533 total=1800
+LINER_1797_DAY day=1534,decisions=41,usec=143665
+DAY_PROGRESS day=1534 total=1800
+LINER_1797_DAY day=1535,decisions=39,usec=128668
+DAY_PROGRESS day=1535 total=1800
+LINER_1797_DAY day=1536,decisions=41,usec=130865
+DAY_PROGRESS day=1536 total=1800
+LINER_1797_DAY day=1537,decisions=47,usec=153912
+DAY_PROGRESS day=1537 total=1800
+LINER_1797_DAY day=1538,decisions=37,usec=122169
+DAY_PROGRESS day=1538 total=1800
+LINER_1797_DAY day=1539,decisions=43,usec=157352
+DAY_PROGRESS day=1539 total=1800
+LINER_1797_DAY day=1540,decisions=52,usec=164529
+DAY_PROGRESS day=1540 total=1800
+LINER_1797_DAY day=1541,decisions=51,usec=180624
+DAY_PROGRESS day=1541 total=1800
+LINER_1797_DAY day=1542,decisions=52,usec=181096
+DAY_PROGRESS day=1542 total=1800
+LINER_1797_DAY day=1543,decisions=39,usec=126705
+DAY_PROGRESS day=1543 total=1800
+LINER_1797_DAY day=1544,decisions=36,usec=116247
+DAY_PROGRESS day=1544 total=1800
+LINER_1797_DAY day=1545,decisions=33,usec=101288
+DAY_PROGRESS day=1545 total=1800
+LINER_1797_DAY day=1546,decisions=30,usec=98670
+DAY_PROGRESS day=1546 total=1800
+LINER_1797_DAY day=1547,decisions=41,usec=126252
+DAY_PROGRESS day=1547 total=1800
+LINER_1797_DAY day=1548,decisions=49,usec=163341
+DAY_PROGRESS day=1548 total=1800
+LINER_1797_DAY day=1549,decisions=38,usec=119843
+DAY_PROGRESS day=1549 total=1800
+LINER_1797_DAY day=1550,decisions=47,usec=152525
+DAY_PROGRESS day=1550 total=1800
+LINER_1797_DAY day=1551,decisions=45,usec=146544
+DAY_PROGRESS day=1551 total=1800
+LINER_1797_DAY day=1552,decisions=44,usec=148257
+DAY_PROGRESS day=1552 total=1800
+LINER_1797_DAY day=1553,decisions=45,usec=143246
+DAY_PROGRESS day=1553 total=1800
+LINER_1797_DAY day=1554,decisions=33,usec=109701
+DAY_PROGRESS day=1554 total=1800
+LINER_1797_DAY day=1555,decisions=45,usec=151856
+DAY_PROGRESS day=1555 total=1800
+LINER_1797_DAY day=1556,decisions=45,usec=153253
+DAY_PROGRESS day=1556 total=1800
+LINER_1797_DAY day=1557,decisions=44,usec=151094
+DAY_PROGRESS day=1557 total=1800
+LINER_1797_DAY day=1558,decisions=51,usec=169976
+DAY_PROGRESS day=1558 total=1800
+LINER_1797_DAY day=1559,decisions=42,usec=141195
+DAY_PROGRESS day=1559 total=1800
+LINER_1797_DAY day=1560,decisions=34,usec=120027
+DAY_PROGRESS day=1560 total=1800
+LINER_1797_DAY day=1561,decisions=53,usec=173954
+DAY_PROGRESS day=1561 total=1800
+LINER_1797_DAY day=1562,decisions=44,usec=139929
+DAY_PROGRESS day=1562 total=1800
+LINER_1797_DAY day=1563,decisions=52,usec=178396
+DAY_PROGRESS day=1563 total=1800
+LINER_1797_DAY day=1564,decisions=45,usec=144246
+DAY_PROGRESS day=1564 total=1800
+LINER_1797_DAY day=1565,decisions=53,usec=174648
+DAY_PROGRESS day=1565 total=1800
+LINER_1797_DAY day=1566,decisions=38,usec=127927
+DAY_PROGRESS day=1566 total=1800
+LINER_1797_DAY day=1567,decisions=38,usec=123150
+DAY_PROGRESS day=1567 total=1800
+LINER_1797_DAY day=1568,decisions=29,usec=102357
+DAY_PROGRESS day=1568 total=1800
+LINER_1797_DAY day=1569,decisions=43,usec=144377
+DAY_PROGRESS day=1569 total=1800
+LINER_1797_DAY day=1570,decisions=40,usec=138507
+DAY_PROGRESS day=1570 total=1800
+LINER_1797_DAY day=1571,decisions=36,usec=123372
+DAY_PROGRESS day=1571 total=1800
+LINER_1797_DAY day=1572,decisions=46,usec=153892
+DAY_PROGRESS day=1572 total=1800
+LINER_1797_DAY day=1573,decisions=42,usec=135129
+DAY_PROGRESS day=1573 total=1800
+LINER_1797_DAY day=1574,decisions=43,usec=138508
+DAY_PROGRESS day=1574 total=1800
+LINER_1797_DAY day=1575,decisions=38,usec=123143
+DAY_PROGRESS day=1575 total=1800
+LINER_1797_DAY day=1576,decisions=52,usec=176751
+DAY_PROGRESS day=1576 total=1800
+LINER_1797_DAY day=1577,decisions=45,usec=144281
+DAY_PROGRESS day=1577 total=1800
+LINER_1797_DAY day=1578,decisions=45,usec=153643
+DAY_PROGRESS day=1578 total=1800
+LINER_1797_DAY day=1579,decisions=36,usec=119768
+DAY_PROGRESS day=1579 total=1800
+LINER_1797_DAY day=1580,decisions=40,usec=128325
+DAY_PROGRESS day=1580 total=1800
+LINER_1797_DAY day=1581,decisions=43,usec=141923
+DAY_PROGRESS day=1581 total=1800
+LINER_1797_DAY day=1582,decisions=39,usec=166541
+DAY_PROGRESS day=1582 total=1800
+LINER_1797_DAY day=1583,decisions=38,usec=122975
+DAY_PROGRESS day=1583 total=1800
+LINER_1797_DAY day=1584,decisions=43,usec=132463
+DAY_PROGRESS day=1584 total=1800
+LINER_1797_DAY day=1585,decisions=60,usec=192990
+DAY_PROGRESS day=1585 total=1800
+LINER_1797_DAY day=1586,decisions=44,usec=143003
+DAY_PROGRESS day=1586 total=1800
+LINER_1797_DAY day=1587,decisions=43,usec=139889
+DAY_PROGRESS day=1587 total=1800
+LINER_1797_DAY day=1588,decisions=48,usec=151504
+DAY_PROGRESS day=1588 total=1800
+LINER_1797_DAY day=1589,decisions=46,usec=146420
+DAY_PROGRESS day=1589 total=1800
+LINER_1797_DAY day=1590,decisions=38,usec=121310
+DAY_PROGRESS day=1590 total=1800
+LINER_1797_DAY day=1591,decisions=38,usec=125964
+DAY_PROGRESS day=1591 total=1800
+LINER_1797_DAY day=1592,decisions=41,usec=135523
+DAY_PROGRESS day=1592 total=1800
+LINER_1797_DAY day=1593,decisions=39,usec=125706
+DAY_PROGRESS day=1593 total=1800
+LINER_1797_DAY day=1594,decisions=48,usec=153699
+DAY_PROGRESS day=1594 total=1800
+LINER_1797_DAY day=1595,decisions=45,usec=142529
+DAY_PROGRESS day=1595 total=1800
+LINER_1797_DAY day=1596,decisions=35,usec=111305
+DAY_PROGRESS day=1596 total=1800
+LINER_1797_DAY day=1597,decisions=38,usec=118730
+DAY_PROGRESS day=1597 total=1800
+LINER_1797_DAY day=1598,decisions=44,usec=140828
+DAY_PROGRESS day=1598 total=1800
+LINER_1797_DAY day=1599,decisions=43,usec=134197
+DAY_PROGRESS day=1599 total=1800
+LINER_1797_DAY day=1600,decisions=41,usec=131925
+DAY_PROGRESS day=1600 total=1800
+LINER_1797_DAY day=1601,decisions=54,usec=172801
+DAY_PROGRESS day=1601 total=1800
+LINER_1797_DAY day=1602,decisions=53,usec=163398
+DAY_PROGRESS day=1602 total=1800
+LINER_1797_DAY day=1603,decisions=49,usec=155125
+DAY_PROGRESS day=1603 total=1800
+LINER_1797_DAY day=1604,decisions=38,usec=118146
+DAY_PROGRESS day=1604 total=1800
+LINER_1797_DAY day=1605,decisions=35,usec=119093
+DAY_PROGRESS day=1605 total=1800
+LINER_1797_DAY day=1606,decisions=33,usec=107698
+DAY_PROGRESS day=1606 total=1800
+LINER_1797_DAY day=1607,decisions=36,usec=123108
+DAY_PROGRESS day=1607 total=1800
+LINER_1797_DAY day=1608,decisions=45,usec=141600
+DAY_PROGRESS day=1608 total=1800
+LINER_1797_DAY day=1609,decisions=44,usec=137361
+DAY_PROGRESS day=1609 total=1800
+LINER_1797_DAY day=1610,decisions=43,usec=138236
+DAY_PROGRESS day=1610 total=1800
+LINER_1797_DAY day=1611,decisions=53,usec=161344
+DAY_PROGRESS day=1611 total=1800
+LINER_1797_DAY day=1612,decisions=43,usec=145488
+DAY_PROGRESS day=1612 total=1800
+LINER_1797_DAY day=1613,decisions=46,usec=139905
+DAY_PROGRESS day=1613 total=1800
+LINER_1797_DAY day=1614,decisions=43,usec=142350
+DAY_PROGRESS day=1614 total=1800
+LINER_1797_DAY day=1615,decisions=33,usec=108075
+DAY_PROGRESS day=1615 total=1800
+LINER_1797_DAY day=1616,decisions=34,usec=110285
+DAY_PROGRESS day=1616 total=1800
+LINER_1797_DAY day=1617,decisions=47,usec=153389
+DAY_PROGRESS day=1617 total=1800
+LINER_1797_DAY day=1618,decisions=43,usec=149296
+DAY_PROGRESS day=1618 total=1800
+LINER_1797_DAY day=1619,decisions=41,usec=127777
+DAY_PROGRESS day=1619 total=1800
+PROGRESS pct=90 all_pct=90 group=1/1 Za_G0_A0 y=5 q=2 elapsed=0:07 eta=0:00 pop=33192 sails_cum=75421
+LINER_1797_DAY day=1620,decisions=41,usec=120788
+DAY_PROGRESS day=1620 total=1800
+LINER_1797_DAY day=1621,decisions=56,usec=188664
+DAY_PROGRESS day=1621 total=1800
+LINER_1797_DAY day=1622,decisions=46,usec=154472
+DAY_PROGRESS day=1622 total=1800
+LINER_1797_DAY day=1623,decisions=35,usec=121393
+DAY_PROGRESS day=1623 total=1800
+LINER_1797_DAY day=1624,decisions=49,usec=152990
+DAY_PROGRESS day=1624 total=1800
+LINER_1797_DAY day=1625,decisions=46,usec=149334
+DAY_PROGRESS day=1625 total=1800
+LINER_1797_DAY day=1626,decisions=35,usec=122224
+DAY_PROGRESS day=1626 total=1800
+LINER_1797_DAY day=1627,decisions=43,usec=136014
+DAY_PROGRESS day=1627 total=1800
+LINER_1797_DAY day=1628,decisions=47,usec=163142
+DAY_PROGRESS day=1628 total=1800
+LINER_1797_DAY day=1629,decisions=37,usec=123710
+DAY_PROGRESS day=1629 total=1800
+LINER_1797_DAY day=1630,decisions=42,usec=148957
+DAY_PROGRESS day=1630 total=1800
+LINER_1797_DAY day=1631,decisions=51,usec=166434
+DAY_PROGRESS day=1631 total=1800
+LINER_1797_DAY day=1632,decisions=45,usec=149509
+DAY_PROGRESS day=1632 total=1800
+LINER_1797_DAY day=1633,decisions=46,usec=145151
+DAY_PROGRESS day=1633 total=1800
+LINER_1797_DAY day=1634,decisions=39,usec=129096
+DAY_PROGRESS day=1634 total=1800
+LINER_1797_DAY day=1635,decisions=38,usec=120279
+DAY_PROGRESS day=1635 total=1800
+LINER_1797_DAY day=1636,decisions=39,usec=123602
+DAY_PROGRESS day=1636 total=1800
+LINER_1797_DAY day=1637,decisions=39,usec=132039
+DAY_PROGRESS day=1637 total=1800
+LINER_1797_DAY day=1638,decisions=54,usec=178492
+DAY_PROGRESS day=1638 total=1800
+LINER_1797_DAY day=1639,decisions=37,usec=127239
+DAY_PROGRESS day=1639 total=1800
+LINER_1797_DAY day=1640,decisions=44,usec=146034
+DAY_PROGRESS day=1640 total=1800
+LINER_1797_DAY day=1641,decisions=39,usec=132533
+DAY_PROGRESS day=1641 total=1800
+LINER_1797_DAY day=1642,decisions=43,usec=149769
+DAY_PROGRESS day=1642 total=1800
+LINER_1797_DAY day=1643,decisions=36,usec=114348
+DAY_PROGRESS day=1643 total=1800
+LINER_1797_DAY day=1644,decisions=47,usec=141608
+DAY_PROGRESS day=1644 total=1800
+LINER_1797_DAY day=1645,decisions=37,usec=119618
+DAY_PROGRESS day=1645 total=1800
+LINER_1797_DAY day=1646,decisions=44,usec=144158
+DAY_PROGRESS day=1646 total=1800
+LINER_1797_DAY day=1647,decisions=44,usec=135352
+DAY_PROGRESS day=1647 total=1800
+LINER_1797_DAY day=1648,decisions=40,usec=131890
+DAY_PROGRESS day=1648 total=1800
+LINER_1797_DAY day=1649,decisions=55,usec=183094
+DAY_PROGRESS day=1649 total=1800
+LINER_1797_DAY day=1650,decisions=41,usec=128477
+DAY_PROGRESS day=1650 total=1800
+LINER_1797_DAY day=1651,decisions=60,usec=208221
+DAY_PROGRESS day=1651 total=1800
+LINER_1797_DAY day=1652,decisions=34,usec=107170
+DAY_PROGRESS day=1652 total=1800
+LINER_1797_DAY day=1653,decisions=48,usec=162099
+DAY_PROGRESS day=1653 total=1800
+LINER_1797_DAY day=1654,decisions=38,usec=117995
+DAY_PROGRESS day=1654 total=1800
+LINER_1797_DAY day=1655,decisions=38,usec=117791
+DAY_PROGRESS day=1655 total=1800
+LINER_1797_DAY day=1656,decisions=38,usec=123835
+DAY_PROGRESS day=1656 total=1800
+LINER_1797_DAY day=1657,decisions=49,usec=145101
+DAY_PROGRESS day=1657 total=1800
+LINER_1797_DAY day=1658,decisions=46,usec=140865
+DAY_PROGRESS day=1658 total=1800
+LINER_1797_DAY day=1659,decisions=32,usec=95427
+DAY_PROGRESS day=1659 total=1800
+LINER_1797_DAY day=1660,decisions=45,usec=152653
+DAY_PROGRESS day=1660 total=1800
+LINER_1797_DAY day=1661,decisions=40,usec=125174
+DAY_PROGRESS day=1661 total=1800
+LINER_1797_DAY day=1662,decisions=40,usec=137794
+DAY_PROGRESS day=1662 total=1800
+LINER_1797_DAY day=1663,decisions=43,usec=137356
+DAY_PROGRESS day=1663 total=1800
+LINER_1797_DAY day=1664,decisions=37,usec=127241
+DAY_PROGRESS day=1664 total=1800
+LINER_1797_DAY day=1665,decisions=53,usec=182166
+DAY_PROGRESS day=1665 total=1800
+LINER_1797_DAY day=1666,decisions=46,usec=152425
+DAY_PROGRESS day=1666 total=1800
+LINER_1797_DAY day=1667,decisions=48,usec=158410
+DAY_PROGRESS day=1667 total=1800
+LINER_1797_DAY day=1668,decisions=39,usec=114052
+DAY_PROGRESS day=1668 total=1800
+LINER_1797_DAY day=1669,decisions=46,usec=143777
+DAY_PROGRESS day=1669 total=1800
+LINER_1797_DAY day=1670,decisions=37,usec=107705
+DAY_PROGRESS day=1670 total=1800
+LINER_1797_DAY day=1671,decisions=44,usec=140699
+DAY_PROGRESS day=1671 total=1800
+LINER_1797_DAY day=1672,decisions=43,usec=135859
+DAY_PROGRESS day=1672 total=1800
+LINER_1797_DAY day=1673,decisions=47,usec=156152
+DAY_PROGRESS day=1673 total=1800
+LINER_1797_DAY day=1674,decisions=43,usec=147193
+DAY_PROGRESS day=1674 total=1800
+LINER_1797_DAY day=1675,decisions=38,usec=118390
+DAY_PROGRESS day=1675 total=1800
+LINER_1797_DAY day=1676,decisions=45,usec=150607
+DAY_PROGRESS day=1676 total=1800
+LINER_1797_DAY day=1677,decisions=34,usec=98058
+DAY_PROGRESS day=1677 total=1800
+LINER_1797_DAY day=1678,decisions=43,usec=139860
+DAY_PROGRESS day=1678 total=1800
+LINER_1797_DAY day=1679,decisions=42,usec=126745
+DAY_PROGRESS day=1679 total=1800
+LINER_1797_DAY day=1680,decisions=47,usec=146264
+DAY_PROGRESS day=1680 total=1800
+LINER_1797_DAY day=1681,decisions=52,usec=159735
+DAY_PROGRESS day=1681 total=1800
+LINER_1797_DAY day=1682,decisions=37,usec=109139
+DAY_PROGRESS day=1682 total=1800
+LINER_1797_DAY day=1683,decisions=40,usec=125353
+DAY_PROGRESS day=1683 total=1800
+LINER_1797_DAY day=1684,decisions=40,usec=118268
+DAY_PROGRESS day=1684 total=1800
+LINER_1797_DAY day=1685,decisions=42,usec=124634
+DAY_PROGRESS day=1685 total=1800
+LINER_1797_DAY day=1686,decisions=41,usec=131553
+DAY_PROGRESS day=1686 total=1800
+LINER_1797_DAY day=1687,decisions=41,usec=130113
+DAY_PROGRESS day=1687 total=1800
+LINER_1797_DAY day=1688,decisions=51,usec=155956
+DAY_PROGRESS day=1688 total=1800
+LINER_1797_DAY day=1689,decisions=37,usec=118937
+DAY_PROGRESS day=1689 total=1800
+LINER_1797_DAY day=1690,decisions=50,usec=154775
+DAY_PROGRESS day=1690 total=1800
+LINER_1797_DAY day=1691,decisions=38,usec=111817
+DAY_PROGRESS day=1691 total=1800
+LINER_1797_DAY day=1692,decisions=46,usec=144202
+DAY_PROGRESS day=1692 total=1800
+LINER_1797_DAY day=1693,decisions=48,usec=139017
+DAY_PROGRESS day=1693 total=1800
+LINER_1797_DAY day=1694,decisions=57,usec=180012
+DAY_PROGRESS day=1694 total=1800
+LINER_1797_DAY day=1695,decisions=43,usec=126345
+DAY_PROGRESS day=1695 total=1800
+LINER_1797_DAY day=1696,decisions=35,usec=107236
+DAY_PROGRESS day=1696 total=1800
+LINER_1797_DAY day=1697,decisions=41,usec=125079
+DAY_PROGRESS day=1697 total=1800
+LINER_1797_DAY day=1698,decisions=36,usec=107684
+DAY_PROGRESS day=1698 total=1800
+LINER_1797_DAY day=1699,decisions=37,usec=110298
+DAY_PROGRESS day=1699 total=1800
+LINER_1797_DAY day=1700,decisions=33,usec=115614
+DAY_PROGRESS day=1700 total=1800
+LINER_1797_DAY day=1701,decisions=49,usec=151632
+DAY_PROGRESS day=1701 total=1800
+LINER_1797_DAY day=1702,decisions=52,usec=161200
+DAY_PROGRESS day=1702 total=1800
+LINER_1797_DAY day=1703,decisions=51,usec=159857
+DAY_PROGRESS day=1703 total=1800
+LINER_1797_DAY day=1704,decisions=48,usec=138891
+DAY_PROGRESS day=1704 total=1800
+LINER_1797_DAY day=1705,decisions=36,usec=98612
+DAY_PROGRESS day=1705 total=1800
+LINER_1797_DAY day=1706,decisions=32,usec=103074
+DAY_PROGRESS day=1706 total=1800
+LINER_1797_DAY day=1707,decisions=35,usec=102897
+DAY_PROGRESS day=1707 total=1800
+LINER_1797_DAY day=1708,decisions=46,usec=137089
+DAY_PROGRESS day=1708 total=1800
+LINER_1797_DAY day=1709,decisions=41,usec=124490
+DAY_PROGRESS day=1709 total=1800
+PROGRESS pct=95 all_pct=95 group=1/1 Za_G0_A0 y=5 q=3 elapsed=0:07 eta=0:00 pop=33214 sails_cum=79271
+LINER_1797_DAY day=1710,decisions=38,usec=118615
+DAY_PROGRESS day=1710 total=1800
+LINER_1797_DAY day=1711,decisions=45,usec=152924
+DAY_PROGRESS day=1711 total=1800
+LINER_1797_DAY day=1712,decisions=42,usec=134176
+DAY_PROGRESS day=1712 total=1800
+LINER_1797_DAY day=1713,decisions=59,usec=186768
+DAY_PROGRESS day=1713 total=1800
+LINER_1797_DAY day=1714,decisions=24,usec=76840
+DAY_PROGRESS day=1714 total=1800
+LINER_1797_DAY day=1715,decisions=44,usec=152402
+DAY_PROGRESS day=1715 total=1800
+LINER_1797_DAY day=1716,decisions=48,usec=147968
+DAY_PROGRESS day=1716 total=1800
+LINER_1797_DAY day=1717,decisions=60,usec=190572
+DAY_PROGRESS day=1717 total=1800
+LINER_1797_DAY day=1718,decisions=43,usec=132517
+DAY_PROGRESS day=1718 total=1800
+LINER_1797_DAY day=1719,decisions=43,usec=139586
+DAY_PROGRESS day=1719 total=1800
+LINER_1797_DAY day=1720,decisions=45,usec=149534
+DAY_PROGRESS day=1720 total=1800
+LINER_1797_DAY day=1721,decisions=43,usec=128121
+DAY_PROGRESS day=1721 total=1800
+LINER_1797_DAY day=1722,decisions=35,usec=112323
+DAY_PROGRESS day=1722 total=1800
+LINER_1797_DAY day=1723,decisions=41,usec=126769
+DAY_PROGRESS day=1723 total=1800
+LINER_1797_DAY day=1724,decisions=45,usec=139145
+DAY_PROGRESS day=1724 total=1800
+LINER_1797_DAY day=1725,decisions=38,usec=122480
+DAY_PROGRESS day=1725 total=1800
+LINER_1797_DAY day=1726,decisions=56,usec=186301
+DAY_PROGRESS day=1726 total=1800
+LINER_1797_DAY day=1727,decisions=38,usec=113549
+DAY_PROGRESS day=1727 total=1800
+LINER_1797_DAY day=1728,decisions=33,usec=108286
+DAY_PROGRESS day=1728 total=1800
+LINER_1797_DAY day=1729,decisions=43,usec=135723
+DAY_PROGRESS day=1729 total=1800
+LINER_1797_DAY day=1730,decisions=47,usec=153477
+DAY_PROGRESS day=1730 total=1800
+LINER_1797_DAY day=1731,decisions=42,usec=138454
+DAY_PROGRESS day=1731 total=1800
+LINER_1797_DAY day=1732,decisions=47,usec=144031
+DAY_PROGRESS day=1732 total=1800
+LINER_1797_DAY day=1733,decisions=42,usec=137562
+DAY_PROGRESS day=1733 total=1800
+LINER_1797_DAY day=1734,decisions=41,usec=125633
+DAY_PROGRESS day=1734 total=1800
+LINER_1797_DAY day=1735,decisions=35,usec=108889
+DAY_PROGRESS day=1735 total=1800
+LINER_1797_DAY day=1736,decisions=37,usec=117638
+DAY_PROGRESS day=1736 total=1800
+LINER_1797_DAY day=1737,decisions=38,usec=118280
+DAY_PROGRESS day=1737 total=1800
+LINER_1797_DAY day=1738,decisions=41,usec=130443
+DAY_PROGRESS day=1738 total=1800
+LINER_1797_DAY day=1739,decisions=50,usec=160426
+DAY_PROGRESS day=1739 total=1800
+LINER_1797_DAY day=1740,decisions=53,usec=171054
+DAY_PROGRESS day=1740 total=1800
+LINER_1797_DAY day=1741,decisions=50,usec=158051
+DAY_PROGRESS day=1741 total=1800
+LINER_1797_DAY day=1742,decisions=46,usec=151021
+DAY_PROGRESS day=1742 total=1800
+LINER_1797_DAY day=1743,decisions=44,usec=133304
+DAY_PROGRESS day=1743 total=1800
+LINER_1797_DAY day=1744,decisions=25,usec=80308
+DAY_PROGRESS day=1744 total=1800
+LINER_1797_DAY day=1745,decisions=43,usec=130110
+DAY_PROGRESS day=1745 total=1800
+LINER_1797_DAY day=1746,decisions=41,usec=122184
+DAY_PROGRESS day=1746 total=1800
+LINER_1797_DAY day=1747,decisions=36,usec=112954
+DAY_PROGRESS day=1747 total=1800
+LINER_1797_DAY day=1748,decisions=46,usec=148255
+DAY_PROGRESS day=1748 total=1800
+LINER_1797_DAY day=1749,decisions=51,usec=175117
+DAY_PROGRESS day=1749 total=1800
+LINER_1797_DAY day=1750,decisions=53,usec=173355
+DAY_PROGRESS day=1750 total=1800
+LINER_1797_DAY day=1751,decisions=42,usec=134228
+DAY_PROGRESS day=1751 total=1800
+LINER_1797_DAY day=1752,decisions=46,usec=146313
+DAY_PROGRESS day=1752 total=1800
+LINER_1797_DAY day=1753,decisions=52,usec=170203
+DAY_PROGRESS day=1753 total=1800
+LINER_1797_DAY day=1754,decisions=42,usec=132770
+DAY_PROGRESS day=1754 total=1800
+LINER_1797_DAY day=1755,decisions=34,usec=104232
+DAY_PROGRESS day=1755 total=1800
+LINER_1797_DAY day=1756,decisions=41,usec=134467
+DAY_PROGRESS day=1756 total=1800
+LINER_1797_DAY day=1757,decisions=39,usec=126794
+DAY_PROGRESS day=1757 total=1800
+LINER_1797_DAY day=1758,decisions=33,usec=108880
+DAY_PROGRESS day=1758 total=1800
+LINER_1797_DAY day=1759,decisions=41,usec=129583
+DAY_PROGRESS day=1759 total=1800
+LINER_1797_DAY day=1760,decisions=32,usec=102188
+DAY_PROGRESS day=1760 total=1800
+LINER_1797_DAY day=1761,decisions=48,usec=157832
+DAY_PROGRESS day=1761 total=1800
+LINER_1797_DAY day=1762,decisions=45,usec=141636
+DAY_PROGRESS day=1762 total=1800
+LINER_1797_DAY day=1763,decisions=53,usec=164320
+DAY_PROGRESS day=1763 total=1800
+LINER_1797_DAY day=1764,decisions=42,usec=122920
+DAY_PROGRESS day=1764 total=1800
+LINER_1797_DAY day=1765,decisions=51,usec=157365
+DAY_PROGRESS day=1765 total=1800
+LINER_1797_DAY day=1766,decisions=44,usec=133843
+DAY_PROGRESS day=1766 total=1800
+LINER_1797_DAY day=1767,decisions=39,usec=125850
+DAY_PROGRESS day=1767 total=1800
+LINER_1797_DAY day=1768,decisions=47,usec=144622
+DAY_PROGRESS day=1768 total=1800
+LINER_1797_DAY day=1769,decisions=41,usec=127941
+DAY_PROGRESS day=1769 total=1800
+LINER_1797_DAY day=1770,decisions=45,usec=147813
+DAY_PROGRESS day=1770 total=1800
+LINER_1797_DAY day=1771,decisions=39,usec=124072
+DAY_PROGRESS day=1771 total=1800
+LINER_1797_DAY day=1772,decisions=42,usec=138845
+DAY_PROGRESS day=1772 total=1800
+LINER_1797_DAY day=1773,decisions=39,usec=130239
+DAY_PROGRESS day=1773 total=1800
+LINER_1797_DAY day=1774,decisions=43,usec=144112
+DAY_PROGRESS day=1774 total=1800
+LINER_1797_DAY day=1775,decisions=40,usec=125720
+DAY_PROGRESS day=1775 total=1800
+LINER_1797_DAY day=1776,decisions=40,usec=126397
+DAY_PROGRESS day=1776 total=1800
+LINER_1797_DAY day=1777,decisions=48,usec=149463
+DAY_PROGRESS day=1777 total=1800
+LINER_1797_DAY day=1778,decisions=46,usec=158159
+DAY_PROGRESS day=1778 total=1800
+LINER_1797_DAY day=1779,decisions=46,usec=140645
+DAY_PROGRESS day=1779 total=1800
+LINER_1797_DAY day=1780,decisions=34,usec=111828
+DAY_PROGRESS day=1780 total=1800
+LINER_1797_DAY day=1781,decisions=38,usec=121931
+DAY_PROGRESS day=1781 total=1800
+LINER_1797_DAY day=1782,decisions=45,usec=147172
+DAY_PROGRESS day=1782 total=1800
+LINER_1797_DAY day=1783,decisions=42,usec=139117
+DAY_PROGRESS day=1783 total=1800
+LINER_1797_DAY day=1784,decisions=46,usec=149714
+DAY_PROGRESS day=1784 total=1800
+LINER_1797_DAY day=1785,decisions=41,usec=120649
+DAY_PROGRESS day=1785 total=1800
+LINER_1797_DAY day=1786,decisions=52,usec=167835
+DAY_PROGRESS day=1786 total=1800
+LINER_1797_DAY day=1787,decisions=40,usec=120473
+DAY_PROGRESS day=1787 total=1800
+LINER_1797_DAY day=1788,decisions=45,usec=133721
+DAY_PROGRESS day=1788 total=1800
+LINER_1797_DAY day=1789,decisions=39,usec=108831
+DAY_PROGRESS day=1789 total=1800
+LINER_1797_DAY day=1790,decisions=43,usec=140038
+DAY_PROGRESS day=1790 total=1800
+LINER_1797_DAY day=1791,decisions=36,usec=110643
+DAY_PROGRESS day=1791 total=1800
+LINER_1797_DAY day=1792,decisions=48,usec=144773
+DAY_PROGRESS day=1792 total=1800
+LINER_1797_DAY day=1793,decisions=55,usec=168194
+DAY_PROGRESS day=1793 total=1800
+LINER_1797_DAY day=1794,decisions=30,usec=97126
+DAY_PROGRESS day=1794 total=1800
+LINER_1797_DAY day=1795,decisions=43,usec=140940
+DAY_PROGRESS day=1795 total=1800
+LINER_1797_DAY day=1796,decisions=38,usec=118961
+DAY_PROGRESS day=1796 total=1800
+LINER_1797_DAY day=1797,decisions=45,usec=145420
+DAY_PROGRESS day=1797 total=1800
+LINER_1797_DAY day=1798,decisions=44,usec=132236
+DAY_PROGRESS day=1798 total=1800
+LINER_1797_DAY day=1799,decisions=43,usec=131097
+DAY_PROGRESS day=1799 total=1800
+PROGRESS pct=100 all_pct=100 group=1/1 Za_G0_A0 y=5 q=4 elapsed=0:08 eta=0:00 pop=33239 sails_cum=83146
+LINER_1797_DAY day=1800,decisions=55,usec=166400
+DAY_PROGRESS day=1800 total=1800
+PROGRESS pct=100 all_pct=100 group=1/1 Za_G0_A0 y=5 q=4 elapsed=0:08 eta=0:00 pop=33239 sails_cum=83146
+FLOW_1796: writing probe files seasons=20 cash_reasons=95 goods_reasons=1892 post_ok=46385 post_fail=0
+FLOW_1796: wrote under /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_liner/L1-d1800-s2-2/probe
+LINER_1797_SUMMARY decisions=83146 usec=259201079
+sim_runner: wrote outputs under user://sim_out/Za_G0_A0/
+sim_runner: copied outputs to /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_liner/L1-d1800-s2-2

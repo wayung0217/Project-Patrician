@@ -1,11 +1,13 @@
 paired.csv
-arm,seed,season,scope,base,note
-L1,1,-1,full,缺,BASE_INT_Tier1_pending
-L1,2,-1,full,缺,BASE_INT_Tier1_pending
-L1,3,-1,full,缺,BASE_INT_Tier1_pending
-L1,4,-1,full,缺,BASE_INT_Tier1_pending
-L1,5,-1,full,缺,BASE_INT_Tier1_pending
-L1,6,-1,full,缺,BASE_INT_Tier1_pending
-L1,7,-1,full,缺,BASE_INT_Tier1_pending
-L1,8,-1,full,缺,BASE_INT_Tier1_pending
-# cross_seed_stats vs BASE: 缺 (BASE Tier-1 queued run 46277620616)
+arm,seed,days,season,scope,base,note
+L1,1,360,-1,full,缺,BASE_INT_Tier1_pending
+L1,2,360,-1,full,缺,BASE_INT_Tier1_pending
+L1,3,360,-1,full,缺,BASE_INT_Tier1_pending
+L1,4,360,-1,full,缺,BASE_INT_Tier1_pending
+L1,5,360,-1,full,缺,BASE_INT_Tier1_pending
+L1,6,360,-1,full,缺,BASE_INT_Tier1_pending
+L1,7,360,-1,full,缺,BASE_INT_Tier1_pending
+L1,8,360,-1,full,缺,BASE_INT_Tier1_pending
+L1,1,1800,-1,full,缺,BASE_INT_Tier2_pending
+L1,2,1800,-1,full,缺,BASE_INT_Tier2_pending
+# cross_seed_stats vs BASE: 缺 (BASE Tier-1 still queued run 46277620616)

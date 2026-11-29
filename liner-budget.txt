@@ -6,10 +6,13 @@ SMOKE_d1_s1_duration_s=38 cpu=AMD EPYC 9V45 96-Core Processor
 BUDGET_d90_s1_duration_s=63 ms_per_day=700 cpu=AMD EPYC 9V45 96-Core Processor
 EST_TIER1_job_s≈160..226 (observed) × 8 seeds = ~24–30 wall-min at max-parallel 1
 EST_TIER1_hours≈0.5
-EST_TIER2_d1800_s≈700ms/day×1800≈1260s≈21min/job ×2 ≈42min; under 345 → keep 1800
+TIER2_d1800_s1_duration_s=570 cpu=Intel(R) Xeon(R) 6975P-C
+TIER2_d1800_s2_duration_s=500 cpu=AMD EPYC 9V45 96-Core Processor
+TIER2_under_345min=True keep_days=1800
 JOBS_TIER1=8 (L1×seeds1–8×360)
+JOBS_TIER2=2 (L1×seeds1–2×1800) -2 filenames
 JOBS_SMOKE_BUDGET=2
 JOBS_C6=1 (off+int compare)
 C6_PASS=True
-TIER2_STATUS=pending_after_tier1_orphan
+TIER2_STATUS=done CI=46282593525
 CUTS=none

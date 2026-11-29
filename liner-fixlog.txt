@@ -1,0 +1,25 @@
+liner-fixlog.txt
+# 17-97 LINER fix log (C5 — bug fixes only; design routes unchanged)
+
+## 2026-11-29 — LN4 per-day flush (pre Tier-2)
+
+Before: `M1bLiner1797.note_day_boundary` existed but was never called from
+`sim_engine.gd`. `finish()` flushed once → `liner-decisions.csv` had a single
+row at day=360 (all decisions collapsed).
+
+After: call `M1bLiner1797.note_day_boundary(Clock.day)` at end of each sim day
+loop iteration (no-op when `M1B_LINER_ARM` unset → C6 unchanged).
+
+Reason: LN4 requires daily decision count + elapsed; collapsed row was incomplete
+metrics, not a design/route change.
+
+Routes R1–R8 in liner-design.txt untouched.
+
+## 2026-11-29 — scorecard SC5 / SC4
+
+Before: SC5 read `sail_count` from season_ports (always 0); goods.csv BOM broke
+SC4 base_price lookup → nan.
+
+After: SC5 from trader_summary.csv; goods.csv read with utf-8-sig.
+
+Reason: match brief SC4/SC5 source columns; no arm behaviour change.
