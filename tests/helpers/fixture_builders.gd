@@ -54,7 +54,7 @@ static func build_valid_ports(
 	port_count: int,
 	dir: String,
 	free_count: int = -1,
-	draft_limit_class: int = 0
+	draft_limit_class: int = 3  ## D-149 unrelated default→DEEP
 ) -> String:
 	## Minimal valid PortRegistry fixture: PT-01 PRODUCER, others TERMINAL.
 	wipe_dir(dir)

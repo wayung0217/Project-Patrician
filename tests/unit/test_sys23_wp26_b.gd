@@ -689,7 +689,7 @@ func _build_ports(dir: String) -> void:
 		def.port_id = port_id
 		def.name_zh = "港%d" % n
 		def.is_free_port = i < free_count
-		def.draft_limit_class = 0
+		def.draft_limit_class = 3  ## D-149 unrelated→DEEP
 		def.regime_id = "RG-TEST"
 		def.role_cells = {}
 		for g_v in good_ids:
