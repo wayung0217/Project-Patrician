@@ -1,0 +1,39 @@
+orac-budget.txt
+ASOF_HKT=2026-11-29 22:55 Asia/Hong_Kong
+LANE=ORAC
+MAX_PARALLEL=3
+CPU_NOTE=Actions ubuntu-latest (C8: label cpu_model per job; no cross-CPU compare)
+
+## Job inventory (Tier-1 first)
+
+C6 gate:
+- INT-ref: probe-commit 795000a seed1 days90 (ORAC absent)
+- ORAC-off: HEAD seed1 days90 M1B_ORAC_1797 unset
+Compare outputs drop elapsed_ms; must match sha256.
+
+Smoke:
+- O1 seed1 days1 (arm wire check)
+
+Budget timing:
+- O1 seed1 days90 → s_per_day for estimate
+
+Tier-1 (required complete before Tier-2):
+- Arms: O1 O2 O3 O3u
+- Seeds: 1..8
+- Days: 360
+- Jobs: 4 × 8 = 32
+- Plus Y probe M1B_FLOW_1796=1 on all
+
+Tier-2 (after Tier-1; -2 filenames):
+- Seeds 1,2 days 1800 (or 1080 if smoke estimate >345 min)
+- Jobs: 4 × 2 = 8
+
+## Duration estimate (from 17-94 DS dmx d360 ~30–45 min on similar runners)
+
+Assume 40 min / 360d job median.
+Tier-1 wall ≈ ceil(32/3)×40 ≈ 11×40 ≈ 440 min ≈ 7.3 h
+C6+smoke+90d ≈ 2×15 + 5 + 20 ≈ 55 min
+Tier-2 (1800≈5×360): ~200 min/job × ceil(8/3) ≈ 800 min — may cut to 1080d or drop seeds if over pack budget.
+
+## Budget rule
+Exceed → cut Tier-2 and seed tail only; never cut arms.
