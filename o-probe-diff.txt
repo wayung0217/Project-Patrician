@@ -1,0 +1,894 @@
+o-probe-diff.txt
+diff --git a/.github/workflows/observe-1794-o.yml b/.github/workflows/observe-1794-o.yml
+new file mode 100644
+index 0000000..bf15935
+--- /dev/null
++++ b/.github/workflows/observe-1794-o.yml
+@@ -0,0 +1,175 @@
++# 17-94 Lane O OBSERVE-PROBE: Za_G0_A0 + M1B_DIAG_1794=1.
++# O-a: 3600×s1 @25a3984+probe. O-b: 360×s1 on integ-dm (separate when ready).
++# Paths filter → this file only. No secrets. No PR. No force-push. Delete branch after pack.
++# Max 1 retry → new filename (e.g. observe-1794-o-b.yml). Never edit this file to re-trigger.
++name: M1b-Observe-1794-O
++
++on:
++  push:
++    branches:
++      - observe-1794-o
++    paths:
++      - ".github/workflows/observe-1794-o.yml"
++
++jobs:
++  o-a-d3600-s1:
++    runs-on: ubuntu-latest
++    timeout-minutes: 345
++    env:
++      LANE: O
++      PRODUCT_BASE_SHA: 25a398492fa568a223fb4802adbb4f15bc40bcbb
++      PRODUCT_TREE_SHA: adc21ebce033a02bd00f5225dca1d5a717fe0dc9
++      BASELINE_TRADER_BLOB: bdb1601f212a2f286033596cddc2d0fbd5a1819c
++      M1B_DAYS: "3600"
++      M1B_SEED: "1"
++      M1B_DIAG_1794: "1"
++    steps:
++      - name: Checkout
++        uses: actions/checkout@v7
++
++      - name: Record runner specs (start lscpu)
++        run: |
++          set -euo pipefail
++          OUT="out/m1b_observe/o-d3600-s1"
++          mkdir -p "$OUT"
++          {
++            echo "=== runner specs START ==="
++            echo "os=$(uname -s) $(uname -r) $(uname -m)"
++            echo "pretty=$(. /etc/os-release 2>/dev/null && echo "$PRETTY_NAME" || true)"
++            echo "nproc=$(nproc)"
++            echo "cpu_model=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')"
++            echo "mem_total_kb=$(awk '/MemTotal/ {print $2}' /proc/meminfo)"
++            echo "lane=${LANE}"
++            echo "job=O-a"
++            echo "product_base_sha=${PRODUCT_BASE_SHA}"
++            echo "product_tree_sha=${PRODUCT_TREE_SHA}"
++            echo "baseline_trader_blob=${BASELINE_TRADER_BLOB}"
++            echo "workflow_head_sha=$(git rev-parse HEAD)"
++            echo "trader_registry_blob=$(git rev-parse HEAD:autoload/trader_registry.gd)"
++            echo "diag_1794_blob=$(git rev-parse HEAD:sim/m1b_diag_1794.gd)"
++            echo "days=${M1B_DAYS}"
++            echo "seed=${M1B_SEED}"
++            free -h || true
++            echo "=== lscpu START ==="
++            lscpu || true
++          } | tee "$OUT/runner_specs.txt"
++
++      - name: Download Godot 4.7.2-stable
++        run: |
++          set -euo pipefail
++          curl -fsSL -o godot.zip \
++            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
++          unzip -q godot.zip
++          chmod +x Godot_v4.7.2-stable_linux.x86_64
++          mv Godot_v4.7.2-stable_linux.x86_64 godot
++          ./godot --version
++
++      - name: Import project
++        run: ./godot --headless --path . --import
++
++      - name: Run O-a Za_G0_A0 3600d seed1 + DIAG_1794
++        timeout-minutes: 345
++        env:
++          M1B_GROUP_NAME: Za_G0_A0
++          M1B_GROUP_I: "1"
++          M1B_GROUP_N: "1"
++          M1B_DIAG_1794: "1"
++          M1B_DIAG_1794_OUT: out/m1b_observe/o-d3600-s1/probe
++        run: |
++          set -euo pipefail
++          G=Za_G0_A0
++          DAYS="${M1B_DAYS}"
++          SEED="${M1B_SEED}"
++          OUT="out/m1b_observe/o-d3600-s1"
++          mkdir -p "$OUT/probe" "out/m1b_observe/_scenarios"
++          python3 tools/m1b_prepare_scenario.py --group "$G" --out "out/m1b_observe/_scenarios/${G}_d${DAYS}_s${SEED}.json"
++          python3 - <<PY
++          import json
++          from pathlib import Path
++          p = Path("out/m1b_observe/_scenarios/${G}_d${DAYS}_s${SEED}.json")
++          obj = json.loads(p.read_text(encoding="utf-8"))
++          obj["seeds"] = [int("${SEED}")]
++          p.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
++          print("scenario_id", obj.get("scenario_id"), "seeds", obj["seeds"])
++          PY
++          cp "out/m1b_observe/_scenarios/${G}_d${DAYS}_s${SEED}.json" "$OUT/scenario.json"
++          START_EPOCH=$(date -u +%s)
++          START=$(date -u -d "@${START_EPOCH}" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -r "${START_EPOCH}" +%Y-%m-%dT%H:%M:%SZ)
++          SHA=$(git rev-parse HEAD)
++          echo "$SHA" > "$OUT/commit_sha.txt"
++          echo "$PRODUCT_BASE_SHA" > "$OUT/product_base_sha.txt"
++          echo "$PRODUCT_TREE_SHA" > "$OUT/product_tree_sha.txt"
++          git rev-parse HEAD:autoload/trader_registry.gd > "$OUT/trader_registry_blob.txt"
++          git rev-parse HEAD:sim/m1b_diag_1794.gd > "$OUT/diag_1794_blob.txt"
++          {
++            echo "progress_timed.txt"
++            echo "START utc=$START epoch=$START_EPOCH days=$DAYS seed=$SEED commit=$SHA job=O-a"
++          } > "$OUT/progress_timed.txt"
++          set +e
++          ./godot --headless --path . -s res://sim/sim_runner.gd -- \
++            --scenario "$(pwd)/out/m1b_observe/_scenarios/${G}_d${DAYS}_s${SEED}.json" \
++            --inline --season-progress --day-progress --days "$DAYS" \
++            --out-dir "$(pwd)/$OUT" \
++            2>&1 | tee "$OUT/sim_runner.log" | while IFS= read -r l; do
++              printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$l"
++            done >> "$OUT/progress_timed.txt"
++          RC=${PIPESTATUS[0]}
++          set -e
++          END_EPOCH=$(date -u +%s)
++          END=$(date -u -d "@${END_EPOCH}" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -r "${END_EPOCH}" +%Y-%m-%dT%H:%M:%SZ)
++          DUR_S=$((END_EPOCH - START_EPOCH))
++          STATUS=ok
++          if [[ "$RC" -ne 0 ]]; then STATUS=fail; fi
++          CPU=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')
++          {
++            echo "commit_sha=$SHA"
++            echo "product_base_sha=${PRODUCT_BASE_SHA}"
++            echo "product_tree_sha=${PRODUCT_TREE_SHA}"
++            echo "trader_registry_blob=$(cat "$OUT/trader_registry_blob.txt")"
++            echo "diag_1794_blob=$(cat "$OUT/diag_1794_blob.txt")"
++            echo "lane=${LANE}"
++            echo "job=O-a"
++            echo "start=$START"
++            echo "end=$END"
++            echo "duration_s=${DUR_S}"
++            echo "status=$STATUS"
++            echo "exit_code=$RC"
++            echo "days=$DAYS"
++            echo "seed=$SEED"
++            echo "group=$G"
++            echo "m1b_diag_1794=1"
++            echo "cpu_model=$CPU"
++          } > "$OUT/timing.txt"
++          {
++            echo "=== lscpu END ==="
++            echo "end_utc=$END"
++            echo "duration_s=${DUR_S}"
++            echo "cpu_model=$CPU"
++            lscpu || true
++          } | tee "$OUT/lscpu_end.txt"
++          grep -E '^DIAG_1794' "$OUT/sim_runner.log" | tee "$OUT/diag_1794_lines.txt" || true
++          grep -E '^PROGRESS ' "$OUT/sim_runner.log" | tee "$OUT/progress_snip.log" || true
++          grep -E '^DAY_PROGRESS ' "$OUT/sim_runner.log" | tail -n 5 | tee "$OUT/day_progress_tail.log" || true
++          ls -la "$OUT" "$OUT/probe" || true
++          if [[ "$STATUS" != "ok" ]]; then
++            echo "::error::O-a days=$DAYS seed=$SEED failed exit=$RC"
++            exit "$RC"
++          fi
++          test -f "$OUT/summary.csv"
++          test -f "$OUT/season_ports.csv"
++          test -f "$OUT/trader_summary.csv"
++          test -f "$OUT/probe/o-reasons-by-good.csv"
++          test -f "$OUT/probe/o-candidates.csv"
++          test -f "$OUT/probe/o-naha.csv"
++          test -f "$OUT/probe/o-draft-rejections.csv"
++          test -f "$OUT/probe/o-stays.csv"
++          echo "O_A_DONE days=$DAYS seed=$SEED duration_s=$DUR_S cpu_model=$CPU"
++
++      - name: Upload O-a artifact
++        if: always()
++        uses: actions/upload-artifact@v7
++        with:
++          name: m1b-observe-o-d3600-s1
++          path: out/m1b_observe/
++          retention-days: 14
++          if-no-files-found: warn
+diff --git a/autoload/intel_ledger.gd b/autoload/intel_ledger.gd
+index bf057cf..d37afee 100644
+--- a/autoload/intel_ledger.gd
++++ b/autoload/intel_ledger.gd
+@@ -331,6 +331,15 @@ func on_arrivals(tick: int, arrivals: Array) -> void:
+ 		var port_id: StringName = item.get(KEY_PORT_ID, &"")
+ 		var from_port: StringName = item.get(KEY_FROM_PORT_ID, &"")
+ 		_bump_contact(owner_id, port_id)
++		## 17-94 DIAG_1794: observe arrive (no state change).
++		if M1bDiag1794.is_active():
++			M1bDiag1794.note_arrive(
++				Clock.day if Clock != null else 0,
++				tick,
++				String(sid),
++				String(port_id),
++				String(from_port)
++			)
+ 		var snap: Variant = _ship_snap.get(String(sid), null)
+ 		if typeof(snap) != TYPE_DICTIONARY:
+ 			continue
+diff --git a/autoload/trader_registry.gd b/autoload/trader_registry.gd
+index bdb1601..4399d27 100644
+--- a/autoload/trader_registry.gd
++++ b/autoload/trader_registry.gd
+@@ -373,6 +373,8 @@ func daily_step(day: int) -> Array:
+ 		return _day_errors
+ 	_refresh_freeze_from_arrears()
+ 	_build_board_cache_day()
++	## 17-94 DIAG_1794: day stamp only (no state change).
++	M1bDiag1794.set_day(day)
+ 	## Explore lottery once per day (FRM-SYS17-04).
+ 	var explore_set: Dictionary = _pick_explore_traders(day)
+ 	## Process (trader_id, ship_id) ascending (D-109 plan-per-ship).
+@@ -736,8 +738,14 @@ func _evaluate_and_maybe_sail(
+ 		for g in GoodCatalog.all_ids():
+ 			used += GoodsLedger.get_qty(hold_dict, g)
+ 	var free_cap: int = hold_cap - used
++	var from_s: String = String(from_port)
++	var tid_s: String = String(tid)
++	var sid_s: String = String(sid)
++	var diag_on: bool = M1bDiag1794.is_active()
+ 	if free_cap < 1:
+ 		idle_map[String(sid)] = idle + 1
++		if diag_on:
++			M1bDiag1794.note_reason(from_s, "-", "-", M1bDiag1794.R_HOLD_FULL)
+ 		return stats
+ 	var goods: Array = []
+ 	if GoodCatalog.is_loaded():
+@@ -764,25 +772,39 @@ func _evaluate_and_maybe_sail(
+ 	var coarse: Array = []
+ 	for dest_v in ports:
+ 		var dest: StringName = dest_v
+-		if String(dest) == String(from_port):
++		var dest_s: String = String(dest)
++		if dest_s == from_s:
+ 			continue
+ 		if not _can_enter(acct, dest):
++			if diag_on:
++				M1bDiag1794.note_reason(from_s, dest_s, "-", M1bDiag1794.R_ENTRY)
+ 			continue
+ 		if not _draft_ok(sid, dest):
++			if diag_on:
++				M1bDiag1794.note_reason(from_s, dest_s, "-", M1bDiag1794.R_DRAFT)
+ 			continue
+-		var days: int = int(_voyage_days.get("%s|%s" % [String(from_port), String(dest)], 0))
++		var days: int = int(_voyage_days.get("%s|%s" % [from_s, dest_s], 0))
+ 		if days < 1:
++			if diag_on:
++				M1bDiag1794.note_reason(from_s, dest_s, "-", M1bDiag1794.R_NO_VOYAGE)
+ 			continue
+ 		var dest_had_intel := false
+ 		var dest_saw_good := false
+ 		for good_v in goods:
+ 			var good: StringName = good_v
++			var good_s: String = String(good)
+ 			if not _can_trade_good(acct, from_port, good, MarketPricer.SIDE_BUY):
++				if diag_on:
++					M1bDiag1794.note_reason(from_s, dest_s, good_s, M1bDiag1794.R_GOOD_ADMIT)
+ 				continue
+ 			if not _can_trade_good(acct, dest, good, MarketPricer.SIDE_SELL):
++				if diag_on:
++					M1bDiag1794.note_reason(from_s, dest_s, good_s, M1bDiag1794.R_GOOD_ADMIT)
+ 				continue
+-			var market_qty: int = GoodsLedger.get_qty(GoodsLedger.make_market(String(from_port)), good)
++			var market_qty: int = GoodsLedger.get_qty(GoodsLedger.make_market(from_s), good)
+ 			if market_qty < 1:
++				if diag_on:
++					M1bDiag1794.note_reason(from_s, dest_s, good_s, M1bDiag1794.R_MARKET_QTY)
+ 				continue
+ 			var intel: Dictionary = _dest_intel(acct, from_port, dest, good)
+ 			var mid: int = 0
+@@ -801,11 +823,17 @@ func _evaluate_and_maybe_sail(
+ 					)
+ 					if afford_excl >= 1:
+ 						dest_saw_good = true
++					if diag_on:
++						M1bDiag1794.note_reason(from_s, dest_s, good_s, M1bDiag1794.R_NO_INTEL)
+ 					continue
+ 				if not GoodCatalog.is_loaded():
++					if diag_on:
++						M1bDiag1794.note_reason(from_s, dest_s, good_s, M1bDiag1794.R_OTHER)
+ 					continue
+ 				var gd_ex: GoodDef = GoodCatalog.get_good(good)
+ 				if gd_ex == null or gd_ex.base_price_li < 1:
++					if diag_on:
++						M1bDiag1794.note_reason(from_s, dest_s, good_s, M1bDiag1794.R_OTHER)
+ 					continue
+ 				mid = gd_ex.base_price_li
+ 				weeks_v = 0.0
+@@ -817,16 +845,22 @@ func _evaluate_and_maybe_sail(
+ 			if DemandModel.is_loaded() or DemandModel.has_potential_demand_provider():
+ 				weekly = DemandModel.weekly_potential_demand(dest, good)
+ 			if weekly < 1:
++				if diag_on:
++					M1bDiag1794.note_reason(from_s, dest_s, good_s, M1bDiag1794.R_WEEKLY)
+ 				continue ## D-110(g)
+ 			## FRM-SYS17-02／FRM-SYS05-09／D-104(c)④：廉價判斷之後才取可負擔量（惰性）。
+ 			var afford: int = _afford_qty_cached(afford_by_good, acct, from_port, good)
+ 			if afford < 1:
++				if diag_on:
++					M1bDiag1794.note_reason(from_s, dest_s, good_s, M1bDiag1794.R_AFFORD)
+ 				continue
+ 			dest_saw_good = true
+ 			var q: int = mini(mini(afford, free_cap), market_qty)
+ 			if explore:
+ 				q = mini(q, Params.get_int(StringName(PRM_EXPLORE_QTY)))
+ 			if q < 1:
++				if diag_on:
++					M1bDiag1794.note_reason(from_s, dest_s, good_s, M1bDiag1794.R_Q_LT1)
+ 				continue
+ 			var rough_buy: int = mid ## coarse; precise quote later
+ 			## Prefer 1-担 mid as rough unit cost proxy via MarketPricer.mid at origin (public).
+@@ -844,7 +878,10 @@ func _evaluate_and_maybe_sail(
+ 				"weekly": weekly,
+ 				"score": score,
+ 				"rough_buy": rough_buy,
++				"afford": afford,
+ 			})
++			if diag_on:
++				M1bDiag1794.note_reason(from_s, dest_s, good_s, M1bDiag1794.R_PASS)
+ 		if dest_saw_good and not dest_had_intel and not explore:
+ 			excl_dests[String(dest)] = true
+ 	stats["excl_dests"] = excl_dests
+@@ -866,10 +903,14 @@ func _evaluate_and_maybe_sail(
+ 		var days2: int = int(c["voyage_days"])
+ 		var buy_q: Dictionary = MarketPricer.quote(from_port, good2, MarketPricer.SIDE_BUY, q2)
+ 		if buy_q.has(MarketPricer.KEY_ERROR):
++			if diag_on:
++				M1bDiag1794.note_reason(from_s, String(dest2), String(good2), M1bDiag1794.R_QUOTE_ERR)
+ 			continue
+ 		var buy_cost: int = int(buy_q.get(MarketPricer.KEY_TOTAL_LI, 0))
+ 		## Recompute affordable with precise quote.
+ 		if buy_cost > CashLedger.balance(acct):
++			if diag_on:
++				M1bDiag1794.note_reason(from_s, String(dest2), String(good2), M1bDiag1794.R_BUY_COST)
+ 			continue
+ 		var sell_rev: int = _estimate_sell_revenue(
+ 			dest2, good2, q2, int(c["mid_li"]), c.get("weeks", 0.0), int(c["weekly"])
+@@ -897,6 +938,8 @@ func _evaluate_and_maybe_sail(
+ 	if best.is_empty():
+ 		idle_map[String(sid)] = idle + 1
+ 		_clear_plan(t, sid)
++		if diag_on:
++			M1bDiag1794.note_eval_coarse(from_s, tid_s, sid_s, explore, coarse, "", "", false)
+ 		return stats
+ 	var decision: Dictionary
+ 	if explore:
+@@ -915,6 +958,15 @@ func _evaluate_and_maybe_sail(
+ 	if not bool(decision["sail"]):
+ 		idle_map[String(sid)] = int(decision["idle_days_after"])
+ 		_clear_plan(t, sid)
++		if diag_on:
++			M1bDiag1794.note_reason(
++				from_s, String(best.get("port_id", "-")), String(best.get("good_id", "-")),
++				M1bDiag1794.R_DECIDE_IDLE
++			)
++			M1bDiag1794.note_eval_coarse(
++				from_s, tid_s, sid_s, explore, coarse,
++				String(best.get("port_id", "")), String(best.get("good_id", "")), false
++			)
+ 		return stats
+ 	## Execute buy + sail (FRM-SYS17-03 via TradeDesk).
+ 	var dest_f: StringName = best["port_id"]
+@@ -929,13 +981,28 @@ func _evaluate_and_maybe_sail(
+ 		_day_errors.append(_wrap_trade_reject(tid, TradeDesk.last_error()))
+ 		_clear_plan(t, sid)
+ 		idle_map[String(sid)] = idle + 1
++		if diag_on:
++			M1bDiag1794.note_reason(from_s, String(dest_f), String(good_f), M1bDiag1794.R_BUY_FAIL)
++			M1bDiag1794.note_eval_coarse(
++				from_s, tid_s, sid_s, explore, coarse, String(dest_f), String(good_f), false
++			)
+ 		return stats
+ 	var arrival: int = ShipRegistry.sail(acct, sid, dest_f)
+ 	if arrival < 1:
+ 		## Rollback not available as single API — leave goods in hold; clear plan; record.
+ 		_day_errors.append(_err(ERR_SYS17_06, "sail", sid, "sail failed after buy"))
+ 		_clear_plan(t, sid)
++		if diag_on:
++			M1bDiag1794.note_reason(from_s, String(dest_f), String(good_f), M1bDiag1794.R_SAIL_FAIL)
++			M1bDiag1794.note_eval_coarse(
++				from_s, tid_s, sid_s, explore, coarse, String(dest_f), String(good_f), false
++			)
+ 		return stats
++	if diag_on:
++		M1bDiag1794.note_depart(sid_s, from_s)
++		M1bDiag1794.note_eval_coarse(
++			from_s, tid_s, sid_s, explore, coarse, String(dest_f), String(good_f), true
++		)
+ 	var new_plan := {
+ 		"phase": TradeEvaluator.PHASE_OUTBOUND,
+ 		"from_port": from_port,
+@@ -953,6 +1020,7 @@ func _evaluate_and_maybe_sail(
+ 	return stats
+ 
+ 
++
+ func _filter_explore_candidates(candidates: Array, from_port: StringName) -> Array:
+ 	## Prefer destinations with empty offtake history for any candidate good.
+ 	var cold: Array = []
+diff --git a/sim/m1b_diag_1794.gd b/sim/m1b_diag_1794.gd
+new file mode 100644
+index 0000000..96f7dac
+--- /dev/null
++++ b/sim/m1b_diag_1794.gd
+@@ -0,0 +1,442 @@
++class_name M1bDiag1794
++extends RefCounted
++## 17-94 Lane O OBSERVE-PROBE: gated probe (env M1B_DIAG_1794=1).
++## Count + record only. Must not change decisions, sort, RNG, or existing CSVs.
++## Must not issue extra quote / mid_price / max_affordable_qty calls.
++## Outputs under M1B_DIAG_1794_OUT: o-reasons-by-good / o-candidates / o-naha /
++## o-draft-rejections / o-stays.
++
++
++const ENV_FLAG := "M1B_DIAG_1794"
++const ENV_OUT := "M1B_DIAG_1794_OUT"
++
++const R_MARKET_QTY := "skip.market_qty"
++const R_AFFORD := "skip.afford"
++const R_NO_INTEL := "skip.no_intel"
++const R_WEEKLY := "skip.weekly_demand"
++const R_DRAFT := "skip.draft"
++const R_ENTRY := "skip.entry"
++const R_GOOD_ADMIT := "skip.good_admit"
++const R_OTHER := "skip.other"
++const R_NO_VOYAGE := "skip.no_voyage"
++const R_HOLD_FULL := "skip.hold_full"
++const R_Q_LT1 := "skip.q_lt1"
++const R_QUOTE_ERR := "skip.quote_err"
++const R_BUY_COST := "skip.buy_cost"
++const R_DECIDE_IDLE := "skip.decide_idle"
++const R_BUY_FAIL := "skip.buy_fail"
++const R_SAIL_FAIL := "skip.sail_fail"
++const R_PASS := "pass"
++
++const NAHA := "PT-11"
++const DETAIL_SEASONS := [0, 4, 19, 39]
++const SAMPLE_DAYS := [
++	1, 2, 3, 28, 29, 30, 31, 90, 180, 360, 720, 1080, 1800, 2700, 3600
++]
++const TOP_N_CAND := 15
++
++static var _checked: bool = false
++static var _active: bool = false
++static var _out_dir: String = ""
++static var _day: int = 0
++static var _season: int = 0
++static var _tick: int = 0
++
++## season|good|reason → count
++static var _reasons_sg: Dictionary = {}
++## season|port|good|reason → count (only DETAIL_SEASONS)
++static var _reasons_detail: Dictionary = {}
++## season|from|dest → R_DRAFT count
++static var _draft_rej: Dictionary = {}
++## season|port|days → stay count
++static var _stays: Dictionary = {}
++## ship_id → {day, port, season} at arrive
++static var _docked_since: Dictionary = {}
++## candidate CSV rows (sample days only)
++static var _cand_lines: Array = []
++## naha CSV rows (every eval with coarse)
++static var _naha_lines: Array = []
++static var _sample_day_set: Dictionary = {}
++
++
++static func is_active() -> bool:
++	if not _checked:
++		_checked = true
++		_active = OS.get_environment(ENV_FLAG) == "1"
++		_out_dir = String(OS.get_environment(ENV_OUT)).strip_edges()
++		_sample_day_set.clear()
++		for d in SAMPLE_DAYS:
++			_sample_day_set[int(d)] = true
++		if _active:
++			var out_s: String = _out_dir if not _out_dir.is_empty() else "(stdout-only)"
++			print("DIAG_1794: enabled out=%s" % out_s)
++	return _active
++
++
++static func reset() -> void:
++	_checked = false
++	_active = false
++	_out_dir = ""
++	_day = 0
++	_season = 0
++	_tick = 0
++	_reasons_sg.clear()
++	_reasons_detail.clear()
++	_draft_rej.clear()
++	_stays.clear()
++	_docked_since.clear()
++	_cand_lines.clear()
++	_naha_lines.clear()
++	_sample_day_set.clear()
++
++
++static func begin_from_env() -> void:
++	reset()
++	_checked = false
++	is_active()
++
++
++static func set_day(day: int) -> void:
++	if not is_active():
++		return
++	_day = day
++	if Clock != null:
++		_season = int(Clock.season_index)
++		_tick = int(Clock.tick)
++
++
++static func note_reason(from_port: String, dest: String, good: String, reason: String) -> void:
++	if not is_active():
++		return
++	var g: String = good if not good.is_empty() else "-"
++	var key_sg := "%d|%s|%s" % [_season, g, reason]
++	_inc(_reasons_sg, key_sg, 1)
++	if DETAIL_SEASONS.has(_season):
++		var port: String = from_port if not from_port.is_empty() else "-"
++		var key_d := "%d|%s|%s|%s" % [_season, port, g, reason]
++		_inc(_reasons_detail, key_d, 1)
++	if reason == R_DRAFT and from_port != "-" and dest != "-" and not dest.is_empty():
++		_inc(_draft_rej, "%d|%s|%s" % [_season, from_port, dest], 1)
++
++
++static func note_arrive(day: int, tick: int, sid: String, port: String, _from_port: String) -> void:
++	if not is_active():
++		return
++	var season: int = int(Clock.season_index) if Clock != null else _season
++	_docked_since[sid] = {"day": day, "port": port, "season": season, "tick": tick}
++
++
++static func note_depart(sid: String, from_port: String) -> void:
++	if not is_active():
++		return
++	if not _docked_since.has(sid):
++		return
++	var ds: Dictionary = _docked_since[sid]
++	var stay_port: String = String(ds.get("port", from_port))
++	var since: int = int(ds.get("day", _day))
++	var stay_days: int = _day - since
++	if stay_days < 0:
++		stay_days = 0
++	## Season of the stay interval = season at depart (Owner: 每季).
++	_inc(_stays, "%d|%s|%d" % [_season, stay_port, stay_days], 1)
++	_docked_since.erase(sid)
++
++
++## After coarse list is built+sorted; decision fields optional (dest/good of sailed pick).
++static func note_eval_coarse(
++	from_port: String,
++	tid: String,
++	sid: String,
++	explore: bool,
++	coarse_sorted: Array,
++	picked_dest: String,
++	picked_good: String,
++	did_sail: bool
++) -> void:
++	if not is_active():
++		return
++	_note_naha(from_port, tid, sid, explore, coarse_sorted)
++	if not _sample_day_set.has(_day):
++		return
++	_note_candidates(
++		from_port, tid, sid, explore, coarse_sorted, picked_dest, picked_good, did_sail
++	)
++
++
++static func finish() -> void:
++	if not is_active():
++		return
++	print(
++		"DIAG_1794: writing probe files day=%d season=%d reasons=%d cand=%d naha=%d draft=%d stays=%d"
++		% [
++			_day,
++			_season,
++			_reasons_sg.size(),
++			_cand_lines.size(),
++			_naha_lines.size(),
++			_draft_rej.size(),
++			_stays.size(),
++		]
++	)
++	var abs_dir: String = _out_dir
++	if abs_dir.is_empty():
++		print("DIAG_1794: no M1B_DIAG_1794_OUT; stdout summaries only")
++		_print_summaries()
++		return
++	if not abs_dir.is_absolute_path():
++		abs_dir = ProjectSettings.globalize_path("res://").trim_suffix("/").path_join(abs_dir)
++	DirAccess.make_dir_recursive_absolute(abs_dir)
++	_write_text(abs_dir.path_join("o-reasons-by-good.csv"), _fmt_reasons())
++	_write_text(abs_dir.path_join("o-reasons-detail-seasons.csv"), _fmt_reasons_detail())
++	_write_text(abs_dir.path_join("o-candidates.csv"), _fmt_candidates())
++	_write_text(abs_dir.path_join("o-naha.csv"), _fmt_naha())
++	_write_text(abs_dir.path_join("o-draft-rejections.csv"), _fmt_draft())
++	_write_text(abs_dir.path_join("o-stays.csv"), _fmt_stays())
++	print("DIAG_1794: wrote under %s" % abs_dir)
++
++
++static func _note_naha(
++	from_port: String, tid: String, sid: String, explore: bool, coarse_sorted: Array
++) -> void:
++	var naha_rank := -1
++	var naha_score := 0
++	var rank3_score := 0
++	var has_rank3 := false
++	var naha_good := "-"
++	var naha_qty := 0
++	for i in range(coarse_sorted.size()):
++		var c: Dictionary = coarse_sorted[i]
++		if i == 2:
++			rank3_score = int(c.get("score", 0))
++			has_rank3 = true
++		if naha_rank < 0 and String(c.get("port_id", "")) == NAHA:
++			naha_rank = i + 1
++			naha_score = int(c.get("score", 0))
++			naha_good = String(c.get("good_id", "-"))
++			naha_qty = int(c.get("qty", 0))
++	var diff_s := ""
++	if naha_rank >= 1 and has_rank3:
++		diff_s = str(naha_score - rank3_score)
++	elif naha_rank >= 1:
++		diff_s = "NA"
++	else:
++		diff_s = "ABSENT"
++	_naha_lines.append(
++		"%d,%d,%s,%s,%s,%d,%d,%s,%d,%d,%s,%s"
++		% [
++			_day,
++			_season,
++			from_port,
++			tid,
++			sid,
++			1 if explore else 0,
++			coarse_sorted.size(),
++			str(naha_rank) if naha_rank >= 1 else "ABSENT",
++			naha_score,
++			naha_qty,
++			naha_good,
++			diff_s,
++		]
++	)
++
++
++static func _note_candidates(
++	from_port: String,
++	tid: String,
++	sid: String,
++	explore: bool,
++	coarse_sorted: Array,
++	picked_dest: String,
++	picked_good: String,
++	did_sail: bool
++) -> void:
++	var top_dests: Dictionary = {}
++	var n: int = mini(TOP_N_CAND, coarse_sorted.size())
++	for i in range(n):
++		var c: Dictionary = coarse_sorted[i]
++		var dest: String = String(c.get("port_id", ""))
++		top_dests[dest] = true
++		var picked := 0
++		if (
++			did_sail
++			and dest == picked_dest
++			and String(c.get("good_id", "")) == picked_good
++		):
++			picked = 1
++		_cand_lines.append(
++			_cand_row(
++				i + 1,
++				from_port,
++				tid,
++				sid,
++				explore,
++				c,
++				picked
++			)
++		)
++	## Destinations not in top 15: one best row each with rank=-1.
++	var best_by_dest: Dictionary = {}
++	for i in range(coarse_sorted.size()):
++		var c2: Dictionary = coarse_sorted[i]
++		var d2: String = String(c2.get("port_id", ""))
++		if top_dests.has(d2):
++			continue
++		if best_by_dest.has(d2):
++			continue
++		best_by_dest[d2] = c2
++	var dest_keys: Array = best_by_dest.keys()
++	dest_keys.sort()
++	for d3 in dest_keys:
++		var c3: Dictionary = best_by_dest[d3]
++		var picked3 := 0
++		if (
++			did_sail
++			and d3 == picked_dest
++			and String(c3.get("good_id", "")) == picked_good
++		):
++			picked3 = 1
++		_cand_lines.append(
++			_cand_row(-1, from_port, tid, sid, explore, c3, picked3)
++		)
++
++
++static func _cand_row(
++	rank: int,
++	from_port: String,
++	tid: String,
++	sid: String,
++	explore: bool,
++	c: Dictionary,
++	picked: int
++) -> String:
++	return "%d,%s,%s,%s,%d,%d,%s,%s,%d,%d,%d,%d,%d,%d" % [
++		_day,
++		sid,
++		tid,
++		from_port,
++		1 if explore else 0,
++		rank,
++		String(c.get("port_id", "")),
++		String(c.get("good_id", "")),
++		int(c.get("qty", 0)),
++		int(c.get("score", 0)),
++		int(c.get("mid_li", 0)),
++		int(c.get("weekly", 0)),
++		int(c.get("afford", 0)),
++		picked,
++	]
++
++
++static func _fmt_reasons() -> String:
++	var lines: Array = []
++	lines.append("o-reasons-by-good.csv")
++	lines.append("season,good,reason,count")
++	var keys: Array = _reasons_sg.keys()
++	keys.sort()
++	for k in keys:
++		var parts: PackedStringArray = String(k).split("|")
++		if parts.size() < 3:
++			continue
++		lines.append("%s,%s,%s,%d" % [parts[0], parts[1], parts[2], int(_reasons_sg[k])])
++	return "\n".join(lines) + "\n"
++
++
++static func _fmt_reasons_detail() -> String:
++	var lines: Array = []
++	lines.append("o-reasons-detail-seasons.csv")
++	lines.append("season,port,good,reason,count")
++	var keys: Array = _reasons_detail.keys()
++	keys.sort()
++	for k in keys:
++		var parts: PackedStringArray = String(k).split("|")
++		if parts.size() < 4:
++			continue
++		lines.append(
++			"%s,%s,%s,%s,%d" % [parts[0], parts[1], parts[2], parts[3], int(_reasons_detail[k])]
++		)
++	return "\n".join(lines) + "\n"
++
++
++static func _fmt_candidates() -> String:
++	var lines: Array = []
++	lines.append("o-candidates.csv")
++	lines.append(
++		"day,ship_id,tid,from,explore,cand_rank,dest,good,qty,score,mid_li,weekly,afford,picked"
++	)
++	for row in _cand_lines:
++		lines.append(String(row))
++	return "\n".join(lines) + "\n"
++
++
++static func _fmt_naha() -> String:
++	var lines: Array = []
++	lines.append("o-naha.csv")
++	lines.append(
++		"day,season,from,tid,sid,explore,coarse_n,naha_rank,naha_score,naha_qty,naha_good,score_minus_rank3"
++	)
++	## Rank histogram summary first (facts only).
++	var hist: Dictionary = {}
++	for row in _naha_lines:
++		var parts: PackedStringArray = String(row).split(",")
++		if parts.size() < 8:
++			continue
++		var rk: String = parts[7]
++		_inc(hist, rk, 1)
++	lines.append("# hist_rank,count")
++	var hk: Array = hist.keys()
++	hk.sort()
++	for h in hk:
++		lines.append("# %s,%d" % [h, int(hist[h])])
++	lines.append("# rows_begin")
++	for row2 in _naha_lines:
++		lines.append(String(row2))
++	return "\n".join(lines) + "\n"
++
++
++static func _fmt_draft() -> String:
++	var lines: Array = []
++	lines.append("o-draft-rejections.csv")
++	lines.append("season,from,dest,count")
++	var keys: Array = _draft_rej.keys()
++	keys.sort()
++	for k in keys:
++		var parts: PackedStringArray = String(k).split("|")
++		if parts.size() < 3:
++			continue
++		lines.append("%s,%s,%s,%d" % [parts[0], parts[1], parts[2], int(_draft_rej[k])])
++	return "\n".join(lines) + "\n"
++
++
++static func _fmt_stays() -> String:
++	var lines: Array = []
++	lines.append("o-stays.csv")
++	lines.append("season,port,stay_days,count")
++	var keys: Array = _stays.keys()
++	keys.sort()
++	for k in keys:
++		var parts: PackedStringArray = String(k).split("|")
++		if parts.size() < 3:
++			continue
++		lines.append("%s,%s,%s,%d" % [parts[0], parts[1], parts[2], int(_stays[k])])
++	return "\n".join(lines) + "\n"
++
++
++static func _print_summaries() -> void:
++	print("DIAG_1794_SUMMARY reasons_keys=%d" % _reasons_sg.size())
++	print("DIAG_1794_SUMMARY draft_keys=%d" % _draft_rej.size())
++	print("DIAG_1794_SUMMARY stay_keys=%d" % _stays.size())
++	print("DIAG_1794_SUMMARY cand_rows=%d" % _cand_lines.size())
++	print("DIAG_1794_SUMMARY naha_rows=%d" % _naha_lines.size())
++
++
++static func _inc(d: Dictionary, key: String, n: int) -> void:
++	d[key] = int(d.get(key, 0)) + n
++
++
++static func _write_text(path: String, text: String) -> void:
++	var f := FileAccess.open(path, FileAccess.WRITE)
++	if f == null:
++		push_error("m1b_diag_1794: cannot write %s" % path)
++		return
++	f.store_string(text)
++	f.close()
+diff --git a/sim/m1b_diag_1794.gd.uid b/sim/m1b_diag_1794.gd.uid
+new file mode 100644
+index 0000000..17adb5f
+--- /dev/null
++++ b/sim/m1b_diag_1794.gd.uid
+@@ -0,0 +1 @@
++uid://s94mfbzmv7lw7
+diff --git a/sim/sim_engine.gd b/sim/sim_engine.gd
+index 72ae877..a103d12 100644
+--- a/sim/sim_engine.gd
++++ b/sim/sim_engine.gd
+@@ -158,6 +158,8 @@ func _run_one_job(
+ 	var diag_z := M1bDiagZ.new()
+ 	diag_z.begin_from_env()
+ 	TraderRegistry.set_diag_z(diag_z if diag_z.is_active() else null)
++	## 17-94 Lane O: gated observe probe (env M1B_DIAG_1794=1); no behaviour change when off.
++	M1bDiag1794.begin_from_env()
+ 
+ 	# D-60f／D-63b: sim expects successful boot → inject fixtures（not formal always-allow）.
+ 	# D-120(f): QUAL_OPEN＝1 → SimQualificationOpenFixture (sim/ only); else deny-all.
+@@ -194,6 +196,7 @@ func _run_one_job(
+ 		diag_z.record_roster_after_boot()
+ 		diag_z.finish()
+ 		TraderRegistry.set_diag_z(null)
++		M1bDiag1794.finish()
+ 		acc.disconnect_ledger()
+ 		sampler.disconnect_unmet()
+ 		var reason: String = "%s: boot failed: %s" % [ERR_SYS23_07, str(boot_errors)]
+@@ -217,6 +220,7 @@ func _run_one_job(
+ 		if not bool(conv.get("ok", false)):
+ 			diag_z.finish()
+ 			TraderRegistry.set_diag_z(null)
++			M1bDiag1794.finish()
+ 			acc.disconnect_ledger()
+ 			sampler.disconnect_unmet()
+ 			return {
+@@ -295,6 +299,7 @@ func _run_one_job(
+ 		_emit_season_progress(si_final, total_days, days_per_season, seasons_y, sampler)
+ 	diag_z.finish()
+ 	TraderRegistry.set_diag_z(null)
++	M1bDiag1794.finish()
+ 	acc.disconnect_ledger()
+ 	sampler.disconnect_unmet()
+ 	if GoodsLedger.conservation_violated.is_connected(sampler.on_conservation):

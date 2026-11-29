@@ -1,0 +1,72 @@
+sim_runner_snip.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+sim_runner: scenario_id=Za_G0_A0 jobs=1 inline=true
+sim_runner_inline_job: user://sim_jobs/job_0.json
+DIAG_1794: enabled out=out/m1b_observe/o-d360-s1-dm/probe
+DAY_PROGRESS day=1 total=360
+DAY_PROGRESS day=2 total=360
+DAY_PROGRESS day=3 total=360
+DAY_PROGRESS day=4 total=360
+DAY_PROGRESS day=5 total=360
+DAY_PROGRESS day=6 total=360
+DAY_PROGRESS day=7 total=360
+DAY_PROGRESS day=8 total=360
+DAY_PROGRESS day=9 total=360
+DAY_PROGRESS day=10 total=360
+DAY_PROGRESS day=11 total=360
+DAY_PROGRESS day=12 total=360
+DAY_PROGRESS day=13 total=360
+DAY_PROGRESS day=14 total=360
+DAY_PROGRESS day=15 total=360
+DAY_PROGRESS day=16 total=360
+DAY_PROGRESS day=17 total=360
+DAY_PROGRESS day=18 total=360
+DAY_PROGRESS day=19 total=360
+DAY_PROGRESS day=20 total=360
+DAY_PROGRESS day=21 total=360
+DAY_PROGRESS day=22 total=360
+DAY_PROGRESS day=23 total=360
+DAY_PROGRESS day=24 total=360
+DAY_PROGRESS day=25 total=360
+...
+DAY_PROGRESS day=327 total=360
+DAY_PROGRESS day=328 total=360
+DAY_PROGRESS day=329 total=360
+DAY_PROGRESS day=330 total=360
+DAY_PROGRESS day=331 total=360
+DAY_PROGRESS day=332 total=360
+DAY_PROGRESS day=333 total=360
+DAY_PROGRESS day=334 total=360
+DAY_PROGRESS day=335 total=360
+DAY_PROGRESS day=336 total=360
+DAY_PROGRESS day=337 total=360
+DAY_PROGRESS day=338 total=360
+DAY_PROGRESS day=339 total=360
+DAY_PROGRESS day=340 total=360
+DAY_PROGRESS day=341 total=360
+DAY_PROGRESS day=342 total=360
+DAY_PROGRESS day=343 total=360
+DAY_PROGRESS day=344 total=360
+DAY_PROGRESS day=345 total=360
+DAY_PROGRESS day=346 total=360
+DAY_PROGRESS day=347 total=360
+DAY_PROGRESS day=348 total=360
+DAY_PROGRESS day=349 total=360
+DAY_PROGRESS day=350 total=360
+DAY_PROGRESS day=351 total=360
+DAY_PROGRESS day=352 total=360
+DAY_PROGRESS day=353 total=360
+DAY_PROGRESS day=354 total=360
+DAY_PROGRESS day=355 total=360
+DAY_PROGRESS day=356 total=360
+DAY_PROGRESS day=357 total=360
+DAY_PROGRESS day=358 total=360
+DAY_PROGRESS day=359 total=360
+PROGRESS pct=100 all_pct=100 group=1/1 Za_G0_A0 y=1 q=4 elapsed=0:39 eta=0:00 pop=33691 sails_cum=10075
+DAY_PROGRESS day=360 total=360
+PROGRESS pct=100 all_pct=100 group=1/1 Za_G0_A0 y=1 q=4 elapsed=0:39 eta=0:00 pop=33691 sails_cum=10075
+DIAG_1794: writing probe files day=360 season=3 reasons=533 cand=28233 naha=58312 draft=110 stays=1302
+DIAG_1794: wrote under /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_observe/o-d360-s1-dm/probe
+sim_runner: wrote outputs under user://sim_out/Za_G0_A0/
+sim_runner: copied outputs to /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_observe/o-d360-s1-dm

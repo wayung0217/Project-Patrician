@@ -1,0 +1,23 @@
+o-reasons-detail-4.txt
+SOURCE=O-a o-d3600-s1 seasons 0/4/19/39
+PART=4/4
+TOTAL_LINES=3510
+season,port,good,reason,count
+4,PT-16,GD-019,skip.decide_idle,22
+4,PT-16,GD-019,skip.market_qty,1680
+4,PT-16,GD-019,skip.no_intel,2145
+4,PT-16,GD-020,pass,868
+4,PT-16,GD-020,skip.decide_idle,13
+4,PT-16,GD-020,skip.market_qty,675
+4,PT-16,GD-020,skip.no_intel,2867
+4,PT-16,GD-021,skip.market_qty,4410
+4,PT-16,GD-022,skip.market_qty,4410
+4,PT-16,GD-023,skip.market_qty,4410
+4,PT-16,GD-024,skip.market_qty,4410
+4,PT-16,GD-025,skip.market_qty,4410
+4,PT-16,GD-026,skip.market_qty,4410
+4,PT-16,GD-027,pass,17
+4,PT-16,GD-027,skip.market_qty,4350
+4,PT-16,GD-027,skip.no_intel,39
+4,PT-16,GD-027,skip.weekly_demand,4
+4,PT-16,GD-028,skip.market_qty,4410

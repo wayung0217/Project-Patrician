@@ -1,0 +1,72 @@
+sim_runner_snip.log
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+sim_runner: scenario_id=Za_G0_A0 jobs=1 inline=true
+sim_runner_inline_job: user://sim_jobs/job_0.json
+DIAG_1794: enabled out=out/m1b_observe/o-d3600-s1/probe
+DAY_PROGRESS day=1 total=3600
+DAY_PROGRESS day=2 total=3600
+DAY_PROGRESS day=3 total=3600
+DAY_PROGRESS day=4 total=3600
+DAY_PROGRESS day=5 total=3600
+DAY_PROGRESS day=6 total=3600
+DAY_PROGRESS day=7 total=3600
+DAY_PROGRESS day=8 total=3600
+DAY_PROGRESS day=9 total=3600
+DAY_PROGRESS day=10 total=3600
+DAY_PROGRESS day=11 total=3600
+DAY_PROGRESS day=12 total=3600
+DAY_PROGRESS day=13 total=3600
+DAY_PROGRESS day=14 total=3600
+DAY_PROGRESS day=15 total=3600
+DAY_PROGRESS day=16 total=3600
+DAY_PROGRESS day=17 total=3600
+DAY_PROGRESS day=18 total=3600
+DAY_PROGRESS day=19 total=3600
+DAY_PROGRESS day=20 total=3600
+DAY_PROGRESS day=21 total=3600
+DAY_PROGRESS day=22 total=3600
+DAY_PROGRESS day=23 total=3600
+DAY_PROGRESS day=24 total=3600
+DAY_PROGRESS day=25 total=3600
+...
+DAY_PROGRESS day=3567 total=3600
+DAY_PROGRESS day=3568 total=3600
+DAY_PROGRESS day=3569 total=3600
+DAY_PROGRESS day=3570 total=3600
+DAY_PROGRESS day=3571 total=3600
+DAY_PROGRESS day=3572 total=3600
+DAY_PROGRESS day=3573 total=3600
+DAY_PROGRESS day=3574 total=3600
+DAY_PROGRESS day=3575 total=3600
+DAY_PROGRESS day=3576 total=3600
+DAY_PROGRESS day=3577 total=3600
+DAY_PROGRESS day=3578 total=3600
+DAY_PROGRESS day=3579 total=3600
+DAY_PROGRESS day=3580 total=3600
+DAY_PROGRESS day=3581 total=3600
+DAY_PROGRESS day=3582 total=3600
+DAY_PROGRESS day=3583 total=3600
+DAY_PROGRESS day=3584 total=3600
+DAY_PROGRESS day=3585 total=3600
+DAY_PROGRESS day=3586 total=3600
+DAY_PROGRESS day=3587 total=3600
+DAY_PROGRESS day=3588 total=3600
+DAY_PROGRESS day=3589 total=3600
+DAY_PROGRESS day=3590 total=3600
+DAY_PROGRESS day=3591 total=3600
+DAY_PROGRESS day=3592 total=3600
+DAY_PROGRESS day=3593 total=3600
+DAY_PROGRESS day=3594 total=3600
+DAY_PROGRESS day=3595 total=3600
+DAY_PROGRESS day=3596 total=3600
+DAY_PROGRESS day=3597 total=3600
+DAY_PROGRESS day=3598 total=3600
+DAY_PROGRESS day=3599 total=3600
+PROGRESS pct=100 all_pct=100 group=1/1 Za_G0_A0 y=10 q=4 elapsed=2:10 eta=0:00 pop=33156 sails_cum=37048
+DAY_PROGRESS day=3600 total=3600
+PROGRESS pct=100 all_pct=100 group=1/1 Za_G0_A0 y=10 q=4 elapsed=2:10 eta=0:00 pop=33156 sails_cum=37048
+DIAG_1794: writing probe files day=3600 season=39 reasons=4502 cand=17251 naha=238713 draft=0 stays=7626
+DIAG_1794: wrote under /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_observe/o-d3600-s1/probe
+sim_runner: wrote outputs under user://sim_out/Za_G0_A0/
+sim_runner: copied outputs to /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_observe/o-d3600-s1

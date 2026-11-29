@@ -1,0 +1,18 @@
+lane.txt
+LANE=O
+NAME=OBSERVE-PROBE
+PACK=overnight-17-94-O
+ORPHAN=review/overnight-17-94-O
+BRANCH_OA=observe-1794-o
+BRANCH_OB=observe-1794-o-b
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+OA_HEAD=cad04749f4519af86933f005a7e0d2f8350b29ee
+OB_HEAD=c50c220963e11464454675b73867b42e9c0e31e4
+PROBE=M1B_DIAG_1794=1
+O_A=3600×s1 @pin+probe RUN=46211561245 success
+O_B=360×s1 local D+M+probe RUN=46214823330 success
+O4_EQUAL=True (standard outputs vs 17-93-L d3600-s1; summary sans elapsed_ms)
+NO_PR=yes
+NO_MERGE=yes
+CSV_FREE=yes
+TEMP_BRANCHES_TO_DELETE=observe-1794-o observe-1794-o-b

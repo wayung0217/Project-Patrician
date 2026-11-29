@@ -1,0 +1,11 @@
+o-dm-merge.txt
+SOURCE=local_merge_on_observe-1794-o-b
+NOT_PUSHED_AS=integ-dm-1794
+BASE=25a398492fa568a223fb4802adbb4f15bc40bcbb
+D_HEAD=abcce0e0ad0e6bbe08236012226d5f8a7f8d4510
+M_HEAD=de2ab9bc310a8f58bcc70db0e9c65ec35b78ad99
+MERGE_DM=8c225a70a849f45dfa1b63b716f3b2912c77e4c6
+PROBE_CHERRY=8a3fe37
+O_B_HEAD=c50c220963e11464454675b73867b42e9c0e31e4
+BRANCH=observe-1794-o-b
+WORKFLOW=.github/workflows/observe-1794-o-b.yml
