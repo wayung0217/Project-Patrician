@@ -724,6 +724,11 @@ func _process_ship_day(tid: StringName, sid: StringName, day: int, explore: bool
 		if StringName(plan.get("phase", &"")) == TradeEvaluator.PHASE_OUTBOUND:
 			return empty
 	## Idle docked → evaluate.
+	if M1bRule1797.is_on():
+		var t0: int = Time.get_ticks_usec()
+		var st: Dictionary = _evaluate_and_maybe_sail(tid, sid, t, info, explore)
+		M1bRule1797.note_eval(day, Time.get_ticks_usec() - t0, int(st.get("evaluable", 0)))
+		return st
 	return _evaluate_and_maybe_sail(tid, sid, t, info, explore)
 
 
@@ -922,7 +927,7 @@ func _evaluate_and_maybe_sail(
 				dest2, good2, q2, int(c["mid_li"]), c.get("weeks", 0.0), int(c["weekly"])
 			)
 			var profit: int = TradeEvaluator.daily_marginal_profit(sell_rev, buy_cost, TAX_LI, days2)
-			candidates.append({
+			var cand := {
 				"port_id": dest2,
 				"good_id": good2,
 				"qty": q2,
@@ -930,10 +935,19 @@ func _evaluate_and_maybe_sail(
 				"daily_profit_li": profit,
 				"buy_cost_li": buy_cost,
 				"sell_revenue_li": sell_rev,
-			})
+			}
+			## 17-97 RULE R1/R2: extra sort_key only when arm on (non-explore branch).
+			if M1bRule1797.is_relief_sort():
+				cand["sort_key"] = _relief_sort_key(c, dest2, good2, q2, days2, sid)
+			candidates.append(cand)
 	stats["evaluable"] = candidates.size()
 
-	var best: Dictionary = TradeEvaluator.pick_best_candidate(candidates)
+	var best: Dictionary
+	if M1bRule1797.is_relief_sort() and not explore:
+		best = TradeEvaluator.pick_best_candidate_by_key(candidates, "sort_key")
+		M1bRule1797.note_relief_pick()
+	else:
+		best = TradeEvaluator.pick_best_candidate(candidates)
 	var profit_min: int = Params.get_int(StringName(PRM_PROFIT_MIN))
 	var idle_max: int = Params.get_int(StringName(PRM_IDLE_MAX))
 	var loss_tol: int = Params.get_int(StringName(PRM_LOSS_TOL))
@@ -1009,6 +1023,65 @@ func _filter_explore_candidates(candidates: Array, from_port: StringName) -> Arr
 		if wq == 0:
 			cold.append(c)
 	return cold if not cold.is_empty() else candidates
+
+
+func _relief_sort_key(
+	coarse_row: Dictionary,
+	dest: StringName,
+	good: StringName,
+	qty: int,
+	voyage_days: int,
+	skip_sid: StringName
+) -> int:
+	## 17-97 RULE: relief/days. Formula in rule-design.txt.
+	var weeks_f: float = 0.0
+	var wv: Variant = coarse_row.get("weeks", 0.0)
+	if wv != null and typeof(wv) in [TYPE_FLOAT, TYPE_INT]:
+		weeks_f = float(wv)
+	var weekly_i: int = int(coarse_row.get("weekly", 0))
+	var dest_stock: int = maxi(0, roundi(weeks_f * float(weekly_i)))
+	var three_week: int = 3 * weekly_i
+	var shortage: int = maxi(0, three_week - dest_stock)
+	if M1bRule1797.is_r2():
+		shortage = maxi(0, shortage - _in_transit_claim(dest, good, skip_sid))
+	var relief: int = mini(qty, shortage)
+	return TradeEvaluator.daily_marginal_profit(relief, 0, 0, voyage_days)
+
+
+func _in_transit_claim(dest: StringName, good: StringName, skip_sid: StringName) -> int:
+	## Public TraderRegistry + ShipRegistry queries (rule-design R2).
+	var acc := 0
+	var dest_s := String(dest)
+	var good_s := String(good)
+	var skip_s := String(skip_sid)
+	for tid in all_trader_ids():
+		var tv: Variant = get_trader(tid)
+		if tv == null or typeof(tv) != TYPE_DICTIONARY:
+			M1bRule1797.note_r2_gap()
+			continue
+		var td: Dictionary = tv
+		var sids: Array = td.get("ship_ids", [])
+		var plans: Dictionary = td.get("plans", {})
+		for sid_v in sids:
+			if String(sid_v) == skip_s:
+				continue
+			var info: Dictionary = ShipRegistry.ship_info(sid_v)
+			if info.is_empty():
+				M1bRule1797.note_r2_gap()
+				continue
+			if StringName(info.get("state", &"")) != Ship.STATE_SAILING:
+				continue
+			if String(info.get("dest_port", "")) != dest_s:
+				continue
+			var plan: Dictionary = plans.get(String(sid_v), {})
+			if plan.is_empty() or String(plan.get("good_id", "")) != good_s:
+				M1bRule1797.note_r2_gap()
+				continue
+			if StringName(plan.get("phase", &"")) != TradeEvaluator.PHASE_OUTBOUND:
+				M1bRule1797.note_r2_gap()
+				continue
+			acc += int(plan.get("qty", 0))
+	return acc
 
 
 func _cache_explore_gaps(day: int) -> void:

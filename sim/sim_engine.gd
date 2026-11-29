@@ -160,6 +160,8 @@ func _run_one_job(
 	TraderRegistry.set_diag_z(diag_z if diag_z.is_active() else null)
 	## 17-96 Lane Y: gated flow probe (env M1B_FLOW_1796=1); no behaviour change when off.
 	M1bFlow1796.begin_from_env()
+	## 17-97 RULE: gated R1/R2 sort + R3 timing (env M1B_RULE_1797); no behaviour change when off.
+	M1bRule1797.begin_from_env()
 
 	# D-60f／D-63b: sim expects successful boot → inject fixtures（not formal always-allow）.
 	# D-120(f): QUAL_OPEN＝1 → SimQualificationOpenFixture (sim/ only); else deny-all.
@@ -196,6 +198,7 @@ func _run_one_job(
 		diag_z.record_roster_after_boot()
 		diag_z.finish()
 		M1bFlow1796.finish()
+		M1bRule1797.finish()
 		TraderRegistry.set_diag_z(null)
 		acc.disconnect_ledger()
 		sampler.disconnect_unmet()
@@ -220,6 +223,7 @@ func _run_one_job(
 		if not bool(conv.get("ok", false)):
 			diag_z.finish()
 			M1bFlow1796.finish()
+			M1bRule1797.finish()
 			TraderRegistry.set_diag_z(null)
 			acc.disconnect_ledger()
 			sampler.disconnect_unmet()
@@ -299,6 +303,7 @@ func _run_one_job(
 		_emit_season_progress(si_final, total_days, days_per_season, seasons_y, sampler)
 	diag_z.finish()
 	M1bFlow1796.finish()
+	M1bRule1797.finish()
 	TraderRegistry.set_diag_z(null)
 	acc.disconnect_ledger()
 	sampler.disconnect_unmet()

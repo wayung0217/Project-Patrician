@@ -71,13 +71,18 @@ static func decide_sail_or_idle(
 ## FRM-SYS17-09: pick best candidate; ties → (port_id, good_id) ascending.
 ## candidates: Array[{port_id, good_id, daily_profit_li, ...}]
 static func pick_best_candidate(candidates: Array) -> Dictionary:
+	return pick_best_candidate_by_key(candidates, "daily_profit_li")
+
+
+## 17-97 RULE: same tie-break; sort key is an int field name (e.g. sort_key).
+static func pick_best_candidate_by_key(candidates: Array, key: String) -> Dictionary:
 	if candidates.is_empty():
 		return {}
 	var best: Dictionary = candidates[0]
 	for i in range(1, candidates.size()):
 		var c: Dictionary = candidates[i]
-		var bp: int = int(best.get("daily_profit_li", 0))
-		var cp: int = int(c.get("daily_profit_li", 0))
+		var bp: int = int(best.get(key, 0))
+		var cp: int = int(c.get(key, 0))
 		if cp > bp:
 			best = c
 			continue
