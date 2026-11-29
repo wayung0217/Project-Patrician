@@ -1,3 +1,4 @@
+FILES_TOTAL.txt
 artifacts/A0_d360_s1/commit_sha.txt
 artifacts/A0_d360_s1/day_progress_tail.log
 artifacts/A0_d360_s1/obs_ext.csv
@@ -245,6 +246,7 @@ artifacts/n0-smoke/summary.csv
 artifacts/n0-smoke/trader_summary.csv
 failed-runs.txt
 lane.txt
+ls-tree.txt
 n-method.txt
 n-metrics.csv
 n-ports-by-season.csv
