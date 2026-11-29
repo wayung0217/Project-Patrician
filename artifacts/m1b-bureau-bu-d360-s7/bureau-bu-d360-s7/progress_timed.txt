@@ -1,0 +1,739 @@
+progress_timed.txt
+START utc=2026-11-29T19:41:17Z epoch=1795981277 days=360 seed=7 commit=a934ece7299b40d00e9924e9e03293d377373a2e job=BU-s7 arm=1
+2026-11-29T19:41:17Z Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+2026-11-29T19:41:17Z 
+2026-11-29T19:41:18Z sim_runner: scenario_id=Za_G0_A0 jobs=1 inline=true
+2026-11-29T19:41:18Z sim_runner_inline_job: user://sim_jobs/job_0.json
+2026-11-29T19:41:18Z FLOW_1796: enabled out=out/m1b_bureau/bureau-bu-d360-s7/probe
+2026-11-29T19:41:18Z BUREAU_1797: enabled arm=1 cap_ratio=6000/36250 out=out/m1b_bureau/bureau-bu-d360-s7/bureau
+2026-11-29T19:41:19Z BUREAU_1797_BOOT ships=24 grant=240000000 ratio=6000/36250 ports_rr=14
+2026-11-29T19:42:12Z BUREAU_1797 day=1 rebuild=1 msec=80 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:42:12Z DAY_PROGRESS day=1 total=360
+2026-11-29T19:42:20Z BUREAU_1797 day=2 rebuild=0 msec=0 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:42:20Z DAY_PROGRESS day=2 total=360
+2026-11-29T19:42:27Z BUREAU_1797 day=3 rebuild=0 msec=0 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:42:27Z DAY_PROGRESS day=3 total=360
+2026-11-29T19:42:35Z BUREAU_1797 day=4 rebuild=0 msec=0 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:42:35Z DAY_PROGRESS day=4 total=360
+2026-11-29T19:42:43Z BUREAU_1797 day=5 rebuild=0 msec=0 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:42:43Z DAY_PROGRESS day=5 total=360
+2026-11-29T19:42:51Z BUREAU_1797 day=6 rebuild=0 msec=0 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:42:51Z DAY_PROGRESS day=6 total=360
+2026-11-29T19:42:58Z BUREAU_1797 day=7 rebuild=0 msec=0 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:42:58Z DAY_PROGRESS day=7 total=360
+2026-11-29T19:43:06Z BUREAU_1797 day=8 rebuild=1 msec=200 assign=4 sail=4 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:43:06Z DAY_PROGRESS day=8 total=360
+2026-11-29T19:43:13Z BUREAU_1797 day=9 rebuild=0 msec=1 assign=0 sail=0 sell=2 ships=24 ratio=6000/36250
+2026-11-29T19:43:13Z DAY_PROGRESS day=9 total=360
+2026-11-29T19:43:20Z BUREAU_1797 day=10 rebuild=0 msec=0 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:43:20Z DAY_PROGRESS day=10 total=360
+2026-11-29T19:43:27Z BUREAU_1797 day=11 rebuild=0 msec=0 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:43:27Z DAY_PROGRESS day=11 total=360
+2026-11-29T19:43:33Z BUREAU_1797 day=12 rebuild=0 msec=0 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:43:33Z DAY_PROGRESS day=12 total=360
+2026-11-29T19:43:41Z BUREAU_1797 day=13 rebuild=0 msec=0 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:43:41Z DAY_PROGRESS day=13 total=360
+2026-11-29T19:43:49Z BUREAU_1797 day=14 rebuild=0 msec=0 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:43:49Z DAY_PROGRESS day=14 total=360
+2026-11-29T19:43:58Z BUREAU_1797 day=15 rebuild=1 msec=269 assign=12 sail=12 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:43:58Z DAY_PROGRESS day=15 total=360
+2026-11-29T19:44:07Z BUREAU_1797 day=16 rebuild=0 msec=9 assign=2 sail=2 sell=8 ships=24 ratio=6000/36250
+2026-11-29T19:44:07Z DAY_PROGRESS day=16 total=360
+2026-11-29T19:44:17Z BUREAU_1797 day=17 rebuild=0 msec=0 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:44:17Z DAY_PROGRESS day=17 total=360
+2026-11-29T19:44:28Z BUREAU_1797 day=18 rebuild=0 msec=1 assign=0 sail=0 sell=2 ships=24 ratio=6000/36250
+2026-11-29T19:44:28Z DAY_PROGRESS day=18 total=360
+2026-11-29T19:44:39Z BUREAU_1797 day=19 rebuild=0 msec=4 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:44:39Z DAY_PROGRESS day=19 total=360
+2026-11-29T19:44:51Z BUREAU_1797 day=20 rebuild=0 msec=0 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:44:51Z DAY_PROGRESS day=20 total=360
+2026-11-29T19:45:03Z BUREAU_1797 day=21 rebuild=0 msec=0 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:45:03Z DAY_PROGRESS day=21 total=360
+2026-11-29T19:45:17Z BUREAU_1797 day=22 rebuild=1 msec=368 assign=15 sail=15 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:45:17Z DAY_PROGRESS day=22 total=360
+2026-11-29T19:45:31Z BUREAU_1797 day=23 rebuild=0 msec=17 assign=4 sail=4 sell=7 ships=24 ratio=6000/36250
+2026-11-29T19:45:31Z DAY_PROGRESS day=23 total=360
+2026-11-29T19:45:45Z BUREAU_1797 day=24 rebuild=0 msec=12 assign=3 sail=3 sell=8 ships=24 ratio=6000/36250
+2026-11-29T19:45:45Z DAY_PROGRESS day=24 total=360
+2026-11-29T19:46:01Z BUREAU_1797 day=25 rebuild=0 msec=14 assign=3 sail=3 sell=5 ships=24 ratio=6000/36250
+2026-11-29T19:46:01Z DAY_PROGRESS day=25 total=360
+2026-11-29T19:46:18Z BUREAU_1797 day=26 rebuild=0 msec=0 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:46:18Z DAY_PROGRESS day=26 total=360
+2026-11-29T19:46:35Z BUREAU_1797 day=27 rebuild=0 msec=5 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:46:35Z DAY_PROGRESS day=27 total=360
+2026-11-29T19:46:50Z BUREAU_1797 day=28 rebuild=0 msec=1 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:46:50Z DAY_PROGRESS day=28 total=360
+2026-11-29T19:47:03Z BUREAU_1797 day=29 rebuild=1 msec=337 assign=16 sail=16 sell=2 ships=24 ratio=6000/36250
+2026-11-29T19:47:04Z DAY_PROGRESS day=29 total=360
+2026-11-29T19:47:15Z BUREAU_1797 day=30 rebuild=0 msec=15 assign=3 sail=3 sell=6 ships=24 ratio=6000/36250
+2026-11-29T19:47:15Z DAY_PROGRESS day=30 total=360
+2026-11-29T19:47:26Z BUREAU_1797 day=31 rebuild=0 msec=23 assign=5 sail=5 sell=6 ships=24 ratio=6000/36250
+2026-11-29T19:47:26Z DAY_PROGRESS day=31 total=360
+2026-11-29T19:47:37Z BUREAU_1797 day=32 rebuild=0 msec=25 assign=6 sail=6 sell=5 ships=24 ratio=6000/36250
+2026-11-29T19:47:37Z DAY_PROGRESS day=32 total=360
+2026-11-29T19:47:47Z BUREAU_1797 day=33 rebuild=0 msec=14 assign=3 sail=3 sell=3 ships=24 ratio=6000/36250
+2026-11-29T19:47:47Z DAY_PROGRESS day=33 total=360
+2026-11-29T19:47:56Z BUREAU_1797 day=34 rebuild=0 msec=14 assign=3 sail=3 sell=3 ships=24 ratio=6000/36250
+2026-11-29T19:47:56Z DAY_PROGRESS day=34 total=360
+2026-11-29T19:48:05Z BUREAU_1797 day=35 rebuild=0 msec=20 assign=5 sail=5 sell=5 ships=24 ratio=6000/36250
+2026-11-29T19:48:05Z DAY_PROGRESS day=35 total=360
+2026-11-29T19:48:13Z BUREAU_1797 day=36 rebuild=1 msec=278 assign=6 sail=6 sell=4 ships=24 ratio=6000/36250
+2026-11-29T19:48:13Z DAY_PROGRESS day=36 total=360
+2026-11-29T19:48:21Z BUREAU_1797 day=37 rebuild=0 msec=8 assign=2 sail=2 sell=2 ships=24 ratio=6000/36250
+2026-11-29T19:48:21Z DAY_PROGRESS day=37 total=360
+2026-11-29T19:48:29Z BUREAU_1797 day=38 rebuild=0 msec=5 assign=1 sail=1 sell=2 ships=24 ratio=6000/36250
+2026-11-29T19:48:29Z DAY_PROGRESS day=38 total=360
+2026-11-29T19:48:37Z BUREAU_1797 day=39 rebuild=0 msec=6 assign=1 sail=1 sell=3 ships=24 ratio=6000/36250
+2026-11-29T19:48:37Z DAY_PROGRESS day=39 total=360
+2026-11-29T19:48:45Z BUREAU_1797 day=40 rebuild=0 msec=6 assign=1 sail=1 sell=3 ships=24 ratio=6000/36250
+2026-11-29T19:48:45Z DAY_PROGRESS day=40 total=360
+2026-11-29T19:48:52Z BUREAU_1797 day=41 rebuild=0 msec=2 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:48:52Z DAY_PROGRESS day=41 total=360
+2026-11-29T19:49:00Z BUREAU_1797 day=42 rebuild=0 msec=15 assign=3 sail=3 sell=5 ships=24 ratio=6000/36250
+2026-11-29T19:49:00Z DAY_PROGRESS day=42 total=360
+2026-11-29T19:49:06Z BUREAU_1797 day=43 rebuild=1 msec=273 assign=2 sail=2 sell=2 ships=24 ratio=6000/36250
+2026-11-29T19:49:06Z DAY_PROGRESS day=43 total=360
+2026-11-29T19:49:12Z BUREAU_1797 day=44 rebuild=0 msec=6 assign=1 sail=1 sell=3 ships=24 ratio=6000/36250
+2026-11-29T19:49:12Z DAY_PROGRESS day=44 total=360
+2026-11-29T19:49:19Z BUREAU_1797 day=45 rebuild=0 msec=8 assign=1 sail=1 sell=3 ships=24 ratio=6000/36250
+2026-11-29T19:49:19Z DAY_PROGRESS day=45 total=360
+2026-11-29T19:49:25Z BUREAU_1797 day=46 rebuild=0 msec=3 assign=0 sail=0 sell=2 ships=24 ratio=6000/36250
+2026-11-29T19:49:25Z DAY_PROGRESS day=46 total=360
+2026-11-29T19:49:30Z BUREAU_1797 day=47 rebuild=0 msec=3 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:49:30Z DAY_PROGRESS day=47 total=360
+2026-11-29T19:49:36Z BUREAU_1797 day=48 rebuild=0 msec=6 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:49:36Z DAY_PROGRESS day=48 total=360
+2026-11-29T19:49:40Z BUREAU_1797 day=49 rebuild=0 msec=15 assign=3 sail=3 sell=3 ships=24 ratio=6000/36250
+2026-11-29T19:49:40Z DAY_PROGRESS day=49 total=360
+2026-11-29T19:49:45Z BUREAU_1797 day=50 rebuild=1 msec=265 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:49:45Z DAY_PROGRESS day=50 total=360
+2026-11-29T19:49:49Z BUREAU_1797 day=51 rebuild=0 msec=4 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:49:49Z DAY_PROGRESS day=51 total=360
+2026-11-29T19:49:53Z BUREAU_1797 day=52 rebuild=0 msec=4 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:49:53Z DAY_PROGRESS day=52 total=360
+2026-11-29T19:49:57Z BUREAU_1797 day=53 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:49:57Z DAY_PROGRESS day=53 total=360
+2026-11-29T19:50:02Z BUREAU_1797 day=54 rebuild=0 msec=7 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:50:02Z DAY_PROGRESS day=54 total=360
+2026-11-29T19:50:06Z BUREAU_1797 day=55 rebuild=0 msec=3 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:50:06Z DAY_PROGRESS day=55 total=360
+2026-11-29T19:50:11Z BUREAU_1797 day=56 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:50:11Z DAY_PROGRESS day=56 total=360
+2026-11-29T19:50:16Z BUREAU_1797 day=57 rebuild=1 msec=286 assign=2 sail=2 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:50:16Z DAY_PROGRESS day=57 total=360
+2026-11-29T19:50:20Z BUREAU_1797 day=58 rebuild=0 msec=7 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:50:20Z DAY_PROGRESS day=58 total=360
+2026-11-29T19:50:25Z BUREAU_1797 day=59 rebuild=0 msec=3 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:50:25Z DAY_PROGRESS day=59 total=360
+2026-11-29T19:50:29Z BUREAU_1797 day=60 rebuild=0 msec=4 assign=0 sail=0 sell=2 ships=24 ratio=6000/36250
+2026-11-29T19:50:29Z DAY_PROGRESS day=60 total=360
+2026-11-29T19:50:34Z BUREAU_1797 day=61 rebuild=0 msec=4 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:50:34Z DAY_PROGRESS day=61 total=360
+2026-11-29T19:50:39Z BUREAU_1797 day=62 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:50:39Z DAY_PROGRESS day=62 total=360
+2026-11-29T19:50:44Z BUREAU_1797 day=63 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:50:44Z DAY_PROGRESS day=63 total=360
+2026-11-29T19:50:49Z BUREAU_1797 day=64 rebuild=1 msec=301 assign=6 sail=6 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:50:49Z DAY_PROGRESS day=64 total=360
+2026-11-29T19:50:54Z BUREAU_1797 day=65 rebuild=0 msec=8 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:50:54Z DAY_PROGRESS day=65 total=360
+2026-11-29T19:50:59Z BUREAU_1797 day=66 rebuild=0 msec=3 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:50:59Z DAY_PROGRESS day=66 total=360
+2026-11-29T19:51:04Z BUREAU_1797 day=67 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:51:04Z DAY_PROGRESS day=67 total=360
+2026-11-29T19:51:08Z BUREAU_1797 day=68 rebuild=0 msec=7 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:51:08Z DAY_PROGRESS day=68 total=360
+2026-11-29T19:51:12Z BUREAU_1797 day=69 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:51:12Z DAY_PROGRESS day=69 total=360
+2026-11-29T19:51:16Z BUREAU_1797 day=70 rebuild=0 msec=10 assign=2 sail=2 sell=2 ships=24 ratio=6000/36250
+2026-11-29T19:51:16Z DAY_PROGRESS day=70 total=360
+2026-11-29T19:51:20Z BUREAU_1797 day=71 rebuild=1 msec=306 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:51:20Z DAY_PROGRESS day=71 total=360
+2026-11-29T19:51:23Z BUREAU_1797 day=72 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:51:23Z DAY_PROGRESS day=72 total=360
+2026-11-29T19:51:27Z BUREAU_1797 day=73 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:51:27Z DAY_PROGRESS day=73 total=360
+2026-11-29T19:51:30Z BUREAU_1797 day=74 rebuild=0 msec=7 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:51:30Z DAY_PROGRESS day=74 total=360
+2026-11-29T19:51:34Z BUREAU_1797 day=75 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:51:34Z DAY_PROGRESS day=75 total=360
+2026-11-29T19:51:38Z BUREAU_1797 day=76 rebuild=0 msec=4 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:51:38Z DAY_PROGRESS day=76 total=360
+2026-11-29T19:51:42Z BUREAU_1797 day=77 rebuild=0 msec=4 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:51:42Z DAY_PROGRESS day=77 total=360
+2026-11-29T19:51:47Z BUREAU_1797 day=78 rebuild=1 msec=304 assign=1 sail=1 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:51:47Z DAY_PROGRESS day=78 total=360
+2026-11-29T19:51:51Z BUREAU_1797 day=79 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:51:51Z DAY_PROGRESS day=79 total=360
+2026-11-29T19:51:55Z BUREAU_1797 day=80 rebuild=0 msec=12 assign=2 sail=2 sell=2 ships=24 ratio=6000/36250
+2026-11-29T19:51:55Z DAY_PROGRESS day=80 total=360
+2026-11-29T19:51:59Z BUREAU_1797 day=81 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:51:59Z DAY_PROGRESS day=81 total=360
+2026-11-29T19:52:03Z BUREAU_1797 day=82 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:52:03Z DAY_PROGRESS day=82 total=360
+2026-11-29T19:52:08Z BUREAU_1797 day=83 rebuild=0 msec=3 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:52:08Z DAY_PROGRESS day=83 total=360
+2026-11-29T19:52:13Z BUREAU_1797 day=84 rebuild=0 msec=7 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:52:13Z DAY_PROGRESS day=84 total=360
+2026-11-29T19:52:18Z BUREAU_1797 day=85 rebuild=1 msec=298 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:52:18Z DAY_PROGRESS day=85 total=360
+2026-11-29T19:52:23Z BUREAU_1797 day=86 rebuild=0 msec=7 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:52:23Z DAY_PROGRESS day=86 total=360
+2026-11-29T19:52:28Z BUREAU_1797 day=87 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:52:28Z DAY_PROGRESS day=87 total=360
+2026-11-29T19:52:33Z BUREAU_1797 day=88 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:52:33Z DAY_PROGRESS day=88 total=360
+2026-11-29T19:52:38Z BUREAU_1797 day=89 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:52:38Z DAY_PROGRESS day=89 total=360
+2026-11-29T19:52:43Z PROGRESS pct=25 all_pct=25 group=1/1 Za_G0_A0 y=1 q=1 elapsed=0:11 eta=0:34 pop=34451 sails_cum=1530
+2026-11-29T19:52:43Z BUREAU_1797 day=90 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:52:43Z DAY_PROGRESS day=90 total=360
+2026-11-29T19:52:49Z BUREAU_1797 day=91 rebuild=0 msec=4 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:52:49Z DAY_PROGRESS day=91 total=360
+2026-11-29T19:52:54Z BUREAU_1797 day=92 rebuild=1 msec=278 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:52:54Z DAY_PROGRESS day=92 total=360
+2026-11-29T19:52:59Z BUREAU_1797 day=93 rebuild=0 msec=4 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:52:59Z DAY_PROGRESS day=93 total=360
+2026-11-29T19:53:05Z BUREAU_1797 day=94 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:53:05Z DAY_PROGRESS day=94 total=360
+2026-11-29T19:53:10Z BUREAU_1797 day=95 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:53:10Z DAY_PROGRESS day=95 total=360
+2026-11-29T19:53:15Z BUREAU_1797 day=96 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:53:15Z DAY_PROGRESS day=96 total=360
+2026-11-29T19:53:20Z BUREAU_1797 day=97 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:53:20Z DAY_PROGRESS day=97 total=360
+2026-11-29T19:53:25Z BUREAU_1797 day=98 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:53:25Z DAY_PROGRESS day=98 total=360
+2026-11-29T19:53:30Z BUREAU_1797 day=99 rebuild=1 msec=290 assign=1 sail=1 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:53:30Z DAY_PROGRESS day=99 total=360
+2026-11-29T19:53:35Z BUREAU_1797 day=100 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:53:35Z DAY_PROGRESS day=100 total=360
+2026-11-29T19:53:40Z BUREAU_1797 day=101 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:53:40Z DAY_PROGRESS day=101 total=360
+2026-11-29T19:53:44Z BUREAU_1797 day=102 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:53:44Z DAY_PROGRESS day=102 total=360
+2026-11-29T19:53:49Z BUREAU_1797 day=103 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:53:49Z DAY_PROGRESS day=103 total=360
+2026-11-29T19:53:54Z BUREAU_1797 day=104 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:53:54Z DAY_PROGRESS day=104 total=360
+2026-11-29T19:53:59Z BUREAU_1797 day=105 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:53:59Z DAY_PROGRESS day=105 total=360
+2026-11-29T19:54:04Z BUREAU_1797 day=106 rebuild=1 msec=316 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:54:04Z DAY_PROGRESS day=106 total=360
+2026-11-29T19:54:09Z BUREAU_1797 day=107 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:54:09Z DAY_PROGRESS day=107 total=360
+2026-11-29T19:54:13Z BUREAU_1797 day=108 rebuild=0 msec=4 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:54:13Z DAY_PROGRESS day=108 total=360
+2026-11-29T19:54:17Z BUREAU_1797 day=109 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:54:17Z DAY_PROGRESS day=109 total=360
+2026-11-29T19:54:22Z BUREAU_1797 day=110 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:54:22Z DAY_PROGRESS day=110 total=360
+2026-11-29T19:54:26Z BUREAU_1797 day=111 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:54:26Z DAY_PROGRESS day=111 total=360
+2026-11-29T19:54:30Z BUREAU_1797 day=112 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:54:30Z DAY_PROGRESS day=112 total=360
+2026-11-29T19:54:34Z BUREAU_1797 day=113 rebuild=1 msec=317 assign=2 sail=2 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:54:34Z DAY_PROGRESS day=113 total=360
+2026-11-29T19:54:38Z BUREAU_1797 day=114 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:54:38Z DAY_PROGRESS day=114 total=360
+2026-11-29T19:54:43Z BUREAU_1797 day=115 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:54:43Z DAY_PROGRESS day=115 total=360
+2026-11-29T19:54:47Z BUREAU_1797 day=116 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:54:47Z DAY_PROGRESS day=116 total=360
+2026-11-29T19:54:51Z BUREAU_1797 day=117 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:54:51Z DAY_PROGRESS day=117 total=360
+2026-11-29T19:54:55Z BUREAU_1797 day=118 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:54:55Z DAY_PROGRESS day=118 total=360
+2026-11-29T19:55:01Z BUREAU_1797 day=119 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:55:01Z DAY_PROGRESS day=119 total=360
+2026-11-29T19:55:06Z BUREAU_1797 day=120 rebuild=1 msec=291 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:55:06Z DAY_PROGRESS day=120 total=360
+2026-11-29T19:55:11Z BUREAU_1797 day=121 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:55:11Z DAY_PROGRESS day=121 total=360
+2026-11-29T19:55:16Z BUREAU_1797 day=122 rebuild=0 msec=4 assign=0 sail=0 sell=2 ships=24 ratio=6000/36250
+2026-11-29T19:55:16Z DAY_PROGRESS day=122 total=360
+2026-11-29T19:55:20Z BUREAU_1797 day=123 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:55:20Z DAY_PROGRESS day=123 total=360
+2026-11-29T19:55:25Z BUREAU_1797 day=124 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:55:25Z DAY_PROGRESS day=124 total=360
+2026-11-29T19:55:29Z BUREAU_1797 day=125 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:55:29Z DAY_PROGRESS day=125 total=360
+2026-11-29T19:55:34Z BUREAU_1797 day=126 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:55:34Z DAY_PROGRESS day=126 total=360
+2026-11-29T19:55:39Z BUREAU_1797 day=127 rebuild=1 msec=265 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:55:39Z DAY_PROGRESS day=127 total=360
+2026-11-29T19:55:43Z BUREAU_1797 day=128 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:55:43Z DAY_PROGRESS day=128 total=360
+2026-11-29T19:55:47Z BUREAU_1797 day=129 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:55:47Z DAY_PROGRESS day=129 total=360
+2026-11-29T19:55:52Z BUREAU_1797 day=130 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:55:52Z DAY_PROGRESS day=130 total=360
+2026-11-29T19:55:56Z BUREAU_1797 day=131 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:55:56Z DAY_PROGRESS day=131 total=360
+2026-11-29T19:56:01Z BUREAU_1797 day=132 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:56:01Z DAY_PROGRESS day=132 total=360
+2026-11-29T19:56:06Z BUREAU_1797 day=133 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:56:06Z DAY_PROGRESS day=133 total=360
+2026-11-29T19:56:11Z BUREAU_1797 day=134 rebuild=1 msec=327 assign=15 sail=15 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:56:11Z DAY_PROGRESS day=134 total=360
+2026-11-29T19:56:16Z BUREAU_1797 day=135 rebuild=0 msec=10 assign=2 sail=2 sell=2 ships=24 ratio=6000/36250
+2026-11-29T19:56:16Z DAY_PROGRESS day=135 total=360
+2026-11-29T19:56:21Z BUREAU_1797 day=136 rebuild=0 msec=20 assign=4 sail=4 sell=4 ships=24 ratio=6000/36250
+2026-11-29T19:56:21Z DAY_PROGRESS day=136 total=360
+2026-11-29T19:56:27Z BUREAU_1797 day=137 rebuild=0 msec=9 assign=1 sail=1 sell=5 ships=24 ratio=6000/36250
+2026-11-29T19:56:27Z DAY_PROGRESS day=137 total=360
+2026-11-29T19:56:32Z BUREAU_1797 day=138 rebuild=0 msec=5 assign=0 sail=0 sell=2 ships=24 ratio=6000/36250
+2026-11-29T19:56:32Z DAY_PROGRESS day=138 total=360
+2026-11-29T19:56:38Z BUREAU_1797 day=139 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:56:38Z DAY_PROGRESS day=139 total=360
+2026-11-29T19:56:44Z BUREAU_1797 day=140 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:56:44Z DAY_PROGRESS day=140 total=360
+2026-11-29T19:56:50Z BUREAU_1797 day=141 rebuild=1 msec=343 assign=9 sail=9 sell=3 ships=24 ratio=6000/36250
+2026-11-29T19:56:50Z DAY_PROGRESS day=141 total=360
+2026-11-29T19:56:55Z BUREAU_1797 day=142 rebuild=0 msec=11 assign=2 sail=2 sell=2 ships=24 ratio=6000/36250
+2026-11-29T19:56:55Z DAY_PROGRESS day=142 total=360
+2026-11-29T19:57:00Z BUREAU_1797 day=143 rebuild=0 msec=23 assign=4 sail=4 sell=6 ships=24 ratio=6000/36250
+2026-11-29T19:57:00Z DAY_PROGRESS day=143 total=360
+2026-11-29T19:57:05Z BUREAU_1797 day=144 rebuild=0 msec=8 assign=1 sail=1 sell=2 ships=24 ratio=6000/36250
+2026-11-29T19:57:05Z DAY_PROGRESS day=144 total=360
+2026-11-29T19:57:09Z BUREAU_1797 day=145 rebuild=0 msec=9 assign=1 sail=1 sell=3 ships=24 ratio=6000/36250
+2026-11-29T19:57:09Z DAY_PROGRESS day=145 total=360
+2026-11-29T19:57:14Z BUREAU_1797 day=146 rebuild=0 msec=4 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:57:14Z DAY_PROGRESS day=146 total=360
+2026-11-29T19:57:18Z BUREAU_1797 day=147 rebuild=0 msec=3 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:57:18Z DAY_PROGRESS day=147 total=360
+2026-11-29T19:57:23Z BUREAU_1797 day=148 rebuild=1 msec=311 assign=4 sail=4 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:57:23Z DAY_PROGRESS day=148 total=360
+2026-11-29T19:57:28Z BUREAU_1797 day=149 rebuild=0 msec=7 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:57:28Z DAY_PROGRESS day=149 total=360
+2026-11-29T19:57:32Z BUREAU_1797 day=150 rebuild=0 msec=9 assign=1 sail=1 sell=3 ships=24 ratio=6000/36250
+2026-11-29T19:57:32Z DAY_PROGRESS day=150 total=360
+2026-11-29T19:57:37Z BUREAU_1797 day=151 rebuild=0 msec=5 assign=0 sail=0 sell=3 ships=24 ratio=6000/36250
+2026-11-29T19:57:37Z DAY_PROGRESS day=151 total=360
+2026-11-29T19:57:42Z BUREAU_1797 day=152 rebuild=0 msec=12 assign=2 sail=2 sell=2 ships=24 ratio=6000/36250
+2026-11-29T19:57:42Z DAY_PROGRESS day=152 total=360
+2026-11-29T19:57:46Z BUREAU_1797 day=153 rebuild=0 msec=7 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:57:46Z DAY_PROGRESS day=153 total=360
+2026-11-29T19:57:50Z BUREAU_1797 day=154 rebuild=0 msec=2 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:57:50Z DAY_PROGRESS day=154 total=360
+2026-11-29T19:57:55Z BUREAU_1797 day=155 rebuild=1 msec=328 assign=4 sail=4 sell=2 ships=24 ratio=6000/36250
+2026-11-29T19:57:55Z DAY_PROGRESS day=155 total=360
+2026-11-29T19:57:59Z BUREAU_1797 day=156 rebuild=0 msec=7 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:57:59Z DAY_PROGRESS day=156 total=360
+2026-11-29T19:58:03Z BUREAU_1797 day=157 rebuild=0 msec=5 assign=0 sail=0 sell=2 ships=24 ratio=6000/36250
+2026-11-29T19:58:03Z DAY_PROGRESS day=157 total=360
+2026-11-29T19:58:08Z BUREAU_1797 day=158 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:58:08Z DAY_PROGRESS day=158 total=360
+2026-11-29T19:58:12Z BUREAU_1797 day=159 rebuild=0 msec=5 assign=0 sail=0 sell=2 ships=24 ratio=6000/36250
+2026-11-29T19:58:12Z DAY_PROGRESS day=159 total=360
+2026-11-29T19:58:17Z BUREAU_1797 day=160 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:58:17Z DAY_PROGRESS day=160 total=360
+2026-11-29T19:58:22Z BUREAU_1797 day=161 rebuild=0 msec=8 assign=1 sail=1 sell=2 ships=24 ratio=6000/36250
+2026-11-29T19:58:22Z DAY_PROGRESS day=161 total=360
+2026-11-29T19:58:27Z BUREAU_1797 day=162 rebuild=1 msec=331 assign=3 sail=3 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:58:27Z DAY_PROGRESS day=162 total=360
+2026-11-29T19:58:32Z BUREAU_1797 day=163 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:58:32Z DAY_PROGRESS day=163 total=360
+2026-11-29T19:58:37Z BUREAU_1797 day=164 rebuild=0 msec=3 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:58:37Z DAY_PROGRESS day=164 total=360
+2026-11-29T19:58:42Z BUREAU_1797 day=165 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:58:42Z DAY_PROGRESS day=165 total=360
+2026-11-29T19:58:47Z BUREAU_1797 day=166 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:58:47Z DAY_PROGRESS day=166 total=360
+2026-11-29T19:58:52Z BUREAU_1797 day=167 rebuild=0 msec=3 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:58:52Z DAY_PROGRESS day=167 total=360
+2026-11-29T19:58:57Z BUREAU_1797 day=168 rebuild=0 msec=8 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:58:57Z DAY_PROGRESS day=168 total=360
+2026-11-29T19:59:02Z BUREAU_1797 day=169 rebuild=1 msec=322 assign=5 sail=5 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:59:02Z DAY_PROGRESS day=169 total=360
+2026-11-29T19:59:07Z BUREAU_1797 day=170 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:59:07Z DAY_PROGRESS day=170 total=360
+2026-11-29T19:59:11Z BUREAU_1797 day=171 rebuild=0 msec=4 assign=0 sail=0 sell=2 ships=24 ratio=6000/36250
+2026-11-29T19:59:11Z DAY_PROGRESS day=171 total=360
+2026-11-29T19:59:16Z BUREAU_1797 day=172 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:59:16Z DAY_PROGRESS day=172 total=360
+2026-11-29T19:59:21Z BUREAU_1797 day=173 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:59:21Z DAY_PROGRESS day=173 total=360
+2026-11-29T19:59:25Z BUREAU_1797 day=174 rebuild=0 msec=3 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:59:25Z DAY_PROGRESS day=174 total=360
+2026-11-29T19:59:30Z BUREAU_1797 day=175 rebuild=0 msec=11 assign=2 sail=2 sell=2 ships=24 ratio=6000/36250
+2026-11-29T19:59:30Z DAY_PROGRESS day=175 total=360
+2026-11-29T19:59:36Z BUREAU_1797 day=176 rebuild=1 msec=337 assign=1 sail=1 sell=2 ships=24 ratio=6000/36250
+2026-11-29T19:59:36Z DAY_PROGRESS day=176 total=360
+2026-11-29T19:59:40Z BUREAU_1797 day=177 rebuild=0 msec=4 assign=0 sail=0 sell=2 ships=24 ratio=6000/36250
+2026-11-29T19:59:40Z DAY_PROGRESS day=177 total=360
+2026-11-29T19:59:45Z BUREAU_1797 day=178 rebuild=0 msec=4 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T19:59:45Z DAY_PROGRESS day=178 total=360
+2026-11-29T19:59:51Z BUREAU_1797 day=179 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:59:51Z DAY_PROGRESS day=179 total=360
+2026-11-29T19:59:57Z PROGRESS pct=50 all_pct=50 group=1/1 Za_G0_A0 y=1 q=2 elapsed=0:18 eta=0:18 pop=34462 sails_cum=3125
+2026-11-29T19:59:57Z BUREAU_1797 day=180 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T19:59:57Z DAY_PROGRESS day=180 total=360
+2026-11-29T20:00:03Z BUREAU_1797 day=181 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:00:03Z DAY_PROGRESS day=181 total=360
+2026-11-29T20:00:09Z BUREAU_1797 day=182 rebuild=0 msec=7 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:00:09Z DAY_PROGRESS day=182 total=360
+2026-11-29T20:00:16Z BUREAU_1797 day=183 rebuild=1 msec=351 assign=5 sail=5 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:00:16Z DAY_PROGRESS day=183 total=360
+2026-11-29T20:00:22Z BUREAU_1797 day=184 rebuild=0 msec=8 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:00:22Z DAY_PROGRESS day=184 total=360
+2026-11-29T20:00:27Z BUREAU_1797 day=185 rebuild=0 msec=7 assign=1 sail=1 sell=2 ships=24 ratio=6000/36250
+2026-11-29T20:00:27Z DAY_PROGRESS day=185 total=360
+2026-11-29T20:00:33Z BUREAU_1797 day=186 rebuild=0 msec=3 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:00:33Z DAY_PROGRESS day=186 total=360
+2026-11-29T20:00:38Z BUREAU_1797 day=187 rebuild=0 msec=7 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:00:38Z DAY_PROGRESS day=187 total=360
+2026-11-29T20:00:43Z BUREAU_1797 day=188 rebuild=0 msec=7 assign=1 sail=1 sell=2 ships=24 ratio=6000/36250
+2026-11-29T20:00:43Z DAY_PROGRESS day=188 total=360
+2026-11-29T20:00:48Z BUREAU_1797 day=189 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:00:48Z DAY_PROGRESS day=189 total=360
+2026-11-29T20:00:53Z BUREAU_1797 day=190 rebuild=1 msec=350 assign=5 sail=5 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:00:53Z DAY_PROGRESS day=190 total=360
+2026-11-29T20:00:59Z BUREAU_1797 day=191 rebuild=0 msec=8 assign=1 sail=1 sell=3 ships=24 ratio=6000/36250
+2026-11-29T20:00:59Z DAY_PROGRESS day=191 total=360
+2026-11-29T20:01:04Z BUREAU_1797 day=192 rebuild=0 msec=3 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:01:04Z DAY_PROGRESS day=192 total=360
+2026-11-29T20:01:10Z BUREAU_1797 day=193 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:01:10Z DAY_PROGRESS day=193 total=360
+2026-11-29T20:01:15Z BUREAU_1797 day=194 rebuild=0 msec=11 assign=2 sail=2 sell=2 ships=24 ratio=6000/36250
+2026-11-29T20:01:15Z DAY_PROGRESS day=194 total=360
+2026-11-29T20:01:20Z BUREAU_1797 day=195 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:01:20Z DAY_PROGRESS day=195 total=360
+2026-11-29T20:01:26Z BUREAU_1797 day=196 rebuild=0 msec=7 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:01:26Z DAY_PROGRESS day=196 total=360
+2026-11-29T20:01:31Z BUREAU_1797 day=197 rebuild=1 msec=328 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:01:31Z DAY_PROGRESS day=197 total=360
+2026-11-29T20:01:37Z BUREAU_1797 day=198 rebuild=0 msec=7 assign=1 sail=1 sell=2 ships=24 ratio=6000/36250
+2026-11-29T20:01:37Z DAY_PROGRESS day=198 total=360
+2026-11-29T20:01:43Z BUREAU_1797 day=199 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:01:43Z DAY_PROGRESS day=199 total=360
+2026-11-29T20:01:49Z BUREAU_1797 day=200 rebuild=0 msec=12 assign=2 sail=2 sell=2 ships=24 ratio=6000/36250
+2026-11-29T20:01:49Z DAY_PROGRESS day=200 total=360
+2026-11-29T20:01:55Z BUREAU_1797 day=201 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:01:55Z DAY_PROGRESS day=201 total=360
+2026-11-29T20:02:01Z BUREAU_1797 day=202 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:02:01Z DAY_PROGRESS day=202 total=360
+2026-11-29T20:02:06Z BUREAU_1797 day=203 rebuild=0 msec=3 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:02:06Z DAY_PROGRESS day=203 total=360
+2026-11-29T20:02:12Z BUREAU_1797 day=204 rebuild=1 msec=348 assign=2 sail=2 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:02:12Z DAY_PROGRESS day=204 total=360
+2026-11-29T20:02:18Z BUREAU_1797 day=205 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:02:18Z DAY_PROGRESS day=205 total=360
+2026-11-29T20:02:24Z BUREAU_1797 day=206 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:02:24Z DAY_PROGRESS day=206 total=360
+2026-11-29T20:02:30Z BUREAU_1797 day=207 rebuild=0 msec=17 assign=3 sail=3 sell=3 ships=24 ratio=6000/36250
+2026-11-29T20:02:30Z DAY_PROGRESS day=207 total=360
+2026-11-29T20:02:35Z BUREAU_1797 day=208 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:02:35Z DAY_PROGRESS day=208 total=360
+2026-11-29T20:02:40Z BUREAU_1797 day=209 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:02:40Z DAY_PROGRESS day=209 total=360
+2026-11-29T20:02:44Z BUREAU_1797 day=210 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:02:44Z DAY_PROGRESS day=210 total=360
+2026-11-29T20:02:50Z BUREAU_1797 day=211 rebuild=1 msec=338 assign=4 sail=4 sell=2 ships=24 ratio=6000/36250
+2026-11-29T20:02:50Z DAY_PROGRESS day=211 total=360
+2026-11-29T20:02:55Z BUREAU_1797 day=212 rebuild=0 msec=7 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:02:55Z DAY_PROGRESS day=212 total=360
+2026-11-29T20:03:00Z BUREAU_1797 day=213 rebuild=0 msec=8 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:03:00Z DAY_PROGRESS day=213 total=360
+2026-11-29T20:03:06Z BUREAU_1797 day=214 rebuild=0 msec=7 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:03:06Z DAY_PROGRESS day=214 total=360
+2026-11-29T20:03:11Z BUREAU_1797 day=215 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:03:11Z DAY_PROGRESS day=215 total=360
+2026-11-29T20:03:17Z BUREAU_1797 day=216 rebuild=0 msec=4 assign=0 sail=0 sell=3 ships=24 ratio=6000/36250
+2026-11-29T20:03:17Z DAY_PROGRESS day=216 total=360
+2026-11-29T20:03:22Z BUREAU_1797 day=217 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:03:22Z DAY_PROGRESS day=217 total=360
+2026-11-29T20:03:27Z BUREAU_1797 day=218 rebuild=1 msec=336 assign=3 sail=3 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:03:27Z DAY_PROGRESS day=218 total=360
+2026-11-29T20:03:33Z BUREAU_1797 day=219 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:03:33Z DAY_PROGRESS day=219 total=360
+2026-11-29T20:03:39Z BUREAU_1797 day=220 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:03:39Z DAY_PROGRESS day=220 total=360
+2026-11-29T20:03:46Z BUREAU_1797 day=221 rebuild=0 msec=9 assign=1 sail=1 sell=2 ships=24 ratio=6000/36250
+2026-11-29T20:03:46Z DAY_PROGRESS day=221 total=360
+2026-11-29T20:03:52Z BUREAU_1797 day=222 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:03:52Z DAY_PROGRESS day=222 total=360
+2026-11-29T20:03:58Z BUREAU_1797 day=223 rebuild=0 msec=4 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:03:58Z DAY_PROGRESS day=223 total=360
+2026-11-29T20:04:04Z BUREAU_1797 day=224 rebuild=0 msec=3 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:04:04Z DAY_PROGRESS day=224 total=360
+2026-11-29T20:04:10Z BUREAU_1797 day=225 rebuild=1 msec=345 assign=3 sail=3 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:04:10Z DAY_PROGRESS day=225 total=360
+2026-11-29T20:04:16Z BUREAU_1797 day=226 rebuild=0 msec=5 assign=0 sail=0 sell=2 ships=24 ratio=6000/36250
+2026-11-29T20:04:16Z DAY_PROGRESS day=226 total=360
+2026-11-29T20:04:22Z BUREAU_1797 day=227 rebuild=0 msec=14 assign=2 sail=2 sell=2 ships=24 ratio=6000/36250
+2026-11-29T20:04:22Z DAY_PROGRESS day=227 total=360
+2026-11-29T20:04:27Z BUREAU_1797 day=228 rebuild=0 msec=6 assign=1 sail=1 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:04:27Z DAY_PROGRESS day=228 total=360
+2026-11-29T20:04:32Z BUREAU_1797 day=229 rebuild=0 msec=7 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:04:32Z DAY_PROGRESS day=229 total=360
+2026-11-29T20:04:38Z BUREAU_1797 day=230 rebuild=0 msec=4 assign=0 sail=0 sell=2 ships=24 ratio=6000/36250
+2026-11-29T20:04:38Z DAY_PROGRESS day=230 total=360
+2026-11-29T20:04:43Z BUREAU_1797 day=231 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:04:43Z DAY_PROGRESS day=231 total=360
+2026-11-29T20:04:49Z BUREAU_1797 day=232 rebuild=1 msec=356 assign=2 sail=2 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:04:49Z DAY_PROGRESS day=232 total=360
+2026-11-29T20:04:54Z BUREAU_1797 day=233 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:04:54Z DAY_PROGRESS day=233 total=360
+2026-11-29T20:05:00Z BUREAU_1797 day=234 rebuild=0 msec=8 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:05:00Z DAY_PROGRESS day=234 total=360
+2026-11-29T20:05:06Z BUREAU_1797 day=235 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:05:06Z DAY_PROGRESS day=235 total=360
+2026-11-29T20:05:12Z BUREAU_1797 day=236 rebuild=0 msec=3 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:05:12Z DAY_PROGRESS day=236 total=360
+2026-11-29T20:05:17Z BUREAU_1797 day=237 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:05:17Z DAY_PROGRESS day=237 total=360
+2026-11-29T20:05:21Z BUREAU_1797 day=238 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:05:21Z DAY_PROGRESS day=238 total=360
+2026-11-29T20:05:26Z BUREAU_1797 day=239 rebuild=1 msec=360 assign=3 sail=3 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:05:26Z DAY_PROGRESS day=239 total=360
+2026-11-29T20:05:31Z BUREAU_1797 day=240 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:05:31Z DAY_PROGRESS day=240 total=360
+2026-11-29T20:05:35Z BUREAU_1797 day=241 rebuild=0 msec=3 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:05:35Z DAY_PROGRESS day=241 total=360
+2026-11-29T20:05:40Z BUREAU_1797 day=242 rebuild=0 msec=7 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:05:40Z DAY_PROGRESS day=242 total=360
+2026-11-29T20:05:44Z BUREAU_1797 day=243 rebuild=0 msec=4 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:05:44Z DAY_PROGRESS day=243 total=360
+2026-11-29T20:05:49Z BUREAU_1797 day=244 rebuild=0 msec=3 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:05:49Z DAY_PROGRESS day=244 total=360
+2026-11-29T20:05:53Z BUREAU_1797 day=245 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:05:53Z DAY_PROGRESS day=245 total=360
+2026-11-29T20:05:58Z BUREAU_1797 day=246 rebuild=1 msec=370 assign=2 sail=2 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:05:58Z DAY_PROGRESS day=246 total=360
+2026-11-29T20:06:03Z BUREAU_1797 day=247 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:06:03Z DAY_PROGRESS day=247 total=360
+2026-11-29T20:06:07Z BUREAU_1797 day=248 rebuild=0 msec=3 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:06:07Z DAY_PROGRESS day=248 total=360
+2026-11-29T20:06:12Z BUREAU_1797 day=249 rebuild=0 msec=3 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:06:12Z DAY_PROGRESS day=249 total=360
+2026-11-29T20:06:16Z BUREAU_1797 day=250 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:06:16Z DAY_PROGRESS day=250 total=360
+2026-11-29T20:06:20Z BUREAU_1797 day=251 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:06:20Z DAY_PROGRESS day=251 total=360
+2026-11-29T20:06:24Z BUREAU_1797 day=252 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:06:24Z DAY_PROGRESS day=252 total=360
+2026-11-29T20:06:28Z BUREAU_1797 day=253 rebuild=1 msec=349 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:06:28Z DAY_PROGRESS day=253 total=360
+2026-11-29T20:06:33Z BUREAU_1797 day=254 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:06:33Z DAY_PROGRESS day=254 total=360
+2026-11-29T20:06:38Z BUREAU_1797 day=255 rebuild=0 msec=3 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:06:38Z DAY_PROGRESS day=255 total=360
+2026-11-29T20:06:43Z BUREAU_1797 day=256 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:06:43Z DAY_PROGRESS day=256 total=360
+2026-11-29T20:06:47Z BUREAU_1797 day=257 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:06:47Z DAY_PROGRESS day=257 total=360
+2026-11-29T20:06:52Z BUREAU_1797 day=258 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:06:52Z DAY_PROGRESS day=258 total=360
+2026-11-29T20:06:56Z BUREAU_1797 day=259 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:06:56Z DAY_PROGRESS day=259 total=360
+2026-11-29T20:07:01Z BUREAU_1797 day=260 rebuild=1 msec=334 assign=1 sail=1 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:07:01Z DAY_PROGRESS day=260 total=360
+2026-11-29T20:07:06Z BUREAU_1797 day=261 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:07:06Z DAY_PROGRESS day=261 total=360
+2026-11-29T20:07:10Z BUREAU_1797 day=262 rebuild=0 msec=7 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:07:10Z DAY_PROGRESS day=262 total=360
+2026-11-29T20:07:15Z BUREAU_1797 day=263 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:07:15Z DAY_PROGRESS day=263 total=360
+2026-11-29T20:07:20Z BUREAU_1797 day=264 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:07:20Z DAY_PROGRESS day=264 total=360
+2026-11-29T20:07:25Z BUREAU_1797 day=265 rebuild=0 msec=4 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:07:25Z DAY_PROGRESS day=265 total=360
+2026-11-29T20:07:29Z BUREAU_1797 day=266 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:07:29Z DAY_PROGRESS day=266 total=360
+2026-11-29T20:07:35Z BUREAU_1797 day=267 rebuild=1 msec=322 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:07:35Z DAY_PROGRESS day=267 total=360
+2026-11-29T20:07:40Z BUREAU_1797 day=268 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:07:40Z DAY_PROGRESS day=268 total=360
+2026-11-29T20:07:45Z BUREAU_1797 day=269 rebuild=0 msec=3 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:07:45Z DAY_PROGRESS day=269 total=360
+2026-11-29T20:07:50Z PROGRESS pct=75 all_pct=75 group=1/1 Za_G0_A0 y=1 q=3 elapsed=0:26 eta=0:08 pop=34096 sails_cum=4988
+2026-11-29T20:07:50Z BUREAU_1797 day=270 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:07:50Z DAY_PROGRESS day=270 total=360
+2026-11-29T20:07:56Z BUREAU_1797 day=271 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:07:56Z DAY_PROGRESS day=271 total=360
+2026-11-29T20:08:01Z BUREAU_1797 day=272 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:08:01Z DAY_PROGRESS day=272 total=360
+2026-11-29T20:08:06Z BUREAU_1797 day=273 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:08:06Z DAY_PROGRESS day=273 total=360
+2026-11-29T20:08:12Z BUREAU_1797 day=274 rebuild=1 msec=348 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:08:12Z DAY_PROGRESS day=274 total=360
+2026-11-29T20:08:17Z BUREAU_1797 day=275 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:08:17Z DAY_PROGRESS day=275 total=360
+2026-11-29T20:08:23Z BUREAU_1797 day=276 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:08:23Z DAY_PROGRESS day=276 total=360
+2026-11-29T20:08:29Z BUREAU_1797 day=277 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:08:29Z DAY_PROGRESS day=277 total=360
+2026-11-29T20:08:34Z BUREAU_1797 day=278 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:08:34Z DAY_PROGRESS day=278 total=360
+2026-11-29T20:08:40Z BUREAU_1797 day=279 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:08:40Z DAY_PROGRESS day=279 total=360
+2026-11-29T20:08:47Z BUREAU_1797 day=280 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:08:47Z DAY_PROGRESS day=280 total=360
+2026-11-29T20:08:54Z BUREAU_1797 day=281 rebuild=1 msec=479 assign=17 sail=17 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:08:54Z DAY_PROGRESS day=281 total=360
+2026-11-29T20:09:01Z BUREAU_1797 day=282 rebuild=0 msec=1 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:09:01Z DAY_PROGRESS day=282 total=360
+2026-11-29T20:09:08Z BUREAU_1797 day=283 rebuild=0 msec=11 assign=2 sail=2 sell=4 ships=24 ratio=6000/36250
+2026-11-29T20:09:08Z DAY_PROGRESS day=283 total=360
+2026-11-29T20:09:14Z BUREAU_1797 day=284 rebuild=0 msec=28 assign=6 sail=6 sell=8 ships=24 ratio=6000/36250
+2026-11-29T20:09:14Z DAY_PROGRESS day=284 total=360
+2026-11-29T20:09:21Z BUREAU_1797 day=285 rebuild=0 msec=3 assign=0 sail=0 sell=2 ships=24 ratio=6000/36250
+2026-11-29T20:09:21Z DAY_PROGRESS day=285 total=360
+2026-11-29T20:09:27Z BUREAU_1797 day=286 rebuild=0 msec=1 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:09:27Z DAY_PROGRESS day=286 total=360
+2026-11-29T20:09:33Z BUREAU_1797 day=287 rebuild=0 msec=16 assign=3 sail=3 sell=3 ships=24 ratio=6000/36250
+2026-11-29T20:09:33Z DAY_PROGRESS day=287 total=360
+2026-11-29T20:09:39Z BUREAU_1797 day=288 rebuild=1 msec=502 assign=12 sail=12 sell=3 ships=24 ratio=6000/36250
+2026-11-29T20:09:39Z DAY_PROGRESS day=288 total=360
+2026-11-29T20:09:46Z BUREAU_1797 day=289 rebuild=0 msec=6 assign=1 sail=1 sell=2 ships=24 ratio=6000/36250
+2026-11-29T20:09:46Z DAY_PROGRESS day=289 total=360
+2026-11-29T20:09:53Z BUREAU_1797 day=290 rebuild=0 msec=2 assign=0 sail=0 sell=2 ships=24 ratio=6000/36250
+2026-11-29T20:09:53Z DAY_PROGRESS day=290 total=360
+2026-11-29T20:10:00Z BUREAU_1797 day=291 rebuild=0 msec=7 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:10:00Z DAY_PROGRESS day=291 total=360
+2026-11-29T20:10:07Z BUREAU_1797 day=292 rebuild=0 msec=1 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:10:07Z DAY_PROGRESS day=292 total=360
+2026-11-29T20:10:15Z BUREAU_1797 day=293 rebuild=0 msec=6 assign=1 sail=1 sell=2 ships=24 ratio=6000/36250
+2026-11-29T20:10:15Z DAY_PROGRESS day=293 total=360
+2026-11-29T20:10:21Z BUREAU_1797 day=294 rebuild=0 msec=1 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:10:21Z DAY_PROGRESS day=294 total=360
+2026-11-29T20:10:29Z BUREAU_1797 day=295 rebuild=1 msec=528 assign=11 sail=11 sell=6 ships=24 ratio=6000/36250
+2026-11-29T20:10:29Z DAY_PROGRESS day=295 total=360
+2026-11-29T20:10:36Z BUREAU_1797 day=296 rebuild=0 msec=18 assign=4 sail=4 sell=5 ships=24 ratio=6000/36250
+2026-11-29T20:10:36Z DAY_PROGRESS day=296 total=360
+2026-11-29T20:10:42Z BUREAU_1797 day=297 rebuild=0 msec=7 assign=1 sail=1 sell=2 ships=24 ratio=6000/36250
+2026-11-29T20:10:42Z DAY_PROGRESS day=297 total=360
+2026-11-29T20:10:48Z BUREAU_1797 day=298 rebuild=0 msec=21 assign=4 sail=4 sell=8 ships=24 ratio=6000/36250
+2026-11-29T20:10:48Z DAY_PROGRESS day=298 total=360
+2026-11-29T20:10:56Z BUREAU_1797 day=299 rebuild=0 msec=7 assign=1 sail=1 sell=3 ships=24 ratio=6000/36250
+2026-11-29T20:10:56Z DAY_PROGRESS day=299 total=360
+2026-11-29T20:11:02Z BUREAU_1797 day=300 rebuild=0 msec=3 assign=0 sail=0 sell=2 ships=24 ratio=6000/36250
+2026-11-29T20:11:02Z DAY_PROGRESS day=300 total=360
+2026-11-29T20:11:09Z BUREAU_1797 day=301 rebuild=0 msec=1 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:11:09Z DAY_PROGRESS day=301 total=360
+2026-11-29T20:11:16Z BUREAU_1797 day=302 rebuild=1 msec=509 assign=5 sail=5 sell=2 ships=24 ratio=6000/36250
+2026-11-29T20:11:16Z DAY_PROGRESS day=302 total=360
+2026-11-29T20:11:22Z BUREAU_1797 day=303 rebuild=0 msec=11 assign=2 sail=2 sell=2 ships=24 ratio=6000/36250
+2026-11-29T20:11:22Z DAY_PROGRESS day=303 total=360
+2026-11-29T20:11:27Z BUREAU_1797 day=304 rebuild=0 msec=9 assign=1 sail=1 sell=4 ships=24 ratio=6000/36250
+2026-11-29T20:11:27Z DAY_PROGRESS day=304 total=360
+2026-11-29T20:11:33Z BUREAU_1797 day=305 rebuild=0 msec=7 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:11:33Z DAY_PROGRESS day=305 total=360
+2026-11-29T20:11:38Z BUREAU_1797 day=306 rebuild=0 msec=7 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:11:38Z DAY_PROGRESS day=306 total=360
+2026-11-29T20:11:44Z BUREAU_1797 day=307 rebuild=0 msec=6 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:11:44Z DAY_PROGRESS day=307 total=360
+2026-11-29T20:11:50Z BUREAU_1797 day=308 rebuild=0 msec=9 assign=1 sail=1 sell=2 ships=24 ratio=6000/36250
+2026-11-29T20:11:50Z DAY_PROGRESS day=308 total=360
+2026-11-29T20:11:56Z BUREAU_1797 day=309 rebuild=1 msec=487 assign=4 sail=4 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:11:56Z DAY_PROGRESS day=309 total=360
+2026-11-29T20:12:02Z BUREAU_1797 day=310 rebuild=0 msec=13 assign=2 sail=2 sell=4 ships=24 ratio=6000/36250
+2026-11-29T20:12:02Z DAY_PROGRESS day=310 total=360
+2026-11-29T20:12:07Z BUREAU_1797 day=311 rebuild=0 msec=10 assign=1 sail=1 sell=4 ships=24 ratio=6000/36250
+2026-11-29T20:12:07Z DAY_PROGRESS day=311 total=360
+2026-11-29T20:12:13Z BUREAU_1797 day=312 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:12:13Z DAY_PROGRESS day=312 total=360
+2026-11-29T20:12:18Z BUREAU_1797 day=313 rebuild=0 msec=2 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:12:18Z DAY_PROGRESS day=313 total=360
+2026-11-29T20:12:24Z BUREAU_1797 day=314 rebuild=0 msec=13 assign=2 sail=2 sell=3 ships=24 ratio=6000/36250
+2026-11-29T20:12:24Z DAY_PROGRESS day=314 total=360
+2026-11-29T20:12:29Z BUREAU_1797 day=315 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:12:29Z DAY_PROGRESS day=315 total=360
+2026-11-29T20:12:34Z BUREAU_1797 day=316 rebuild=1 msec=470 assign=12 sail=12 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:12:34Z DAY_PROGRESS day=316 total=360
+2026-11-29T20:12:39Z BUREAU_1797 day=317 rebuild=0 msec=17 assign=4 sail=4 sell=5 ships=24 ratio=6000/36250
+2026-11-29T20:12:39Z DAY_PROGRESS day=317 total=360
+2026-11-29T20:12:43Z BUREAU_1797 day=318 rebuild=0 msec=8 assign=1 sail=1 sell=4 ships=24 ratio=6000/36250
+2026-11-29T20:12:43Z DAY_PROGRESS day=318 total=360
+2026-11-29T20:12:48Z BUREAU_1797 day=319 rebuild=0 msec=5 assign=0 sail=0 sell=5 ships=24 ratio=6000/36250
+2026-11-29T20:12:48Z DAY_PROGRESS day=319 total=360
+2026-11-29T20:12:54Z BUREAU_1797 day=320 rebuild=0 msec=3 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:12:54Z DAY_PROGRESS day=320 total=360
+2026-11-29T20:13:00Z BUREAU_1797 day=321 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:13:00Z DAY_PROGRESS day=321 total=360
+2026-11-29T20:13:05Z BUREAU_1797 day=322 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:13:05Z DAY_PROGRESS day=322 total=360
+2026-11-29T20:13:11Z BUREAU_1797 day=323 rebuild=1 msec=459 assign=4 sail=4 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:13:11Z DAY_PROGRESS day=323 total=360
+2026-11-29T20:13:16Z BUREAU_1797 day=324 rebuild=0 msec=7 assign=1 sail=1 sell=2 ships=24 ratio=6000/36250
+2026-11-29T20:13:16Z DAY_PROGRESS day=324 total=360
+2026-11-29T20:13:21Z BUREAU_1797 day=325 rebuild=0 msec=4 assign=0 sail=0 sell=3 ships=24 ratio=6000/36250
+2026-11-29T20:13:21Z DAY_PROGRESS day=325 total=360
+2026-11-29T20:13:26Z BUREAU_1797 day=326 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:13:26Z DAY_PROGRESS day=326 total=360
+2026-11-29T20:13:30Z BUREAU_1797 day=327 rebuild=0 msec=3 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:13:30Z DAY_PROGRESS day=327 total=360
+2026-11-29T20:13:35Z BUREAU_1797 day=328 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:13:35Z DAY_PROGRESS day=328 total=360
+2026-11-29T20:13:39Z BUREAU_1797 day=329 rebuild=0 msec=7 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:13:39Z DAY_PROGRESS day=329 total=360
+2026-11-29T20:13:44Z BUREAU_1797 day=330 rebuild=1 msec=440 assign=4 sail=4 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:13:44Z DAY_PROGRESS day=330 total=360
+2026-11-29T20:13:48Z BUREAU_1797 day=331 rebuild=0 msec=8 assign=1 sail=1 sell=4 ships=24 ratio=6000/36250
+2026-11-29T20:13:48Z DAY_PROGRESS day=331 total=360
+2026-11-29T20:13:53Z BUREAU_1797 day=332 rebuild=0 msec=4 assign=0 sail=0 sell=2 ships=24 ratio=6000/36250
+2026-11-29T20:13:53Z DAY_PROGRESS day=332 total=360
+2026-11-29T20:13:57Z BUREAU_1797 day=333 rebuild=0 msec=3 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:13:57Z DAY_PROGRESS day=333 total=360
+2026-11-29T20:14:01Z BUREAU_1797 day=334 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:14:01Z DAY_PROGRESS day=334 total=360
+2026-11-29T20:14:05Z BUREAU_1797 day=335 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:14:05Z DAY_PROGRESS day=335 total=360
+2026-11-29T20:14:10Z BUREAU_1797 day=336 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:14:10Z DAY_PROGRESS day=336 total=360
+2026-11-29T20:14:15Z BUREAU_1797 day=337 rebuild=1 msec=415 assign=2 sail=2 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:14:15Z DAY_PROGRESS day=337 total=360
+2026-11-29T20:14:20Z BUREAU_1797 day=338 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:14:20Z DAY_PROGRESS day=338 total=360
+2026-11-29T20:14:24Z BUREAU_1797 day=339 rebuild=0 msec=3 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:14:24Z DAY_PROGRESS day=339 total=360
+2026-11-29T20:14:29Z BUREAU_1797 day=340 rebuild=0 msec=5 assign=0 sail=0 sell=2 ships=24 ratio=6000/36250
+2026-11-29T20:14:29Z DAY_PROGRESS day=340 total=360
+2026-11-29T20:14:34Z BUREAU_1797 day=341 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:14:34Z DAY_PROGRESS day=341 total=360
+2026-11-29T20:14:40Z BUREAU_1797 day=342 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:14:40Z DAY_PROGRESS day=342 total=360
+2026-11-29T20:14:45Z BUREAU_1797 day=343 rebuild=0 msec=3 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:14:45Z DAY_PROGRESS day=343 total=360
+2026-11-29T20:14:50Z BUREAU_1797 day=344 rebuild=1 msec=449 assign=9 sail=9 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:14:50Z DAY_PROGRESS day=344 total=360
+2026-11-29T20:14:55Z BUREAU_1797 day=345 rebuild=0 msec=10 assign=2 sail=2 sell=2 ships=24 ratio=6000/36250
+2026-11-29T20:14:55Z DAY_PROGRESS day=345 total=360
+2026-11-29T20:15:01Z BUREAU_1797 day=346 rebuild=0 msec=7 assign=1 sail=1 sell=2 ships=24 ratio=6000/36250
+2026-11-29T20:15:01Z DAY_PROGRESS day=346 total=360
+2026-11-29T20:15:06Z BUREAU_1797 day=347 rebuild=0 msec=16 assign=3 sail=3 sell=4 ships=24 ratio=6000/36250
+2026-11-29T20:15:06Z DAY_PROGRESS day=347 total=360
+2026-11-29T20:15:11Z BUREAU_1797 day=348 rebuild=0 msec=2 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:15:11Z DAY_PROGRESS day=348 total=360
+2026-11-29T20:15:16Z BUREAU_1797 day=349 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:15:16Z DAY_PROGRESS day=349 total=360
+2026-11-29T20:15:21Z BUREAU_1797 day=350 rebuild=0 msec=7 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:15:21Z DAY_PROGRESS day=350 total=360
+2026-11-29T20:15:27Z BUREAU_1797 day=351 rebuild=1 msec=370 assign=1 sail=1 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:15:27Z DAY_PROGRESS day=351 total=360
+2026-11-29T20:15:32Z BUREAU_1797 day=352 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:15:32Z DAY_PROGRESS day=352 total=360
+2026-11-29T20:15:37Z BUREAU_1797 day=353 rebuild=0 msec=4 assign=0 sail=0 sell=3 ships=24 ratio=6000/36250
+2026-11-29T20:15:37Z DAY_PROGRESS day=353 total=360
+2026-11-29T20:15:42Z BUREAU_1797 day=354 rebuild=0 msec=4 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:15:42Z DAY_PROGRESS day=354 total=360
+2026-11-29T20:15:48Z BUREAU_1797 day=355 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:15:48Z DAY_PROGRESS day=355 total=360
+2026-11-29T20:15:53Z BUREAU_1797 day=356 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:15:53Z DAY_PROGRESS day=356 total=360
+2026-11-29T20:15:58Z BUREAU_1797 day=357 rebuild=0 msec=2 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:15:58Z DAY_PROGRESS day=357 total=360
+2026-11-29T20:16:04Z BUREAU_1797 day=358 rebuild=1 msec=414 assign=8 sail=8 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:16:04Z DAY_PROGRESS day=358 total=360
+2026-11-29T20:16:09Z BUREAU_1797 day=359 rebuild=0 msec=1 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+2026-11-29T20:16:09Z DAY_PROGRESS day=359 total=360
+2026-11-29T20:16:14Z PROGRESS pct=100 all_pct=100 group=1/1 Za_G0_A0 y=1 q=4 elapsed=0:34 eta=0:00 pop=33692 sails_cum=7357
+2026-11-29T20:16:14Z BUREAU_1797 day=360 rebuild=0 msec=2 assign=0 sail=0 sell=1 ships=24 ratio=6000/36250
+2026-11-29T20:16:14Z DAY_PROGRESS day=360 total=360
+2026-11-29T20:16:14Z PROGRESS pct=100 all_pct=100 group=1/1 Za_G0_A0 y=1 q=4 elapsed=0:34 eta=0:00 pop=33692 sails_cum=7357
+2026-11-29T20:16:14Z FLOW_1796: writing probe files seasons=4 cash_reasons=20 goods_reasons=411 post_ok=18452 post_fail=0
+2026-11-29T20:16:14Z FLOW_1796: wrote under /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_bureau/bureau-bu-d360-s7/probe
+2026-11-29T20:16:14Z BUREAU_1797: wrote probe under /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_bureau/bureau-bu-d360-s7/bureau rows=360
+2026-11-29T20:16:14Z sim_runner: wrote outputs under user://sim_out/Za_G0_A0/
+2026-11-29T20:16:14Z sim_runner: copied outputs to /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_bureau/bureau-bu-d360-s7

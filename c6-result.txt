@@ -1,0 +1,10 @@
+c6-result.txt
+C6=PASS
+RUN=46278546643
+HEAD=a934ece7299b40d00e9924e9e03293d377373a2e
+COMPARE=C6-int (origin/int-1797) vs C6-off (exp-1797-bureau arm=0 Y=0)
+summary.csv_strip_elapsed_ms=EQ
+season_ports.csv=EQ
+season_cells.csv=EQ
+trader_summary.csv=EQ
+ASOF_HKT=2026-11-30 05:20 Asia/Hong_Kong

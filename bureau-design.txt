@@ -1,0 +1,109 @@
+bureau-design.txt
+PACK=17-97
+LANE=BUREAU
+BRANCH=exp-1797-bureau
+ARM=BU (single arm; M1B_BUREAU_1797=1)
+C5=this file committed before any BUREAU Actions run; not edited after seeing results
+MEASURE_ONLY=yes
+TRADERS_UNCHANGED=yes (no trader_registry.gd decision edits; no SHIP_MIX change)
+ASOF_HKT=2026-11-29 23:00 Asia/Hong_Kong
+
+== Pin / INT ==
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+D=#107 abcce0e0ad0e6bbe08236012226d5f8a7f8d4510
+M=#109 de2ab9bc310a8f58bcc70db0e9c65ec35b78ad99
+X=#108 e84ba7c3ca061f630ccce7eb14ab32a1731d28fb
+INT_REF=origin/int-1797
+INT_COMMIT=ed088d1b1fe96e2c312a8b4ece9bbdc1b8268da7
+INT_TREE=ad2b684e9ab705f19c1670b68259dcfbd1196397
+TREE_MATCH_BASE=yes
+
+== Purpose ==
+Add a non-profit public cargo line beside merchants to fill shortages. Measure only. Merchants keep current rules including explore (BU3).
+
+== BU1 cargo line ==
+Account: ACT-BUREAU (Account.Kind.ACTOR). Not in TraderRegistry / SHIP_MIX.
+Fleet: 24 × SH-03 (crew=8 from PRM-SYS13-CREW).
+Capacity added: 24×250 = 6000 擔.
+INT merchant capacity (DS/FLEET): 115×150 + 76×250 = 36250 擔.
+BU4 ratio: 6000/36250 = 120/725 ≈ 0.16551724137931034 (16.551724137931034%).
+
+Starting ports (average dispersal; SH-03 draft=2; exclude PT-05/PT-10 class-1):
+  enterable_sorted = [PT-01,PT-02,PT-03,PT-04,PT-06,PT-07,PT-08,PT-09,PT-11,PT-12,PT-13,PT-14,PT-15,PT-16]
+  ship i=0..23 → port = enterable_sorted[i % 14]
+  counts: PT-01..PT-09,PT-11 get 2 each; PT-12..PT-16 get 1 each (10×2 + 4×1 = 24).
+
+SOURCE grant (experiment, one-time at boot after traders genesis):
+  GRANT_LI = 24 × PRM-SYS17-START_CASH × 10
+  With Za_G0_A0 START_CASH=1000000 → GRANT_LI=240000000
+  post {SOURCE:−GRANT, ACT-BUREAU:+GRANT}, reason GENESIS_CASH,
+  requester SYS-17-BUREAU-1797 (AUTHORIZED_REQUESTERS on this branch only; must not enter a PR).
+Bankruptcy: when M1B_BUREAU_1797=1, CashLedger.close_season skips arrears_seasons++ and bankruptcy_referred for ACT-BUREAU only. Traders unchanged.
+No profit gate. No explore. Not frozen by trader freeze path (not in _traders).
+
+== BU2 weekly plan (day_in_week=1) ==
+day_in_week = ((Clock.day - 1) mod PRM-SYS04-DAYS_PER_WEEK) + 1
+Rebuild on days 1,8,15,...
+
+Per dest d, good g (weekly_potential_demand(d,g) >= 1):
+  I1 merged ship reports origin=d,good=g (IntelLedger.i1_merged_board; same as BOARD BD1 / INFO I1)
+  inferred_stock = floor(consensus_weeks_x * weekly / WEEKS_SCALE) if weeks_x else 0
+  shortage_raw = max(0, 3*weekly - inferred_stock)   ## CURVE_W3=3
+  shortage_net = max(0, shortage_raw - claims[d,g])
+Per origin o, good g:
+  surplus_raw from REAL MARKET stock at o: max(0, stock - 6*weekly_potential_demand(o,g))  ## CURVE_W4=6
+  (surplus uses real local stock so loadable qty exists; shortage uses reports as Owner BOARD口径)
+
+Min-cost flow per good (WORLD W2 method):
+  Hitchcock transportation; successive shortest path + potentials; edge cost = SeaLanes waypoints
+  Cap SS→src=surplus, dst→TT=deficit, src→dst=BIG; tie-break reduced dist then from-id,to-id
+  Max 256 augmentations; integer millidan (×1000) like WORLD _compute_w.py::min_cost_flow
+  Outputs flows (src,dst)->qty for that good; residual stored as remaining_flow[src|dst|good]
+
+Daily (after SimLoop.tick_day, sim_engine hook — traders already ran; traders untouched):
+  1) Sell: docked bureau ships with outbound plan + hold qty → TradeDesk SELL at present; release_claim
+  2) If week-start: rebuild shortages/surplus + solve all goods; reset remaining_flow from solutions
+  3) Assign idle docked bureau ships (ship_id ascending): among remaining_flow with src=ship.port,
+     pick max qty (tie: dst asc, good asc); qty=min(remaining, free_cap=250, market_stock, afford, surplus_head);
+     BUY+sail+add_claim; remaining_flow −= qty. One order per ship per day.
+  Ships not at any positive remaining src stay idle (no empty reposition; minimal assumption A1).
+
+In-transit claims: on assign + seed from sailing/outbound holds at week rebuild (same spirit as BOARD/ORAC).
+
+== BU3 ==
+TraderRegistry decision path / explore / SHIP_MIX / START_CASH for ACT-TR-* unchanged.
+
+== BU4 ==
+Report bureau hold capacity / INT fleet capacity = 6000/36250 (see above) for FLEET对照.
+
+== Env / C6 ==
+M1B_BUREAU_1797=1 → on. unset/0 → off: no account, no ships, no posts, no weekly, no sim_engine day work.
+M1B_BUREAU_1797_OUT=path → bureau-eval.csv / bureau-flow-snip.csv
+M1B_FLOW_1796=1 → Y probe (on measure jobs; OFF for C6).
+C6: seed1 --days 90; strip elapsed_ms; OFF branch vs INT tree ad2b684e byte-identical on summary/season_ports/season_cells/trader_summary.
+
+== Y probe ==
+Apply review/overnight-17-96-Y product files (m1b_flow_1796.gd + uid + sim_engine begin/finish). No conflict with bureau hook (bureau after tick_day; Y beside DiagZ).
+
+== Runs ==
+Scenario Za_G0_A0. Command = 17-94 DS.
+max-parallel 1.
+Wave0: C6-int, C6-off, smoke d1, budget d90.
+Tier-1: seeds 1–8 --days 360 (after C6 pass).
+Tier-2: seeds 1,2 --days 1800 (or 1080 if estimate >345 min); -2 filenames; after Tier-1 orphan.
+Timeout 345. No secrets. No PR. Keep exp-1797-bureau.
+
+== Scorecard SC1–SC9 (C7) ==
+Same columns as BASE/INFO/FLEET (_scorecard.py): per season + all.
+SC6 trader_alive from y-balances ACT-TR-*; frozen_sum from trader_summary.
+paired.csv: BU minus INT (BASE artifacts when present; else C6/INT twin on this pack). mean/sd/min/max/n_same_sign.
+
+== Assumptions (minimal; C5) ==
+A1 No empty reposition — only load at flow sources.
+A2 Surplus gate uses real origin stock (loadable); shortage from I1 reports (BOARD口径).
+A3 Grant multiplier ×10 is experiment funding, not a recommendation.
+A4 i1_merged_board added to IntelLedger as read-only helper; traders never call it → trader behaviour unchanged.
+A5 Bankruptcy skip only ACT-BUREAU when arm on.
+
+== Out of scope ==
+No spec/param/scenario/workbook edits. No PR. No merge. No interpretation. No trader AI edits.

@@ -1,0 +1,25 @@
+lane.txt
+PACK=overnight-17-97-BUREAU
+LANE=BUREAU
+GRADE=L-丙
+BRANCH=exp-1797-bureau
+HEAD=a934ece7299b40d00e9924e9e03293d377373a2e
+INT_TREE=ad2b684e9ab705f19c1670b68259dcfbd1196397
+INT_COMMIT=ed088d1b1fe96e2c312a8b4ece9bbdc1b8268da7
+TREE_MATCH=yes
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+X_108=e84ba7c3ca061f630ccce7eb14ab32a1731d28fb
+ARM=BU
+BU4_RATIO=6000/36250
+MAX_PARALLEL=1
+C6=PASS
+TIER1_RUN=https://github.com/wayung0217/Project-Patrician/actions/runs/46278546643
+TIER1_CONCLUSION=success 12/12
+BASE_ORPHAN_TIP=73a8c89fe8f45fc4110a855063518f60617210dd
+COMMAND=./godot --headless --path . -s res://sim/sim_runner.gd -- --scenario <json> --inline --season-progress --day-progress --days <N> --out-dir <out>
+NO_PR=yes
+NO_MERGE=yes
+KEEP_EXP_1797_BUREAU=yes
+TRADERS_UNCHANGED=yes
+ASOF_HKT=2026-11-30 05:20 Asia/Hong_Kong
+ORPHAN_BRANCH=review/overnight-17-97-BUREAU

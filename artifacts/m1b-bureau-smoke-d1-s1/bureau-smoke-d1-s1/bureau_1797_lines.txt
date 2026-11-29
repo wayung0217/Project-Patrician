@@ -1,0 +1,4 @@
+BUREAU_1797: enabled arm=1 cap_ratio=6000/36250 out=out/m1b_bureau/bureau-smoke-d1-s1/bureau
+BUREAU_1797_BOOT ships=24 grant=240000000 ratio=6000/36250 ports_rr=14
+BUREAU_1797 day=1 rebuild=1 msec=75 assign=0 sail=0 sell=0 ships=24 ratio=6000/36250
+BUREAU_1797: wrote probe under /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_bureau/bureau-smoke-d1-s1/bureau rows=1
