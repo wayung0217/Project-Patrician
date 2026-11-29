@@ -1,0 +1,21 @@
+lane.txt
+LANE=LINER
+PACK=17-97
+BRANCH=exp-1797-liner
+HEAD=6907b18a3c5a87047b96c87f559aba066e0fcd69
+ARM=L1
+INT_TREE=ad2b684e9ab705f19c1670b68259dcfbd1196397
+INT_Y_REF=354e0c1e96022d3c120f462e9ee92a7eb53dba88
+WORKFLOW=liner-1797.yml
+RUN=https://github.com/wayung0217/Project-Patrician/actions/runs/46275220645
+CONCLUSION=success 11/11
+C6_PASS=True
+MAX_PARALLEL=1
+NO_PR=yes
+NO_MERGE=yes
+KEEP_EXP=yes
+TIER1=done
+TIER2=pending
+PAIRED_BASE=缺 (BASE Tier-1 queued 46277620616)
+ASOF_HKT=2026-11-29 23:55 Asia/Hong_Kong
+ORPHAN_BRANCH=review/overnight-17-97-LINER

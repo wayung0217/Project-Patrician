@@ -1,0 +1,7 @@
+FLOW_1796: enabled out=out/m1b_liner/L1-d360-s6/probe
+LINER_1797: arm=L1 out=out/m1b_liner/L1-d360-s6/probe routes=8
+LINER_1797: assigned ships=191 routes=8
+FLOW_1796: writing probe files seasons=4 cash_reasons=20 goods_reasons=407 post_ok=9693 post_fail=0
+FLOW_1796: wrote under /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_liner/L1-d360-s6/probe
+LINER_1797_DAY day=360,decisions=17879,usec=49761621
+LINER_1797_SUMMARY decisions=17879 usec=49761621

@@ -1,0 +1,15 @@
+liner-budget.txt
+LANE=LINER
+ARM=L1
+MAX_PARALLEL=1
+SMOKE_d1_s1_duration_s=38 cpu=AMD EPYC 9V45 96-Core Processor
+BUDGET_d90_s1_duration_s=63 ms_per_day=700 cpu=AMD EPYC 9V45 96-Core Processor
+EST_TIER1_job_s≈160..226 (observed) × 8 seeds = ~24–30 wall-min at max-parallel 1
+EST_TIER1_hours≈0.5
+EST_TIER2_d1800_s≈700ms/day×1800≈1260s≈21min/job ×2 ≈42min; under 345 → keep 1800
+JOBS_TIER1=8 (L1×seeds1–8×360)
+JOBS_SMOKE_BUDGET=2
+JOBS_C6=1 (off+int compare)
+C6_PASS=True
+TIER2_STATUS=pending_after_tier1_orphan
+CUTS=none
