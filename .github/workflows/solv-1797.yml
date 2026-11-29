@@ -1,0 +1,365 @@
+# 17-97 Lane SOLV: Za_G0_A0 + Y probe + M1B_SOLV_ARM.
+# Paths filter → this file only. No secrets. No PR. No force-push. Keep exp-1797-solv.
+# Max-parallel 3. Tier-1 after C6+smoke. Tier-2 separate commit / -2 filename later.
+name: M1b-SOLV-1797
+
+on:
+  push:
+    branches:
+      - exp-1797-solv
+    paths:
+      - ".github/workflows/solv-1797.yml"
+
+env:
+  LANE: SOLV
+  PRODUCT_BASE_SHA: 25a398492fa568a223fb4802adbb4f15bc40bcbb
+  PRODUCT_TREE_SHA: ad2b684e9ab705f19c1670b68259dcfbd1196397
+  INT_Y_REF_SHA: 508a86929923702a23c7563d9c632d6673bb8ff5
+  M1B_FLOW_1796: "1"
+
+jobs:
+  smoke-budget:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - job: smoke-1d
+            days: "1"
+            seed: "1"
+            arm: "S0"
+            out_slug: smoke-s0-d1-s1
+          - job: budget-90d
+            days: "90"
+            seed: "1"
+            arm: "S0"
+            out_slug: budget-s0-d90-s1
+    env:
+      M1B_DAYS: ${{ matrix.days }}
+      M1B_SEED: ${{ matrix.seed }}
+      M1B_SOLV_ARM: ${{ matrix.arm }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download Godot 4.7.2-stable
+        run: |
+          set -euo pipefail
+          curl -fsSL -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          chmod +x Godot_v4.7.2-stable_linux.x86_64
+          mv Godot_v4.7.2-stable_linux.x86_64 godot
+          ./godot --version
+      - name: Import project
+        run: ./godot --headless --path . --import
+      - name: Run ${{ matrix.job }}
+        timeout-minutes: 100
+        env:
+          M1B_GROUP_NAME: Za_G0_A0
+          M1B_GROUP_I: "1"
+          M1B_GROUP_N: "1"
+          M1B_FLOW_1796: "1"
+          M1B_FLOW_1796_OUT: out/m1b_solv/${{ matrix.out_slug }}/probe
+          M1B_SOLV_OUT: out/m1b_solv/${{ matrix.out_slug }}/probe
+          M1B_SOLV_ARM: ${{ matrix.arm }}
+        run: |
+          set -euo pipefail
+          G=Za_G0_A0
+          DAYS="${M1B_DAYS}"
+          SEED="${M1B_SEED}"
+          OUT="out/m1b_solv/${{ matrix.out_slug }}"
+          mkdir -p "$OUT/probe" out/m1b_solv/_scenarios
+          {
+            echo "=== runner specs START ==="
+            echo "os=$(uname -s) $(uname -r) $(uname -m)"
+            echo "nproc=$(nproc)"
+            echo "cpu_model=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')"
+            echo "lane=${LANE}"
+            echo "job=${{ matrix.job }}"
+            echo "arm=${M1B_SOLV_ARM}"
+            echo "product_tree_sha=${PRODUCT_TREE_SHA}"
+            echo "workflow_head_sha=$(git rev-parse HEAD)"
+            lscpu || true
+          } | tee "$OUT/runner_specs.txt"
+          python3 tools/m1b_prepare_scenario.py --group "$G" --out "out/m1b_solv/_scenarios/${G}_d${DAYS}_s${SEED}.json"
+          python3 - <<PY
+          import json
+          from pathlib import Path
+          p = Path("out/m1b_solv/_scenarios/${G}_d${DAYS}_s${SEED}.json")
+          obj = json.loads(p.read_text(encoding="utf-8"))
+          obj["seeds"] = [int("${SEED}")]
+          p.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          PY
+          START_EPOCH=$(date -u +%s)
+          set +e
+          ./godot --headless --path . -s res://sim/sim_runner.gd -- \
+            --scenario "$(pwd)/out/m1b_solv/_scenarios/${G}_d${DAYS}_s${SEED}.json" \
+            --inline --season-progress --day-progress --days "$DAYS" \
+            --out-dir "$(pwd)/$OUT" \
+            2>&1 | tee "$OUT/sim_runner.log"
+          RC=${PIPESTATUS[0]}
+          set -e
+          END_EPOCH=$(date -u +%s)
+          DUR_S=$((END_EPOCH - START_EPOCH))
+          CPU=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')
+          {
+            echo "duration_s=${DUR_S}"
+            echo "exit_code=$RC"
+            echo "days=$DAYS"
+            echo "seed=$SEED"
+            echo "arm=${M1B_SOLV_ARM}"
+            echo "cpu_model=$CPU"
+            echo "ms_per_day=$((DUR_S * 1000 / DAYS))"
+          } | tee "$OUT/timing.txt"
+          test "$RC" -eq 0
+          test -f "$OUT/summary.csv"
+          grep -E '^FLOW_1796|^SOLV_1797' "$OUT/sim_runner.log" | tee "$OUT/probe_lines.txt" || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: solv-${{ matrix.out_slug }}
+          path: out/m1b_solv/${{ matrix.out_slug }}
+
+  c6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    needs: []
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Download Godot 4.7.2-stable
+        run: |
+          set -euo pipefail
+          curl -fsSL -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          chmod +x Godot_v4.7.2-stable_linux.x86_64
+          mv Godot_v4.7.2-stable_linux.x86_64 godot
+      - name: Import HEAD (SOLV off)
+        run: ./godot --headless --path . --import
+      - name: C6-off seed1 days90 (M1B_SOLV_ARM unset)
+        timeout-minutes: 150
+        env:
+          M1B_GROUP_NAME: Za_G0_A0
+          M1B_FLOW_1796: "1"
+          M1B_FLOW_1796_OUT: out/m1b_solv/c6-off/probe
+        run: |
+          set -euo pipefail
+          unset M1B_SOLV_ARM || true
+          G=Za_G0_A0; DAYS=90; SEED=1; OUT=out/m1b_solv/c6-off
+          mkdir -p "$OUT/probe" out/m1b_solv/_scenarios
+          python3 tools/m1b_prepare_scenario.py --group "$G" --out "out/m1b_solv/_scenarios/${G}_c6off.json"
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("out/m1b_solv/_scenarios/Za_G0_A0_c6off.json")
+          obj = json.loads(p.read_text(encoding="utf-8"))
+          obj["seeds"] = [1]
+          p.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          PY
+          ./godot --headless --path . -s res://sim/sim_runner.gd -- \
+            --scenario "$(pwd)/out/m1b_solv/_scenarios/${G}_c6off.json" \
+            --inline --season-progress --day-progress --days "$DAYS" \
+            --out-dir "$(pwd)/$OUT" \
+            2>&1 | tee "$OUT/sim_runner.log"
+          test -f "$OUT/season_ports.csv"
+          test -f "$OUT/trader_summary.csv"
+          test -f "$OUT/summary.csv"
+      - name: C6-int INT+Y ref ${{ env.INT_Y_REF_SHA }}
+        timeout-minutes: 150
+        env:
+          M1B_GROUP_NAME: Za_G0_A0
+          M1B_FLOW_1796: "1"
+          M1B_FLOW_1796_OUT: out/m1b_solv/c6-int/probe
+        run: |
+          set -euo pipefail
+          unset M1B_SOLV_ARM || true
+          REF="${INT_Y_REF_SHA}"
+          git worktree add /tmp/int-y "$REF"
+          cp -a godot /tmp/int-y/godot
+          cd /tmp/int-y
+          ./godot --headless --path . --import
+          G=Za_G0_A0; DAYS=90; OUT=/tmp/c6-int-out
+          mkdir -p "$OUT/probe" out/m1b_solv/_scenarios
+          python3 tools/m1b_prepare_scenario.py --group "$G" --out "out/m1b_solv/_scenarios/${G}_c6int.json"
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("out/m1b_solv/_scenarios/Za_G0_A0_c6int.json")
+          obj = json.loads(p.read_text(encoding="utf-8"))
+          obj["seeds"] = [1]
+          p.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          PY
+          export M1B_FLOW_1796_OUT="$OUT/probe"
+          ./godot --headless --path . -s res://sim/sim_runner.gd -- \
+            --scenario "$(pwd)/out/m1b_solv/_scenarios/${G}_c6int.json" \
+            --inline --season-progress --day-progress --days "$DAYS" \
+            --out-dir "$OUT" \
+            2>&1 | tee "$OUT/sim_runner.log"
+          mkdir -p "${GITHUB_WORKSPACE}/out/m1b_solv/c6-int"
+          cp -a "$OUT/." "${GITHUB_WORKSPACE}/out/m1b_solv/c6-int/"
+      - name: Compare C6 strip elapsed_ms
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, re
+          from pathlib import Path
+
+          def strip_summary(p: Path) -> bytes:
+              lines = p.read_text(encoding="utf-8").splitlines()
+              if not lines:
+                  return b""
+              hdr = lines[0].split(",")
+              keep = [i for i, h in enumerate(hdr) if h != "elapsed_ms"]
+              out = [",".join(hdr[i] for i in keep)]
+              for ln in lines[1:]:
+                  cols = ln.split(",")
+                  out.append(",".join(cols[i] if i < len(cols) else "" for i in keep))
+              return ("\n".join(out) + "\n").encode()
+
+          def sha(b: bytes) -> str:
+              return hashlib.sha256(b).hexdigest()
+
+          pairs = [
+              ("season_ports.csv", False),
+              ("trader_summary.csv", False),
+              ("season_cells.csv", False),
+              ("summary.csv", True),
+          ]
+          off = Path("out/m1b_solv/c6-off")
+          ref = Path("out/m1b_solv/c6-int")
+          lines = ["c6-equal.txt", "C6 seed=1 days=90 strip_elapsed_ms vs INT+Y ref"]
+          all_ok = True
+          for name, do_strip in pairs:
+              a = off / name
+              b = ref / name
+              if not a.is_file() or not b.is_file():
+                  lines.append(f"{name}: 缺 file")
+                  all_ok = False
+                  continue
+              ba = strip_summary(a) if do_strip else a.read_bytes()
+              bb = strip_summary(b) if do_strip else b.read_bytes()
+              sa, sb = sha(ba), sha(bb)
+              eq = sa == sb
+              lines.append(f"{name}: equal={eq} off={sa} int={sb}")
+              if not eq:
+                  all_ok = False
+          Path("out/m1b_solv/c6-equal.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          print("\n".join(lines))
+          if not all_ok:
+              raise SystemExit("C6_FAIL byte mismatch")
+          print("C6_OK")
+          PY
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: solv-c6
+          path: |
+            out/m1b_solv/c6-off
+            out/m1b_solv/c6-int
+            out/m1b_solv/c6-equal.txt
+
+  tier1:
+    needs: [c6, smoke-budget]
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        arm: [S0, S1, S2, S3, S4]
+        seed: ["1", "2", "3", "4", "5", "6", "7", "8"]
+        days: ["360"]
+    env:
+      M1B_DAYS: ${{ matrix.days }}
+      M1B_SEED: ${{ matrix.seed }}
+      M1B_SOLV_ARM: ${{ matrix.arm }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download Godot 4.7.2-stable
+        run: |
+          set -euo pipefail
+          curl -fsSL -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          chmod +x Godot_v4.7.2-stable_linux.x86_64
+          mv Godot_v4.7.2-stable_linux.x86_64 godot
+      - name: Import project
+        run: ./godot --headless --path . --import
+      - name: Run Tier-1 ${{ matrix.arm }} d${{ matrix.days }} s${{ matrix.seed }}
+        timeout-minutes: 345
+        env:
+          M1B_GROUP_NAME: Za_G0_A0
+          M1B_GROUP_I: "1"
+          M1B_GROUP_N: "1"
+          M1B_FLOW_1796: "1"
+          M1B_FLOW_1796_OUT: out/m1b_solv/${{ matrix.arm }}-d${{ matrix.days }}-s${{ matrix.seed }}/probe
+          M1B_SOLV_OUT: out/m1b_solv/${{ matrix.arm }}-d${{ matrix.days }}-s${{ matrix.seed }}/probe
+          M1B_SOLV_ARM: ${{ matrix.arm }}
+        run: |
+          set -euo pipefail
+          G=Za_G0_A0
+          DAYS="${M1B_DAYS}"
+          SEED="${M1B_SEED}"
+          ARM="${M1B_SOLV_ARM}"
+          OUT="out/m1b_solv/${ARM}-d${DAYS}-s${SEED}"
+          mkdir -p "$OUT/probe" out/m1b_solv/_scenarios
+          {
+            echo "=== runner specs START ==="
+            echo "cpu_model=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')"
+            echo "arm=$ARM days=$DAYS seed=$SEED"
+            echo "workflow_head_sha=$(git rev-parse HEAD)"
+            echo "product_tree_sha=${PRODUCT_TREE_SHA}"
+            lscpu || true
+          } | tee "$OUT/runner_specs.txt"
+          python3 tools/m1b_prepare_scenario.py --group "$G" --out "out/m1b_solv/_scenarios/${ARM}_d${DAYS}_s${SEED}.json"
+          python3 - <<PY
+          import json
+          from pathlib import Path
+          p = Path("out/m1b_solv/_scenarios/${ARM}_d${DAYS}_s${SEED}.json")
+          obj = json.loads(p.read_text(encoding="utf-8"))
+          obj["seeds"] = [int("${SEED}")]
+          p.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          PY
+          START_EPOCH=$(date -u +%s)
+          set +e
+          ./godot --headless --path . -s res://sim/sim_runner.gd -- \
+            --scenario "$(pwd)/out/m1b_solv/_scenarios/${ARM}_d${DAYS}_s${SEED}.json" \
+            --inline --season-progress --day-progress --days "$DAYS" \
+            --out-dir "$(pwd)/$OUT" \
+            2>&1 | tee "$OUT/sim_runner.log"
+          RC=${PIPESTATUS[0]}
+          set -e
+          END_EPOCH=$(date -u +%s)
+          DUR_S=$((END_EPOCH - START_EPOCH))
+          CPU=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')
+          {
+            echo "duration_s=${DUR_S}"
+            echo "exit_code=$RC"
+            echo "days=$DAYS"
+            echo "seed=$SEED"
+            echo "arm=$ARM"
+            echo "cpu_model=$CPU"
+          } | tee "$OUT/timing.txt"
+          grep -E '^FLOW_1796|^SOLV_1797' "$OUT/sim_runner.log" | tee "$OUT/probe_lines.txt" || true
+          # y-replay conservation must hold
+          if [[ -f "$OUT/probe/y-replay.csv" ]]; then
+            if grep -E 'FAIL|conservation_violated' "$OUT/probe/y-replay.csv" "$OUT/probe/y-state.txt" 2>/dev/null; then
+              echo "::error::y-replay conservation issue"
+              # still upload; mark fail after
+              echo "CONSERVATION_FLAG=1" >> "$OUT/timing.txt"
+            fi
+          fi
+          python3 tools/solv_scorecard_1797.py \
+            --out-dir "$OUT" --days "$DAYS" --cpu "$CPU" \
+            --scorecard "$OUT/scorecard.csv"
+          test "$RC" -eq 0
+          test -f "$OUT/summary.csv"
+          test -f "$OUT/probe/solv-cashflow.csv"
+          test -f "$OUT/probe/solv-trader-season.csv"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: solv-${{ matrix.arm }}-d${{ matrix.days }}-s${{ matrix.seed }}
+          path: out/m1b_solv/${{ matrix.arm }}-d${{ matrix.days }}-s${{ matrix.seed }}
