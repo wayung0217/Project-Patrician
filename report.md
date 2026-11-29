@@ -1,7 +1,7 @@
 report.md
 # 17-97 Lane LINER report
 
-ASOF_HKT=2026-11-30 01:05 Asia/Hong_Kong  
+ASOF_HKT=2026-11-30 02:20 Asia/Hong_Kong  
 Bounds: no PR / no merge / facts only. Keep `exp-1797-liner`.
 
 ## Tip / INT
@@ -75,7 +75,7 @@ LN4: `artifacts/L1-d1800-s*-2/probe/liner-decisions.csv` has per-day rows (1800 
 
 ## Paired
 
-`paired.csv`: BASE INT Tier-1/2 scorecards still 缺 (BASE run 46277620616 queued; no `review/overnight-17-97-BASE` orphan yet). base=缺 for all rows.
+`paired.csv`: filled arm−BASE INT (C7) for Tier-1 seeds 1–8 × seasons+full. Source=`overnight-17-97-BASE/scorecard-INT.csv` (BASE orphan tip `73a8c89fe8f45fc4110a855063518f60617210dd`). base=ok for 40/40 rows. Cross-seed stats appended. Tier-2 paired still 缺 (no BASE Tier-2 INT scorecard in store). SC9_unmet=缺 (defs differ). SC8_s_per_day uses BASE `all.s_per_day` as published.
 
 ## S9a 簡化
 
