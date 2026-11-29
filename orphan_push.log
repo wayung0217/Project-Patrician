@@ -1,21 +1,22 @@
-=== orphan push review/overnight-17-94-D 2026-11-29 09:46:48 Asia/Hong_Kong ===
+=== orphan push review/overnight-17-94-D 2026-11-29 09:46:51 Asia/Hong_Kong ===
 orphan_sha.txt=0188003e5ecc6bc7054a2a1153fb91d7e7599f50
-branch_tip=73cd2e4fecad1498c382bb1355abc26601aee447
+branch_tip=b302458af491f8b3ccc9d423e6a1e337f80ccae2
 NO_PR_ON_ORPHAN=yes
 NO_MERGE=yes
-NOTE=B-13 independent orphan; orphan_sha=payload commit; tip=branch HEAD
-=== git ls-tree -r -l ===
+NOTE=B-13 independent orphan; orphan_sha=payload; tip=ls-remote
+URL=https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-94-D
+=== git ls-tree -r -l at tip ===
 100644 blob 873a1feb8b41678166d426042fcbe9194eb2ff70    3832	d-changes-table.txt
 100644 blob aed5a879f2e97e8d3096bdb5c655089b6819542e    1821	d-ci.txt
 100644 blob e67950ba4dcddcb8f583aebf9e8bb808ac4de19e   20847	d-diff.txt
 100644 blob b9b6ef1b453d3d7481889df177810465b53b7988   21991	d-grep.txt
-100644 blob 498928f892c3b0e03af18d5691bf42f52ce37e31     697	lane.txt
+100644 blob 9982c3737254fc55a38be2c4e8a372d1bd32f024     697	lane.txt
 100644 blob a2c42882620d0f805a7144f485ec18497b30c4c5     822	ls-tree.txt
-100644 blob 61bf437a111dfae01f6d42ae763ffd0c49e81908    1226	orphan_push.log
+100644 blob afcd431219e35b90451d6edd07b47f162e351841    1237	orphan_push.log
 100644 blob 4fd53f8a2952a92f1cfe647dab66997b04728ac0      41	orphan_sha.txt
-100644 blob a784d42475566347ec99ff2b62e949ebdff20415      41	orphan_tip.txt
+100644 blob a461f9e9f792c3c5278e0be7ed116b760acf36c7      41	orphan_tip.txt
 100644 blob 6555566d0b2bf1ef2573b40927106fd61c402aa6     300	pin.txt
 100644 blob dc8966f9178e220dea3d7c6fd23e85c84bac250d    3936	report.md
 FILES_TOTAL=11
 === ls-remote ===
-73cd2e4fecad1498c382bb1355abc26601aee447	refs/heads/review/overnight-17-94-D
+b302458af491f8b3ccc9d423e6a1e337f80ccae2	refs/heads/review/overnight-17-94-D

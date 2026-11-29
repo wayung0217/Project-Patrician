@@ -97,5 +97,7 @@ See `d-changes-table.txt` and `d-diff.txt` (28 files; +101/−52 vs pin).
 ## Orphan (S9d)
 
 - Branch: `review/overnight-17-94-D`
-- See orphan_sha.txt / orphan_tip.txt / orphan_push.log
+- orphan_sha (payload): `0188003e5ecc6bc7054a2a1153fb91d7e7599f50`
+- orphan_tip: `b302458af491f8b3ccc9d423e6a1e337f80ccae2`
+- orphan_push.log present; FILES_TOTAL=11
 - URL: https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-94-D
