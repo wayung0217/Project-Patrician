@@ -1,5 +1,5 @@
 ﻿03_Systems — 系統規則、公式、參數框架與驗收規格（Phase 0：規格環境與依賴盤點）,,,,,,,,,,,,,,,,,,,,
-版本 v0.5｜Draft｜最後更新 2026-11-23（全冊審查重建目錄列號）｜目錄：Phase 0 規格環境（LCR、依賴、單位、GP）→ §1 SYS-01 至 §5 SYS-05（Phase 0，已實作進 main）→ §6 SYS-06 需求 → §7 SYS-07 滿意度與人口（r1002）→ §8 SYS-08 建築經濟與城市財政（r1279）→ §9 SYS-23 批次模擬器（r1516）→ §10 SYS-13＋14 船隊與航程（r1662；正式規格 10.5 r1739）｜SYS-15 規格缺口盤點（r1874）｜SYS-23 制度供應驗收（r1904）／SYS-09 准入矩陣準備稿（r1912）｜15.1 有效去化正式規格（r1920）｜§17 SYS-17 散商（17 節草案 r2067，已由 17.1 正式規格 r2109 取代）｜§19 SYS-09 商籍與配額 19.1（r2187）｜§20 成交入口 TradeDesk 20.1（r2285）｜§21 SYS-06 補充 21.1（r2336）｜§22 SYS-11 聲望 22.1（r2370）｜§23 SYS-10 查緝與沒收 23.1（r2439）｜§24 SYS-12 稅制 24.1（r2504）｜§25 SYS-15 船報與牙行行市 25.1（r2586）｜§26 SYS-16 牙行明細與商館即時價 26.1（r2677）｜§27 SYS-18 經濟 AI 27.1（r2756）｜§28 SYS-22 破產與清算 28.1（r2874）｜§29 SYS-20 城市事件 29.1（r2954）｜§30 SYS-21 賑災 30.1（r3036）｜§31 SYS-24 玩家會計報表 31.1（r3106）｜★ 列號會隨插列變動，以 A 欄標題為準｜各批歷程見 AI_README 第 8 節,,,,,,,,,,,,,,,,,,,,
+版本 v0.5｜Draft｜最後更新 2026-11-23（全冊審查重建目錄列號）｜目錄：Phase 0 規格環境（LCR、依賴、單位、GP）→ §1 SYS-01 至 §5 SYS-05（Phase 0，已實作進 main）→ §6 SYS-06 需求 → §7 SYS-07 滿意度與人口（r1002）→ §8 SYS-08 建築經濟與城市財政（r1279）→ §9 SYS-23 批次模擬器（r1516）→ §10 SYS-13＋14 船隊與航程（r1662；正式規格 10.5 r1739）｜SYS-15 規格缺口盤點（r1874）｜SYS-23 制度供應驗收（r1904）／SYS-09 准入矩陣準備稿（r1912）｜15.1 有效去化正式規格（r1920）｜§17 SYS-17 散商（17 節草案 r2067，已由 17.1 正式規格 r2109 取代）｜§19 SYS-09 商籍與配額 19.1（r2187）｜§20 成交入口 TradeDesk 20.1（r2285）｜§21 SYS-06 補充 21.1（r2336）｜§22 SYS-11 聲望 22.1（r2370）｜§23 SYS-10 查緝與沒收 23.1（r2439）｜§24 SYS-12 稅制 24.1（r2504）｜§25 SYS-15 船報與牙行行市 25.1（r2586）｜§26 SYS-16 牙行明細與商館即時價 26.1（r2677）｜§27 SYS-18 經濟 AI 27.1（r2756）｜§28 SYS-22 破產與清算 28.1（r2874）｜§29 SYS-20 城市事件 29.1（r2954）｜§30 SYS-21 賑災 30.1（r3036）｜§31 SYS-24 玩家會計報表 31.1（r3106）｜★ 列號會隨插列變動，以 A 欄標題為準｜各批歷程見 AI_README 第 8 節｜★ 2026-11-27：22.1 附錄 C 新增 WRN-TRADE-OBSERVER-FAIL（r2415，D-147 採甲）——原為實作端自創的 ERR- 碼，規格無定義，現正式定義並明訂非致命。 ★ 2026-11-29：UNIT-DRAFT（104 列）與 FRM-SYS13-11（1794 列）補註吃水級距數值對照 1 淺／2 中／3 深（D-149，05_TechSpec 670 列）。 ★ 2026-11-29：FRM-SYS17-04（2148 列）補註探索目的港改依情報缺口（D-150，05_TechSpec 671 列）。 ★ 2026-11-29：PRM-SYS17-SHIP_MIX（2134 列）與 FRM-SYS17-07（2151 列）補註散商船隊至少 60% 沙船（D-150 ④，05_TechSpec 671 列）。,,,,,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,
 0.1 Batch Header,,,,,,,,,,,,,,,,,,,,
 項目,內容,,,,,,,,,,,,,,,,,,,
@@ -102,7 +102,7 @@ UNIT-RATIO,比率,"無單位，定義域 [0,1]",定點數,Draft,超出即錯誤�
 UNIT-POINT,點,聲望點數,整數,[待審],—,,,,,,,,,,,,,,,
 UNIT-PROB-LEG,每航段機率／期望次數,每段航程一次判定,定點數,Locked,不得每日擲骰,LCR-14,,,,,,,,,,,,,,
 UNIT-DIST,航程日數,以航行日數表示距離,整數,[待審],—,05_TechSpec,,,,,,,,,,,,,,
-UNIT-DRAFT,吃水,船隻吃水與港口水深比較單位（整數級距）,整數,[待審],僅作港口可入港判定,SYS-02 PortDef、SYS-13（OQ-04）,,,,,,,,,,,,,,
+UNIT-DRAFT,吃水,船隻吃水與港口水深比較單位（整數級距）｜★ D-149（Owner 2026-11-29）：級距數值 1＝淺（SHALLOW）、2＝中（MEDIUM）、3＝深（DEEP）；0 不用作等級,整數,[待審],僅作港口可入港判定,SYS-02 PortDef、SYS-13（OQ-04）,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,
 0.6 ID 命名方案與數值分類,,,,,,,,,,,,,,,,,,,,
 類別,格式,範例,說明,,,,,,,,,,,,,,,,,
@@ -1838,7 +1838,7 @@ FRM-SYS13-07,SYS-13,"工資：每日 acc_wage ＋＝ crew（日初值）× CREW_
 FRM-SYS13-08,SYS-13,維修：季末每艘 due ＝ CEIL(PRICE_CASH[type] × REPAIR_RATE_SEASON × days_held ÷ D)；days_held ＝ 本季自 held_from_day 起的持有日數（航行、停泊、空船皆計）；reason SHIP_REPAIR；之後 held_from_day ＝ 下季首日,持有日數,li,季末 (2),Draft,,,,,,,,,,,,,,
 FRM-SYS13-09,SYS-13,"賣回船廠：須 DOCKED、停泊港有船廠（任一級）、HOLD 總量 ＝ 0（Q-16a）→ ① 立即結清本季應計工資與維修（FRM-07、08，以持有日數計）② release_sailors(port, crew)（★ 原地解散為該港乞丐）③ post {SOURCE: −P, owner: ＋P}，P ＝ FLOOR(PRICE_CASH[type] × SALVAGE_RATE)，reason SHIP_SALE（建材不計）④ 刪除 ship、反註冊 HOLD；發 ship_sold",ship,li／ERR,即時,Draft,,,,,,,,,,,,,,
 FRM-SYS13-10,SYS-13,HOLD 容量：capacity(HOLD:<ship_id>) ＝ CAPACITY[type]。TRADE（MARKET↔HOLD）與 LOAD／UNLOAD（WAREHOUSE↔HOLD）只在 DOCKED 且同港；航行中一律拒絕（OQ-16h）,type,int,查詢,Draft,,,,,,,,,,,,,,
-FRM-SYS13-11,SYS-13,"港口現行吃水：port_draft ＝ MIN(DEEP, PortDef.draft_limit_class ＋ MAX(0, 碼頭等級 − 1))；無碼頭以 0 級計（OQ-16g；04A CB-06「松江由淺升深要連升兩級」）；進港條件：船吃水 ≤ port_draft",PortDef、CB-06 等級,級距,查詢,Draft,,,,,,,,,,,,,,
+FRM-SYS13-11,SYS-13,"港口現行吃水：port_draft ＝ MIN(DEEP, PortDef.draft_limit_class ＋ MAX(0, 碼頭等級 − 1))；無碼頭以 0 級計（OQ-16g；04A CB-06「松江由淺升深要連升兩級」）；進港條件：船吃水 ≤ port_draft｜★ D-149：級距 1 淺／2 中／3 深，上限 DEEP＝3",PortDef、CB-06 等級,級距,查詢,Draft,,,,,,,,,,,,,,
 FRM-SYS14-01,SYS-14,"載入航道圖：讀 nodes／regions／lanes.csv 建無向圖；驗證（收集全部）：node_id 唯一、kind ∈ {PORT, JUNCTION}、每個 PORT 對應 PortDef 且 16 港齊全、lane 兩端節點存在且不同、同一對節點不得重複、region_id 存在、waypoints 為 int ≥ 1、任兩港依 FRM-SYS14-02 規則皆可達；任一失敗 ERR-SYS14-01",CSV,圖,boot,Draft,,,,,,,,,,,,,,
 FRM-SYS14-02,SYS-14,尋路：Dijkstra，權重 ＝ waypoints；★ 中途節點只能是 JUNCTION（起點港、終點港除外，OQ-16n 補充 ①）；平手依序比：航點總數 → 航道數 → lane_id 序列字典序（C-08）,起訖節點,path／無,出航、改道時,Draft,,,,,,,,,,,,,,
 FRM-SYS14-03,SYS-14,出航：驗（DOCKED、dest ≠ port、crew ≥ CREW[type]、船吃水 ≤ port_draft(dest)、有路）→ path ＝ FRM-02；leg_start_tick ＝ depart_tick ＝ 當前 tick；arrival_tick ＝ depart_tick ＋ Σ waypoints × TICKS_PER_WAYPOINT[type]；state SAILING、port_id null；last_port_departure_tick ＝ depart_tick；發 ship_departed,ship、dest,arrival_tick／ERR,即時,Draft,,,,,,,,,,,,,,
@@ -2185,7 +2185,8 @@ PRM-SYS17-MERCHANT_COUNT_MAX,散商人數上限（邏輯）,int,人,48（試驗�
 PRM-SYS17-START_CASH,每位散商開局現金,int,厘,"每艘船 1,000 兩＝1,000,000 厘；散商開局現金＝船數 × 此值（試驗值，D-104(c)）",> 0,,,,,,,,,,,,,,,
 PRM-SYS17-SHIP_MIX,開局配船：船型與數量,陣列,"—
 ★ 2026-11-25（D-127 丙，試驗值）：改為前 ceili(N×20%) 位各 4 艘、再 ceili(N×30%) 位各 3 艘、其餘各 2 艘；N＝48 時 10／15／23 位、共 131 艘（原 83 艘）；船型仍全為 250 擔（SH-03）。
-★ 2026-11-25（D-127，Owner 同意）：前 10 位散商的 4 艘中各有 1 艘改為 SH-04 福船（600 擔），其餘仍為 SH-03（250 擔）；合計 131 艘＝SH-03 121 艘＋SH-04 10 艘。",三層：前 ceili(N×20%) 位各 3 艘、再 ceili(N×30%) 位各 2 艘、其餘各 1 艘；全部 250 擔船型（D-94 第三型）；N＝48 時為 10／15／23 位、共 83 艘（試驗值，D-104(c)）,每位至少 1 艘,,,,,,,,,,,,,,,
+★ 2026-11-25（D-127，Owner 同意）：前 10 位散商的 4 艘中各有 1 艘改為 SH-04 福船（600 擔），其餘仍為 SH-03（250 擔）；合計 131 艘＝SH-03 121 艘＋SH-04 10 艘。
+★ 2026-11-29（D-150 ④，Owner）：散商船隊至少 60% 為沙船 SH-01。新增 PRM-SYS17-SHALLOW_SHARE_PPM（int，ppm，預設 600000，範圍 600000 至 1000000；經情境檔覆寫，缺鍵或越界拒絕啟動）；其餘船為 SH-03。船數以運力補足：基準運力 T＝D-127 丙開局運力（Owner 2026-11-29 指定；N＝48 時 131 艘、36,250 擔，含 10 艘福船 600 擔）；起算陣列為 D-127 丙艘數陣列，對船數最少的散商（同數取編號小者）逐艘加船，直到依船型計的總運力 ≥ T；新船隊只含 SH-01、SH-03。Za_G0_A0 推算 191 艘（SH-01 115、SH-03 76，待驗證）。★ 本 PRM 的 14 欄正式登記隨下次 03_Systems 整理補（新 PRM 登記屬 Owner 批准項）。",三層：前 ceili(N×20%) 位各 3 艘、再 ceili(N×30%) 位各 2 艘、其餘各 1 艘；全部 250 擔船型（D-94 第三型）；N＝48 時為 10／15／23 位、共 83 艘（試驗值，D-104(c)）,每位至少 1 艘,,,,,,,,,,,,,,,
 PRM-SYS17-TIER_MIX,散商商籍階級分佈,陣列,—,全部第 1 階（試驗值）；WP-35 上線前以模擬層 QUAL_OPEN 開放所有港（D-104(c)）,元素 ≥ 0；最低階級＝客商（第 1 階）,,,,,,,,,,,,,,,
 PRM-SYS17-EXPLORE_RATE,每日執行探索的散商比例,定點數,—,0.05（試驗值）,0 ~ 1,,,,,,,,,,,,,,,
 PRM-SYS17-EXPLORE_QTY,單次探索的貨量上限,int,擔,50（試驗值）,≥ 1,,,,,,,,,,,,,,,
@@ -2206,10 +2207,12 @@ FRM-SYS17-03,SYS-17,"執行：取預期利潤最高者；若最高值 < PRM-SYS1
 FRM-SYS17-04,SYS-17,"探索：每日先以種子派生抽籤（FRM-SYS23-10：UTF-8＋FNV-1a 64，欄位 seed、day、trader_id、用途，0x1F 分隔 → SplitMix64）選出比例 ＝ EXPLORE_RATE 的散商；這些散商改以「無去化歷史的港」為目的地，數量上限 EXPLORE_QTY，不套用利潤門檻。其餘流程與 03 相同。
 ★ 2026-11-24（D-120(b)③）：seed 一律取情境種子（FRM-SYS23-03 帶入的遊戲種子），不得在散商模組內另設固定種子；同情境不同種子，探索抽籤結果應不同。
 ★ 2026-11-24（D-123(b)）：探索不依賴行市——被抽中的散商即使所有目的港都無船報也必須出航（目的港、貨、量照本公式）；17-63 診斷「抽中 2、出航 0」須查明原因並修正，修正不得改變本公式語意，若語意不明列缺口。
-★ 2026-11-25（D-126 甲）：被抽中的探索散商若目的港無行市（board 無資料），以該貨 GoodCatalog.base_price_li 作為候選排序的代用中價 [待審]；只用於排序，不用於任何門檻；非探索路徑維持無行市不列候選。",種子、day、trader_id,探索名單,Draft,,,,,,,,,,,,,,,
+★ 2026-11-25（D-126 甲）：被抽中的探索散商若目的港無行市（board 無資料），以該貨 GoodCatalog.base_price_li 作為候選排序的代用中價 [待審]；只用於排序，不用於任何門檻；非探索路徑維持無行市不列候選。
+★ 2026-11-29（D-150，Owner「A1-OK」）：探索目的港改依情報缺口。gap(D)＝別港牙行板中沒有任何 origin＝D 且日齡 < WINDOW_DAYS 的船報的港數（0 至 15）；以當日散商處理開始前的牙行板計，每日算一次、當日不更新。被抽中的探索散商：候選目的港＝通過現行粗篩資格過濾（進港准入、吃水、航程、買賣准入、出發港該貨庫存≥1、目的港該貨週潛在需求≥1、可負擔量≥1、買量≥1）者；取 gap 最大者，同值取 port_id 字典序小者；貨沿用粗篩分數最高者（同分依貨 id 升序；D-126 甲的代用中價仍用於排序）；量＝MIN(可負擔量, 空艙, 出發港庫存, EXPLORE_QTY)；仍不套用利潤門檻；不再經 PRM_TOP_N 與「去化量 0 優先」篩選；不得使用隨機數。抽籤（EXPLORE_RATE）與非探索路徑不變。無任何候選時該船待機。A2（開局船報不過期）不採用。（試驗細節與 17-92 試驗規格一致，見 05_TechSpec 17-92 C 欄。）",種子、day、trader_id,探索名單,Draft,,,,,,,,,,,,,,,
 FRM-SYS17-05,SYS-17,抵港賣出：ShipRegistry 回報抵港後的第一個日界，若 plan.phase ＝ OUTBOUND 且已停泊，依當下報價賣出該貨全數（SELL），成交後 plan 清空、mode ＝ IDLE。賣不掉（庫存容量或准入）即留港等下一日，不丟貨、不降價硬塞。｜★ D-26b：買與賣一律經 TradeDesk.execute_trade（03_Systems 20.1），不得自行串接報價、過帳與 transfer。,ST-TRADER、quote,ST-CASH、ST-GOOD,Draft,,,,,,,,,,,,,,,
 FRM-SYS17-06,SYS-17,"起始資金（★ D-23c）：單一入口 grant_genesis_cash()，由 SimLoop.boot() 呼叫一次，分錄 {SOURCE: −START_CASH × N, 各 ACT-TR-nnn: +START_CASH}，reason ＝ GENESIS_CASH。此為 ERR-SYS05-06 授權清單的第二個唯一例外（第一個為 D-03 的 CashLedger.genesis_grant()）；授權清單本身不改。重複呼叫即 ERR-SYS17-02。",PRM-SYS17-START_CASH、MERCHANT_COUNT_MAX,ST-CASH,Draft,,,,,,,,,,,,,,,
-FRM-SYS17-07,SYS-17,開局配船與水手（★ D-23d、D-23e）：依 SHIP_MIX 於開機建立船（經 ShipRegistry，與玩家船共用同一套 FRM／ERR），水手隨船滿編、不扣所在港待聘人口（比照 OQ-16q）。遊戲進行中不造船、不買船、不聘不解僱；工資與維修仍照 FRM-SYS13-07／08 逐日累計與季末扣款。,PRM-SYS17-SHIP_MIX,ST-SHIP,Draft,,,,,,,,,,,,,,,
+FRM-SYS17-07,SYS-17,"開局配船與水手（★ D-23d、D-23e）：依 SHIP_MIX 於開機建立船（經 ShipRegistry，與玩家船共用同一套 FRM／ERR），水手隨船滿編、不扣所在港待聘人口（比照 OQ-16q）。遊戲進行中不造船、不買船、不聘不解僱；工資與維修仍照 FRM-SYS13-07／08 逐日累計與季末扣款。
+★ 2026-11-29（D-150 ④）：開局散商船的船型不再一律 SH-03。全體散商船依（散商 id 升序、船序號升序）編序號 k（自 0 起），第 k 艘為 SH-01 當且僅當 ceili((k+1)×S÷1000000) − ceili(k×S÷1000000)＝1（S＝PRM-SYS17-SHALLOW_SHARE_PPM），否則 SH-03；N 艘中 SH-01 恰 ceili(N×S÷1000000) 艘；整數運算，不用隨機數。",PRM-SYS17-SHIP_MIX,ST-SHIP,Draft,,,,,,,,,,,,,,,
 FRM-SYS17-08,SYS-17,破產退場（★ D-23f）：觸發條件同玩家（arrears_seasons ≥ PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT，由 SYS-05 移交）。清算順序固定五步，於該散商已停泊時執行：① 所持貨在所在港按當下報價全數賣出（走正常成交流程）→ ② 餘額先依 FRM-SYS05-07 抵償欠款，剩餘全數過帳回 SINK → ③ 船刪除並記錄 → ④ 水手原地解散為乞丐（同 OQ-16r）→ ⑤ mode ＝ RETIRED、retired ＝ true，發 trader_retired。不補位新散商。全程走現有總帳，FRM-SYS03-01 守恆不得破。｜★ D-50（2026-11-20）：清算已由 SYS-22 統一執行（FRM-SYS22-04，玩家、AI、散商同一流程）；本公式保留 mode ＝ RETIRED、retired ＝ true 與 trader_retired，由 SYS-22 清算完成後呼叫 TraderRegistry.retire()（原五步以 FRM-SYS22-04 取代，不得再各寫一份，N-04）。,ST-TRADER,ST-CASH、ST-GOOD、ST-SHIP、ST-POP,Draft,,,,,,,,,,,,,,,
 FRM-SYS17-09,SYS-17,"決定性：同一輸入必得同一輸出。候選利潤完全相同時，依 (port_id, good_id) 字串升序取先者；仍完全平手才以 GP-03 的種子抽籤解析。禁用系統時鐘與未指定種子的亂數（C-08）。",—,—,Draft,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,
@@ -2474,7 +2477,7 @@ ERR-SYS11-04,INVALID_DELTA,delta 非整數或為 0,拒絕，聲望不變,Draft,,
 ERR-SYS11-05,MISSING_INPUT_PROVIDER,正式開機缺 PopulationModel、有效去化快照或 6.4 權重資料,拒絕啟動，與其他錯誤一次列出,Draft,,,,,,,,,,,,,,,,
 ERR-SYS11-06,OVERFLOW,FRM-SYS11-04 乘法超出 int64,拒絕該筆聲望更新並記錄；成交不回滾,Draft,,,,,,,,,,,,,,,,
 ERR-SYS05-14,NO_TRADE_OBSERVER（屬 TradeDesk，20.1 補充）,正式開機時 TradeDesk 未注入 TradeObserver,拒絕啟動，與其他錯誤一次列出（C-06）,Draft,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,,,,,
+WRN-TRADE-OBSERVER-FAIL,TRADE_OBSERVER_REFUSED（屬 TradeDesk，為 22.1 F「觀察者失敗」的實作落點）,已注入的 TradeObserver.record_trade 回非 RECORD_OK。含模擬器依 D-63b 核准注入的否決替身 SimTradeObserverFixture（恆回 RECORD_FAIL，正式實作 ReputationLedger 上線前的佔位）。,★ 不回滾成交——現金與貨物已於前一步過帳（22.1 F 原文：觀察者失敗不回滾成交，收進當日錯誤清單）。收進當日錯誤清單並寫入 summary（C-06，不得靜默吞掉）。★ 非致命：不中止模擬日迴圈（D-147 採甲，Owner 2026-11-27）。｜正式開機缺觀察者另由 ERR-SYS05-14 拒絕啟動，兩者不重疊。,Draft,D-147；22.1 F；D-63b；WP-58 A31,,,,,,,,,,,,,,,
 22.1 附錄 D 驗收（TST）,,,,,,,,,,,,,,,,,,,,
 ID,Given,When,Then,模組,狀態,,,,,,,,,,,,,,,
 TST-SYS11-01,港價高於錨定價（短缺）、行為者賣出使價格回落,record_trade（賣出）,聲望增加，且量與 Δσ 成正比；價格低於錨定價時賣出聲望不變,SYS-11,必須通過,,,,,,,,,,,,,,,
