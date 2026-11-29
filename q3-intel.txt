@@ -1,0 +1,599 @@
+q3-intel.txt
+# PACK=17-94 LANE=Q q3-intel
+# commit=25a398492fa568a223fb4802adbb4f15bc40bcbb
+# ASOF_HKT=2026-11-29 09:26:46 Asia/Hong_Kong
+# B9=v6.99.293 docs/spec tree=cb4e2c04da3db42696644474f6c0d27c6b862c22
+
+## Answer — ship report flow (facts)
+Publisher path: ShipEventObserver → IntelLedger.on_arrivals / on_departed; opening seed via seed_opening_board.
+Board access: board_for → _visible_samples → _summarize_board.
+PRM-SYS15 keys: WINDOW_DAYS, DECAY_DAYS, DIVERGENCE_*, DIRECTION_DEADBAND, WEEKS_SCALE, PUBLIC_DELAY_TICKS.
+n0_pairs / intel_coverage: 无法取得 in product *.gd at pin (no symbol). Prior pack probes (17-91/17-92) used n=0 (P,D) pair counts outside product MET path.
+
+### autoload/intel_ledger.gd L1-90 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+consts PRM-SYS15 + REQUIRED
+```
+extends Node
+## Autoload: IntelLedger — SYS-15 ship intel & board (03_Systems 25.1／D-34／D-37c／D-38a).
+## _ready() only clears fields; load_and_validate via SimLoop.boot (2.2-01).
+## Implements ShipEventObserver via adapter (Node cannot extend RefCounted interface).
+## D-37e／D-38a: no grant_base；contact level 2 via BrokerProvider.has_kontor (D-60f).
+## D-37c: PUBLIC_DELAY visibility；board_samples requester SYS-16 only.
+## D-60f: BrokerProvider injected；absent → ERR-SYS15-06（field＝broker_provider）.
+
+signal board_updated(port_id: StringName, tick: int)
+
+const SYS_ID := &"SYS-15"
+const SCRIPT_PATH := "res://autoload/intel_ledger.gd"
+const REQUESTER_SYS16 := &"SYS-16"
+
+const ERR_SYS15_01 := &"ERR-SYS15-01"
+const ERR_SYS15_02 := &"ERR-SYS15-02"
+const ERR_SYS15_03 := &"ERR-SYS15-03"
+const ERR_SYS15_04 := &"ERR-SYS15-04"
+const ERR_SYS15_05 := &"ERR-SYS15-05"
+const ERR_SYS15_06 := &"ERR-SYS15-06"
+const ERR_SYS15_07 := &"ERR-SYS15-07"
+
+const PRM_WINDOW_DAYS := "PRM-SYS15-WINDOW_DAYS"
+## EX-03: contact level when actor has kontor at port (was 1+1).
+const CONTACT_LEVEL_KONTOR := 2
+## D-84f: minimum sample count for direction／trend (was 1+1).
+const MIN_SAMPLES_FOR_TREND := 2
+const PRM_DECAY_DAYS := "PRM-SYS15-DECAY_DAYS"
+const PRM_DIV_LO := "PRM-SYS15-DIVERGENCE_LO_PPM"
+const PRM_DIV_HI := "PRM-SYS15-DIVERGENCE_HI_PPM"
+const PRM_DEADBAND := "PRM-SYS15-DIRECTION_DEADBAND_PPM"
+const PRM_WEEKS_SCALE := "PRM-SYS15-WEEKS_SCALE"
+const PRM_PUBLIC_DELAY := "PRM-SYS15-PUBLIC_DELAY_TICKS"
+const PRM_PPM_SCALE := "PRM-SYS06-PPM_SCALE"
+
+## 25.1 附錄 A 六項 + D-37c PUBLIC_DELAY（可見性）；皆無值，缺鍵 → ERR-SYS15-01.
+const NOVALUE_PRMS: Array[String] = [
+	PRM_WINDOW_DAYS,
+	PRM_DECAY_DAYS,
+	PRM_DIV_LO,
+	PRM_DIV_HI,
+	PRM_DEADBAND,
+	PRM_WEEKS_SCALE,
+	PRM_PUBLIC_DELAY,
+]
+
+const DIR_NONE := &"NONE"
+const DIR_UP := &"UP"
+const DIR_DOWN := &"DOWN"
+const DIR_FLAT := &"FLAT"
+
+enum DivergenceBand { LOW, MID, HIGH }
+
+const KEY_SHIP_ID := "ship_id"
+const KEY_OWNER_ID := "owner_id"
+const KEY_PORT_ID := "port_id"
+const KEY_FROM_PORT_ID := "from_port_id"
+const KEY_ORIGIN_PORT := "origin_port"
+const KEY_TICK_TAKEN := "tick_taken"
+const KEY_DAY_TAKEN := "day_taken"
+const KEY_GOODS := "goods"
+const KEY_PUBLISHED := "published"
+const KEY_MID_LI := "mid_li"
+const KEY_BAND := "band"
+const KEY_WEEKS_X := "weeks_x"
+const KEY_TICK_ARRIVED := "tick_arrived"
+const KEY_SNAPSHOT := "snapshot"
+const KEY_N := "n"
+const KEY_CONSENSUS_MID := "consensus_mid_li"
+const KEY_CONSENSUS_WEEKS := "consensus_weeks_x"
+const KEY_MEAN_AGE := "mean_age_days"
+const KEY_NEWEST_AGE := "newest_age_days"
+const KEY_DIV_PPM := "divergence_ppm"
+const KEY_DIV_BAND := "divergence_band"
+const KEY_DIRECTION := "direction"
+const KEY_AGE_DAYS := "age_days"
+## FRM-SYS15-11／D-123(a): virtual ship_id for opening board reports.
+const OPENING_SHIP_ID := &"OPENING"
+
+var _loaded: bool = false
+var _last_error: Dictionary = {}
+var _ship_snap: Dictionary = {} ## ship_id:String → Dictionary
+var _own_snap: Dictionary = {} ## owner:String → {origin:String → snap}
+var _rec: Dictionary = {} ## port:String → {pair_key:String → {snapshot, tick_arrived}}
+var _contact: Dictionary = {} ## actor:String → {port:String → 1}
+var _pending_errors: Array = []
+var _pending_board_signals: Array = [] ## {port_id, tick}
+var _observer_adapter: _ObserverAdapter = null
+var _broker: BrokerProvider = null
+
+```
+
+### autoload/intel_ledger.gd::seed_opening_board L189-269 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+func seed_opening_board() -> Array:
+	## FRM-SYS15-11／D-123(a): one OPENING report per (P, O≠P) from O's opening mid/band.
+	## Call once after opening MARKET stock, before day-1 tick. No own_snap／ship_snap／contact.
+	assert(_loaded, "IntelLedger.seed_opening_board before load")
+	var errors: Array = []
+	if not PortRegistry.is_loaded() or not GoodCatalog.is_loaded() or not MarketPricer.is_loaded():
+		errors.append(
+			_err(ERR_SYS15_05, "seed_opening_board", null, "PortRegistry/GoodCatalog/MarketPricer required")
+		)
+		_emit_errors(errors)
+		return errors
+	var ports: Array = []
+	for p in PortRegistry.all_ids():
+		ports.append(p)
+	ports.sort_custom(func(a, b): return String(a) < String(b))
+	var goods: Array = []
+	for g in GoodCatalog.all_ids():
+		goods.append(g)
+	goods.sort_custom(func(a, b): return String(a) < String(b))
+	var weeks_scale: int = Params.get_int(StringName(PRM_WEEKS_SCALE))
+	## Two-pass: price every (O,g); write only if no ERR-SYS15-05 (C-06 collect-all).
+	var snaps_by_origin: Dictionary = {} ## origin:String → goods Dictionary
+	for o_v in ports:
+		var o: StringName = o_v
+		var goods_snap: Dictionary = {}
+		for g_v in goods:
+			var good_id: StringName = g_v
+			var mid: float = MarketPricer.mid_price(o, good_id)
+			var mp_err: Dictionary = MarketPricer.last_error()
+			if not mp_err.is_empty() or mid <= 0.0:
+				errors.append(
+					_err(ERR_SYS15_05, String(good_id), o, "opening mid_price failed")
+				)
+				continue
+			var mid_li: int = floori(mid)
+			if mid_li < 1:
+				errors.append(
+					_err(ERR_SYS15_05, String(good_id), o, "opening mid_li < 1")
+				)
+				continue
+			var good: GoodDef = GoodCatalog.get_good(String(good_id))
+			var base_li: int = good.base_price_li if good != null else 0
+			var ratio: float = mid / float(base_li) if base_li > 0 else 0.0
+			var band: int = MarketPricer.indicator_band(ratio)
+			var w: Variant = MarketPricer.stock_weeks(o, good_id)
+			var weeks_x: Variant = null
+			if w != null:
+				weeks_x = floori(float(w) * float(weeks_scale))
+			goods_snap[String(good_id)] = {
+				KEY_MID_LI: mid_li,
+				KEY_BAND: band,
+				KEY_WEEKS_X: weeks_x,
+			}
+		snaps_by_origin[String(o)] = goods_snap
+	if not errors.is_empty():
+		_emit_errors(errors)
+		return errors
+	for p_v in ports:
+		var p: StringName = p_v
+		var port_s: String = String(p)
+		if not _rec.has(port_s):
+			_rec[port_s] = {}
+		for o_v2 in ports:
+			var o2: StringName = o_v2
+			if String(o2) == port_s:
+				continue
+			var snap: Dictionary = {
+				KEY_SHIP_ID: OPENING_SHIP_ID,
+				KEY_OWNER_ID: &"",
+				KEY_ORIGIN_PORT: o2,
+				KEY_TICK_TAKEN: 0,
+				KEY_DAY_TAKEN: 0,
+				KEY_GOODS: (snaps_by_origin[String(o2)] as Dictionary).duplicate(true),
+				KEY_PUBLISHED: true,
+			}
+			var pair: String = _pair_key(OPENING_SHIP_ID, o2)
+			(_rec[port_s] as Dictionary)[pair] = {
+				KEY_SNAPSHOT: snap,
+				KEY_TICK_ARRIVED: 0,
+			}
+	return errors
+```
+LINES=81 range=189-269
+
+### autoload/intel_ledger.gd::on_departed L272-318 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+func on_departed(
+	ship_id: StringName, owner_id: StringName, from_port_id: StringName, tick: int
+) -> void:
+	## FRM-SYS15-01.
+	assert(_loaded, "IntelLedger.on_departed before load")
+	_clear_last()
+	var goods: Dictionary = {}
+	var ids: PackedStringArray = GoodCatalog.all_ids()
+	var weeks_scale: int = Params.get_int(StringName(PRM_WEEKS_SCALE))
+	for g_variant in ids:
+		var good_id: StringName = StringName(g_variant)
+		var mid: float = MarketPricer.mid_price(from_port_id, good_id)
+		var mp_err: Dictionary = MarketPricer.last_error()
+		if not mp_err.is_empty() or mid <= 0.0:
+			_fail_snapshot(ship_id, from_port_id, good_id, "mid_price failed")
+			return
+		var mid_li: int = floori(mid)
+		if mid_li < 1:
+			_fail_snapshot(ship_id, from_port_id, good_id, "mid_li < 1")
+			return
+		var good: GoodDef = GoodCatalog.get_good(String(good_id))
+		var base_li: int = good.base_price_li
+		var ratio: float = mid / float(base_li) if base_li > 0 else 0.0
+		var band: int = MarketPricer.indicator_band(ratio)
+		var w: Variant = MarketPricer.stock_weeks(from_port_id, good_id)
+		var weeks_x: Variant = null
+		if w != null:
+			weeks_x = floori(float(w) * float(weeks_scale))
+		goods[String(good_id)] = {
+			KEY_MID_LI: mid_li,
+			KEY_BAND: band,
+			KEY_WEEKS_X: weeks_x,
+		}
+	var snap: Dictionary = {
+		KEY_SHIP_ID: ship_id,
+		KEY_OWNER_ID: owner_id,
+		KEY_ORIGIN_PORT: from_port_id,
+		KEY_TICK_TAKEN: tick,
+		KEY_DAY_TAKEN: Clock.day,
+		KEY_GOODS: goods,
+		KEY_PUBLISHED: false,
+	}
+	_ship_snap[String(ship_id)] = snap
+	var owner_s: String = String(owner_id)
+	if not _own_snap.has(owner_s):
+		_own_snap[owner_s] = {}
+	(_own_snap[owner_s] as Dictionary)[String(from_port_id)] = snap.duplicate(true)
+```
+LINES=47 range=272-318
+
+### autoload/intel_ledger.gd::on_arrivals L321-357 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+func on_arrivals(tick: int, arrivals: Array) -> void:
+	## FRM-SYS15-02: batch write; query must not see partial batch.
+	assert(_loaded, "IntelLedger.on_arrivals before load")
+	var ports_touched: Dictionary = {}
+	for item_variant in arrivals:
+		if typeof(item_variant) != TYPE_DICTIONARY:
+			continue
+		var item: Dictionary = item_variant
+		var sid: StringName = item.get(KEY_SHIP_ID, &"")
+		var owner_id: StringName = item.get(KEY_OWNER_ID, &"")
+		var port_id: StringName = item.get(KEY_PORT_ID, &"")
+		var from_port: StringName = item.get(KEY_FROM_PORT_ID, &"")
+		_bump_contact(owner_id, port_id)
+		var snap: Variant = _ship_snap.get(String(sid), null)
+		if typeof(snap) != TYPE_DICTIONARY:
+			continue
+		var snap_d: Dictionary = snap
+		if bool(snap_d.get(KEY_PUBLISHED, false)):
+			continue
+		var origin: StringName = snap_d.get(KEY_ORIGIN_PORT, &"")
+		if String(origin) == String(port_id):
+			continue
+		var port_s: String = String(port_id)
+		if not _rec.has(port_s):
+			_rec[port_s] = {}
+		var pair: String = _pair_key(sid, origin)
+		(_rec[port_s] as Dictionary)[pair] = {
+			KEY_SNAPSHOT: snap_d.duplicate(true),
+			KEY_TICK_ARRIVED: tick,
+		}
+		snap_d[KEY_PUBLISHED] = true
+		_ship_snap[String(sid)] = snap_d
+		ports_touched[port_s] = true
+	var port_keys: Array = ports_touched.keys()
+	port_keys.sort()
+	for p in port_keys:
+		_pending_board_signals.append({"port_id": StringName(p), "tick": tick})
+```
+LINES=37 range=321-357
+
+### autoload/intel_ledger.gd::daily_step L360-386 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+func daily_step(_day: int) -> Array:
+	## FRM-SYS15-08: trim ST-BOARD by age；return pending snapshot errors.
+	assert(_loaded, "IntelLedger.daily_step before load")
+	var window_d: int = Params.get_int(StringName(PRM_WINDOW_DAYS))
+	var today: int = Clock.day
+	var port_keys: Array = _rec.keys()
+	port_keys.sort()
+	for port_s_variant in port_keys:
+		var port_s: String = String(port_s_variant)
+		var board: Dictionary = _rec[port_s]
+		var pair_keys: Array = board.keys()
+		pair_keys.sort()
+		for pair_variant in pair_keys:
+			var pair: String = String(pair_variant)
+			var entry: Dictionary = board[pair]
+			var snap: Dictionary = entry.get(KEY_SNAPSHOT, {})
+			var day_taken: int = _dict_int(snap, KEY_DAY_TAKEN, 0)
+			var age: int = today - day_taken
+			if age >= window_d:
+				board.erase(pair)
+		if board.is_empty():
+			_rec.erase(port_s)
+		else:
+			_rec[port_s] = board
+	var out: Array = _pending_errors.duplicate()
+	_pending_errors.clear()
+	return out
+```
+LINES=27 range=360-386
+
+### autoload/intel_ledger.gd::board_for L413-426 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+func board_for(
+	actor_id: StringName, port_id: StringName, origin_port: StringName, good_id: StringName
+) -> Dictionary:
+	## FRM-SYS15-06 + D-37c visibility.
+	assert(_loaded, "IntelLedger.board_for before load")
+	_clear_last()
+	if not _ids_ok(port_id, origin_port, good_id):
+		_record(ERR_SYS15_04, KEY_PORT_ID, port_id, "unknown port/origin/good")
+		return {}
+	if not _actor_present(actor_id, port_id):
+		_record(ERR_SYS15_04, KEY_OWNER_ID, actor_id, "actor not present at port")
+		return {}
+	var samples: Array = _visible_samples(actor_id, port_id, origin_port, good_id)
+	return _summarize_board(samples, good_id)
+```
+LINES=14 range=413-426
+
+### autoload/intel_ledger.gd::_visible_samples L593-630 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+func _visible_samples(
+	actor_id: StringName, port_id: StringName, origin_port: StringName, good_id: StringName
+) -> Array:
+	var window_d: int = Params.get_int(StringName(PRM_WINDOW_DAYS))
+	var today: int = Clock.day
+	var board: Dictionary = _rec.get(String(port_id), {})
+	var out: Array = []
+	var pair_keys: Array = board.keys()
+	pair_keys.sort()
+	for pair_variant in pair_keys:
+		var entry: Dictionary = board[pair_variant]
+		var snap: Dictionary = entry.get(KEY_SNAPSHOT, {})
+		if String(snap.get(KEY_ORIGIN_PORT, "")) != String(origin_port):
+			continue
+		var tick_arrived: int = _dict_int(entry, KEY_TICK_ARRIVED, 0)
+		if not _sample_visible(actor_id, port_id, tick_arrived):
+			continue
+		var day_taken: int = _dict_int(snap, KEY_DAY_TAKEN, 0)
+		var age: int = today - day_taken
+		if age < 0 or age >= window_d:
+			continue
+		var goods: Dictionary = snap.get(KEY_GOODS, {})
+		if not goods.has(String(good_id)):
+			continue
+		var g: Dictionary = goods[String(good_id)]
+		out.append({
+			KEY_SHIP_ID: snap.get(KEY_SHIP_ID, &""),
+			KEY_OWNER_ID: snap.get(KEY_OWNER_ID, &""),
+			KEY_ORIGIN_PORT: origin_port,
+			KEY_TICK_TAKEN: _dict_int(snap, KEY_TICK_TAKEN, 0),
+			KEY_DAY_TAKEN: day_taken,
+			KEY_MID_LI: _dict_int(g, KEY_MID_LI, 0),
+			KEY_BAND: _dict_int(g, KEY_BAND, 0),
+			KEY_WEEKS_X: g.get(KEY_WEEKS_X, null),
+			KEY_TICK_ARRIVED: tick_arrived,
+			KEY_AGE_DAYS: age,
+		})
+	return out
+```
+LINES=38 range=593-630
+
+### autoload/intel_ledger.gd::_summarize_board L633-761 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+func _summarize_board(samples: Array, good_id: StringName) -> Dictionary:
+	var n: int = samples.size()
+	if n == 0:
+		return {
+			KEY_N: 0,
+			KEY_CONSENSUS_MID: null,
+			KEY_BAND: null,
+			KEY_CONSENSUS_WEEKS: null,
+			KEY_MEAN_AGE: null,
+			KEY_NEWEST_AGE: null,
+			KEY_DIV_PPM: null,
+			KEY_DIV_BAND: null,
+			KEY_DIRECTION: null,
+		}
+	var decay_d: int = Params.get_int(StringName(PRM_DECAY_DAYS))
+	var ppm: int = Params.get_int(StringName(PRM_PPM_SCALE))
+	var sum_w: int = 0
+	var sum_wm: int = 0
+	var sum_wa: int = 0
+	var sum_ww: int = 0
+	var sum_w_weeks: int = 0
+	var min_mid: int = 0
+	var max_mid: int = 0
+	var newest_age: int = 0
+	var first := true
+	for s_variant in samples:
+		var s: Dictionary = s_variant
+		var age: int = _dict_int(s, KEY_AGE_DAYS, 0)
+		var w: int = decay_d - age
+		var mid: int = _dict_int(s, KEY_MID_LI, 0)
+		var prod_wm: Variant = _mul_checked(w, mid)
+		var prod_wa: Variant = _mul_checked(w, age)
+		if prod_wm == null or prod_wa == null:
+			_record(ERR_SYS15_07, KEY_CONSENSUS_MID, mid, "weighted sum overflow")
+			return {}
+		var prod_wm_i: int = _expect_int(prod_wm, KEY_CONSENSUS_MID)
+		var prod_wa_i: int = _expect_int(prod_wa, KEY_MEAN_AGE)
+		if not _add_checked(sum_w, w) or not _add_checked(sum_wm, prod_wm_i):
+			_record(ERR_SYS15_07, KEY_CONSENSUS_MID, mid, "weighted sum overflow")
+			return {}
+		if not _add_checked(sum_wa, prod_wa_i):
+			_record(ERR_SYS15_07, KEY_MEAN_AGE, age, "weighted age overflow")
+			return {}
+		sum_w = sum_w + w
+		sum_wm = sum_wm + prod_wm_i
+		sum_wa = sum_wa + prod_wa_i
+		var weeks_x: Variant = s.get(KEY_WEEKS_X, null)
+		if weeks_x != null:
+			var weeks_i: int = _expect_int(weeks_x, KEY_CONSENSUS_WEEKS)
+			var prod_ww: Variant = _mul_checked(w, weeks_i)
+			if prod_ww == null:
+				_record(ERR_SYS15_07, KEY_CONSENSUS_WEEKS, weeks_x, "weeks weighted overflow")
+				return {}
+			var prod_ww_i: int = _expect_int(prod_ww, KEY_CONSENSUS_WEEKS)
+			if not _add_checked(sum_ww, prod_ww_i):
+				_record(ERR_SYS15_07, KEY_CONSENSUS_WEEKS, weeks_x, "weeks weighted overflow")
+				return {}
+			if not _add_checked(sum_w_weeks, w):
+				_record(ERR_SYS15_07, KEY_CONSENSUS_WEEKS, weeks_x, "weeks weight overflow")
+				return {}
+			sum_ww = sum_ww + prod_ww_i
+			sum_w_weeks = sum_w_weeks + w
+		if first:
+			min_mid = mid
+			max_mid = mid
+			newest_age = age
+			first = false
+		else:
+			if mid < min_mid:
+				min_mid = mid
+			if mid > max_mid:
+				max_mid = mid
+			if age < newest_age:
+				newest_age = age
+	if sum_w <= 0:
+		return {
+			KEY_N: 0,
+			KEY_CONSENSUS_MID: null,
+			KEY_BAND: null,
+			KEY_CONSENSUS_WEEKS: null,
+			KEY_MEAN_AGE: null,
+			KEY_NEWEST_AGE: null,
+			KEY_DIV_PPM: null,
+			KEY_DIV_BAND: null,
+			KEY_DIRECTION: null,
+		}
+	## A27／FRM-SYS15-03／C-09: integer ÷ integer, no float.
+	var consensus: int = sum_wm / sum_w
+	var mean_age: int = sum_wa / sum_w
+	var consensus_weeks: Variant = null
+	if sum_w_weeks > 0:
+		consensus_weeks = sum_ww / sum_w_weeks
+	var good: GoodDef = GoodCatalog.get_good(String(good_id))
+	var base_li: int = good.base_price_li
+	var band: int = MarketPricer.indicator_band(
+		float(consensus) / float(base_li) if base_li > 0 else 0.0
+	)
+	var div_ppm: int = 0
+	var div_band: int = DivergenceBand.LOW
+	if n >= MIN_SAMPLES_FOR_TREND:
+		var span: int = max_mid - min_mid
+		var prod_div: Variant = _mul_checked(span, ppm)
+		if prod_div == null:
+			_record(ERR_SYS15_07, KEY_DIV_PPM, span, "divergence overflow")
+			return {}
+		var prod_div_i: int = _expect_int(prod_div, KEY_DIV_PPM)
+		## A27／FRM-SYS15-04／C-09: integer ÷ consensus_mid_li.
+		if consensus > 0:
+			div_ppm = prod_div_i / consensus
+		var lo: int = Params.get_int(StringName(PRM_DIV_LO))
+		var hi: int = Params.get_int(StringName(PRM_DIV_HI))
+		if div_ppm <= lo:
+			div_band = DivergenceBand.LOW
+		elif div_ppm <= hi:
+			div_band = DivergenceBand.MID
+		else:
+			div_band = DivergenceBand.HIGH
+	var direction: StringName = _direction_of(samples, ppm)
+	return {
+		KEY_N: n,
+		KEY_CONSENSUS_MID: consensus,
+		KEY_BAND: band,
+		KEY_CONSENSUS_WEEKS: consensus_weeks,
+		KEY_MEAN_AGE: mean_age,
+		KEY_NEWEST_AGE: newest_age,
+		KEY_DIV_PPM: div_ppm,
+		KEY_DIV_BAND: div_band,
+		KEY_DIRECTION: direction,
+	}
+```
+LINES=129 range=633-761
+
+### autoload/intel_ledger.gd::_sample_visible L583-590 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+func _sample_visible(actor_id: StringName, port_id: StringName, tick_arrived: int) -> bool:
+	## FRM-SYS16-04: visible if tick ≥ arrived+delay, or broker-qualified.
+	var delay: int = Params.get_int(StringName(PRM_PUBLIC_DELAY))
+	if Clock.tick >= tick_arrived + delay:
+		return true
+	if delay == 0:
+		return true
+	return _is_broker_qualified(actor_id, port_id)
+```
+LINES=8 range=583-590
+
+## All WINDOW_DAYS / DECAY_DAYS read sites (git grep)
+```
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/intel_ledger.gd:23:const PRM_WINDOW_DAYS := "PRM-SYS15-WINDOW_DAYS"
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/intel_ledger.gd:28:const PRM_DECAY_DAYS := "PRM-SYS15-DECAY_DAYS"
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/intel_ledger.gd:38:	PRM_WINDOW_DAYS,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/intel_ledger.gd:39:	PRM_DECAY_DAYS,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/intel_ledger.gd:135:		var window_d: int = Params.get_int(StringName(PRM_WINDOW_DAYS))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/intel_ledger.gd:136:		var decay_d: int = Params.get_int(StringName(PRM_DECAY_DAYS))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/intel_ledger.gd:143:			errors.append(_err(ERR_SYS15_01, PRM_WINDOW_DAYS, window_d, "WINDOW_DAYS < 1"))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/intel_ledger.gd:145:			errors.append(_err(ERR_SYS15_01, PRM_DECAY_DAYS, decay_d, "DECAY_DAYS < 1"))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/intel_ledger.gd:158:				_err(ERR_SYS15_02, PRM_WINDOW_DAYS, window_d, "WINDOW_DAYS > DECAY_DAYS")
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/intel_ledger.gd:363:	var window_d: int = Params.get_int(StringName(PRM_WINDOW_DAYS))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/intel_ledger.gd:596:	var window_d: int = Params.get_int(StringName(PRM_WINDOW_DAYS))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/intel_ledger.gd:647:	var decay_d: int = Params.get_int(StringName(PRM_DECAY_DAYS))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/intel_ledger.gd:782:	var decay_d: int = Params.get_int(StringName(PRM_DECAY_DAYS))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:data/params/params_schema.json:544:  "PRM-SYS15-WINDOW_DAYS": {
+25a398492fa568a223fb4802adbb4f15bc40bcbb:data/params/params_schema.json:548:  "PRM-SYS15-DECAY_DAYS": {
+25a398492fa568a223fb4802adbb4f15bc40bcbb:docs/spec/scenario_L1_baseline.json:257:    "PRM-SYS15-DECAY_DAYS": 28,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:docs/spec/scenario_L1_baseline.json:263:    "PRM-SYS15-WINDOW_DAYS": 28,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:docs/spec/scenario_L2_f005.json:256:    "PRM-SYS15-DECAY_DAYS": 28,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:docs/spec/scenario_L2_f005.json:262:    "PRM-SYS15-WINDOW_DAYS": 28,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:docs/spec/scenario_L2_f010.json:256:    "PRM-SYS15-DECAY_DAYS": 28,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:docs/spec/scenario_L2_f010.json:262:    "PRM-SYS15-WINDOW_DAYS": 28,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:docs/spec/scenario_L2_f020.json:256:    "PRM-SYS15-DECAY_DAYS": 28,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:docs/spec/scenario_L2_f020.json:262:    "PRM-SYS15-WINDOW_DAYS": 28,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:docs/spec/scenario_M1b_G0.json:260:    "PRM-SYS15-DECAY_DAYS": 28,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:docs/spec/scenario_M1b_G0.json:266:    "PRM-SYS15-WINDOW_DAYS": 28,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:docs/spec/scenario_M1b_G0H.json:260:    "PRM-SYS15-DECAY_DAYS": 28,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:docs/spec/scenario_M1b_G0H.json:266:    "PRM-SYS15-WINDOW_DAYS": 28,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:docs/spec/scenario_M1b_G1.json:260:    "PRM-SYS15-DECAY_DAYS": 28,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:docs/spec/scenario_M1b_G1.json:266:    "PRM-SYS15-WINDOW_DAYS": 28,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:docs/spec/scenario_M1b_G2.json:260:    "PRM-SYS15-DECAY_DAYS": 28,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:docs/spec/scenario_M1b_G2.json:266:    "PRM-SYS15-WINDOW_DAYS": 28,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/fixtures/params_all_keys.json:260:  "PRM-SYS15-WINDOW_DAYS": 10,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/fixtures/params_all_keys.json:261:  "PRM-SYS15-DECAY_DAYS": 10,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_d123_opening_board_1766.gd:77:	var window_d: int = Params.get_int("PRM-SYS15-WINDOW_DAYS")
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_intel_ledger_wp40.gd:34:const PRM_WINDOW := "PRM-SYS15-WINDOW_DAYS"
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_intel_ledger_wp40.gd:35:const PRM_DECAY := "PRM-SYS15-DECAY_DAYS"
+```
+
+## scenario_M1b_G0 PRM-SYS15 values
+```
+PRM-SYS15-DECAY_DAYS: 28
+PRM-SYS15-DIRECTION_DEADBAND_PPM: 20000
+PRM-SYS15-DIVERGENCE_HI_PPM: 300000
+PRM-SYS15-DIVERGENCE_LO_PPM: 100000
+PRM-SYS15-PUBLIC_DELAY_TICKS: 0
+PRM-SYS15-WEEKS_SCALE: 100
+PRM-SYS15-WINDOW_DAYS: 28
+```
+
+## Call sites ship_event_observer / sim_loop
+```
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/sim_loop.gd:143:	# D-34d／25.1／D-60f: IntelLedger after ShipRegistry; inject ShipEventObserver＋BrokerProvider.
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/sim_loop.gd:144:	errors.append_array(IntelLedger.load_and_validate())
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/sim_loop.gd:145:	if IntelLedger.is_loaded() and ShipRegistry.is_loaded():
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/sim_loop.gd:146:		ShipRegistry.set_ship_observer(IntelLedger.get_ship_event_observer())
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/sim_loop.gd:148:	# - Tests: IntelLedger.set_broker_provider(FixtureBrokerProvider) before boot.
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/sim_loop.gd:151:	errors.append_array(IntelLedger.boot_gate_errors())
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/sim_loop.gd:153:	# FRM-SYS15-11／D-123／25.1 F 開機: after opening MARKET stock + IntelLedger load, before day-1.
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/sim_loop.gd:154:	if IntelLedger.is_loaded() and errors.is_empty():
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/sim_loop.gd:155:		errors.append_array(IntelLedger.seed_opening_board())
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/sim_loop.gd:157:	# D-23g／WP-36: TraderRegistry after IntelLedger; load only when layers.TRADERS enabled.
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/sim_loop.gd:271:	# 25.1 F／D-34d: IntelLedger.daily_step after ShipRegistry, before TraderRegistry.
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/sim_loop.gd:272:	if IntelLedger.is_loaded():
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/sim_loop.gd:273:		day_errors.append_array(IntelLedger.daily_step(Clock.day))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/sim_loop.gd:275:	# 17.1 F／WP-36: TraderRegistry.daily_step after IntelLedger.
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/sim_loop.gd:317:	if IntelLedger.is_loaded():
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/sim_loop.gd:318:		IntelLedger.flush_signals()
+```
+

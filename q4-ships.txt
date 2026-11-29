@@ -1,0 +1,1349 @@
+q4-ships.txt
+# PACK=17-94 LANE=Q q4-ships
+# commit=25a398492fa568a223fb4802adbb4f15bc40bcbb
+# ASOF_HKT=2026-11-29 09:27:19 Asia/Hong_Kong
+# B9=v6.99.293 docs/spec tree=cb4e2c04da3db42696644474f6c0d27c6b862c22
+
+## Answer — ships (facts)
+TraderRegistry.SHIP_TYPE const = &"SH-03" (comment 250 擔). Opening `_step_assign_ships` registers every ship as SHIP_TYPE; PRM-SYS17-SHIP_MIX[i] = integer ship-count for trader index i (not a type id).
+PRM-SYS17-MERCHANT_COUNT_MAX: max/roster length used with SHIP_MIX/TIER_MIX length gate.
+PRM-SYS17-TIER_MIX: per-trader tier ints at boot.
+Opening fleet at scenario_M1b_G0 (Za_G0_A0): MERCHANT_COUNT_MAX=48, SHIP_MIX sum=83, all ships type SH-03, CAPACITY[SH-03]=250 → total_capacity_dan=20750.
+
+## Inventory: paths containing PRM-SYS17-SHIP_MIX (git grep -l)
+```
+data/params/params_schema.json
+docs/spec/scenario_L1_baseline.json
+docs/spec/scenario_L2_f005.json
+docs/spec/scenario_L2_f010.json
+docs/spec/scenario_L2_f020.json
+docs/spec/scenario_M1b_G0.json
+docs/spec/scenario_M1b_G0H.json
+docs/spec/scenario_M1b_G1.json
+docs/spec/scenario_M1b_G2.json
+tests/fixtures/params_all_keys.json
+```
+
+## data/params/params_schema.json schema entries (not a scenario fleet)
+```
+{
+  "PRM-SYS17-SHIP_MIX": {
+    "type": "int_array",
+    "length": 48,
+    "min": 1
+  },
+  "PRM-SYS17-MERCHANT_COUNT_MAX": {
+    "type": "int",
+    "min": 1
+  },
+  "PRM-SYS17-TIER_MIX": {
+    "type": "int_array",
+    "length": 48,
+    "min": 0
+  }
+}
+```
+
+### docs/spec/scenario_L1_baseline.json SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+{
+  "path": "docs/spec/scenario_L1_baseline.json",
+  "scenario_id": "L1_baseline",
+  "PRM-SYS17-MERCHANT_COUNT_MAX": 48,
+  "SHIP_MIX_len": 48,
+  "SHIP_MIX_sum_ships": 83,
+  "SHIP_MIX_unique_per_trader_counts": [
+    1,
+    2,
+    3
+  ],
+  "TIER_MIX_len": 48,
+  "TIER_MIX_unique": [
+    1
+  ],
+  "PRM-SYS13-CAPACITY": {
+    "SH-01": 150,
+    "SH-02": 100,
+    "SH-03": 250,
+    "SH-04": 600
+  },
+  "assigned_ship_type_const": "SH-03",
+  "total_capacity_dan_all_SH-03": 20750,
+  "SHIP_MIX_verbatim": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "TIER_MIX_verbatim": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ]
+}
+```
+
+### docs/spec/scenario_L2_f005.json SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+{
+  "path": "docs/spec/scenario_L2_f005.json",
+  "scenario_id": "L2_f005",
+  "PRM-SYS17-MERCHANT_COUNT_MAX": 48,
+  "SHIP_MIX_len": 48,
+  "SHIP_MIX_sum_ships": 83,
+  "SHIP_MIX_unique_per_trader_counts": [
+    1,
+    2,
+    3
+  ],
+  "TIER_MIX_len": 48,
+  "TIER_MIX_unique": [
+    1
+  ],
+  "PRM-SYS13-CAPACITY": {
+    "SH-01": 150,
+    "SH-02": 100,
+    "SH-03": 250,
+    "SH-04": 600
+  },
+  "assigned_ship_type_const": "SH-03",
+  "total_capacity_dan_all_SH-03": 20750,
+  "SHIP_MIX_verbatim": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "TIER_MIX_verbatim": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ]
+}
+```
+
+### docs/spec/scenario_L2_f010.json SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+{
+  "path": "docs/spec/scenario_L2_f010.json",
+  "scenario_id": "L2_f010",
+  "PRM-SYS17-MERCHANT_COUNT_MAX": 48,
+  "SHIP_MIX_len": 48,
+  "SHIP_MIX_sum_ships": 83,
+  "SHIP_MIX_unique_per_trader_counts": [
+    1,
+    2,
+    3
+  ],
+  "TIER_MIX_len": 48,
+  "TIER_MIX_unique": [
+    1
+  ],
+  "PRM-SYS13-CAPACITY": {
+    "SH-01": 150,
+    "SH-02": 100,
+    "SH-03": 250,
+    "SH-04": 600
+  },
+  "assigned_ship_type_const": "SH-03",
+  "total_capacity_dan_all_SH-03": 20750,
+  "SHIP_MIX_verbatim": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "TIER_MIX_verbatim": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ]
+}
+```
+
+### docs/spec/scenario_L2_f020.json SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+{
+  "path": "docs/spec/scenario_L2_f020.json",
+  "scenario_id": "L2_f020",
+  "PRM-SYS17-MERCHANT_COUNT_MAX": 48,
+  "SHIP_MIX_len": 48,
+  "SHIP_MIX_sum_ships": 83,
+  "SHIP_MIX_unique_per_trader_counts": [
+    1,
+    2,
+    3
+  ],
+  "TIER_MIX_len": 48,
+  "TIER_MIX_unique": [
+    1
+  ],
+  "PRM-SYS13-CAPACITY": {
+    "SH-01": 150,
+    "SH-02": 100,
+    "SH-03": 250,
+    "SH-04": 600
+  },
+  "assigned_ship_type_const": "SH-03",
+  "total_capacity_dan_all_SH-03": 20750,
+  "SHIP_MIX_verbatim": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "TIER_MIX_verbatim": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ]
+}
+```
+
+### docs/spec/scenario_M1b_G0.json SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+{
+  "path": "docs/spec/scenario_M1b_G0.json",
+  "scenario_id": "M1b_G0",
+  "PRM-SYS17-MERCHANT_COUNT_MAX": 48,
+  "SHIP_MIX_len": 48,
+  "SHIP_MIX_sum_ships": 83,
+  "SHIP_MIX_unique_per_trader_counts": [
+    1,
+    2,
+    3
+  ],
+  "TIER_MIX_len": 48,
+  "TIER_MIX_unique": [
+    1
+  ],
+  "PRM-SYS13-CAPACITY": {
+    "SH-01": 150,
+    "SH-02": 100,
+    "SH-03": 250,
+    "SH-04": 600
+  },
+  "assigned_ship_type_const": "SH-03",
+  "total_capacity_dan_all_SH-03": 20750,
+  "SHIP_MIX_verbatim": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "TIER_MIX_verbatim": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ]
+}
+```
+
+### docs/spec/scenario_M1b_G0H.json SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+{
+  "path": "docs/spec/scenario_M1b_G0H.json",
+  "scenario_id": "M1b_G0H",
+  "PRM-SYS17-MERCHANT_COUNT_MAX": 48,
+  "SHIP_MIX_len": 48,
+  "SHIP_MIX_sum_ships": 83,
+  "SHIP_MIX_unique_per_trader_counts": [
+    1,
+    2,
+    3
+  ],
+  "TIER_MIX_len": 48,
+  "TIER_MIX_unique": [
+    1
+  ],
+  "PRM-SYS13-CAPACITY": {
+    "SH-01": 150,
+    "SH-02": 100,
+    "SH-03": 250,
+    "SH-04": 600
+  },
+  "assigned_ship_type_const": "SH-03",
+  "total_capacity_dan_all_SH-03": 20750,
+  "SHIP_MIX_verbatim": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "TIER_MIX_verbatim": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ]
+}
+```
+
+### docs/spec/scenario_M1b_G1.json SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+{
+  "path": "docs/spec/scenario_M1b_G1.json",
+  "scenario_id": "M1b_G1",
+  "PRM-SYS17-MERCHANT_COUNT_MAX": 48,
+  "SHIP_MIX_len": 48,
+  "SHIP_MIX_sum_ships": 83,
+  "SHIP_MIX_unique_per_trader_counts": [
+    1,
+    2,
+    3
+  ],
+  "TIER_MIX_len": 48,
+  "TIER_MIX_unique": [
+    1
+  ],
+  "PRM-SYS13-CAPACITY": {
+    "SH-01": 150,
+    "SH-02": 100,
+    "SH-03": 250,
+    "SH-04": 600
+  },
+  "assigned_ship_type_const": "SH-03",
+  "total_capacity_dan_all_SH-03": 20750,
+  "SHIP_MIX_verbatim": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "TIER_MIX_verbatim": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ]
+}
+```
+
+### docs/spec/scenario_M1b_G2.json SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+{
+  "path": "docs/spec/scenario_M1b_G2.json",
+  "scenario_id": "M1b_G2",
+  "PRM-SYS17-MERCHANT_COUNT_MAX": 48,
+  "SHIP_MIX_len": 48,
+  "SHIP_MIX_sum_ships": 83,
+  "SHIP_MIX_unique_per_trader_counts": [
+    1,
+    2,
+    3
+  ],
+  "TIER_MIX_len": 48,
+  "TIER_MIX_unique": [
+    1
+  ],
+  "PRM-SYS13-CAPACITY": {
+    "SH-01": 150,
+    "SH-02": 100,
+    "SH-03": 250,
+    "SH-04": 600
+  },
+  "assigned_ship_type_const": "SH-03",
+  "total_capacity_dan_all_SH-03": 20750,
+  "SHIP_MIX_verbatim": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "TIER_MIX_verbatim": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ]
+}
+```
+
+### tests/fixtures/params_all_keys.json SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+{
+  "path": "tests/fixtures/params_all_keys.json",
+  "scenario_id": "",
+  "PRM-SYS17-MERCHANT_COUNT_MAX": 48,
+  "SHIP_MIX_len": 48,
+  "SHIP_MIX_sum_ships": 83,
+  "SHIP_MIX_unique_per_trader_counts": [
+    1,
+    2,
+    3
+  ],
+  "TIER_MIX_len": 48,
+  "TIER_MIX_unique": [
+    1
+  ],
+  "PRM-SYS13-CAPACITY": {
+    "SH-01": 200,
+    "SH-02": 150,
+    "SH-03": 180,
+    "SH-04": 300
+  },
+  "assigned_ship_type_const": "SH-03",
+  "total_capacity_dan_all_SH-03": 14940,
+  "SHIP_MIX_verbatim": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "TIER_MIX_verbatim": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ]
+}
+```
+
+### autoload/trader_registry.gd L22-47 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+const PRM_COUNT := "PRM-SYS17-MERCHANT_COUNT_MAX"
+const PRM_START_CASH := "PRM-SYS17-START_CASH"
+const PRM_SHIP_MIX := "PRM-SYS17-SHIP_MIX"
+const PRM_TIER_MIX := "PRM-SYS17-TIER_MIX"
+const PRM_EXPLORE_RATE := "PRM-SYS17-EXPLORE_RATE"
+const PRM_EXPLORE_QTY := "PRM-SYS17-EXPLORE_QTY"
+const PRM_PROFIT_MIN := "PRM-SYS17-PROFIT_MIN_LI"
+const PRM_IDLE_MAX := "PRM-SYS17-IDLE_DAYS_MAX"
+const PRM_LOSS_TOL := "PRM-SYS17-LOSS_TOL_PPM"
+const PRM_PPM := "PRM-SYS06-PPM_SCALE"
+const PRM_TICKS_PER_DAY := "PRM-SYS00-TICKS_PER_DAY"
+const PRM_ARREARS_LIM := "PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT"
+const PRM_TPW := "PRM-SYS13-TICKS_PER_WAYPOINT"
+const PRM_CAPACITY := "PRM-SYS13-CAPACITY"
+const PRM_CREW := "PRM-SYS13-CREW"
+
+const MODE_IDLE := &"IDLE"
+const MODE_SAILING := &"SAILING"
+const MODE_RETIRED := &"RETIRED"
+
+const SHIP_TYPE := &"SH-03" ## D-104(c)／D-94 third type (250 擔)
+const TRADER_ID_FMT := "TR-%03d"
+const ACCOUNT_TOKEN_FMT := "TR-%03d"
+const PURPOSE_EXPLORE := "EXPLORE"
+const TAX_LI := 0 ## D-109(b) until WP-39
+const PRM_TOP_N := "PRM-SYS17-TOP_N_PRECISE"
+```
+
+### autoload/trader_registry.gd::_step_create_roster L438-462 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+func _step_create_roster() -> Array:
+	var errors: Array = []
+	var n: int = Params.get_int(StringName(PRM_COUNT))
+	var mix: Array = _to_int_array(Params.get_value(StringName(PRM_SHIP_MIX)))
+	var tiers: Array = _to_int_array(Params.get_value(StringName(PRM_TIER_MIX)))
+	for i in range(n):
+		var idx: int = i + 1
+		var tid := StringName(TRADER_ID_FMT % idx)
+		var acct := CashLedger.make_actor_id(ACCOUNT_TOKEN_FMT % idx)
+		if CashLedger.create_account(acct, Account.Kind.ACTOR, tid) != OK:
+			errors.append(CashLedger.last_error())
+			continue
+		_traders[String(tid)] = {
+			"trader_id": tid,
+			"account_id": acct,
+			"ship_ids": [],
+			"ship_count_planned": int(mix[i]),
+			"qualifications": {"tier": int(tiers[i])},
+			"mode": MODE_IDLE,
+			"plans": {}, ## ship_id → plan
+			"idle_days": {}, ## ship_id → int
+			"retired": false,
+			"home_port": &"",
+		}
+	return errors
+```
+LINES=25 range=438-462
+
+### autoload/trader_registry.gd::_step_assign_ships L465-539 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+func _step_assign_ships() -> Array:
+	## D-109(a): ships by opening pop largest-remainder; same trader → same port; ties port_id asc.
+	var errors: Array = []
+	if not ShipRegistry.is_loaded():
+		errors.append(_err(ERR_SYS17_04, "ShipRegistry", null, "ShipRegistry required for ships"))
+		return errors
+	var ports: Array = _opening_port_pops()
+	if ports.is_empty():
+		errors.append(_err(ERR_SYS17_04, "ports", null, "no ports for ship allocation"))
+		return errors
+	var total_ships: int = 0
+	for tid in all_trader_ids():
+		total_ships += int((_traders[String(tid)] as Dictionary).get("ship_count_planned", 0))
+	if total_ships < 1:
+		errors.append(_err(ERR_SYS17_04, PRM_SHIP_MIX, total_ships, "NO_SHIP"))
+		return errors
+	var alloc: Array = _largest_remainder_ports(ports, total_ships)
+	## Assign traders in id order into port buckets (ships of one trader stay together).
+	var port_slots: Dictionary = {} ## port → remaining capacity
+	for row in alloc:
+		port_slots[String(row["port_id"])] = int(row["ships"])
+	var port_order: Array = port_slots.keys()
+	port_order.sort()
+	var crew_map: Dictionary = Params.get_value(StringName(PRM_CREW))
+	var crew_n: int = int(crew_map.get(String(SHIP_TYPE), 0))
+	if crew_n < 1:
+		errors.append(_err(ERR_SYS17_04, PRM_CREW, crew_n, "CREW[SH-03] required"))
+		return errors
+	for tid in all_trader_ids():
+		var t: Dictionary = _traders[String(tid)]
+		var need: int = int(t["ship_count_planned"])
+		var chosen := &""
+		for p in port_order:
+			if int(port_slots.get(p, 0)) >= need:
+				chosen = StringName(p)
+				port_slots[p] = int(port_slots[p]) - need
+				break
+		if chosen == &"":
+			## Fallback: any port with remaining, even if < need (should not happen with LR).
+			for p in port_order:
+				if int(port_slots.get(p, 0)) > 0:
+					chosen = StringName(p)
+					port_slots[p] = maxi(0, int(port_slots[p]) - need)
+					break
+		if chosen == &"":
+			chosen = StringName(port_order[0])
+		t["home_port"] = chosen
+		var beggars_before: int = 0
+		if PopulationModel.is_loaded():
+			beggars_before = PopulationModel.beggars(chosen)
+		for _s in range(need):
+			var sid: StringName = ShipRegistry.spawn_docked_ship(
+				SHIP_TYPE, t["account_id"], chosen, crew_n
+			)
+			if sid == &"":
+				errors.append(_err(ERR_SYS17_04, "spawn", tid, "ship spawn failed"))
+				continue
+			(t["ship_ids"] as Array).append(sid)
+			(t["plans"] as Dictionary)[String(sid)] = TradeEvaluator.empty_plan()
+			(t["idle_days"] as Dictionary)[String(sid)] = 0
+		if PopulationModel.is_loaded():
+			var beggars_after: int = PopulationModel.beggars(chosen)
+			if beggars_after < beggars_before:
+				errors.append(
+					_err(ERR_SYS17_04, "sailors", chosen, "opening crew must not reduce beggars (D-23e)")
+				)
+	## Verify at least one ship.
+	var any_ship := false
+	for tid2 in all_trader_ids():
+		if not (_traders[String(tid2)]["ship_ids"] as Array).is_empty():
+			any_ship = true
+			break
+	if not any_ship:
+		errors.append(_err(ERR_SYS17_04, "ships", 0, "NO_SHIP"))
+	return errors
+```
+LINES=75 range=465-539
+
+## All SHIP_TYPE references (git grep)
+```
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:42:const SHIP_TYPE := &"SH-03" ## D-104(c)／D-94 third type (250 擔)
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:489:	var crew_n: int = int(crew_map.get(String(SHIP_TYPE), 0))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:517:				SHIP_TYPE, t["account_id"], chosen, crew_n
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:600:	var tpw: int = int(tpw_map.get(String(SHIP_TYPE), 1))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:730:	var hold_cap: int = int(cap_map.get(String(SHIP_TYPE), 0))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_d123_opening_board_1766.gd:335:			TraderRegistry.SHIP_TYPE, t["account_id"], StringName(PORT_A), crew_n
+25a398492fa568a223fb4802adbb4f15bc40bcbb:tests/unit/test_trader_registry_wp36.gd:350:				TraderRegistry.SHIP_TYPE, t["account_id"], port, crew_n
+```
+

@@ -1,0 +1,517 @@
+q1-trader.txt
+# PACK=17-94 LANE=Q q1-trader
+# commit=25a398492fa568a223fb4802adbb4f15bc40bcbb
+# ASOF_HKT=2026-11-29 09:26:22 Asia/Hong_Kong
+# B9=v6.99.293 docs/spec tree=cb4e2c04da3db42696644474f6c0d27c6b862c22
+# ONELINE=25a3984 Merge pull request #106 from wayung0217/perf-afford-1788
+
+## Answer summary (facts only)
+- Functions extracted from autoload/trader_registry.gd at pin (full bodies below).
+- score in coarse path: TradeEvaluator.coarse_score(mid, q, rough_buy, days) stored as candidate score; sort desc by score then good_id then dest.
+- PRM-SYS17-* read by trader_registry: see const block + scenario_M1b_G0 overrides values.
+- DemandModel.weekly_potential_demand: core/demand_model.gd; inputs weekly_demand + queue mat addon.
+## trader_registry PRM/SHIP_TYPE consts L22-47
+```
+const PRM_COUNT := "PRM-SYS17-MERCHANT_COUNT_MAX"
+const PRM_START_CASH := "PRM-SYS17-START_CASH"
+const PRM_SHIP_MIX := "PRM-SYS17-SHIP_MIX"
+const PRM_TIER_MIX := "PRM-SYS17-TIER_MIX"
+const PRM_EXPLORE_RATE := "PRM-SYS17-EXPLORE_RATE"
+const PRM_EXPLORE_QTY := "PRM-SYS17-EXPLORE_QTY"
+const PRM_PROFIT_MIN := "PRM-SYS17-PROFIT_MIN_LI"
+const PRM_IDLE_MAX := "PRM-SYS17-IDLE_DAYS_MAX"
+const PRM_LOSS_TOL := "PRM-SYS17-LOSS_TOL_PPM"
+const PRM_PPM := "PRM-SYS06-PPM_SCALE"
+const PRM_TICKS_PER_DAY := "PRM-SYS00-TICKS_PER_DAY"
+const PRM_ARREARS_LIM := "PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT"
+const PRM_TPW := "PRM-SYS13-TICKS_PER_WAYPOINT"
+const PRM_CAPACITY := "PRM-SYS13-CAPACITY"
+const PRM_CREW := "PRM-SYS13-CREW"
+
+const MODE_IDLE := &"IDLE"
+const MODE_SAILING := &"SAILING"
+const MODE_RETIRED := &"RETIRED"
+
+const SHIP_TYPE := &"SH-03" ## D-104(c)／D-94 third type (250 擔)
+const TRADER_ID_FMT := "TR-%03d"
+const ACCOUNT_TOKEN_FMT := "TR-%03d"
+const PURPOSE_EXPLORE := "EXPLORE"
+const TAX_LI := 0 ## D-109(b) until WP-39
+const PRM_TOP_N := "PRM-SYS17-TOP_N_PRECISE"
+```
+
+### autoload/trader_registry.gd::_evaluate_and_maybe_sail L721-953 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+func _evaluate_and_maybe_sail(
+	tid: StringName, sid: StringName, t: Dictionary, info: Dictionary, explore: bool
+) -> Dictionary:
+	var stats := {"evaluable": 0, "excl_dests": {}, "sailed": 0}
+	var from_port: StringName = StringName(info.get("port_id", &""))
+	var acct: StringName = t["account_id"]
+	var idle_map: Dictionary = t["idle_days"]
+	var idle: int = int(idle_map.get(String(sid), 0))
+	var cap_map: Dictionary = Params.get_value(StringName(PRM_CAPACITY))
+	var hold_cap: int = int(cap_map.get(String(SHIP_TYPE), 0))
+	var hold_id: StringName = StringName(GoodsLedger.CONTAINER_ID_FMT_HOLD % String(sid))
+	var hold_dict: Dictionary = GoodsLedger.make_hold(String(sid), String(acct))
+	## Free hold space.
+	var used: int = 0
+	if GoodCatalog.is_loaded():
+		for g in GoodCatalog.all_ids():
+			used += GoodsLedger.get_qty(hold_dict, g)
+	var free_cap: int = hold_cap - used
+	if free_cap < 1:
+		idle_map[String(sid)] = idle + 1
+		return stats
+	var goods: Array = []
+	if GoodCatalog.is_loaded():
+		for g in GoodCatalog.all_ids():
+			goods.append(g)
+	goods.sort_custom(func(a, b): return String(a) < String(b))
+	var ports: Array = []
+	if PortRegistry.is_loaded():
+		for p in PortRegistry.all_ids():
+			ports.append(p)
+	ports.sort_custom(func(a, b): return String(a) < String(b))
+
+	var candidates: Array = []
+	## Dest ports excluded because board_for / dest intel empty (F2 "no market").
+	var excl_dests: Dictionary = {}
+	## 17-87 A1／FRM-SYS17-02／FRM-SYS05-09／D-104(c)④：
+	## 每次 eval_sail、每種貨最多呼叫 max_affordable_qty 一次；結果只存本評估區域字典
+	## （評估結束即丟棄；不得模組／成員層快取；不得跨船、跨日、跨評估）。
+	var afford_by_good: Dictionary = {}
+	## 17-88 A1／FRM-SYS17-02／D-104(c)／SYS-04 純函數：
+	## 每次評估、每種貨最多呼叫 mid_price(本港, good) 一次；區域字典，評估結束即丟棄。
+	var mid_by_good: Dictionary = {}
+	## Coarse pass then top-3 precise (D-104(c)⑤).
+	var coarse: Array = []
+	for dest_v in ports:
+		var dest: StringName = dest_v
+		if String(dest) == String(from_port):
+			continue
+		if not _can_enter(acct, dest):
+			continue
+		if not _draft_ok(sid, dest):
+			continue
+		var days: int = int(_voyage_days.get("%s|%s" % [String(from_port), String(dest)], 0))
+		if days < 1:
+			continue
+		var dest_had_intel := false
+		var dest_saw_good := false
+		for good_v in goods:
+			var good: StringName = good_v
+			if not _can_trade_good(acct, from_port, good, MarketPricer.SIDE_BUY):
+				continue
+			if not _can_trade_good(acct, dest, good, MarketPricer.SIDE_SELL):
+				continue
+			var market_qty: int = GoodsLedger.get_qty(GoodsLedger.make_market(String(from_port)), good)
+			if market_qty < 1:
+				continue
+			var intel: Dictionary = _dest_intel(acct, from_port, dest, good)
+			var mid: int = 0
+			var weeks_v: Variant = 0.0
+			if intel.is_empty() or intel.get("mid_li", null) == null:
+				## D-109(c)／F2: empty board → not a profit candidate.
+				## D-123(b)／FRM-SYS17-04: explore must still sail without board — use
+				## catalog base_price_li as ranking stand-in only (profit gate skipped).
+				## D-126（補正三甲／v6.99.222）：規格未定義「無 mid 時如何排序」；
+				## base_price_li 為 Owner 核准試驗值（非正式 FRM 數值），邏輯不變。
+				if not explore:
+					## excl_dests 語意不變：舊碼在 no_intel continue 前已要求 afford≥1。
+					## FRM-SYS17-02／FRM-SYS05-09／D-104(c)④：經區域快取取可負擔量。
+					var afford_excl: int = _afford_qty_cached(
+						afford_by_good, acct, from_port, good
+					)
+					if afford_excl >= 1:
+						dest_saw_good = true
+					continue
+				if not GoodCatalog.is_loaded():
+					continue
+				var gd_ex: GoodDef = GoodCatalog.get_good(good)
+				if gd_ex == null or gd_ex.base_price_li < 1:
+					continue
+				mid = gd_ex.base_price_li
+				weeks_v = 0.0
+			else:
+				dest_had_intel = true
+				mid = int(intel["mid_li"])
+				weeks_v = intel.get("weeks", 0.0)
+			var weekly: int = 0
+			if DemandModel.is_loaded() or DemandModel.has_potential_demand_provider():
+				weekly = DemandModel.weekly_potential_demand(dest, good)
+			if weekly < 1:
+				continue ## D-110(g)
+			## FRM-SYS17-02／FRM-SYS05-09／D-104(c)④：廉價判斷之後才取可負擔量（惰性）。
+			var afford: int = _afford_qty_cached(afford_by_good, acct, from_port, good)
+			if afford < 1:
+				continue
+			dest_saw_good = true
+			var q: int = mini(mini(afford, free_cap), market_qty)
+			if explore:
+				q = mini(q, Params.get_int(StringName(PRM_EXPLORE_QTY)))
+			if q < 1:
+				continue
+			var rough_buy: int = mid ## coarse; precise quote later
+			## Prefer 1-担 mid as rough unit cost proxy via MarketPricer.mid at origin (public).
+			## FRM-SYS17-02／D-104(c)／SYS-04 純函數（17-88 A1）：本港 mid 經區域快取。
+			var origin_mid: float = _mid_price_cached(mid_by_good, from_port, good)
+			rough_buy = floori(origin_mid * float(q))
+			var score: int = TradeEvaluator.coarse_score(mid, q, rough_buy, days)
+			coarse.append({
+				"port_id": dest,
+				"good_id": good,
+				"qty": q,
+				"voyage_days": days,
+				"mid_li": mid,
+				"weeks": weeks_v,
+				"weekly": weekly,
+				"score": score,
+				"rough_buy": rough_buy,
+			})
+		if dest_saw_good and not dest_had_intel and not explore:
+			excl_dests[String(dest)] = true
+	stats["excl_dests"] = excl_dests
+	coarse.sort_custom(func(a, b):
+		if int(a["score"]) != int(b["score"]):
+			return int(a["score"]) > int(b["score"])
+		var ap := String(a["port_id"])
+		var bp := String(b["port_id"])
+		if ap != bp:
+			return ap < bp
+		return String(a["good_id"]) < String(b["good_id"])
+	)
+	var top_n: int = Params.get_int(StringName(PRM_TOP_N))
+	var top: Array = coarse.slice(0, mini(top_n, coarse.size()))
+	for c in top:
+		var dest2: StringName = c["port_id"]
+		var good2: StringName = c["good_id"]
+		var q2: int = int(c["qty"])
+		var days2: int = int(c["voyage_days"])
+		var buy_q: Dictionary = MarketPricer.quote(from_port, good2, MarketPricer.SIDE_BUY, q2)
+		if buy_q.has(MarketPricer.KEY_ERROR):
+			continue
+		var buy_cost: int = int(buy_q.get(MarketPricer.KEY_TOTAL_LI, 0))
+		## Recompute affordable with precise quote.
+		if buy_cost > CashLedger.balance(acct):
+			continue
+		var sell_rev: int = _estimate_sell_revenue(
+			dest2, good2, q2, int(c["mid_li"]), c.get("weeks", 0.0), int(c["weekly"])
+		)
+		var profit: int = TradeEvaluator.daily_marginal_profit(sell_rev, buy_cost, TAX_LI, days2)
+		candidates.append({
+			"port_id": dest2,
+			"good_id": good2,
+			"qty": q2,
+			"voyage_days": days2,
+			"daily_profit_li": profit,
+			"buy_cost_li": buy_cost,
+			"sell_revenue_li": sell_rev,
+		})
+	stats["evaluable"] = candidates.size()
+	## Explore: destinations with no offtake history preferred; skip profit gate later.
+	if explore:
+		candidates = _filter_explore_candidates(candidates, from_port)
+
+	var best: Dictionary = TradeEvaluator.pick_best_candidate(candidates)
+	var profit_min: int = Params.get_int(StringName(PRM_PROFIT_MIN))
+	var idle_max: int = Params.get_int(StringName(PRM_IDLE_MAX))
+	var loss_tol: int = Params.get_int(StringName(PRM_LOSS_TOL))
+	var ppm: int = Params.get_int(StringName(PRM_PPM))
+	if best.is_empty():
+		idle_map[String(sid)] = idle + 1
+		_clear_plan(t, sid)
+		return stats
+	var decision: Dictionary
+	if explore:
+		decision = {"sail": true, "idle_days_after": 0}
+	else:
+		decision = TradeEvaluator.decide_sail_or_idle(
+			int(best["daily_profit_li"]),
+			int(best["buy_cost_li"]),
+			int(best["sell_revenue_li"]),
+			idle,
+			profit_min,
+			idle_max,
+			loss_tol,
+			ppm
+		)
+	if not bool(decision["sail"]):
+		idle_map[String(sid)] = int(decision["idle_days_after"])
+		_clear_plan(t, sid)
+		return stats
+	## Execute buy + sail (FRM-SYS17-03 via TradeDesk).
+	var dest_f: StringName = best["port_id"]
+	var good_f: StringName = best["good_id"]
+	var qty_f: int = int(best["qty"])
+	var buy2: Dictionary = MarketPricer.quote(from_port, good_f, MarketPricer.SIDE_BUY, qty_f)
+	var preview: int = int(buy2.get(MarketPricer.KEY_TOTAL_LI, 0))
+	var seq: int = TradeDesk.execute_trade(
+		acct, hold_id, from_port, good_f, MarketPricer.SIDE_BUY, qty_f, preview
+	)
+	if seq < 1:
+		_day_errors.append(_wrap_trade_reject(tid, TradeDesk.last_error()))
+		_clear_plan(t, sid)
+		idle_map[String(sid)] = idle + 1
+		return stats
+	var arrival: int = ShipRegistry.sail(acct, sid, dest_f)
+	if arrival < 1:
+		## Rollback not available as single API — leave goods in hold; clear plan; record.
+		_day_errors.append(_err(ERR_SYS17_06, "sail", sid, "sail failed after buy"))
+		_clear_plan(t, sid)
+		return stats
+	var new_plan := {
+		"phase": TradeEvaluator.PHASE_OUTBOUND,
+		"from_port": from_port,
+		"to_port": dest_f,
+		"good_id": good_f,
+		"qty": qty_f,
+		"expected_profit_li": int(best["daily_profit_li"]),
+	}
+	(t["plans"] as Dictionary)[String(sid)] = new_plan
+	t["mode"] = MODE_SAILING
+	idle_map[String(sid)] = 0
+	_queue_signal("trader_plan_set", [tid, sid, new_plan])
+	_record_season_sail(from_port, good_f, qty_f, int(best["daily_profit_li"]))
+	stats["sailed"] = 1
+	return stats
+```
+LINES=233 range=721-953
+
+### autoload/trader_registry.gd::_filter_explore_candidates L956-966 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+func _filter_explore_candidates(candidates: Array, from_port: StringName) -> Array:
+	## Prefer destinations with empty offtake history for any candidate good.
+	var cold: Array = []
+	for c in candidates:
+		var dest: StringName = c["port_id"]
+		var good: StringName = c["good_id"]
+		var snap: Dictionary = GoodsLedger.offtake_snapshot(dest, good)
+		var wq: int = int(snap.get("window_qty", 0)) if not snap.is_empty() else 0
+		if wq == 0:
+			cold.append(c)
+	return cold if not cold.is_empty() else candidates
+```
+LINES=11 range=956-966
+
+### autoload/trader_registry.gd::_afford_qty_cached L1049-1061 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+func _afford_qty_cached(
+	cache: Dictionary, actor: StringName, port: StringName, good: StringName
+) -> int:
+	## FRM-SYS17-02／FRM-SYS05-09／D-104(c)④（17-87 A1）：
+	## 單次評估內每貨至多一次 max_affordable_qty；cache 必須是呼叫方區域字典。
+	## 鍵用 String(good) 查詢（C-08：不依 Dictionary 插入序遍歷）。
+	## 不改 CashLedger.max_affordable_qty 本體與簽名。
+	var key := String(good)
+	if cache.has(key):
+		return int(cache[key])
+	var qty: int = CashLedger.max_affordable_qty(actor, port, good)
+	cache[key] = qty
+	return qty
+```
+LINES=13 range=1049-1061
+
+### autoload/trader_registry.gd::_estimate_sell_revenue L969-985 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+func _estimate_sell_revenue(
+	dest: StringName, good: StringName, qty: int, mid_li: int, weeks_v: Variant, weekly: int
+) -> int:
+	## D-110(g)／F4③: MarketPricer.batch_area is the single trapezoid site (N-04).
+	if weekly < 1 or not MarketPricer.is_loaded():
+		return mid_li * qty
+	var anchor: int = 0
+	if GoodCatalog.is_loaded():
+		var gd: GoodDef = GoodCatalog.get_good(good)
+		if gd != null:
+			anchor = gd.base_price_li
+	if anchor <= 0:
+		return mid_li * qty
+	var w0: float = 0.0
+	if weeks_v != null and typeof(weeks_v) in [TYPE_FLOAT, TYPE_INT]:
+		w0 = float(weeks_v)
+	return TradeEvaluator.estimate_sell_revenue_li(anchor, float(weekly), w0, qty)
+```
+LINES=17 range=969-985
+
+### autoload/trader_registry.gd::_dest_intel L988-1013 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+func _dest_intel(
+	actor: StringName, present_port: StringName, dest: StringName, good: StringName
+) -> Dictionary:
+	## F2／FRM-SYS15-06 (2026-11-24): board_for(actor, 本港 P, 目的港 O, g).
+	var key := "%s|%s" % [String(dest), String(good)]
+	if _intel_override.has(key):
+		return (_intel_override[key] as Dictionary).duplicate(true)
+	if IntelLedger.is_loaded():
+		var board: Dictionary = IntelLedger.board_for(actor, present_port, dest, good)
+		if board.is_empty():
+			return {}
+		if int(board.get(IntelLedger.KEY_N, 0)) == 0:
+			return {}
+		if board.get(IntelLedger.KEY_CONSENSUS_MID, null) == null:
+			return {}
+		var weeks_x = board.get(IntelLedger.KEY_CONSENSUS_WEEKS, null)
+		var weeks_f: Variant = null
+		if weeks_x != null and typeof(weeks_x) == TYPE_INT and Params.has_prm("PRM-SYS15-WEEKS_SCALE"):
+			var scale: int = Params.get_int("PRM-SYS15-WEEKS_SCALE")
+			if scale > 0:
+				weeks_f = float(int(weeks_x)) / float(scale)
+		return {
+			"mid_li": int(board[IntelLedger.KEY_CONSENSUS_MID]),
+			"weeks": weeks_f if weeks_f != null else 0.0,
+		}
+	return {}
+```
+LINES=26 range=988-1013
+
+### autoload/trader_registry.gd::_can_enter L1016-1024 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+func _can_enter(actor: StringName, port: StringName) -> bool:
+	if _qual_open:
+		return true
+	if TradeDesk.has_method("has_qualification_provider") and TradeDesk.has_qualification_provider():
+		## Use injected provider via a soft path: TradeDesk doesn't expose can_enter;
+		## call through QualificationProvider if accessible — tests inject allow-all.
+		pass
+	## Without TierRegistry, QUAL_OPEN is the M1b path (D-109(e)).
+	return _qual_open
+```
+LINES=9 range=1016-1024
+
+### autoload/trader_registry.gd::_can_trade_good L1027-1030 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+func _can_trade_good(actor: StringName, port: StringName, good: StringName, side: int) -> bool:
+	if _qual_open:
+		return true
+	return _qual_open
+```
+LINES=4 range=1027-1030
+
+### core/trade_evaluator.gd::coarse_score L101-104 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+ANSWER score formula source: TradeEvaluator.coarse_score
+```
+static func coarse_score(mid_li: int, qty: int, rough_buy_li: int, voyage_days: int) -> int:
+	if voyage_days < 1 or qty < 1:
+		return -9223372036854775807
+	return floori((float(mid_li) * float(qty) - float(rough_buy_li)) / float(voyage_days))
+```
+LINES=4 range=101-104
+
+## Scenario values PRM-SYS17-* from docs/spec/scenario_M1b_G0.json overrides (scenario_id=M1b_G0)
+PRM-SYS17-EXPLORE_QTY: 50
+PRM-SYS17-EXPLORE_RATE: 0.05
+PRM-SYS17-IDLE_DAYS_MAX: 5
+PRM-SYS17-LOSS_TOL_PPM: 50000
+PRM-SYS17-MERCHANT_COUNT_MAX: 48
+PRM-SYS17-PROFIT_MIN_LI: 0
+PRM-SYS17-SHIP_MIX: len=48 sum=83 unique=[1, 2, 3] verbatim_array=[3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+PRM-SYS17-START_CASH: 1000000
+PRM-SYS17-TIER_MIX: len=48 sum=48 unique=[1] verbatim_array=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+PRM-SYS17-TOP_N_PRECISE: 3
+FILE=docs/spec/scenario_M1b_G0.json SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+data/params/params.json PRM-SYS17-* keys present: NONE
+
+## Params.get usages of PRM-SYS17 in trader_registry.gd (git grep)
+```
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:22:const PRM_COUNT := "PRM-SYS17-MERCHANT_COUNT_MAX"
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:23:const PRM_START_CASH := "PRM-SYS17-START_CASH"
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:24:const PRM_SHIP_MIX := "PRM-SYS17-SHIP_MIX"
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:25:const PRM_TIER_MIX := "PRM-SYS17-TIER_MIX"
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:26:const PRM_EXPLORE_RATE := "PRM-SYS17-EXPLORE_RATE"
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:27:const PRM_EXPLORE_QTY := "PRM-SYS17-EXPLORE_QTY"
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:28:const PRM_PROFIT_MIN := "PRM-SYS17-PROFIT_MIN_LI"
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:29:const PRM_IDLE_MAX := "PRM-SYS17-IDLE_DAYS_MAX"
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:30:const PRM_LOSS_TOL := "PRM-SYS17-LOSS_TOL_PPM"
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:31:const PRM_PPM := "PRM-SYS06-PPM_SCALE"
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:32:const PRM_TICKS_PER_DAY := "PRM-SYS00-TICKS_PER_DAY"
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:33:const PRM_ARREARS_LIM := "PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT"
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:34:const PRM_TPW := "PRM-SYS13-TICKS_PER_WAYPOINT"
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:35:const PRM_CAPACITY := "PRM-SYS13-CAPACITY"
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:36:const PRM_CREW := "PRM-SYS13-CREW"
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:47:const PRM_TOP_N := "PRM-SYS17-TOP_N_PRECISE"
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:237:		PRM_COUNT, PRM_START_CASH, PRM_SHIP_MIX, PRM_TIER_MIX, PRM_EXPLORE_RATE,
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:238:		PRM_EXPLORE_QTY, PRM_PROFIT_MIN, PRM_IDLE_MAX, PRM_LOSS_TOL, PRM_PPM, PRM_TOP_N
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:245:	var n: int = Params.get_int(StringName(PRM_COUNT))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:247:		errors.append(_err(ERR_SYS17_01, PRM_COUNT, n, "MERCHANT_COUNT_MAX must be ≥ 1"))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:248:	var top_n: int = Params.get_int(StringName(PRM_TOP_N))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:250:		errors.append(_err(ERR_SYS17_01, PRM_TOP_N, top_n, "TOP_N_PRECISE must be ≥ 1"))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:251:	var mix: Variant = Params.get_value(StringName(PRM_SHIP_MIX))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:253:		errors.append(_err(ERR_SYS17_01, PRM_SHIP_MIX, mix, "SHIP_MIX must be int array"))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:255:		errors.append(_err(ERR_SYS17_01, PRM_SHIP_MIX, _array_len(mix), "SHIP_MIX length must equal MERCHANT_COUNT_MAX"))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:256:	var tier: Variant = Params.get_value(StringName(PRM_TIER_MIX))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:258:		errors.append(_err(ERR_SYS17_01, PRM_TIER_MIX, tier, "TIER_MIX must be int array"))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:260:		errors.append(_err(ERR_SYS17_01, PRM_TIER_MIX, _array_len(tier), "TIER_MIX length must equal MERCHANT_COUNT_MAX"))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:305:	var start_per_ship: int = Params.get_int(StringName(PRM_START_CASH))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:440:	var n: int = Params.get_int(StringName(PRM_COUNT))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:441:	var mix: Array = _to_int_array(Params.get_value(StringName(PRM_SHIP_MIX)))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:442:	var tiers: Array = _to_int_array(Params.get_value(StringName(PRM_TIER_MIX)))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:479:		errors.append(_err(ERR_SYS17_04, PRM_SHIP_MIX, total_ships, "NO_SHIP"))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:488:	var crew_map: Dictionary = Params.get_value(StringName(PRM_CREW))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:491:		errors.append(_err(ERR_SYS17_04, PRM_CREW, crew_n, "CREW[SH-03] required"))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:596:	var tpd: int = Params.get_int(StringName(PRM_TICKS_PER_DAY))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:599:	var tpw_map: Dictionary = Params.get_value(StringName(PRM_TPW))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:628:	if not CashLedger.is_loaded() or not Params.has_prm(StringName(PRM_ARREARS_LIM)):
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:630:	var lim: int = Params.get_int(StringName(PRM_ARREARS_LIM))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:645:	var rate: float = Params.get_float(StringName(PRM_EXPLORE_RATE))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:729:	var cap_map: Dictionary = Params.get_value(StringName(PRM_CAPACITY))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:828:				q = mini(q, Params.get_int(StringName(PRM_EXPLORE_QTY)))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:860:	var top_n: int = Params.get_int(StringName(PRM_TOP_N))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:893:	var profit_min: int = Params.get_int(StringName(PRM_PROFIT_MIN))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:894:	var idle_max: int = Params.get_int(StringName(PRM_IDLE_MAX))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:895:	var loss_tol: int = Params.get_int(StringName(PRM_LOSS_TOL))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:896:	var ppm: int = Params.get_int(StringName(PRM_PPM))
+25a398492fa568a223fb4802adbb4f15bc40bcbb:autoload/trader_registry.gd:1006:			var scale: int = Params.get_int("PRM-SYS15-WEEKS_SCALE")
+```
+
+### core/demand_model.gd::weekly_potential_demand L149-161 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+func weekly_potential_demand(port_id: StringName, good_id: StringName) -> int:
+	## D-96f／FRM-SYS23-04／FRM-SYS04-01（改）：週潛在需求（擔／週，FLOOR）。
+	## FRM-SYS08-25／D-109(h)：floori(口徑) ＋ ceili(缺料 ÷ QUEUE_MAT_DEMAND_WEEKS).
+	## Provider path allows EX-04-09 fixtures before DemandModel load (R9-65 A2).
+	if _potential_demand_provider != null:
+		assert(
+			_potential_demand_provider.has_method("weekly_potential_demand"),
+			"potential demand provider missing weekly_potential_demand"
+		)
+		return _potential_demand_provider.weekly_potential_demand(port_id, good_id)
+	assert(_loaded, "DemandModel.weekly_potential_demand before load")
+	var base: int = weekly_demand(port_id, good_id)
+	return base + _queue_mat_demand_addon(port_id, good_id)
+```
+LINES=13 range=149-161
+
+### core/demand_model.gd::weekly_demand L120-124 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+INPUT SOURCE for weekly_potential_demand base
+```
+func weekly_demand(port_id: StringName, good_id: StringName) -> int:
+	assert(_loaded, "DemandModel.weekly_demand before load")
+	## FRM-SYS06-10 display: floori(W_num / S)
+	var w_num: int = _w_num(String(port_id), String(good_id))
+	return floori(float(w_num) / float(_period_S))
+```
+LINES=5 range=120-124
+
+### core/demand_model.gd::_queue_mat_demand_addon L164-179 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+INPUT SOURCE addon
+```
+func _queue_mat_demand_addon(port_id: StringName, good_id: StringName) -> int:
+	## FRM-SYS08-25: ceili(shortfall ÷ weeks); 0 when no WAITING_MATERIAL shortfall／no query.
+	var shortfall_map: Dictionary = _read_queue_material_shortfall(port_id)
+	if shortfall_map.is_empty():
+		return 0
+	var good_s: String = String(good_id)
+	var short_v: Variant = shortfall_map.get(good_s, shortfall_map.get(good_id, 0))
+	var short_qty: int = _to_int(short_v)
+	if short_qty <= 0:
+		return 0
+	if not Params.has_prm(StringName(PRM_QUEUE_MAT_DEMAND_WEEKS)):
+		return 0
+	var weeks: int = Params.get_int(PRM_QUEUE_MAT_DEMAND_WEEKS)
+	if weeks < 1:
+		return 0
+	return ceili(float(short_qty) / float(weeks))
+```
+LINES=16 range=164-179
+

@@ -1,0 +1,568 @@
+q2-cols.txt
+# PACK=17-94 LANE=Q q2-cols
+# commit=25a398492fa568a223fb4802adbb4f15bc40bcbb
+# ASOF_HKT=2026-11-29 09:26:46 Asia/Hong_Kong
+# B9=v6.99.293 docs/spec tree=cb4e2c04da3db42696644474f6c0d27c6b862c22
+
+## Answer — column defs + write sites (facts)
+Write pipeline: SimSampler fills arrays → SimCsvOut.write_all → _write_* files under user://sim_out/<scenario_id>/.
+Spec table 03_Systems 9.9 also lists canonical headers (entity lines below).
+
+### sim/sampler.gd L1-45 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+HDR consts + array fields
+```
+class_name SimSampler
+extends RefCounted
+## FRM-SYS23-06 season／daily sampling — public queries only (WP-26 / D-47b).
+##
+## A33／N-04: stock_weeks comes only from MarketPricer.stock_weeks (single formula site).
+## Do not recompute weeks here. Cite: D-34d／D-52b／03_Systems FRM-SYS04-01／09.
+## D-110(d)(i): queue_state、各階 sat／cap、PF 流量、最缺 3 貨；excess_consumed；trader_summary.
+
+
+## Header strings — 9.9 + D-110(d)(i).
+const HDR_SEASON_CELLS := (
+	"run_id,seed,season_index,port_id,good_id,stock,mid_li,stock_weeks,band,"
+	+ "produced,consumed,relocated_in,relocated_out,excess_consumed"
+)
+const HDR_SEASON_PORTS := (
+	"run_id,seed,season_index,port_id,rich,citizen,poor,beggar,sat_weighted,"
+	+ "workplaces,beds,city_balance_li,queue_position,"
+	+ "land_rent_li,vacancy_tax_li,city_spend_json,"
+	+ "queue_state,sat_poor,sat_citizen,sat_rich,job_cap,cap_sat_up1,cap_sat_up2,"
+	+ "pf1,pf2,pf3,pf4,pf5,pf6,"
+	+ "unmet_poor_top3,unmet_citizen_top3,unmet_rich_top3,"
+	+ "city_auto_housing"
+)
+const HDR_DAILY := (
+	"run_id,seed,day,good_id,stock,mid_li,stock_weeks,band,"
+	+ "produced,consumed,relocated_in,relocated_out"
+)
+## D-110(d): trader_summary（Lane A fills TraderRegistry; zeros until then）.
+const HDR_TRADER_SUMMARY := (
+	"run_id,seed,season_index,port_id,sail_count,ships_in_port,frozen_traders,"
+	+ "cargo_dan_json,avg_daily_margin_li"
+)
+
+
+var acc: SimTransferAcc = null
+var season_cells: Array = [] ## Dictionary rows
+var season_ports: Array = []
+var daily_rows: Dictionary = {} ## port_id -> Array of rows
+var conservation_hits: int = 0
+## WP-27 OBS-04／05 long-table rows (not part of 9.9 five CSV).
+var obs_ext_rows: Array = []
+## D-110(d): trader_summary rows（per season × port）.
+var trader_summary_rows: Array = []
+## D-110(i): season unmet accum port|good → int（from DemandModel.demand_unmet）.
+var _unmet_season: Dictionary = {}
+```
+
+### sim/csv_out.gd L1-90 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+HDR_SUMMARY/COMBOS/OBS_EXT + write_all
+```
+class_name SimCsvOut
+extends RefCounted
+## 9.9 five CSV writers under user://sim_out/<scenario_id>/.
+## A34／L10: write failures set ok=false and list failed_paths (never silent ok:true).
+
+
+const HDR_SUMMARY := (
+	"run_id,combo_index,seed,combo,aborted,abort_reason,"
+	+ "MET-01,MET-01_pass,MET-02,MET-02_pass,MET-03,MET-03_pass,"
+	+ "MET-04,MET-04_pass,MET-05a,MET-05a_pass,MET-05b,MET-05b_pass,"
+	+ "MET-06,MET-06_pass,OBS-01,OBS-02,OBS-03,elapsed_ms"
+)
+const HDR_COMBOS := (
+	"combo_index,combo,"
+	+ "MET-01_avg,MET-01_min,MET-01_max,"
+	+ "MET-02_avg,MET-02_min,MET-02_max,"
+	+ "MET-03_avg,MET-03_min,MET-03_max,"
+	+ "MET-04_avg,MET-04_min,MET-04_max,"
+	+ "MET-05a_avg,MET-05a_min,MET-05a_max,"
+	+ "MET-05b_avg,MET-05b_min,MET-05b_max,"
+	+ "MET-06_avg,MET-06_min,MET-06_max,combo_pass"
+)
+## WP-27／D-93: OBS-04／05 long table (plus OBS-02 streak keys).
+const HDR_OBS_EXT := (
+	"scenario_id,combo_index,seed,season_index,port_id,good_id,obs_id,key,value"
+)
+
+
+static func out_dir(scenario_id: String) -> String:
+	return "user://sim_out/%s/" % scenario_id
+
+
+static func ensure_dir(scenario_id: String) -> String:
+	var d: String = out_dir(scenario_id)
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(d))
+	return d
+
+
+static func write_all(
+	scenario_id: String,
+	sampler: SimSampler,
+	summaries: Array,
+	combo_rows: Array,
+	daily_ports: Array
+) -> Dictionary:
+	## Returns {ok, paths: PackedStringArray, failed_paths: PackedStringArray}.
+	var d: String = ensure_dir(scenario_id)
+	var paths: PackedStringArray = PackedStringArray()
+	var failed: PackedStringArray = PackedStringArray()
+	var cell_path: String = d + "season_cells.csv"
+	if _write_season_cells(cell_path, sampler.season_cells):
+		paths.append(cell_path)
+	else:
+		failed.append(cell_path)
+	var ports_path: String = d + "season_ports.csv"
+	if _write_season_ports(ports_path, sampler.season_ports):
+		paths.append(ports_path)
+	else:
+		failed.append(ports_path)
+	for pid_v in daily_ports:
+		var pid: String = String(pid_v)
+		var rows: Array = sampler.daily_rows.get(pid, [])
+		var path: String = d + "daily_%s.csv" % pid
+		if _write_daily(path, rows):
+			paths.append(path)
+		else:
+			failed.append(path)
+	var sum_path: String = d + "summary.csv"
+	if _write_summary(sum_path, summaries):
+		paths.append(sum_path)
+	else:
+		failed.append(sum_path)
+	var combo_path: String = d + "combos.csv"
+	if _write_combos(combo_path, combo_rows):
+		paths.append(combo_path)
+	else:
+		failed.append(combo_path)
+	var obs_path: String = d + "obs_ext.csv"
+	if _write_obs_ext(obs_path, sampler.obs_ext_rows):
+		paths.append(obs_path)
+	else:
+		failed.append(obs_path)
+	## D-110(d): trader_summary.csv
+	var trader_path: String = d + "trader_summary.csv"
+	if _write_trader_summary(trader_path, sampler.trader_summary_rows):
+		paths.append(trader_path)
+	else:
+		failed.append(trader_path)
+	return {
+		"ok": failed.is_empty(),
+```
+
+### sim/csv_out.gd::_write_season_cells L96-111 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+static func _write_season_cells(path: String, rows: Array) -> bool:
+	var lines: PackedStringArray = PackedStringArray([SimSampler.HDR_SEASON_CELLS])
+	for r_v in rows:
+		var r: Dictionary = r_v
+		lines.append(
+			"%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s"
+			% [
+				_fmt(r["run_id"]), _fmt(r["seed"]), _fmt(r["season_index"]),
+				r["port_id"], r["good_id"],
+				_fmt(r["stock"]), _fmt(r["mid_li"]), _fmt(r["stock_weeks"]), _fmt(r["band"]),
+				_fmt(r["produced"]), _fmt(r["consumed"]),
+				_fmt(r["relocated_in"]), _fmt(r["relocated_out"]),
+				_fmt(r.get("excess_consumed", 0)),
+			]
+		)
+	return _store(path, lines)
+```
+LINES=16 range=96-111
+
+### sim/csv_out.gd::_write_season_ports L114-150 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+static func _write_season_ports(path: String, rows: Array) -> bool:
+	var lines: PackedStringArray = PackedStringArray([SimSampler.HDR_SEASON_PORTS])
+	for r_v in rows:
+		var r: Dictionary = r_v
+		var spend_esc: String = _csv_escape(String(r.get("city_spend_json", "{}")))
+		var unmet_p: String = _csv_escape(String(r.get("unmet_poor_top3", "")))
+		var unmet_c: String = _csv_escape(String(r.get("unmet_citizen_top3", "")))
+		var unmet_r: String = _csv_escape(String(r.get("unmet_rich_top3", "")))
+		lines.append(
+			"%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s"
+			% [
+				_fmt(r["run_id"]), _fmt(r["seed"]), _fmt(r["season_index"]), r["port_id"],
+				_fmt(r["rich"]), _fmt(r["citizen"]), _fmt(r["poor"]), _fmt(r["beggar"]),
+				_fmt(r["sat_weighted"]), _fmt(r["workplaces"]), _fmt(r["beds"]),
+				_fmt(r["city_balance_li"]),
+				_fmt(r.get("queue_position", -1)),
+				_fmt(r.get("land_rent_li", -1)),
+				_fmt(r.get("vacancy_tax_li", -1)),
+				spend_esc,
+				_csv_escape(String(r.get("queue_state", ""))),
+				_fmt(r.get("sat_poor", 0)),
+				_fmt(r.get("sat_citizen", 0)),
+				_fmt(r.get("sat_rich", 0)),
+				_fmt(r.get("job_cap", 0)),
+				_fmt(r.get("cap_sat_up1", 0)),
+				_fmt(r.get("cap_sat_up2", 0)),
+				_fmt(r.get("pf1", 0)),
+				_fmt(r.get("pf2", 0)),
+				_fmt(r.get("pf3", 0)),
+				_fmt(r.get("pf4", 0)),
+				_fmt(r.get("pf5", 0)),
+				_fmt(r.get("pf6", 0)),
+				unmet_p, unmet_c, unmet_r,
+				_fmt(r.get("city_auto_housing", 0)),
+			]
+		)
+	return _store(path, lines)
+```
+LINES=37 range=114-150
+
+### sim/csv_out.gd::_write_trader_summary L153-171 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+static func _write_trader_summary(path: String, rows: Array) -> bool:
+	var lines: PackedStringArray = PackedStringArray([SimSampler.HDR_TRADER_SUMMARY])
+	for r_v in rows:
+		var r: Dictionary = r_v
+		lines.append(
+			"%s,%s,%s,%s,%s,%s,%s,%s,%s"
+			% [
+				_fmt(r.get("run_id", 0)),
+				_fmt(r.get("seed", 0)),
+				_fmt(r.get("season_index", 0)),
+				_csv_escape(String(r.get("port_id", ""))),
+				_fmt(r.get("sail_count", 0)),
+				_fmt(r.get("ships_in_port", 0)),
+				_fmt(r.get("frozen_traders", 0)),
+				_csv_escape(String(r.get("cargo_dan_json", "{}"))),
+				_fmt(r.get("avg_daily_margin_li", 0)),
+			]
+		)
+	return _store(path, lines)
+```
+LINES=19 range=153-171
+
+### sim/csv_out.gd::_write_summary L190-209 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+static func _write_summary(path: String, rows: Array) -> bool:
+	var lines: PackedStringArray = PackedStringArray([HDR_SUMMARY])
+	for r_v in rows:
+		var r: Dictionary = r_v
+		var combo_esc: String = _csv_escape(String(r["combo"]))
+		var reason_esc: String = _csv_escape(String(r["abort_reason"]))
+		lines.append(
+			"%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s"
+			% [
+				_fmt(r["run_id"]), _fmt(r["combo_index"]), _fmt(r["seed"]), combo_esc,
+				_fmt(r["aborted"]), reason_esc,
+				_fmt(r["MET-01"]), r["MET-01_pass"], _fmt(r["MET-02"]), r["MET-02_pass"],
+				_fmt(r["MET-03"]), r["MET-03_pass"], _fmt(r["MET-04"]), r["MET-04_pass"],
+				_fmt(r["MET-05a"]), r["MET-05a_pass"], _fmt(r["MET-05b"]), r["MET-05b_pass"],
+				_fmt(r["MET-06"]), r["MET-06_pass"],
+				_csv_escape(String(r["OBS-01"])), _fmt(r["OBS-02"]), _fmt(r["OBS-03"]),
+				_fmt(r["elapsed_ms"]),
+			]
+		)
+	return _store(path, lines)
+```
+LINES=20 range=190-209
+
+### sim/csv_out.gd::_write_obs_ext L233-251 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+static func _write_obs_ext(path: String, rows: Array) -> bool:
+	var lines: PackedStringArray = PackedStringArray([HDR_OBS_EXT])
+	for r_v in rows:
+		var r: Dictionary = r_v
+		lines.append(
+			"%s,%s,%s,%s,%s,%s,%s,%s,%s"
+			% [
+				_csv_escape(String(r.get("scenario_id", ""))),
+				_fmt(r.get("combo_index", "")),
+				_fmt(r.get("seed", "")),
+				_fmt(r.get("season_index", "")),
+				_csv_escape(String(r.get("port_id", ""))),
+				_csv_escape(String(r.get("good_id", ""))),
+				_csv_escape(String(r.get("obs_id", ""))),
+				_csv_escape(String(r.get("key", ""))),
+				_csv_escape(_fmt(r.get("value", ""))),
+			]
+		)
+	return _store(path, lines)
+```
+LINES=19 range=233-251
+
+### sim/sampler.gd::_sample_port_row L109-188 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+season_ports row build; sat_weighted=PopulationModel.weighted_avg_sat
+```
+func _sample_port_row(run_id: int, seed: int, season_index: int, port_s: String) -> void:
+	var poor: int = PopulationModel.population(StringName(port_s), PopulationModel.CLASS_POOR)
+	var citizen: int = PopulationModel.population(StringName(port_s), PopulationModel.CLASS_CITIZEN)
+	var rich: int = PopulationModel.population(StringName(port_s), PopulationModel.CLASS_RICH)
+	var beggar: int = PopulationModel.beggars(StringName(port_s))
+	var sat_w: int = PopulationModel.weighted_avg_sat(port_s)
+	var workplaces: int = BuildingEconomy.workplaces(StringName(port_s)).size()
+	var beds: int = PopulationModel.housing_capacity(StringName(port_s))
+	var city_id: StringName = CashLedger.make_city_id(port_s)
+	var bal: int = CashLedger.balance(city_id)
+	## WP-67／D-97(e) OBS-05: public queries only when BuildingEconomy loaded.
+	var pid: StringName = StringName(port_s)
+	var land_rent := -1
+	var vac_tax := -1
+	var spend_json := "{}"
+	var queue_state := ""
+	var sat_poor := 0
+	var sat_citizen := 0
+	var sat_rich := 0
+	var job_cap := 0
+	var cap_sat_up1 := 0
+	var cap_sat_up2 := 0
+	if BuildingEconomy.is_loaded():
+		land_rent = BuildingEconomy.season_land_rent_li(pid, season_index)
+		vac_tax = BuildingEconomy.season_vacancy_tax_li(pid, season_index)
+		var spend: Dictionary = BuildingEconomy.city_spend_by_category(pid, season_index)
+		spend_json = "{}" if spend.is_empty() else JSON.stringify(spend)
+		if BuildingEconomy.has_method("city_queue_state"):
+			queue_state = String(BuildingEconomy.city_queue_state(pid))
+	if PopulationModel.is_loaded():
+		sat_poor = PopulationModel.satisfaction(pid, PopulationModel.CLASS_POOR)
+		sat_citizen = PopulationModel.satisfaction(pid, PopulationModel.CLASS_CITIZEN)
+		sat_rich = PopulationModel.satisfaction(pid, PopulationModel.CLASS_RICH)
+		job_cap = PopulationModel.job_capacity(pid)
+	## D-110(d) 各階 cap：升階門檻（現值＝sat_*）.
+	if Params.is_loaded():
+		if Params.has_prm("PRM-SYS07-SAT_UP1_MIN"):
+			cap_sat_up1 = Params.get_int("PRM-SYS07-SAT_UP1_MIN")
+		if Params.has_prm("PRM-SYS07-SAT_UP2_MIN"):
+			cap_sat_up2 = Params.get_int("PRM-SYS07-SAT_UP2_MIN")
+	## D-110(i): Lane B owns season_flow_counts; read when present.
+	var flows: Dictionary = _read_season_flows(pid, season_index)
+	var unmet_p: String = _top3_unmet_for_class(port_s, PopulationModel.CLASS_POOR)
+	var unmet_c: String = _top3_unmet_for_class(port_s, PopulationModel.CLASS_CITIZEN)
+	var unmet_r: String = _top3_unmet_for_class(port_s, PopulationModel.CLASS_RICH)
+	season_ports.append({
+		"run_id": run_id,
+		"seed": seed,
+		"season_index": season_index,
+		"port_id": port_s,
+		"rich": rich,
+		"citizen": citizen,
+		"poor": poor,
+		"beggar": beggar,
+		"sat_weighted": sat_w,
+		"workplaces": workplaces,
+		"beds": beds,
+		"city_balance_li": bal,
+		"queue_position": BuildingEconomy.city_queue_position(StringName(port_s)),
+		"land_rent_li": land_rent,
+		"vacancy_tax_li": vac_tax,
+		"city_spend_json": spend_json,
+		"queue_state": queue_state,
+		"sat_poor": sat_poor,
+		"sat_citizen": sat_citizen,
+		"sat_rich": sat_rich,
+		"job_cap": job_cap,
+		"cap_sat_up1": cap_sat_up1,
+		"cap_sat_up2": cap_sat_up2,
+		"pf1": int(flows.get("PF-1", 0)),
+		"pf2": int(flows.get("PF-2", 0)),
+		"pf3": int(flows.get("PF-3", 0)),
+		"pf4": int(flows.get("PF-4", 0)),
+		"pf5": int(flows.get("PF-5", 0)),
+		"pf6": int(flows.get("PF-6", 0)),
+		"unmet_poor_top3": unmet_p,
+		"unmet_citizen_top3": unmet_c,
+		"unmet_rich_top3": unmet_r,
+		"city_auto_housing": BuildingEconomy.city_auto_housing_count(StringName(port_s)),
+	})
+```
+LINES=80 range=109-188
+
+### sim/sampler.gd::_sample_trader_row L191-223 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+trader_summary; sail_count/cargo/avg_margin from TraderRegistry
+```
+func _sample_trader_row(run_id: int, seed: int, season_index: int, port_s: String) -> void:
+	## D-110(d) trader_summary — TraderRegistry public queries when Lane A present.
+	var sail := 0
+	var in_port := 0
+	var frozen := 0
+	var cargo_json := "{}"
+	var avg_margin := 0
+	var tre: Object = _trader_registry()
+	if tre != null:
+		if tre.has_method("season_sail_count"):
+			sail = int(tre.call("season_sail_count", StringName(port_s), season_index))
+		if tre.has_method("ships_in_port_count"):
+			in_port = int(tre.call("ships_in_port_count", StringName(port_s)))
+		if tre.has_method("frozen_trader_count"):
+			frozen = int(tre.call("frozen_trader_count", StringName(port_s)))
+		if tre.has_method("season_cargo_dan"):
+			var cargo: Variant = tre.call("season_cargo_dan", StringName(port_s), season_index)
+			if typeof(cargo) == TYPE_DICTIONARY:
+				var cd: Dictionary = cargo
+				cargo_json = "{}" if cd.is_empty() else JSON.stringify(cd)
+		if tre.has_method("season_avg_daily_margin_li"):
+			avg_margin = int(tre.call("season_avg_daily_margin_li", StringName(port_s), season_index))
+	trader_summary_rows.append({
+		"run_id": run_id,
+		"seed": seed,
+		"season_index": season_index,
+		"port_id": port_s,
+		"sail_count": sail,
+		"ships_in_port": in_port,
+		"frozen_traders": frozen,
+		"cargo_dan_json": cargo_json,
+		"avg_daily_margin_li": avg_margin,
+	})
+```
+LINES=33 range=191-223
+
+### sim/sampler.gd::_cell_row L282-343 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+season_cells row build
+```
+func _cell_row(
+	run_id: int,
+	seed: int,
+	season_index: int,
+	day: int,
+	port_s: String,
+	good_s: String,
+	is_season: bool
+) -> Dictionary:
+	var market: Dictionary = GoodsLedger.make_market(port_s)
+	var stock: int = GoodsLedger.get_qty(market, StringName(good_s))
+	var mid: float = MarketPricer.mid_price(StringName(port_s), StringName(good_s))
+	var mid_li: int = floori(mid)
+	## A33／N-04: single weeks formula via MarketPricer.stock_weeks (null when no offtake).
+	var weeks_v: Variant = MarketPricer.stock_weeks(StringName(port_s), StringName(good_s))
+	var stock_weeks_s: String = ""
+	var band: int = MarketPricer.BAND_EQUILIBRIUM
+	if weeks_v != null:
+		stock_weeks_s = str(weeks_v)
+		var good: GoodDef = GoodCatalog.get_good(good_s)
+		var anchor: int = good.base_price_li
+		var ratio: float = 0.0
+		if anchor > 0:
+			ratio = mid / float(anchor)
+		band = MarketPricer.indicator_band(ratio)
+	var produced: int = 0
+	var consumed: int = 0
+	var reloc_in: int = 0
+	var reloc_out: int = 0
+	var excess: int = 0
+	if acc != null:
+		produced = acc.produced(port_s, good_s)
+		consumed = acc.consumed(port_s, good_s)
+		reloc_in = acc.relocated_in(port_s, good_s)
+		reloc_out = acc.relocated_out(port_s, good_s)
+		if acc.has_method("excess_consumed"):
+			excess = int(acc.call("excess_consumed", port_s, good_s))
+	## WP-27／WP-64 OBS-04: weekly potential at sample time (not written to 9.9 CSV).
+	var potential: int = 0
+	if DemandModel.is_loaded():
+		potential = DemandModel.weekly_potential_demand(StringName(port_s), StringName(good_s))
+	var row := {
+		"run_id": run_id,
+		"seed": seed,
+		"port_id": port_s,
+		"good_id": good_s,
+		"stock": stock,
+		"mid_li": mid_li,
+		"stock_weeks": stock_weeks_s,
+		"band": band,
+		"produced": produced,
+		"consumed": consumed,
+		"relocated_in": reloc_in,
+		"relocated_out": reloc_out,
+		"excess_consumed": excess,
+		"_weekly_potential": potential,
+	}
+	if is_season:
+		row["season_index"] = season_index
+	else:
+		row["day"] = day
+	return row
+```
+LINES=62 range=282-343
+
+### autoload/trader_registry.gd::season_sail_count L82-84 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+sail_count source
+```
+func season_sail_count(port_id: StringName, season_index: int) -> int:
+	## D-123(c): sails departed from port_id during season_index.
+	return int(_season_sails.get(_season_port_key(season_index, port_id), 0))
+```
+LINES=3 range=82-84
+
+### autoload/trader_registry.gd::season_cargo_dan L87-92 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+cargo_dan_json source
+```
+func season_cargo_dan(port_id: StringName, season_index: int) -> Dictionary:
+	## D-123(c): good_id → dan departed from port_id during season_index.
+	var v: Variant = _season_cargo.get(_season_port_key(season_index, port_id), {})
+	if typeof(v) != TYPE_DICTIONARY:
+		return {}
+	return (v as Dictionary).duplicate(true)
+```
+LINES=6 range=87-92
+
+### autoload/trader_registry.gd::season_avg_daily_margin_li L95-100 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+avg_daily_margin_li source
+```
+func season_avg_daily_margin_li(port_id: StringName, season_index: int) -> int:
+	var key := _season_port_key(season_index, port_id)
+	var n: int = int(_season_margin_n.get(key, 0))
+	if n < 1:
+		return 0
+	return int(_season_margin_sum.get(key, 0)) / n
+```
+LINES=6 range=95-100
+
+### autoload/population_model.gd::weighted_avg_sat L501-509 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+sat_weighted unit: int points
+```
+func weighted_avg_sat(port_id: String) -> int:
+	var p: PortPop = _ensure_port(port_id)
+	var res: int = p.poor + p.citizen + p.rich
+	if res <= 0:
+		return 0
+	## A16: integer ÷ via floori(float) for C-09 clarity (non-negative).
+	return floori(
+		float(p.poor * p.sat_poor + p.citizen * p.sat_citizen + p.rich * p.sat_rich) / float(res)
+	)
+```
+LINES=9 range=501-509
+
+## 03_Systems.csv 9.9 output file column defs (entity lines)
+```
+L1668|檔名,粒度,欄位（依序）,說明,,,,,,,,,,,,,,,,,
+L1669|season_cells.csv,每次執行 × 每季 × 港 × 貨,"run_id, seed, season_index, port_id, good_id, stock, mid_li, stock_weeks, band, produced, consumed, relocated_in, relocated_out",mid_li 取 floori；weekly_consumption ＝ 0 時 stock_weeks 空白,,,,,,,,,,,,,,,,,
+L1670|season_ports.csv,每次執行 × 每季 × 港,"run_id, seed, season_index, port_id, rich, citizen, poor, beggar, sat_weighted, workplaces, beds, city_balance_li",—,,,,,,,,,,,,,,,,,
+L1671|daily_<port_id>.csv,指定港 × 每日,"run_id, seed, day, good_id, stock, mid_li, stock_weeks, band, produced, consumed, relocated_in, relocated_out",只在 daily_detail_ports 列出時產生,,,,,,,,,,,,,,,,,
+L1672|summary.csv,每次執行一列,"run_id, combo_index, seed, combo（JSON 字串）, aborted, abort_reason, MET-01…MET-06 各一欄數值與 pass 欄, OBS-01…OBS-03, elapsed_ms",elapsed_ms 為唯一可用系統時鐘之處，僅記錄、不影響任何結果（C-08 例外）,,,,,,,,,,,,,,,,,
+L1673|combos.csv,每個 combo 一列,"combo_index, combo, 各 MET 的 avg／min／max, combo_pass",FRM-SYS23-09,,,,,,,,,,,,,,,,,
+L1674|,,,,,,,,,,,,,,,,,,,,
+L1675|9.10 錯誤碼 ERR-SYS23,,,,,,,,,,,,,,,,,,,,
+L1676|ERR ID,條件,處置,,,,,,,,,,,,,,,,,,
+L1677|ERR-SYS23-01,情境檔不存在或 JSON 解析失敗,不執行任何組,,,,,,,,,,,,,,,,,,
+L1678|ERR-SYS23-02,情境檔出現 9.6 未列出的鍵，或缺必填鍵,不執行任何組（全部錯誤一次列出）,,,,,,,,,,,,,,,,,,
+L1679|ERR-SYS23-03,情境值型別或範圍不符 9.6,同上,,,,,,,,,,,,,,,,,,
+L1680|ERR-SYS23-04,overrides／grid 的鍵不是已登錄 PRM，或同鍵同時出現在兩處,同上,,,,,,,,,,,,,,,,,,
+```
+
+### autoload/trader_registry.gd::_record_season_sail L149-161 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+increments season sail_count
+```
+func _record_season_sail(
+	from_port: StringName, good_id: StringName, qty: int, daily_margin_li: int
+) -> void:
+	var si: int = Clock.season_index if Clock != null else 0
+	var key := _season_port_key(si, from_port)
+	_season_sails[key] = int(_season_sails.get(key, 0)) + 1
+	if not _season_cargo.has(key):
+		_season_cargo[key] = {}
+	var cargo: Dictionary = _season_cargo[key]
+	var g_s := String(good_id)
+	cargo[g_s] = int(cargo.get(g_s, 0)) + qty
+	_season_margin_sum[key] = int(_season_margin_sum.get(key, 0)) + daily_margin_li
+	_season_margin_n[key] = int(_season_margin_n.get(key, 0)) + 1
+```
+LINES=13 range=149-161
+

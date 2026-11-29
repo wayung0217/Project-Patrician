@@ -1,0 +1,685 @@
+q5-met.txt
+# PACK=17-94 LANE=Q q5-met
+# commit=25a398492fa568a223fb4802adbb4f15bc40bcbb
+# ASOF_HKT=2026-11-29 09:26:46 Asia/Hong_Kong
+# B9=v6.99.293 docs/spec tree=cb4e2c04da3db42696644474f6c0d27c6b862c22
+
+## Answer — MET/OBS/TH (facts)
+Calc: sim/metrics.gd SimMetrics.compute → summary row; thresholds from scenario.thresholds / overrides TH-*.
+OBS-03 blank until precise lock defined (code comment + 03_Systems).
+
+03_Systems.csv L1636: thresholds,"物件 {""TH-01"": 值,…}",判準門檻；缺的門檻該 MET 只輸出數值、pass 記 N/A,否,{},OQ-15b,,,,,,,,,,,,,,,
+03_Systems.csv L1653: MET-01,均衡帶比例,"對 weekly_consumption > 0 的所有 (港, 貨) 格與所有評估季，季末指示燈 band ＝ 2（均衡）的比例｜★ D-52b（2026-11-20）：本列與 MET-02 的「weekly_consumption」解讀為 weekly_offtake（＝ GoodsLedger.offtake_snapshot：window_qty × PRM-SYS04-DAYS_PER_WEEK ÷ window_days，與 MarketPricer 同源）。
+03_Systems.csv L1654: ★ D-98(a)（Owner 2026-11-22）：第一層 ISOLATED（無運輸，如 L1）只記錄 MET-01、不判 pass／fail（pass 欄填 N/A）；門檻 0.4 至 0.6 只用於開啟第二層以上的情境。",TH-01 ≤ 比例 ≤ TH-01b,TH-01＝0.40、TH-01b＝0.60（D-93 第一輪試驗值；TH-01b 為新增上限：全部均衡就沒有價差可賺）,G-10；FRM-SYS04-10,,,,,,,,,,,,,,,
+03_Systems.csv L1655: MET-02,庫存不發散,每格：最後一年平均庫存週數 ÷ 第一個評估年平均庫存週數（分母為 0 的格另計為「由零起」）；統計比值 > TH-02 的格數｜★ D-93：庫存只計各港 MARKET 容器（玩家與 AI 的倉庫、商館、船艙不計）；判為發散的格另輸出成因分類（OBS-04）。,格數 ＝ 0,TH-02＝3（D-93 第一輪試驗值）,G-10,,,,,,,,,,,,,,,
+03_Systems.csv L1656: MET-03,人口收斂,每港：|最後一季總人口 − 最後一年第一季總人口| ÷ 最後一年第一季總人口；取各港最大值,≤ TH-03,TH-03＝0.05（D-93）,G-10,,,,,,,,,,,,,,,
+03_Systems.csv L1657: MET-04,滿意度收斂,每港人數加權滿意度：最後一年最大值 − 最小值（點）；取各港最大值,≤ TH-04,TH-04＝100 點（滿分 1000；D-93）,G-10,,,,,,,,,,,,,,,
+03_Systems.csv L1658: MET-05,城市錢包,每個 CITY 帳戶：(a) 連續季末餘額為 0 的最長季數；(b) 最後一年期末 ÷ 期初,(a) ≤ TH-05a；(b) 只輸出數值、不判 pass（D-93）,TH-05a＝1 季（D-93）；TH-05b 取消：Owner 判斷城市在公共建築升滿後不會把錢花完，期末大於期初屬預期，改由 OBS-05 觀察,CF-50；C-81,,,,,,,,,,,,,,,
+03_Systems.csv L1659: MET-06,守恆,整次執行守恆違反次數,＝ 0（硬條件，違反即中止）,—,FRM-SYS03-01,,,,,,,,,,,,,,,
+03_Systems.csv L1660: OBS-01,城市存到二級,每港：城市錢包首次 ≥ 該港任一公共建築二級升級費（FRM-SYS08 升級費公式、當季人口）的季序；未達記空白,只記錄,—,U-37；CF-50,,,,,,,,,,,,,,,
+03_Systems.csv L1661: OBS-02,乞丐比例,每港每季乞丐 ÷ 總人口；輸出評估期最大值｜★ D-93：乞丐是常態的勞力儲備（工坊招工、船隊招水手的來源），短暫為 0 可接受。另輸出每港「連續為 0 的最長季數」，≥ 4 季標警示（勞力短缺）；5% 作參考上限，只記錄。,只記錄,—,7.15,,,,,,,,,,,,,,,
+03_Systems.csv L1662: OBS-03,安置死鎖,有空床位且有待安置人口、但當日安置數為 0 的日數（精確條件隨 WP-21 補）｜★ D-52c：精確定義與公開查詢入口確定前，輸出一律空白，不得寫 0。,只記錄,—,04B C530,,,,,,,,,,,,,,,
+03_Systems.csv L1663: OBS-04,發散成因分類（D-93）,"對 MET-02 判為發散的每格 (p, g)：R_g ＝ 全圖同貨庫存週數（各港 MARKET 合計 ÷ 全圖週潛在需求）最後一年 ÷ 第一個評估年。R_g > TH-02 → 「供給過剩」；否則 → 「分配不足（運力或路線）」。用來分辨是船運不夠還是貨真的太多。",只記錄,—,,,,,,,,,,,,,,,,
+03_Systems.csv L1664: OBS-05,城市支出結構與閒置現金（D-93）,每港每季 CITY 支出分項（建設與升級、城防採購、上級抽調、其他）與期末餘額；另記「全部公共建築已達最高級」的首個季序，以及之後每年錢包增幅。用來驗證 Owner 的判斷：城防與工資不是大頭、升滿後錢沒有去處（G-11 金錢去化）。｜★ D-102(e)（2026-11-23）：「建設與升級」包含城市新建（target_level＝1）與升級的全部現金支出；不得記入「其他」。查詢 season 尚未結算時依 D-08c 回失敗值；觀測工具只在季結算後查詢。,只記錄,—,,,,,,,,,,,,,,,,
+03_Systems.csv L1665: TGT-01,節奏校準目標（D-93，Owner 暫定）,單程航行 5 至 10 日；環線 30 至 40 日；情報延遲 20 至 30 日；一季 2 至 3 趟；一局 20 至 40 遊戲年、30 至 50 小時（正常速度約每遊戲日 12 至 15 秒）；商籍升一階 2 至 4 年。船速、航點耗時等參數依此校準；航程類目標待船隊與散商層上線後實測。,校準目標，非判準,—,,,,,,,,,,,,,,,,
+03_Systems.csv L1666: ,,,,,,,,,,,,,,,,,,,,
+03_Systems.csv L1667: 9.9 輸出檔 — user://sim_out/<scenario_id>/，表頭逐字固定,,,,,,,,,,,,,,,,,,,,
+03_Systems.csv L1668: 檔名,粒度,欄位（依序）,說明,,,,,,,,,,,,,,,,,
+03_Systems.csv L1669: season_cells.csv,每次執行 × 每季 × 港 × 貨,"run_id, seed, season_index, port_id, good_id, stock, mid_li, stock_weeks, band, produced, consumed, relocated_in, relocated_out",mid_li 取 floori；weekly_consumption ＝ 0 時 stock_weeks 空白,,,,,,,,,,,,,,,,,
+03_Systems.csv L1670: season_ports.csv,每次執行 × 每季 × 港,"run_id, seed, season_index, port_id, rich, citizen, poor, beggar, sat_weighted, workplaces, beds, city_balance_li",—,,,,,,,,,,,,,,,,,
+03_Systems.csv L1671: daily_<port_id>.csv,指定港 × 每日,"run_id, seed, day, good_id, stock, mid_li, stock_weeks, band, produced, consumed, relocated_in, relocated_out",只在 daily_detail_ports 列出時產生,,,,,,,,,,,,,,,,,
+03_Systems.csv L1672: summary.csv,每次執行一列,"run_id, combo_index, seed, combo（JSON 字串）, aborted, abort_reason, MET-01…MET-06 各一欄數值與 pass 欄, OBS-01…OBS-03, elapsed_ms",elapsed_ms 為唯一可用系統時鐘之處，僅記錄、不影響任何結果（C-08 例外）,,,,,,,,,,,,,,,,,
+03_Systems.csv L1673: combos.csv,每個 combo 一列,"combo_index, combo, 各 MET 的 avg／min／max, combo_pass",FRM-SYS23-09,,,,,,,,,,,,,,,,,
+03_Systems.csv L1674: ,,,,,,,,,,,,,,,,,,,,
+03_Systems.csv L1675: 9.10 錯誤碼 ERR-SYS23,,,,,,,,,,,,,,,,,,,,
+
+### sim/metrics.gd::compute L13-135 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+static func compute(
+	sampler: SimSampler,
+	warmup_years: int,
+	years: int,
+	thresholds: Dictionary,
+	aborted: bool,
+	abort_reason: String,
+	elapsed_ms: int,
+	run_id: int,
+	combo_index: int,
+	seed: int,
+	combo: Dictionary,
+	scenario_id: String = ""
+) -> Dictionary:
+	var seasons_y: int = Params.get_int(PRM_SEASONS_PER_YEAR)
+	var warmup_seasons: int = warmup_years * seasons_y
+	var eval_cells: Array = []
+	for row_v in sampler.season_cells:
+		var row: Dictionary = row_v
+		if _json_int(row["season_index"]) >= warmup_seasons:
+			eval_cells.append(row)
+	var eval_ports: Array = []
+	for row_v in sampler.season_ports:
+		var row2: Dictionary = row_v
+		if _json_int(row2["season_index"]) >= warmup_seasons:
+			eval_ports.append(row2)
+
+	var met01: Dictionary = _met01(eval_cells, thresholds)
+	var met02: Dictionary = _met02(eval_cells, thresholds, seasons_y)
+	var met03: Dictionary = _met03(eval_ports, thresholds, seasons_y)
+	var met04: Dictionary = _met04(eval_ports, thresholds, seasons_y)
+	var met05: Dictionary = _met05(eval_ports, thresholds, seasons_y)
+	var met06: Dictionary = _met06(sampler.conservation_hits, aborted)
+	var obs01: String = _obs01(eval_ports)
+	var obs02_pack: Dictionary = _obs02(eval_ports)
+	var obs02: Variant = obs02_pack["max_ratio"]
+	## OBS-03 precise lock definition pending WP-21 (9.5 K) — no value → blank, not "0".
+	var obs03: String = ""
+	var obs_ext: Array = []
+	if not aborted:
+		obs_ext.append_array(
+			_obs02_ext_rows(
+				scenario_id, combo_index, seed, obs02_pack.get("streaks", {})
+			)
+		)
+		obs_ext.append_array(
+			_obs04_rows(
+				scenario_id,
+				combo_index,
+				seed,
+				eval_cells,
+				met02.get("diverged_keys", []),
+				thresholds,
+				seasons_y
+			)
+		)
+		obs_ext.append_array(
+			_obs05_rows(scenario_id, combo_index, seed, eval_ports)
+		)
+		sampler.obs_ext_rows.append_array(obs_ext)
+
+	## Abort path: MET-01..05b no value → blank + pass N/A; MET-06 only if measured hits.
+	var met01_v: Variant = met01["value"]
+	var met01_p: String = String(met01["pass"])
+	var met02_v: Variant = met02["value"]
+	var met02_p: String = String(met02["pass"])
+	var met03_v: Variant = met03["value"]
+	var met03_p: String = String(met03["pass"])
+	var met04_v: Variant = met04["value"]
+	var met04_p: String = String(met04["pass"])
+	var met05a_v: Variant = met05["a"]
+	var met05a_p: String = String(met05["a_pass"])
+	var met05b_v: Variant = met05["b"]
+	var met05b_p: String = String(met05["b_pass"])
+	var met06_v: Variant = met06["value"]
+	var met06_p: String = String(met06["pass"])
+	if aborted:
+		met01_v = ""
+		met01_p = PASS_NA
+		met02_v = ""
+		met02_p = PASS_NA
+		met03_v = ""
+		met03_p = PASS_NA
+		met04_v = ""
+		met04_p = PASS_NA
+		met05a_v = ""
+		met05a_p = PASS_NA
+		met05b_v = ""
+		met05b_p = PASS_NA
+		if sampler.conservation_hits > 0:
+			met06_v = float(sampler.conservation_hits)
+			met06_p = "0"
+		else:
+			met06_v = ""
+			met06_p = PASS_NA
+
+	return {
+		"run_id": run_id,
+		"combo_index": combo_index,
+		"seed": seed,
+		"combo": JSON.stringify(combo),
+		"aborted": 1 if aborted else 0,
+		"abort_reason": abort_reason,
+		"MET-01": met01_v,
+		"MET-01_pass": met01_p,
+		"MET-02": met02_v,
+		"MET-02_pass": met02_p,
+		"MET-03": met03_v,
+		"MET-03_pass": met03_p,
+		"MET-04": met04_v,
+		"MET-04_pass": met04_p,
+		"MET-05a": met05a_v,
+		"MET-05a_pass": met05a_p,
+		"MET-05b": met05b_v,
+		"MET-05b_pass": met05b_p,
+		"MET-06": met06_v,
+		"MET-06_pass": met06_p,
+		"OBS-01": obs01,
+		"OBS-02": obs02,
+		"OBS-03": obs03,
+		"elapsed_ms": elapsed_ms,
+		"obs_ext": obs_ext,
+	}
+```
+LINES=123 range=13-135
+
+### sim/metrics.gd::_met01 L210-226 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+static func _met01(cells: Array, th: Dictionary) -> Dictionary:
+	## 9.8 分母＝weekly_offtake>0 的 (港,貨)×評估季格數；無樣本 → 空白（D-52c）。
+	## D-93／WP-27: TH-01 ≤ ratio ≤ TH-01b.
+	var total: int = 0
+	var eq: int = 0
+	for c_v in cells:
+		var c: Dictionary = c_v
+		## weekly_consumption proxy: stock_weeks blank ⇒ weekly was 0 (skip).
+		if String(c["stock_weeks"]) == "":
+			continue
+		total = total + 1
+		if _json_int(c["band"]) == MarketPricer.BAND_EQUILIBRIUM:
+			eq = eq + 1
+	if total == 0:
+		return {"value": "", "pass": PASS_NA}
+	var ratio: float = float(eq) / float(total)
+	return _pass_between(ratio, th, "TH-01", "TH-01b")
+```
+LINES=17 range=210-226
+
+### sim/metrics.gd::_met02 L229-291 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+static func _met02(cells: Array, th: Dictionary, seasons_y: int) -> Dictionary:
+	## 9.8 分母＝可算比值的 (港,貨) 格（第一評估年平均週數≠0）；無樣本 → 空白（D-52c）。
+	## D-93: stock_weeks from MARKET only (sampler／MarketPricer already MARKET).
+	## Group by port|good; first eval year avg weeks vs last year.
+	var by_cell: Dictionary = {}
+	for c_v in cells:
+		var c: Dictionary = c_v
+		if String(c["stock_weeks"]) == "":
+			continue
+		var k: String = "%s|%s" % [c["port_id"], c["good_id"]]
+		if not by_cell.has(k):
+			by_cell[k] = []
+		(by_cell[k] as Array).append(c)
+	var diverged: int = 0
+	var diverged_keys: Array = []
+	var sampled: int = 0
+	var th02: Variant = th.get("TH-02", null)
+	var cell_keys: Array = by_cell.keys()
+	cell_keys.sort()
+	for k_v in cell_keys:
+		var rows: Array = by_cell[k_v]
+		rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+			return _json_int(a["season_index"]) < _json_int(b["season_index"])
+		)
+		if rows.is_empty():
+			continue
+		var first_si: int = _json_int((rows[0] as Dictionary)["season_index"])
+		var last_si: int = _json_int((rows[rows.size() - 1] as Dictionary)["season_index"])
+		var first_year_end: int = first_si + seasons_y
+		var last_year_start: int = last_si - seasons_y + 1
+		var first_sum: float = 0.0
+		var first_n: int = 0
+		var last_sum: float = 0.0
+		var last_n: int = 0
+		for r_v in rows:
+			var r: Dictionary = r_v
+			var si: int = _json_int(r["season_index"])
+			var w: float = float(r["stock_weeks"])
+			if si < first_year_end:
+				first_sum = first_sum + w
+				first_n = first_n + 1
+			if si >= last_year_start:
+				last_sum = last_sum + w
+				last_n = last_n + 1
+		var first_avg: float = 0.0
+		if first_n > 0:
+			first_avg = first_sum / float(first_n)
+		var last_avg: float = 0.0
+		if last_n > 0:
+			last_avg = last_sum / float(last_n)
+		if first_avg == 0.0:
+			continue ## 「由零起」— excluded from > TH-02 count per 9.8
+		sampled = sampled + 1
+		var ratio: float = last_avg / first_avg
+		if th02 != null and ratio > float(th02):
+			diverged = diverged + 1
+			diverged_keys.append(String(k_v))
+	if sampled == 0:
+		return {"value": "", "pass": PASS_NA, "diverged_keys": []}
+	var pass_s := PASS_NA
+	if th.has("TH-02"):
+		pass_s = "1" if diverged == 0 else "0"
+	return {"value": float(diverged), "pass": pass_s, "diverged_keys": diverged_keys}
+```
+LINES=63 range=229-291
+
+### sim/metrics.gd::_met03 L294-325 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+static func _met03(ports: Array, th: Dictionary, seasons_y: int) -> Dictionary:
+	## 9.8 分母＝最後一年第一季總人口>0 的港；無樣本 → 空白（D-52c）。
+	var by_port: Dictionary = _group_ports(ports)
+	var worst: float = 0.0
+	var sampled: int = 0
+	for pid_v in by_port.keys():
+		var rows: Array = by_port[pid_v]
+		rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+			return _json_int(a["season_index"]) < _json_int(b["season_index"])
+		)
+		if rows.is_empty():
+			continue
+		var last: Dictionary = rows[rows.size() - 1]
+		var last_si: int = _json_int(last["season_index"])
+		var year_start_si: int = last_si - seasons_y + 1
+		var first_of_last_year: Dictionary = last
+		for r_v in rows:
+			var r: Dictionary = r_v
+			if _json_int(r["season_index"]) == year_start_si:
+				first_of_last_year = r
+				break
+		var pop_last: int = _total_pop(last)
+		var pop_first: int = _total_pop(first_of_last_year)
+		if pop_first <= 0:
+			continue
+		sampled = sampled + 1
+		var delta: float = absf(float(pop_last - pop_first)) / float(pop_first)
+		if delta > worst:
+			worst = delta
+	if sampled == 0:
+		return {"value": "", "pass": PASS_NA}
+	return _pass_le(worst, th, "TH-03")
+```
+LINES=32 range=294-325
+
+### sim/metrics.gd::_met04 L328-367 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+static func _met04(ports: Array, th: Dictionary, seasons_y: int) -> Dictionary:
+	## 9.8 分母＝最後一年有 sat 樣本的港；無樣本 → 空白（D-52c）。
+	var by_port: Dictionary = _group_ports(ports)
+	var worst: float = 0.0
+	var sampled: int = 0
+	for pid_v in by_port.keys():
+		var rows: Array = by_port[pid_v]
+		rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+			return _json_int(a["season_index"]) < _json_int(b["season_index"])
+		)
+		if rows.is_empty():
+			continue
+		var last_si: int = _json_int((rows[rows.size() - 1] as Dictionary)["season_index"])
+		var year_start: int = last_si - seasons_y + 1
+		var mn: int = 0
+		var mx: int = 0
+		var init := false
+		for r_v in rows:
+			var r: Dictionary = r_v
+			if _json_int(r["season_index"]) < year_start:
+				continue
+			var sat: int = _json_int(r["sat_weighted"])
+			if not init:
+				mn = sat
+				mx = sat
+				init = true
+			else:
+				if sat < mn:
+					mn = sat
+				if sat > mx:
+					mx = sat
+		if not init:
+			continue
+		sampled = sampled + 1
+		var span: float = float(mx - mn)
+		if span > worst:
+			worst = span
+	if sampled == 0:
+		return {"value": "", "pass": PASS_NA}
+	return _pass_le(worst, th, "TH-04")
+```
+LINES=40 range=328-367
+
+### sim/metrics.gd::_met05 L370-422 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+static func _met05(ports: Array, th: Dictionary, seasons_y: int) -> Dictionary:
+	## 9.8 分母＝有季表的 CITY／港；無港樣本 → a／b 空白（D-52c）。實測 0 保留。
+	var by_port: Dictionary = _group_ports(ports)
+	if by_port.is_empty():
+		return {"a": "", "a_pass": PASS_NA, "b": "", "b_pass": PASS_NA}
+	var longest_zero: int = 0
+	var worst_growth: float = 0.0
+	for pid_v in by_port.keys():
+		var rows: Array = by_port[pid_v]
+		rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+			return _json_int(a["season_index"]) < _json_int(b["season_index"])
+		)
+		var streak: int = 0
+		var best_streak: int = 0
+		for r_v in rows:
+			var bal: int = _json_int((r_v as Dictionary)["city_balance_li"])
+			if bal == 0:
+				streak = streak + 1
+				if streak > best_streak:
+					best_streak = streak
+			else:
+				streak = 0
+		if best_streak > longest_zero:
+			longest_zero = best_streak
+		if rows.is_empty():
+			continue
+		var last: Dictionary = rows[rows.size() - 1]
+		var last_si: int = _json_int(last["season_index"])
+		var year_start: int = last_si - seasons_y + 1
+		var first: Dictionary = last
+		for r2_v in rows:
+			var r2: Dictionary = r2_v
+			if _json_int(r2["season_index"]) == year_start:
+				first = r2
+				break
+		var b0: int = _json_int(first["city_balance_li"])
+		var b1: int = _json_int(last["city_balance_li"])
+		var growth: float = 0.0
+		if b0 != 0:
+			growth = float(b1) / float(b0)
+		if growth > worst_growth:
+			worst_growth = growth
+	var a_pass := PASS_NA
+	## D-93／WP-27 MET-05(b): value only, never judge pass (TH-05b cancelled).
+	var b_pass := PASS_NA
+	if th.has("TH-05a"):
+		a_pass = "1" if longest_zero <= _json_int(th["TH-05a"]) else "0"
+	return {
+		"a": float(longest_zero),
+		"a_pass": a_pass,
+		"b": worst_growth,
+		"b_pass": b_pass,
+	}
+```
+LINES=53 range=370-422
+
+### sim/metrics.gd::_met06 L425-428 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+static func _met06(hits: int, aborted: bool) -> Dictionary:
+	## Hard: pass iff hits == 0 (and not aborted for conservation).
+	var ok: bool = hits == 0
+	return {"value": float(hits), "pass": "1" if ok else "0"}
+```
+LINES=4 range=425-428
+
+### sim/metrics.gd::_obs01 L431-457 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+static func _obs01(ports: Array) -> String:
+	## First season_index per port where city_balance >= any public L2 fee; blank if never.
+	## Requires BuildingEconomy loaded (public_upgrade_fee assert); else blank per port.
+	var by_port: Dictionary = _group_ports(ports)
+	var parts: PackedStringArray = PackedStringArray()
+	var pids: Array = by_port.keys()
+	pids.sort()
+	var be_ready: bool = BuildingEconomy.is_loaded()
+	for pid_v in pids:
+		var pid: String = String(pid_v)
+		var rows: Array = by_port[pid]
+		rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+			return _json_int(a["season_index"]) < _json_int(b["season_index"])
+		)
+		var found := ""
+		if be_ready:
+			for r_v in rows:
+				var r: Dictionary = r_v
+				var fee: Dictionary = BuildingEconomy.public_upgrade_fee(
+					StringName(pid), BuildingEconomy.BUILDING_LEVEL_MIN + 1
+				) ## EX-03 first upgrade target L2
+				var need: int = _json_int(fee.get("CASH_LI", 0))
+				if need > 0 and _json_int(r["city_balance_li"]) >= need:
+					found = str(_json_int(r["season_index"]))
+					break
+		parts.append("%s:%s" % [pid, found])
+	return ";".join(parts)
+```
+LINES=27 range=431-457
+
+### sim/metrics.gd::_obs02 L460-495 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+static func _obs02(ports: Array) -> Dictionary:
+	## 9.8：評估期每港每季乞丐÷總人口之最大值。無港／無有效人口樣本 → 空白（D-52c）。
+	## D-93／WP-27: also longest consecutive zero-beggar seasons per port.
+	var by_port: Dictionary = _group_ports(ports)
+	var worst: float = 0.0
+	var sampled: int = 0
+	var streaks: Dictionary = {}
+	var pids: Array = by_port.keys()
+	pids.sort()
+	for pid_v in pids:
+		var pid: String = String(pid_v)
+		var rows: Array = by_port[pid]
+		rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+			return _json_int(a["season_index"]) < _json_int(b["season_index"])
+		)
+		var streak: int = 0
+		var best_streak: int = 0
+		for r_v in rows:
+			var r: Dictionary = r_v
+			var beggar: int = _json_int(r["beggar"])
+			var tot: int = _total_pop(r) + beggar
+			if tot > 0:
+				sampled = sampled + 1
+				var ratio: float = float(beggar) / float(tot)
+				if ratio > worst:
+					worst = ratio
+			if beggar == 0:
+				streak = streak + 1
+				if streak > best_streak:
+					best_streak = streak
+			else:
+				streak = 0
+		streaks[pid] = best_streak
+	if sampled == 0:
+		return {"max_ratio": "", "streaks": streaks}
+	return {"max_ratio": worst, "streaks": streaks}
+```
+LINES=36 range=460-495
+
+### sim/metrics.gd::_pass_between L706-720 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+static func _pass_between(
+	value: float, th: Dictionary, lo_key: String, hi_key: String
+) -> Dictionary:
+	## D-93 MET-01: TH-01 ≤ value ≤ TH-01b. Missing either bound → N/A for that side.
+	var pass_s := PASS_NA
+	var has_lo: bool = th.has(lo_key)
+	var has_hi: bool = th.has(hi_key)
+	if has_lo or has_hi:
+		var ok := true
+		if has_lo and value < float(th[lo_key]):
+			ok = false
+		if has_hi and value > float(th[hi_key]):
+			ok = false
+		pass_s = "1" if ok else "0"
+	return {"value": value, "pass": pass_s}
+```
+LINES=15 range=706-720
+
+### sim/metrics.gd::_pass_le L723-727 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+static func _pass_le(value: float, th: Dictionary, key: String) -> Dictionary:
+	var pass_s := PASS_NA
+	if th.has(key):
+		pass_s = "1" if value <= float(th[key]) else "0"
+	return {"value": value, "pass": pass_s}
+```
+LINES=5 range=723-727
+
+### sim/metrics.gd::_pass_ge L699-703 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+static func _pass_ge(value: float, th: Dictionary, key: String) -> Dictionary:
+	var pass_s := PASS_NA
+	if th.has(key):
+		pass_s = "1" if value >= float(th[key]) else "0"
+	return {"value": value, "pass": pass_s}
+```
+LINES=5 range=699-703
+
+### sim/metrics.gd L40-135 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+OBS-03 blank + summary field assembly
+```
+	var met01: Dictionary = _met01(eval_cells, thresholds)
+	var met02: Dictionary = _met02(eval_cells, thresholds, seasons_y)
+	var met03: Dictionary = _met03(eval_ports, thresholds, seasons_y)
+	var met04: Dictionary = _met04(eval_ports, thresholds, seasons_y)
+	var met05: Dictionary = _met05(eval_ports, thresholds, seasons_y)
+	var met06: Dictionary = _met06(sampler.conservation_hits, aborted)
+	var obs01: String = _obs01(eval_ports)
+	var obs02_pack: Dictionary = _obs02(eval_ports)
+	var obs02: Variant = obs02_pack["max_ratio"]
+	## OBS-03 precise lock definition pending WP-21 (9.5 K) — no value → blank, not "0".
+	var obs03: String = ""
+	var obs_ext: Array = []
+	if not aborted:
+		obs_ext.append_array(
+			_obs02_ext_rows(
+				scenario_id, combo_index, seed, obs02_pack.get("streaks", {})
+			)
+		)
+		obs_ext.append_array(
+			_obs04_rows(
+				scenario_id,
+				combo_index,
+				seed,
+				eval_cells,
+				met02.get("diverged_keys", []),
+				thresholds,
+				seasons_y
+			)
+		)
+		obs_ext.append_array(
+			_obs05_rows(scenario_id, combo_index, seed, eval_ports)
+		)
+		sampler.obs_ext_rows.append_array(obs_ext)
+
+	## Abort path: MET-01..05b no value → blank + pass N/A; MET-06 only if measured hits.
+	var met01_v: Variant = met01["value"]
+	var met01_p: String = String(met01["pass"])
+	var met02_v: Variant = met02["value"]
+	var met02_p: String = String(met02["pass"])
+	var met03_v: Variant = met03["value"]
+	var met03_p: String = String(met03["pass"])
+	var met04_v: Variant = met04["value"]
+	var met04_p: String = String(met04["pass"])
+	var met05a_v: Variant = met05["a"]
+	var met05a_p: String = String(met05["a_pass"])
+	var met05b_v: Variant = met05["b"]
+	var met05b_p: String = String(met05["b_pass"])
+	var met06_v: Variant = met06["value"]
+	var met06_p: String = String(met06["pass"])
+	if aborted:
+		met01_v = ""
+		met01_p = PASS_NA
+		met02_v = ""
+		met02_p = PASS_NA
+		met03_v = ""
+		met03_p = PASS_NA
+		met04_v = ""
+		met04_p = PASS_NA
+		met05a_v = ""
+		met05a_p = PASS_NA
+		met05b_v = ""
+		met05b_p = PASS_NA
+		if sampler.conservation_hits > 0:
+			met06_v = float(sampler.conservation_hits)
+			met06_p = "0"
+		else:
+			met06_v = ""
+			met06_p = PASS_NA
+
+	return {
+		"run_id": run_id,
+		"combo_index": combo_index,
+		"seed": seed,
+		"combo": JSON.stringify(combo),
+		"aborted": 1 if aborted else 0,
+		"abort_reason": abort_reason,
+		"MET-01": met01_v,
+		"MET-01_pass": met01_p,
+		"MET-02": met02_v,
+		"MET-02_pass": met02_p,
+		"MET-03": met03_v,
+		"MET-03_pass": met03_p,
+		"MET-04": met04_v,
+		"MET-04_pass": met04_p,
+		"MET-05a": met05a_v,
+		"MET-05a_pass": met05a_p,
+		"MET-05b": met05b_v,
+		"MET-05b_pass": met05b_p,
+		"MET-06": met06_v,
+		"MET-06_pass": met06_p,
+		"OBS-01": obs01,
+		"OBS-02": obs02,
+		"OBS-03": obs03,
+		"elapsed_ms": elapsed_ms,
+		"obs_ext": obs_ext,
+	}
+```
+
+### sim/csv_out.gd L7-28 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+summary.csv header
+```
+const HDR_SUMMARY := (
+	"run_id,combo_index,seed,combo,aborted,abort_reason,"
+	+ "MET-01,MET-01_pass,MET-02,MET-02_pass,MET-03,MET-03_pass,"
+	+ "MET-04,MET-04_pass,MET-05a,MET-05a_pass,MET-05b,MET-05b_pass,"
+	+ "MET-06,MET-06_pass,OBS-01,OBS-02,OBS-03,elapsed_ms"
+)
+const HDR_COMBOS := (
+	"combo_index,combo,"
+	+ "MET-01_avg,MET-01_min,MET-01_max,"
+	+ "MET-02_avg,MET-02_min,MET-02_max,"
+	+ "MET-03_avg,MET-03_min,MET-03_max,"
+	+ "MET-04_avg,MET-04_min,MET-04_max,"
+	+ "MET-05a_avg,MET-05a_min,MET-05a_max,"
+	+ "MET-05b_avg,MET-05b_min,MET-05b_max,"
+	+ "MET-06_avg,MET-06_min,MET-06_max,combo_pass"
+)
+## WP-27／D-93: OBS-04／05 long table (plus OBS-02 streak keys).
+const HDR_OBS_EXT := (
+	"scenario_id,combo_index,seed,season_index,port_id,good_id,obs_id,key,value"
+)
+
+
+```
+
+### sim/csv_out.gd::_write_summary L190-209 SHA=25a398492fa568a223fb4802adbb4f15bc40bcbb
+```
+static func _write_summary(path: String, rows: Array) -> bool:
+	var lines: PackedStringArray = PackedStringArray([HDR_SUMMARY])
+	for r_v in rows:
+		var r: Dictionary = r_v
+		var combo_esc: String = _csv_escape(String(r["combo"]))
+		var reason_esc: String = _csv_escape(String(r["abort_reason"]))
+		lines.append(
+			"%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s"
+			% [
+				_fmt(r["run_id"]), _fmt(r["combo_index"]), _fmt(r["seed"]), combo_esc,
+				_fmt(r["aborted"]), reason_esc,
+				_fmt(r["MET-01"]), r["MET-01_pass"], _fmt(r["MET-02"]), r["MET-02_pass"],
+				_fmt(r["MET-03"]), r["MET-03_pass"], _fmt(r["MET-04"]), r["MET-04_pass"],
+				_fmt(r["MET-05a"]), r["MET-05a_pass"], _fmt(r["MET-05b"]), r["MET-05b_pass"],
+				_fmt(r["MET-06"]), r["MET-06_pass"],
+				_csv_escape(String(r["OBS-01"])), _fmt(r["OBS-02"]), _fmt(r["OBS-03"]),
+				_fmt(r["elapsed_ms"]),
+			]
+		)
+	return _store(path, lines)
+```
+LINES=20 range=190-209
+
+## scenario_M1b_G0.json thresholds verbatim
+```
+{
+  "TH-01": 0.4,
+  "TH-01b": 0.6,
+  "TH-02": 3,
+  "TH-03": 0.05,
+  "TH-04": 100,
+  "TH-05a": 1
+}
+```
+
+## scenario_M1b_G0.json overrides TH-* (if any)
+```
+{}
+```
+
