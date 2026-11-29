@@ -1,0 +1,20 @@
+base-int-sha256-2.txt
+PACK=overnight-17-97-BASE
+INT Tier-2 artifacts sha256
+
+## t2-d1800-s1
+season_ports.csv bytes=88944 sha256=206c4bf8d7bda08e98202d0e969a8f4bbc4c7ae3aa24ea99ffe1327d06dd6986
+season_cells.csv bytes=448635 sha256=81d803ac9383984abc97402cabec357a07fb2e78f824e1f56ab4c61a89b9568c
+trader_summary.csv bytes=79416 sha256=356273abe13594380cb3e231e06937d6c4e6c909b3c2fcb5f9155deb0d6c5eb6
+summary.csv bytes=495 sha256=7278ba85f5ed3c35c328cb6aba13ab0ade70476fc59bbe0834f44ba1ebb58f20
+obs_ext.csv bytes=73406 sha256=fb6dc95d7c5120a2e7e2c911251f82e6bf560ce74cb7e7c3cdd22f05f97989b2
+y-replay equal_no=0 conservation_rc=0
+
+## t2-d1800-s2
+season_ports.csv bytes=88916 sha256=d7e949056fe998be9dde22935a3e376012921a6e83ade687331808069ef864a4
+season_cells.csv bytes=448337 sha256=56abb4bb9bc156ac0e1481c756a0a3b29154b85ab2111c10de613f938a2915bc
+trader_summary.csv bytes=79557 sha256=5904b24a23f76f57a7b0f8a283258619724e4f9be7a9291c6eff7c5878f9cbde
+summary.csv bytes=483 sha256=ad945e37f230f4109e9ebfbe308dc55764e4f687578d908800836178a51f0541
+obs_ext.csv bytes=72884 sha256=fb759f14291feb25bef211d70cef23ed12eca60feed2906305e51fdd50dc5c8a
+y-replay equal_no=0 conservation_rc=0
+
