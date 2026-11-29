@@ -1,0 +1,211 @@
+# 17-97 Lane ORAC Tier-2: O1/O2/O3/O3u × seeds 1–2.
+# Days: O1/O2/O3u=1800; O3=1080 (T1 max extrapolates >345 min at 1800).
+# Paths filter → this file only. No secrets. No PR. Keep exp-1797-orac.
+# Max-parallel 3. B-11: -2 deliverables; do not overwrite Tier-1.
+name: M1b-ORAC-1797-T2
+
+on:
+  push:
+    branches:
+      - exp-1797-orac
+    paths:
+      - ".github/workflows/orac-1797-t2.yml"
+
+jobs:
+  tier2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - arm: O1
+            seed: "1"
+            days: "1800"
+          - arm: O1
+            seed: "2"
+            days: "1800"
+          - arm: O2
+            seed: "1"
+            days: "1800"
+          - arm: O2
+            seed: "2"
+            days: "1800"
+          - arm: O3
+            seed: "1"
+            days: "1080"
+          - arm: O3
+            seed: "2"
+            days: "1080"
+          - arm: O3u
+            seed: "1"
+            days: "1800"
+          - arm: O3u
+            seed: "2"
+            days: "1800"
+    env:
+      LANE: ORAC
+      PRODUCT_BASE_SHA: 25a398492fa568a223fb4802adbb4f15bc40bcbb
+      INT_TREE: ad2b684e9ab705f19c1670b68259dcfbd1196397
+      X_SHA: e84ba7c3ca061f630ccce7eb14ab32a1731d28fb
+      M1B_DAYS: ${{ matrix.days }}
+      M1B_SEED: ${{ matrix.seed }}
+      M1B_ORAC_1797: ${{ matrix.arm }}
+      M1B_FLOW_1796: "1"
+      DAYS_NOTE: "O3 cut to 1080; T1 max 4758s/360d → 1800≈397min>345"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Record runner specs
+        run: |
+          set -euo pipefail
+          OUT="out/orac_t2/${{ matrix.arm }}_d${{ matrix.days }}_s${{ matrix.seed }}"
+          mkdir -p "$OUT"
+          {
+            echo "=== runner specs START ==="
+            echo "os=$(uname -s) $(uname -r) $(uname -m)"
+            echo "pretty=$(. /etc/os-release 2>/dev/null && echo "$PRETTY_NAME" || true)"
+            echo "nproc=$(nproc)"
+            echo "cpu_model=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')"
+            echo "mem_total_kb=$(awk '/MemTotal/ {print $2}' /proc/meminfo)"
+            echo "lane=ORAC"
+            echo "tier=2"
+            echo "arm=${{ matrix.arm }}"
+            echo "days=${{ matrix.days }}"
+            echo "seed=${{ matrix.seed }}"
+            echo "days_note=${DAYS_NOTE}"
+            echo "product_base_sha=${PRODUCT_BASE_SHA}"
+            echo "int_tree=${INT_TREE}"
+            echo "x_sha=${X_SHA}"
+            echo "workflow_head_sha=$(git rev-parse HEAD)"
+            echo "product_tree_sha=$(git rev-parse HEAD^{tree})"
+            free -h || true
+            lscpu || true
+          } | tee "$OUT/runner_specs.txt"
+
+      - name: Download Godot 4.7.2-stable
+        run: |
+          set -euo pipefail
+          curl -fsSL -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          chmod +x Godot_v4.7.2-stable_linux.x86_64
+          mv Godot_v4.7.2-stable_linux.x86_64 godot
+          ./godot --version
+
+      - name: Import project
+        run: ./godot --headless --path . --import
+
+      - name: Run T2 ${{ matrix.arm }} seed${{ matrix.seed }} days${{ matrix.days }}
+        timeout-minutes: 345
+        env:
+          M1B_GROUP_NAME: Za_G0_A0
+          M1B_ORAC_1797: ${{ matrix.arm }}
+          M1B_FLOW_1796: "1"
+          M1B_FLOW_1796_OUT: out/orac_t2/${{ matrix.arm }}_d${{ matrix.days }}_s${{ matrix.seed }}/probe
+        run: |
+          set -euo pipefail
+          ARM="${{ matrix.arm }}"
+          SEED="${{ matrix.seed }}"
+          DAYS="${{ matrix.days }}"
+          OUT="out/orac_t2/${ARM}_d${DAYS}_s${SEED}"
+          mkdir -p "$OUT/probe" out/orac_t2/_scenarios
+          SCEN="out/orac_t2/_scenarios/${ARM}_d${DAYS}_s${SEED}.json"
+          python3 tools/m1b_prepare_scenario.py --group Za_G0_A0 --out "$SCEN"
+          python3 - <<PY
+          import json
+          from pathlib import Path
+          p = Path("$SCEN")
+          obj = json.loads(p.read_text(encoding="utf-8"))
+          obj["seeds"] = [int("$SEED")]
+          arm = "$ARM"
+          ov = obj.setdefault("overrides", {})
+          layers = obj.setdefault("layers", {})
+          if arm == "O2":
+              # Single ×10 only (avoid T1 double-apply); engine also applies ×10 → design 10x from baseline.
+              # T1 used workflow×10 + engine×10 = 100x. For T2: leave baseline in JSON; engine apply_scenario_overrides does ×10 once.
+              pass
+          if arm in ("O3", "O3u"):
+              layers["TRADERS"] = False
+              layers["RELOCATE"] = False
+          p.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          print("arm", arm, "seeds", obj["seeds"], "days_cli", "$DAYS", "TRADERS", layers.get("TRADERS"),
+                "START_CASH_json", ov.get("PRM-SYS17-START_CASH"))
+          PY
+          cp "$SCEN" "$OUT/scenario.json"
+          echo "$ARM" > "$OUT/arm.txt"
+          echo "$DAYS" > "$OUT/days.txt"
+          echo "tier2" > "$OUT/tier.txt"
+          if [[ "$ARM" == "O3" ]]; then
+            echo "CUT_TO_1080 T1_max_extrapolate_1800gt345" > "$OUT/days_cut_note.txt"
+          fi
+          git rev-parse HEAD > "$OUT/commit_sha.txt"
+          git rev-parse HEAD^{tree} > "$OUT/product_tree_sha.txt"
+          echo "$PRODUCT_BASE_SHA" > "$OUT/product_base_sha.txt"
+          echo "$INT_TREE" > "$OUT/int_tree.txt"
+          START_EPOCH=$(date -u +%s)
+          START=$(date -u -d "@${START_EPOCH}" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -r "${START_EPOCH}" +%Y-%m-%dT%H:%M:%SZ)
+          {
+            echo "progress_timed.txt"
+            echo "START utc=$START epoch=$START_EPOCH arm=$ARM days=$DAYS seed=$SEED tier=2"
+          } > "$OUT/progress_timed.txt"
+          set +e
+          ./godot --headless --path . -s res://sim/sim_runner.gd -- \
+            --scenario "$(pwd)/$SCEN" \
+            --inline --season-progress --day-progress --days "$DAYS" \
+            --out-dir "$(pwd)/$OUT" \
+            2>&1 | tee "$OUT/sim_runner.log" | while IFS= read -r l; do
+              printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$l"
+            done >> "$OUT/progress_timed.txt"
+          RC=${PIPESTATUS[0]}
+          set -e
+          END_EPOCH=$(date -u +%s)
+          END=$(date -u -d "@${END_EPOCH}" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -r "${END_EPOCH}" +%Y-%m-%dT%H:%M:%SZ)
+          DUR_S=$((END_EPOCH - START_EPOCH))
+          STATUS=ok
+          if [[ "$RC" -ne 0 ]]; then STATUS=fail; fi
+          CPU=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')
+          {
+            echo "commit_sha=$(cat "$OUT/commit_sha.txt")"
+            echo "arm=$ARM"
+            echo "tier=2"
+            echo "start=$START"
+            echo "end=$END"
+            echo "duration_s=${DUR_S}"
+            echo "status=$STATUS"
+            echo "exit_code=$RC"
+            echo "days=$DAYS"
+            echo "seed=$SEED"
+            echo "cpu_model=$CPU"
+          } | tee "$OUT/timing.txt"
+          {
+            echo "=== lscpu END ==="
+            echo "cpu_model=$CPU"
+            lscpu || true
+          } | tee "$OUT/lscpu_end.txt"
+          grep -E '^PROGRESS ' "$OUT/sim_runner.log" | tee "$OUT/progress_snip.log" || true
+          grep -E '^DAY_PROGRESS ' "$OUT/sim_runner.log" | tail -n 5 | tee "$OUT/day_progress_tail.log" || true
+          if [[ -f "$OUT/probe/y-replay.csv" ]]; then
+            if grep -q 'equal=no' "$OUT/probe/y-replay.csv"; then
+              echo "::error::conservation y-replay equal=no arm=$ARM seed=$SEED"
+              exit 2
+            fi
+          else
+            echo "WARN: y-replay missing"
+          fi
+          test -f "$OUT/summary.csv"
+          test -f "$OUT/season_ports.csv"
+          if [[ "$STATUS" != "ok" ]]; then
+            echo "::error::ORAC T2 arm=$ARM seed=$SEED days=$DAYS failed exit=$RC"
+            exit "$RC"
+          fi
+
+      - name: Upload tier2 artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: orac-t2-${{ matrix.arm }}-d${{ matrix.days }}-s${{ matrix.seed }}
+          path: out/orac_t2/${{ matrix.arm }}_d${{ matrix.days }}_s${{ matrix.seed }}/
+          retention-days: 14
