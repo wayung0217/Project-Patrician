@@ -89,6 +89,8 @@ OPEN_PR_COUNT=8:
 
 ## FILES_TOTAL
 
-See final count after orphan meta files; recorded in orphan_push.log / FILES_TOTAL line below after push assembly.
-
 FILES_TOTAL=6
+
+Paths: lane.txt, ls-tree.txt, orphan_push.log, orphan_sha.txt, r-refs.txt, report.md.
+orphan_sha.txt=3cc8d6cd6bf3b984f097bc68fe256ee2e8f0c392 (content root).
+tip=e7f88c3b5234c3dc087a5dab0194bd82913aa2c6 (ls-remote).
