@@ -1,0 +1,39 @@
+fleet-budget.txt
+17-97 Lane FLEET budget (C3). Wave0 timings fill MEASURED_*; until then Owner estimates.
+ASOF_HKT=2026-11-29 22:50 Asia/Hong_Kong
+LANE=FLEET
+MAX_PARALLEL=2
+TIMEOUT_MIN=345
+OWNER_EST_X2_S_PER_DAY=15
+OWNER_EST_X4_S_PER_DAY=30
+MEASURED_X2_S_PER_DAY=缺
+MEASURED_X4_S_PER_DAY=缺
+MEASURED_INT_S_PER_DAY=缺
+MEASURED_CPU=缺
+
+## Wave0 jobs (this workflow fleet-1797.yml)
+C6-int  seed1 d90 arm=off probe=0 checkout=INT
+C6-off  seed1 d90 arm=off probe=1 checkout=HEAD
+smoke-x2 seed1 d1 arm=x2 probe=1
+smoke-x4 seed1 d1 arm=x4 probe=1
+t90-x2  seed1 d90 arm=x2 probe=1
+t90-x4  seed1 d90 arm=x4 probe=1
+WAVE0_JOBS=6
+
+## Batch estimates (Owner s/day until measured)
+F1_JOBS=8  (x2 × seeds 1-8 × 360d)
+F1_EST_SEC_EACH=5400
+F1_EST_WALL_H_AT_P2=6.0
+F2_JOBS=3  (x4 × seeds 1-3 × 360d)
+F2_EST_SEC_EACH=10800
+F2_EST_WALL_H_AT_P2=4.5
+C6_EST_SEC_EACH=540
+SMOKE_EST_SEC_EACH=30
+WAVE0_EST_WALL_H_AT_P2=1.5
+
+TOTAL_EST_H_SERIAL=F1 12.0 + F2 9.0 + wave0 ~2 = ~23
+TOTAL_EST_H_P2=~12
+CUT_POLICY=only tail seeds and Tier-2; never cut an arm
+TIER2_OVER_345MIN=not_applicable (F2 is 360d not 1800d)
+
+NOTE=update MEASURED_* from wave0 timing.txt after Actions; then open F1 workflow fleet-1797-f1.yml
