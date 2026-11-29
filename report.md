@@ -86,4 +86,4 @@ NO_MERGE=yes
 
 ## ls（交付夾）
 
-見本包目錄檔名清單（組裝後以 `ls` 核對，並寫入 ls-tree 對應 orphan 樹）。
+
