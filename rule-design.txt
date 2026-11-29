@@ -1,0 +1,90 @@
+rule-design.txt
+# 17-97 RULE design (C5 — committed before runs; do not edit for looks after)
+
+LANE=RULE
+BRANCH=exp-1797-rule
+INT_PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+INT_MERGES=#107 abcce0e0ad0e6bbe08236012226d5f8a7f8d4510 → #109 de2ab9bc310a8f58bcc70db0e9c65ec35b78ad99 → #108 e84ba7c3ca061f630ccce7eb14ab32a1731d28fb
+INT_TREE=ad2b684e9ab705f19c1670b68259dcfbd1196397
+SCENARIO=Za_G0_A0 (tools/m1b_prepare_scenario.py ← docs/spec/scenario_M1b_G0.json)
+COMMAND=./godot --headless --path . -s res://sim/sim_runner.gd -- --scenario <json> --inline --season-progress --day-progress --days <N> --out-dir <out>
+Y_PROBE=M1B_FLOW_1796=1 (review/overnight-17-96-Y y-probe-diff)
+ENV_SWITCH=M1B_RULE_1797 (empty/unset = off = INT behaviour for C6)
+ENV_OUT=M1B_RULE_1797_OUT (R3 files; default same dir as M1B_FLOW_1796_OUT)
+
+## Purpose
+Do not change intel or fleet. Change only the sort key of existing (dest × good × qty) candidates from daily_profit_li to relief/travel_days. Keep PROFIT_MIN_LI feasibility (decide_sail_or_idle still uses daily_profit_li). Explore and other rules unchanged. Gross margin is not a metric; survival is measured (SC6).
+
+## INT baseline (unchanged when env off)
+- Candidate pipeline: dest/good loops, dest intel via board_for, coarse_score, TOP_N precise quote, daily_marginal_profit → daily_profit_li.
+- Pick: TradeEvaluator.pick_best_candidate (max daily_profit_li; ties port_id, good_id ascending).
+- Sail gate: TradeEvaluator.decide_sail_or_idle(best_daily_profit_li, …, PRM-SYS17-PROFIT_MIN_LI, IDLE_DAYS_MAX, LOSS_TOL_PPM).
+- Za_G0_A0 PROFIT_MIN_LI=0 (scenario_M1b_G0.json).
+
+## Derivation (min assumptions; spec does not give dest stock in 擔 on the board)
+
+Ship-report / board_for fields used (trader’s own intel):
+- mid_li = IntelLedger.KEY_CONSENSUS_MID (int)
+- weeks = KEY_CONSENSUS_WEEKS / PRM-SYS15-WEEKS_SCALE  (stock_weeks; WEEKS_SCALE=100 on Za_G0_A0)
+  Same conversion INT already does in TraderRegistry._dest_intel.
+
+Board does not carry weekly_offtake or dest stock in 擔. One equation weeks = stock / weekly cannot split the two.
+
+Min assumption (listed because spec is silent):
+1. dest_stock_weeks := weeks from board (float; 0 if weeks null).
+2. weekly_offtake_dan := the candidate’s already-fetched DemandModel.weekly_potential_demand(dest, good) (int). This is the same value INT already uses for D-110(g) skip and sell-revenue; not a new query; not MarketPricer.stock_weeks / offtake_snapshot of dest (those would be extra oracle).
+3. dest_stock_dan := max(0, roundi(weeks * float(weekly)))
+4. three_week_use_dan := 3 * weekly
+5. shortage_dan := max(0, three_week_use_dan − dest_stock_dan)
+6. mid_li is not in the stock formula (weeks already is stock_weeks). mid_li remaining role: empty/null mid → not a profit candidate (same as INT).
+7. 可載量 := candidate qty already min(afford, free_cap, market_qty[, EXPLORE_QTY]).
+8. relief_dan := min(qty, shortage_dan)
+9. sort_key := floori(relief_dan / voyage_days)  with voyage_days ≥ 1 (same integer division as TradeEvaluator.daily_marginal_profit(relief, 0, 0, days)).
+10. Ties: port_id, good_id ascending (same as INT).
+
+If weekly < 1 the candidate is already dropped (INT D-110(g)); relief is not computed.
+
+## Arms (env M1B_RULE_1797)
+
+### R1 — relief sort
+- Coarse pass, TOP_N, precise quote, daily_profit_li: unchanged.
+- Explore lottery, EXPLORE_QTY, _filter_explore_candidates, explore skip of profit gate: unchanged. Explore pick remains daily_profit_li.
+- Non-explore pick uses sort_key (relief/days) instead of daily_profit_li.
+- Sail/idle still decide_sail_or_idle on the picked candidate’s daily_profit_li (PROFIT_MIN_LI + idle/loss-tol path unchanged).
+- Intel ledger, ship mix, capacity, quotes: unchanged.
+
+### R2 — R1 plus in-transit claims
+- Same as R1, then:
+  shortage_dan := max(0, shortage_dan − in_transit_dan(dest, good))
+- in_transit_dan from public APIs only:
+  - TraderRegistry.all_trader_ids()
+  - TraderRegistry.get_trader(id) → plans[ship_id].{phase, to_port, good_id, qty}
+  - ShipRegistry.ship_info(ship_id) → state, dest_port
+- Count a ship if state==SAILING and dest_port==candidate dest and plan.good_id==candidate good and plan.phase==OUTBOUND.
+- Skip the evaluating ship_id (docked).
+- Same-day earlier sails are visible (plan set + state SAILING before later evals).
+- If sailing to dest but plan missing / good empty / ship_info empty: do not add qty; increment r2_gap_ships (R3). That is the “取不到寫缺” path; shortage is not reduced for that ship.
+- GoodsLedger hold qty is NOT used (brief names ShipRegistry + TraderRegistry only).
+
+### R3 — eval counts and timing
+- Count each _evaluate_and_maybe_sail call (idle docked ships only; same call INT uses).
+- Wall µs via Time.get_ticks_usec around that call (arm on only; not used for decisions).
+- Files under M1B_RULE_1797_OUT:
+  - rule-eval.csv: day,eval_calls,eval_usec,eval_candidates_sum,relief_picks,r2_gap_ships
+  - rule-eval-summary.txt: totals + arm + cpu note (CPU from runner_specs / timing.txt, not from GD).
+- Does not change sort/RNG/standard CSVs.
+
+## C6
+M1B_RULE_1797 unset; seed 1 --days 90; strip elapsed_ms; sha256 vs INT+Y (Y probe on, RULE off) must match.
+
+## Conservation
+Experiment-on jobs: Y probe y-replay frm_sys03_01 equal=yes required; fail job if equal=no.
+
+## Scorecard SC1–SC9
+Per brief-17-97-full.md. paired.csv = arm − BASE same seed.
+SC3 threshold = 10 (PRM-SYS04-CURVE_W5 not in params.json / Za overrides; spec 03_Systems default 10).
+SC4 base_price_li from data/goods/*.tres (not in season_cells).
+SC9: sampler._unmet_season is not a scalar CSV column; write 缺 and cite unmet_*_top3 on season_ports as the exported form (not summed).
+
+## Non-determinism
+None added. Time.get_ticks_usec is log-only when arm on.
