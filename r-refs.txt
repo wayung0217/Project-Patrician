@@ -1,0 +1,179 @@
+r-refs.txt
+ASOF_UTC=2026-11-29T01:29:00Z
+ASOF_HKT=2026-11-29 09:29 Asia/Hong_Kong
+REPO=wayung0217/Project-Patrician
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+COMMANDS=git ls-remote; git merge-base --is-ancestor; git show --stat; git ls-tree -r --name-only; find store; git rev-parse origin/main; AI_README B9 cell via git show
+
+===== r1 SIX ORPHANS =====
+
+--- review/overnight-17-92-P ---
+ls-remote=3fe2f56a86ef6f654dc4d4b089152c19c013eed5	refs/heads/review/overnight-17-92-P
+orphan_sha.txt=d65413cf62b71e28aebbc0545554a8582a80c1d6
+orphan_sha_eq_tip=NO
+merge-base --is-ancestor orphan_sha tip → exit=0 (YES orphan_sha is ancestor of tip)
+merge-base --is-ancestor tip orphan_sha → exit≠0 (NO)
+commits_orphan..tip=8
+tip_subject=3fe2f56a86ef6f654dc4d4b089152c19c013eed5 2026-11-28 15:16:31 +0000 S9d: final report + FILES_TOTAL
+orphan_subject=d65413cf62b71e28aebbc0545554a8582a80c1d6 2026-11-28 15:14:18 +0000 review pack overnight-17-92-P (Lane P EXPLORE-GAP)
+log_orphan..tip:
+3fe2f56 S9d: final report + FILES_TOTAL
+a5169a9 S9d: orphan_push tip field
+d599a05 S9d: orphan_sha=content_sha aligned with push log
+11e8747 S9d: final orphan_sha sync
+448e43b S9d: sync orphan_sha to tip
+9aa2ea0 S9d: orphan_sha.txt = tip after meta
+99c2e62 S9d: orphan_sha tip + verify-branch-deleted empty ls-remote
+01b9bd3 S9d meta: orphan_sha + verify placeholder
+
+--- review/overnight-17-92-Q ---
+ls-remote=0a8a58d7967e795c20b7e9acedb3ea045e796155	refs/heads/review/overnight-17-92-Q
+orphan_sha.txt=b99ce615c6559545a4f6e5df3defc919dc79e845
+orphan_sha_eq_tip=NO
+merge-base --is-ancestor orphan_sha tip → exit=0 (YES)
+merge-base --is-ancestor tip orphan_sha → exit≠0 (NO)
+commits_orphan..tip=7
+tip_subject=0a8a58d7967e795c20b7e9acedb3ea045e796155 2026-11-28 14:29:09 +0000 17-92-Q align orphan_push.log with remote tip
+orphan_subject=b99ce615c6559545a4f6e5df3defc919dc79e845 2026-11-28 14:27:37 +0000 17-92-Q QA-READONLY-6 content (pinned 25a3984)
+
+--- review/overnight-17-93-L ---
+ls-remote=85e7608c1d2fdc69f3e05d9bc6b28744c3db7466	refs/heads/review/overnight-17-93-L
+orphan_sha.txt=c7ac83db0872ba1b512841fc6b77eb4a218908db
+orphan_sha_eq_tip=NO
+merge-base --is-ancestor orphan_sha tip → exit=0 (YES)
+merge-base --is-ancestor tip orphan_sha → exit≠0 (NO)
+commits_orphan..tip=7
+tip_subject=85e7608c1d2fdc69f3e05d9bc6b28744c3db7466 2026-11-28 16:54:54 +0000 17-93-L final FILES_TOTAL + verify sync
+orphan_subject=c7ac83db0872ba1b512841fc6b77eb4a218908db 2026-11-28 16:53:51 +0000 17-93-L LONG-RUN-2 content (3600×s1/s2/s3 @25a3984)
+
+--- review/overnight-17-93-T ---
+ls-remote=49177aaeabaac263db791b60064538275c6d2b7f	refs/heads/review/overnight-17-93-T
+orphan_sha.txt=d76260ff6b2324b6b7ac02a765eab5ce674eeb0b
+orphan_sha_eq_tip=NO
+merge-base --is-ancestor orphan_sha tip → exit=0 (YES)
+merge-base --is-ancestor tip orphan_sha → exit≠0 (NO)
+commits_orphan..tip=3
+tip_subject=49177aaeabaac263db791b60064538275c6d2b7f 2026-11-28 15:17:03 +0000 review: overnight-17-93-T sync orphan_push.log
+orphan_subject=d76260ff6b2324b6b7ac02a765eab5ce674eeb0b 2026-11-28 15:15:50 +0000 review: overnight-17-93-T TIMING-PAIR delivery
+
+--- review/overnight-17-93-C ---
+ls-remote=d8351285cd9b20f6751b43c697bccee3235ac32f	refs/heads/review/overnight-17-93-C
+orphan_sha.txt=d8351285cd9b20f6751b43c697bccee3235ac32f
+orphan_sha_eq_tip=YES
+merge-base --is-ancestor orphan_sha tip → exit=0 (YES)
+merge-base --is-ancestor tip orphan_sha → exit=0 (YES same commit)
+commits_orphan..tip=0
+tip_subject=d8351285cd9b20f6751b43c697bccee3235ac32f 2026-11-28 15:18:30 +0000 review: overnight-17-93-C orphan_sha tip
+
+--- review/overnight-17-93-Q ---
+ls-remote=112b1be0a819d63336db977bf9d633258370e783	refs/heads/review/overnight-17-93-Q
+orphan_sha.txt=f36873a45f4bf424c4fec02ecce060fa2aafa59f
+orphan_sha_eq_tip=NO
+merge-base --is-ancestor orphan_sha tip → exit=0 (YES)
+merge-base --is-ancestor tip orphan_sha → exit≠0 (NO)
+commits_orphan..tip=2
+tip_subject=112b1be0a819d63336db977bf9d633258370e783 2026-11-28 14:50:05 +0000 review: overnight-17-93-Q meta
+orphan_subject=f36873a45f4bf424c4fec02ecce060fa2aafa59f 2026-11-28 14:50:05 +0000 review: overnight-17-93-Q payload
+
+===== r1 17-93-C three commits (git show --stat) =====
+
+--- 793a23603b02d0430d8133fbed58c1e8a93491dc ---
+parents 07ad6c704d9275a7b367bcee7416819c122d8842
+author cursor-agent <cursor-agent@users.noreply.github.com>
+date 2026-11-28 15:18:27 +0000
+subject review: overnight-17-93-C final pack sync
+stat:
+ lane.txt        |   1 +
+ ls-tree.txt     |   1 +
+ orphan_push.log |   8 ++--
+ orphan_sha.txt  |   2 +-
+ report.md       | 116 +++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 5 files changed, 122 insertions(+), 6 deletions(-)
+note=parent of tip d8351285cd9b20f6751b43c697bccee3235ac32f
+
+--- 07ad6c704d9275a7b367bcee7416819c122d8842 ---
+parents 02969831866c4a4046a9b66ba8639870488ee66b
+author cursor-agent <cursor-agent@users.noreply.github.com>
+date 2026-11-28 15:17:44 +0000
+subject review: overnight-17-93-C orphan_sha==tip
+stat:
+ orphan_push.log | 2 +-
+ orphan_sha.txt  | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+note=parent of 793a23603b02d0430d8133fbed58c1e8a93491dc
+
+--- dc6e33cddf654049c2ab495117999e645f632bae ---
+parents (none — root of orphan history)
+author cursor-agent <cursor-agent@users.noreply.github.com>
+date 2026-11-28 15:17:20 +0000
+subject review: overnight-17-93-C CALLCOUNT-PROBE pack
+stat_summary=102 files changed, 7851 insertions(+)
+note=content root commit of review/overnight-17-93-C history (payload)
+
+C_tip_log_oneline:
+d835128 review: overnight-17-93-C orphan_sha tip
+793a236 review: overnight-17-93-C final pack sync
+07ad6c7 review: overnight-17-93-C orphan_sha==tip
+0296983 review: overnight-17-93-C orphan_sha sync to ls-remote tip
+08b9218 review: overnight-17-93-C orphan_sha final
+182dc36 review: overnight-17-93-C orphan_sha tip sync
+7338cc5 review: overnight-17-93-C S9d meta
+dc6e33c review: overnight-17-93-C CALLCOUNT-PROBE pack
+
+===== r2 17-92-P FILES_TOTAL =====
+claimed_FILES_TOTAL=198
+source=overnight-17-92-P/FILES_TOTAL.txt line2 FILES_TOTAL=198
+orphan_tip=3fe2f56a86ef6f654dc4d4b089152c19c013eed5
+actual_tip_tree_file_count=197
+actual_store_file_count=198
+content_sha_tree_file_count=193 (orphan_sha d65413cf62b71e28aebbc0545554a8582a80c1d6)
+FILES_TOTAL_eq_tip_tree=NO (198≠197)
+FILES_TOTAL_eq_store=YES (198=198)
+diff tip_tree vs store:
+  in_store_not_in_tip=ls-tree.txt
+  in_tip_not_in_store=(none)
+diff ls-tree.txt listing vs tip_tree:
+  in_ls-tree_not_in_tip=ls-tree.txt
+  in_tip_not_in_ls-tree=FILES_TOTAL.txt
+FILES_TOTAL.txt_present_in_tip=YES
+ls-tree.txt_present_in_tip=NO
+FILES_TOTAL_counts_itself=YES (FILES_TOTAL.txt is one of the tip tree paths; claim 198 includes a path set that also counted store-only ls-tree.txt)
+
+===== r3 leftover temp branches (git ls-remote --heads) =====
+explore-gap-1792=(empty)
+long-1793-l=(empty)
+timing-1793-t=(empty)
+count-1793-c=(empty)
+diag-info-1791=(empty)
+integ-dm-1794=(empty)
+integ-dmx-1794=(empty)
+a1-sim-1794-x=(empty)
+observe-1794-o=(empty)
+prefix_scan explore-gap-|long-|timing-|count-|diag-info- on all heads=(no matches)
+fix-draft-1794-d=(empty at check time)
+ship-mix-1794-m=(empty at check time)
+a1-explore-1794-x=(empty at check time)
+remote_heads_total=50
+
+===== r4 origin/main / open PRs / docs/spec B9 =====
+origin/main=e3f84aa7597bf7f7335ef7cdd587f0c76bfae320
+origin/main_ci=2026-11-29 09:21:14 +0800
+origin/main_subject=20261129 - 09:21 - docs
+PIN..origin/main_count=1
+PIN..origin/main_log:
+e3f84aa 20261129 - 09:21 - docs
+B9_on_origin/main=v6.99.350
+B9_on_PIN=v6.99.293
+docs/spec_tree_tip=b79ca4bde66e53b6a63bb9432ab23244e24196ce
+AI_README.csv_blob_tip=4fd3a23cc15974c05c17593d96114cba78d6169f
+docs_commit_stat=docs/spec/00_Overview.csv,03_Systems.csv,05_TechSpec.csv,AI_README.csv,Project Patrician.xlsx
+
+OPEN_PR_COUNT=8
+#99	draft=True	head=cursor/e1-exp2-90d-smoke-9c88	sha=5478c190686a75e59f0014a60af27665d70f436f	17-72 E1-exp2: 90d smoke (experiment; do not merge)	https://github.com/wayung0217/Project-Patrician/pull/99
+#96	draft=False	head=cursor/class-cap-frm-sys07-18-97ab	sha=86e0919c220bf52cf5e5a098a0ed68b64fcc0378	17-72 B: FRM-SYS07-18 CLASS_CAP bed-share gate (default off)	https://github.com/wayung0217/Project-Patrician/pull/96
+#95	draft=False	head=cursor/diag-c-pp217-5280	sha=0d152698c3a74f4ba1c0cc75d623b06a5cf5d8cb	17-72 C/C-v diagnostics (PP-217) — season_ports vacancy + D1/D2 gates	https://github.com/wayung0217/Project-Patrician/pull/95
+#94	draft=True	head=cursor/junit-xml-trial-5b41	sha=241b90bacb7745927e1222766d551a375b3811e2	ci(trial): gut-unit JUnit XML artifact (17-75 C, draft only)	https://github.com/wayung0217/Project-Patrician/pull/94
+#93	draft=True	head=cursor/solo-wp26-hist-24c7	sha=e34ff80dbfd2eabe23360748b8731aca168a445d	measure: solo gut wall historical wp26 (17-73 B)	https://github.com/wayung0217/Project-Patrician/pull/93
+#92	draft=True	head=cursor/solo-wp26-b-24c7	sha=87962c51ebc1a49aa1611d81985734d5e3f18f33	measure: solo gut wall wp26_b (17-73 B)	https://github.com/wayung0217/Project-Patrician/pull/92
+#91	draft=True	head=cursor/solo-wp26-a-24c7	sha=9ba9f76fac148475d11a8947385680c32116764e	measure: solo gut wall wp26_a (17-73 B)	https://github.com/wayung0217/Project-Patrician/pull/91
+#78	draft=True	head=cursor/ui-1755-debug-panels-ff98	sha=1fd181acf5012a49494b3084e4045202987e4507	ui-1755: traders panel + port zone fields (D-115e / Step U)	https://github.com/wayung0217/Project-Patrician/pull/78
