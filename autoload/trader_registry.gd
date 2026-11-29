@@ -81,6 +81,9 @@ var _season_margin_n: Dictionary = {}
 ## FRM-SYS17-04（D-150）：explore gap(D) 日內快取（當日散商處理前牙行板；日內不更新）。
 var _gap_by_dest: Dictionary = {} ## dest:String → int
 var _gap_day: int = -1
+## 17-97 O1／C-08：貨／港 id 開機後不變的靜態表（不依市場狀態）；每日 daily_step 重建。
+var _eval_goods: Array = []
+var _eval_ports: Array = []
 
 
 func _ready() -> void:
@@ -391,6 +394,7 @@ func daily_step(day: int) -> Array:
 	_day_errors.clear()
 	if not _enabled or not _loaded:
 		return _day_errors
+	_refresh_eval_id_lists()
 	_refresh_freeze_from_arrears()
 	_build_board_cache_day()
 	## FRM-SYS17-04（D-150）：gap(D) 於當日散商處理前快取一次。
@@ -776,16 +780,13 @@ func _evaluate_and_maybe_sail(
 	if free_cap < 1:
 		idle_map[String(sid)] = idle + 1
 		return stats
-	var goods: Array = []
-	if GoodCatalog.is_loaded():
-		for g in GoodCatalog.all_ids():
-			goods.append(g)
-	goods.sort_custom(func(a, b): return String(a) < String(b))
-	var ports: Array = []
-	if PortRegistry.is_loaded():
-		for p in PortRegistry.all_ids():
-			ports.append(p)
-	ports.sort_custom(func(a, b): return String(a) < String(b))
+	## 17-97 O1／C-08：貨／港排序清單用當日靜態表；空則本評估重建（同舊鍵 String 升序）。
+	var goods: Array = _eval_goods
+	if goods.is_empty():
+		goods = _build_sorted_catalog_ids(true)
+	var ports: Array = _eval_ports
+	if ports.is_empty():
+		ports = _build_sorted_catalog_ids(false)
 
 	var candidates: Array = []
 	## Dest ports excluded because board_for / dest intel empty (F2 "no market").
@@ -797,6 +798,10 @@ func _evaluate_and_maybe_sail(
 	## 17-88 A1／FRM-SYS17-02／D-104(c)／SYS-04 純函數：
 	## 每次評估、每種貨最多呼叫 mid_price(本港, good) 一次；區域字典，評估結束即丟棄。
 	var mid_by_good: Dictionary = {}
+	## 17-97 O1／FRM-SYS17-02／D-104(c)④：
+	## market_qty 與買方 _can_trade_good 與目的港無關；單次評估區域字典，評估結束即丟棄。
+	var market_qty_by_good: Dictionary = {}
+	var buy_ok_by_good: Dictionary = {}
 	## Coarse pass then top-3 precise (D-104(c)⑤).
 	var coarse: Array = []
 	for dest_v in ports:
@@ -814,11 +819,11 @@ func _evaluate_and_maybe_sail(
 		var dest_saw_good := false
 		for good_v in goods:
 			var good: StringName = good_v
-			if not _can_trade_good(acct, from_port, good, MarketPricer.SIDE_BUY):
+			if not _buy_ok_cached(buy_ok_by_good, acct, from_port, good):
 				continue
 			if not _can_trade_good(acct, dest, good, MarketPricer.SIDE_SELL):
 				continue
-			var market_qty: int = GoodsLedger.get_qty(GoodsLedger.make_market(String(from_port)), good)
+			var market_qty: int = _market_qty_cached(market_qty_by_good, from_port, good)
 			if market_qty < 1:
 				continue
 			var intel: Dictionary = _dest_intel(acct, from_port, dest, good)
@@ -1205,6 +1210,49 @@ func _afford_qty_cached(
 	return qty
 
 
+func _refresh_eval_id_lists() -> void:
+	## 17-97 O1／C-08：靜態 id 表（不依市場狀態）。鍵＝String 升序，與舊 sort_custom 相同。
+	_eval_goods = _build_sorted_catalog_ids(true)
+	_eval_ports = _build_sorted_catalog_ids(false)
+
+
+func _build_sorted_catalog_ids(for_goods: bool) -> Array:
+	var out: Array = []
+	if for_goods:
+		if GoodCatalog.is_loaded():
+			for g in GoodCatalog.all_ids():
+				out.append(g)
+	elif PortRegistry.is_loaded():
+		for p in PortRegistry.all_ids():
+			out.append(p)
+	out.sort_custom(func(a, b): return String(a) < String(b))
+	return out
+
+
+func _buy_ok_cached(
+	cache: Dictionary, actor: StringName, port: StringName, good: StringName
+) -> bool:
+	## 17-97 O1／FRM-SYS17-02／D-104(c)④：買方准入與目的港無關；cache＝本評估區域字典。
+	## 鍵用 String(good)（C-08：不依 Dictionary 插入序遍歷）。
+	var key := String(good)
+	if cache.has(key):
+		return bool(cache[key])
+	var ok: bool = _can_trade_good(actor, port, good, MarketPricer.SIDE_BUY)
+	cache[key] = ok
+	return ok
+
+
+func _market_qty_cached(cache: Dictionary, port: StringName, good: StringName) -> int:
+	## 17-97 O1／FRM-SYS17-02／D-104(c)④：本港市場庫存與目的港無關；cache＝本評估區域字典。
+	## 鍵用 String(good)（C-08：不依 Dictionary 插入序遍歷）。
+	var key := String(good)
+	if cache.has(key):
+		return int(cache[key])
+	var qty: int = GoodsLedger.get_qty(GoodsLedger.make_market(String(port)), good)
+	cache[key] = qty
+	return qty
+
+
 func _mid_price_cached(cache: Dictionary, port: StringName, good: StringName) -> float:
 	## FRM-SYS17-02／D-104(c)／SYS-04 純函數（17-88 A1／H4）：
 	## 單次評估內每貨至多一次 mid_price(本港, good)；cache 必須是呼叫方區域字典。
@@ -1265,6 +1313,8 @@ func _clear_runtime() -> void:
 	_season_margin_n.clear()
 	_gap_by_dest.clear()
 	_gap_day = -1
+	_eval_goods.clear()
+	_eval_ports.clear()
 	## Keep _diag_z across clear (attached by sim_engine for the job).
 
 
