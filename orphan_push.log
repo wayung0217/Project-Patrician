@@ -1,0 +1,21 @@
+orphan_push.log
+=== orphan push review/overnight-17-96-L 2026-11-29 13:40:07 Asia/Hong_Kong ===
+orphan_sha.txt=ba02ba242682f78334209784ae1e22d160e85793
+branch_tip=ba02ba242682f78334209784ae1e22d160e85793
+=== git ls-tree -r -l ===
+100644 blob d8f9baee6d6cba1996b7d143e8c447e7742184e8    1295	l-c04.txt
+100644 blob 18d13027d61289c4989353032645a678fd8f3ead    8860	l-c07.txt
+100644 blob 2f83e26133a8ab318f38074b0ca57d07d46a20e3    1267	l-c08-banned.txt
+100644 blob dbad4323a7402b3663d74cded31ca7625715a0f1    4191	l-c08-dict-loops.csv
+100644 blob a9dccc0290aa886a1ebf1a02aab89db4be186816   11723	l-c09-listed.txt
+100644 blob bd8c1410555ef96d8217fdf83c2db66eecaab217   30750	l-c09.txt
+100644 blob 68fddeb3965655fb76a38d262cfd2caf11765ce8    7296	l-c10.txt
+100644 blob 79123678d7cc2ad4c934505f05c6f7b5f95a6337     611	l-errcodes-runtime.csv
+100644 blob ca11aaff44a0609802a0b9bd46e38169abf715c8   15479	l-errcodes.csv
+100644 blob bce8df23b40b26c65eb8b9626c7c7dec792940d7    2429	l-method.txt
+100644 blob 266d8d96797a6513d193d6068a9b7f653404b6d9     855	l-summary.txt
+100644 blob 034458fae8d85d56a6b55a5b87493dc3aefeb108     674	lane.txt
+100644 blob 3186c0f13c8adb061834cc0cbe0b441765455bce    3328	report.md
+NO_PR=yes
+NO_MERGE=yes
+NOTE=B-6: orphan_sha.txt=ba02ba242682f78334209784ae1e22d160e85793. FILES_TOTAL=13 (pre-meta).
