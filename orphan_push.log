@@ -1,7 +1,7 @@
 orphan_push.log
 === orphan push review/overnight-17-95-A 2026-11-29 11:37:42 Asia/Hong_Kong ===
 orphan_sha.txt=0b6177ea28919e52b50e3b4bdd3907f8767796b8
-branch_tip=PENDING_AFTER_META
+branch_tip=f119c16a282b9d91528c88022954035d01aa0394
 FILES_TOTAL=14
 === paths ===
 a-cash.csv
@@ -23,3 +23,4 @@ NO_MERGE=yes
 NO_NEW_SIM=yes
 PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
 MAIN_TIP=e3f84aa7597bf7f7335ef7cdd587f0c76bfae320
+NOTE=B-8: orphan_sha.txt=0b6177ea28919e52b50e3b4bdd3907f8767796b8 (content). branch_tip=f119c16a282b9d91528c88022954035d01aa0394.
