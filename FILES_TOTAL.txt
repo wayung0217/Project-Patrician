@@ -1,5 +1,5 @@
 FILES_TOTAL.txt
-FILES_TOTAL=293
+FILES_TOTAL=297
 FILES_TOTAL.txt
 artifacts/L1-d1800-s1-2/combos.csv
 artifacts/L1-d1800-s1-2/obs_ext.csv
@@ -290,6 +290,10 @@ lane.txt
 liner-budget.txt
 liner-design.txt
 liner-fixlog.txt
+ls-tree.txt
+orphan_push.log
+orphan_sha.txt
+orphan_tip.txt
 paired.csv
 report.md
 scorecard.csv
