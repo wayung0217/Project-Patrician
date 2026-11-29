@@ -1,0 +1,59 @@
+a-method.txt
+PACK=17-95-A ECON-HEALTH
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+NO_NEW_SIM=yes
+NO_CODE_CHANGE=yes
+NO_PR=yes
+NO_MERGE=yes
+
+## Sources
+d3600: store overnight-17-93-L/artifacts/d3600-s{1,2,3} ≡ orphan review/overnight-17-93-L (fetched)
+A0_d360: store overnight-17-92-P/artifacts/A0_d360_s{1,2,3} + A0_d360_s*_full.zip ≡ orphan review/overnight-17-92-P
+兩組並列不混合。
+
+## Pin / main tip
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+MAIN_TIP=e3f84aa7597bf7f7335ef7cdd587f0c76bfae320
+MAIN_AHEAD_OF_PIN=1 (docs-only commit e3f84aa); not merged forward into this analysis.
+
+## A0 a-schema
+每種輸出檔：檔名、欄位全集（CSV header）、列數（data rows，不含 header）。
+A0_d360 的 season_cells／部分 probe 取自 *_full.zip。
+
+## A1 a-cash
+散商現金合計／P10／P50／P90：artifacts 無每散商現金欄 → 缺。
+凍結數 frozen_traders_sum：trader_summary.csv 同季各港 frozen_traders 加總（季末樣本）。
+累計退場：無 retire／exit 計數輸出 → 缺。
+SOURCE／SINK：無現金總帳快照輸出 → 缺。
+
+## A2 a-goods
+來源 season_cells.csv。
+stock_sum：同季同貨各港 stock 加總。
+price_over_base_mean：同季同貨各港 (mid_li / base_price_li) 算術平均；base_price_li 取自 PIN 樹上 data/goods/GD-*.tres。
+ports_stock0：stock==0 的港數。
+ports_abund_ge_start：stock_weeks ≥ ABUND_START_WEEKS（情境 overrides=8）的港數；stock_weeks 空白不計入。
+
+## A3 a-ports
+poor／citizen／rich／sat_weighted：season_ports.csv。
+sail_count：同季同港 trader_summary.csv。
+末對首：該港 end_season 減 start_season 的差值（對人口／滿意度／出航）；同一差值重寫於該港每一季列以便對照。
+
+## A4 a-routes
+A0_d360：probe/diag_info_departures.csv；directed route = from_port|dest；season_index=(day-1)//90（與 trader_summary season0 sail_sum=1024 對帳）。
+n_distinct_routes：該季出現過的不同航線數。
+top5_share：出航次數最多的前 5 條航線占比合計。
+herfindahl_hhi：HHI = Σ_i (count_i / total_sails)^2。
+d3600：無 departures／route_sailed → 各季指標 缺。
+
+## A5 a-ships
+in_port_ratio = sum(ships_in_port) / N_SHIPS；N_SHIPS = sum(PRM-SYS17-SHIP_MIX) = 83（scenario.json）。
+A0_d360 per-ship sails：departures 按 ship_id×season 計數；未出航記 0；不足 83 艘以 0 補齊後算 P10／P50／P90（線性插值百分位）。
+d3600：無每船檔 → per-ship P10／P50／P90 = 缺；在港比例仍可算。
+
+## A6 a-noise
+對 A1–A5 已產出的可比數值指標：三種子同鍵 max−min（絕對值）與占 |mean| 的百分比。
+非數值或種子不足 → 缺。mean=0 且差≠0 → inf。
+d3600 與 A0_d360 分開計算。
+
+## 執行者觀察（無數字結論）
+見 report.md 末段。

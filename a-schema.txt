@@ -1,0 +1,190 @@
+a-schema.txt
+PACK=17-95-A ECON-HEALTH
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+SOURCE_L=review/overnight-17-93-L artifacts/d3600-s{1,2,3}
+SOURCE_P=review/overnight-17-92-P artifacts/A0_d360_s{1,2,3} (+ *_full.zip for season_cells/probe)
+NOTE=d3600 與 A0_d360 兩組並列不混合；下列列數以各 seed 實際檔為準。
+
+## GROUP d3600 (17-93-L)
+GROUP=d3600 SEED=1 FILE=summary.csv ROWS=1 COLS=run_id,combo_index,seed,combo,aborted,abort_reason,MET-01,MET-01_pass,MET-02,MET-02_pass,MET-03,MET-03_pass,MET-04,MET-04_pass,MET-05a,MET-05a_pass,MET-05b,MET-05b_pass,MET-06,MET-06_pass,OBS-01,OBS-02,OBS-03,elapsed_ms
+GROUP=d3600 SEED=1 FILE=combos.csv ROWS=1 COLS=combo_index,combo,MET-01_avg,MET-01_min,MET-01_max,MET-02_avg,MET-02_min,MET-02_max,MET-03_avg,MET-03_min,MET-03_max,MET-04_avg,MET-04_min,MET-04_max,MET-05a_avg,MET-05a_min,MET-05a_max,MET-05b_avg,MET-05b_min,MET-05b_max,MET-06_avg,MET-06_min,MET-06_max,combo_pass
+GROUP=d3600 SEED=1 FILE=season_ports.csv ROWS=640 COLS=run_id,seed,season_index,port_id,rich,citizen,poor,beggar,sat_weighted,workplaces,beds,city_balance_li,queue_position,land_rent_li,vacancy_tax_li,city_spend_json,queue_state,sat_poor,sat_citizen,sat_rich,job_cap,cap_sat_up1,cap_sat_up2,pf1,pf2,pf3,pf4,pf5,pf6,unmet_poor_top3,unmet_citizen_top3,unmet_rich_top3,city_auto_housing
+GROUP=d3600 SEED=1 FILE=season_cells.csv ROWS=17920 COLS=run_id,seed,season_index,port_id,good_id,stock,mid_li,stock_weeks,band,produced,consumed,relocated_in,relocated_out,excess_consumed
+GROUP=d3600 SEED=1 FILE=trader_summary.csv ROWS=640 COLS=run_id,seed,season_index,port_id,sail_count,ships_in_port,frozen_traders,cargo_dan_json,avg_daily_margin_li
+GROUP=d3600 SEED=1 FILE=obs_ext.csv ROWS=2351 COLS=scenario_id,combo_index,seed,season_index,port_id,good_id,obs_id,key,value
+GROUP=d3600 SEED=1 FILE=scenario.json ROWS=389 COLS=(non-csv)
+GROUP=d3600 SEED=1 FILE=commit_sha.txt ROWS=1 COLS=(non-csv)
+GROUP=d3600 SEED=1 FILE=product_base_sha.txt ROWS=1 COLS=(non-csv)
+GROUP=d3600 SEED=1 FILE=product_tree_sha.txt ROWS=1 COLS=(non-csv)
+GROUP=d3600 SEED=1 FILE=trader_registry_blob.txt ROWS=1 COLS=(non-csv)
+GROUP=d3600 SEED=1 FILE=timing.txt ROWS=15 COLS=(non-csv)
+GROUP=d3600 SEED=1 FILE=runner_specs.txt ROWS=62 COLS=(non-csv)
+GROUP=d3600 SEED=1 FILE=sim_runner.log ROWS=3647 COLS=(non-csv)
+GROUP=d3600 SEED=1 FILE=progress_snip.log ROWS=41 COLS=(non-csv)
+GROUP=d3600 SEED=1 FILE=progress_timed.txt ROWS=3649 COLS=(non-csv)
+GROUP=d3600 SEED=1 FILE=day_progress_tail.log ROWS=5 COLS=(non-csv)
+GROUP=d3600 SEED=1 FILE=lscpu_end.txt ROWS=48 COLS=(non-csv)
+GROUP=d3600 SEED=2 FILE=summary.csv ROWS=1 COLS=run_id,combo_index,seed,combo,aborted,abort_reason,MET-01,MET-01_pass,MET-02,MET-02_pass,MET-03,MET-03_pass,MET-04,MET-04_pass,MET-05a,MET-05a_pass,MET-05b,MET-05b_pass,MET-06,MET-06_pass,OBS-01,OBS-02,OBS-03,elapsed_ms
+GROUP=d3600 SEED=2 FILE=combos.csv ROWS=1 COLS=combo_index,combo,MET-01_avg,MET-01_min,MET-01_max,MET-02_avg,MET-02_min,MET-02_max,MET-03_avg,MET-03_min,MET-03_max,MET-04_avg,MET-04_min,MET-04_max,MET-05a_avg,MET-05a_min,MET-05a_max,MET-05b_avg,MET-05b_min,MET-05b_max,MET-06_avg,MET-06_min,MET-06_max,combo_pass
+GROUP=d3600 SEED=2 FILE=season_ports.csv ROWS=640 COLS=run_id,seed,season_index,port_id,rich,citizen,poor,beggar,sat_weighted,workplaces,beds,city_balance_li,queue_position,land_rent_li,vacancy_tax_li,city_spend_json,queue_state,sat_poor,sat_citizen,sat_rich,job_cap,cap_sat_up1,cap_sat_up2,pf1,pf2,pf3,pf4,pf5,pf6,unmet_poor_top3,unmet_citizen_top3,unmet_rich_top3,city_auto_housing
+GROUP=d3600 SEED=2 FILE=season_cells.csv ROWS=17920 COLS=run_id,seed,season_index,port_id,good_id,stock,mid_li,stock_weeks,band,produced,consumed,relocated_in,relocated_out,excess_consumed
+GROUP=d3600 SEED=2 FILE=trader_summary.csv ROWS=640 COLS=run_id,seed,season_index,port_id,sail_count,ships_in_port,frozen_traders,cargo_dan_json,avg_daily_margin_li
+GROUP=d3600 SEED=2 FILE=obs_ext.csv ROWS=2351 COLS=scenario_id,combo_index,seed,season_index,port_id,good_id,obs_id,key,value
+GROUP=d3600 SEED=2 FILE=scenario.json ROWS=389 COLS=(non-csv)
+GROUP=d3600 SEED=2 FILE=commit_sha.txt ROWS=1 COLS=(non-csv)
+GROUP=d3600 SEED=2 FILE=product_base_sha.txt ROWS=1 COLS=(non-csv)
+GROUP=d3600 SEED=2 FILE=product_tree_sha.txt ROWS=1 COLS=(non-csv)
+GROUP=d3600 SEED=2 FILE=trader_registry_blob.txt ROWS=1 COLS=(non-csv)
+GROUP=d3600 SEED=2 FILE=timing.txt ROWS=15 COLS=(non-csv)
+GROUP=d3600 SEED=2 FILE=runner_specs.txt ROWS=62 COLS=(non-csv)
+GROUP=d3600 SEED=2 FILE=sim_runner.log ROWS=3647 COLS=(non-csv)
+GROUP=d3600 SEED=2 FILE=progress_snip.log ROWS=41 COLS=(non-csv)
+GROUP=d3600 SEED=2 FILE=progress_timed.txt ROWS=3649 COLS=(non-csv)
+GROUP=d3600 SEED=2 FILE=day_progress_tail.log ROWS=5 COLS=(non-csv)
+GROUP=d3600 SEED=2 FILE=lscpu_end.txt ROWS=48 COLS=(non-csv)
+GROUP=d3600 SEED=3 FILE=summary.csv ROWS=1 COLS=run_id,combo_index,seed,combo,aborted,abort_reason,MET-01,MET-01_pass,MET-02,MET-02_pass,MET-03,MET-03_pass,MET-04,MET-04_pass,MET-05a,MET-05a_pass,MET-05b,MET-05b_pass,MET-06,MET-06_pass,OBS-01,OBS-02,OBS-03,elapsed_ms
+GROUP=d3600 SEED=3 FILE=combos.csv ROWS=1 COLS=combo_index,combo,MET-01_avg,MET-01_min,MET-01_max,MET-02_avg,MET-02_min,MET-02_max,MET-03_avg,MET-03_min,MET-03_max,MET-04_avg,MET-04_min,MET-04_max,MET-05a_avg,MET-05a_min,MET-05a_max,MET-05b_avg,MET-05b_min,MET-05b_max,MET-06_avg,MET-06_min,MET-06_max,combo_pass
+GROUP=d3600 SEED=3 FILE=season_ports.csv ROWS=640 COLS=run_id,seed,season_index,port_id,rich,citizen,poor,beggar,sat_weighted,workplaces,beds,city_balance_li,queue_position,land_rent_li,vacancy_tax_li,city_spend_json,queue_state,sat_poor,sat_citizen,sat_rich,job_cap,cap_sat_up1,cap_sat_up2,pf1,pf2,pf3,pf4,pf5,pf6,unmet_poor_top3,unmet_citizen_top3,unmet_rich_top3,city_auto_housing
+GROUP=d3600 SEED=3 FILE=season_cells.csv ROWS=17920 COLS=run_id,seed,season_index,port_id,good_id,stock,mid_li,stock_weeks,band,produced,consumed,relocated_in,relocated_out,excess_consumed
+GROUP=d3600 SEED=3 FILE=trader_summary.csv ROWS=640 COLS=run_id,seed,season_index,port_id,sail_count,ships_in_port,frozen_traders,cargo_dan_json,avg_daily_margin_li
+GROUP=d3600 SEED=3 FILE=obs_ext.csv ROWS=2351 COLS=scenario_id,combo_index,seed,season_index,port_id,good_id,obs_id,key,value
+GROUP=d3600 SEED=3 FILE=scenario.json ROWS=389 COLS=(non-csv)
+GROUP=d3600 SEED=3 FILE=commit_sha.txt ROWS=1 COLS=(non-csv)
+GROUP=d3600 SEED=3 FILE=product_base_sha.txt ROWS=1 COLS=(non-csv)
+GROUP=d3600 SEED=3 FILE=product_tree_sha.txt ROWS=1 COLS=(non-csv)
+GROUP=d3600 SEED=3 FILE=trader_registry_blob.txt ROWS=1 COLS=(non-csv)
+GROUP=d3600 SEED=3 FILE=timing.txt ROWS=15 COLS=(non-csv)
+GROUP=d3600 SEED=3 FILE=runner_specs.txt ROWS=62 COLS=(non-csv)
+GROUP=d3600 SEED=3 FILE=sim_runner.log ROWS=3647 COLS=(non-csv)
+GROUP=d3600 SEED=3 FILE=progress_snip.log ROWS=41 COLS=(non-csv)
+GROUP=d3600 SEED=3 FILE=progress_timed.txt ROWS=3649 COLS=(non-csv)
+GROUP=d3600 SEED=3 FILE=day_progress_tail.log ROWS=5 COLS=(non-csv)
+GROUP=d3600 SEED=3 FILE=lscpu_end.txt ROWS=48 COLS=(non-csv)
+
+## GROUP A0_d360 (17-92-P thin + full.zip)
+GROUP=A0_d360 SEED=1 FILE=summary.csv ROWS=1 COLS=run_id,combo_index,seed,combo,aborted,abort_reason,MET-01,MET-01_pass,MET-02,MET-02_pass,MET-03,MET-03_pass,MET-04,MET-04_pass,MET-05a,MET-05a_pass,MET-05b,MET-05b_pass,MET-06,MET-06_pass,OBS-01,OBS-02,OBS-03,elapsed_ms thin
+GROUP=A0_d360 SEED=1 FILE=season_ports.csv ROWS=64 COLS=run_id,seed,season_index,port_id,rich,citizen,poor,beggar,sat_weighted,workplaces,beds,city_balance_li,queue_position,land_rent_li,vacancy_tax_li,city_spend_json,queue_state,sat_poor,sat_citizen,sat_rich,job_cap,cap_sat_up1,cap_sat_up2,pf1,pf2,pf3,pf4,pf5,pf6,unmet_poor_top3,unmet_citizen_top3,unmet_rich_top3,city_auto_housing thin
+GROUP=A0_d360 SEED=1 FILE=trader_summary.csv ROWS=64 COLS=run_id,seed,season_index,port_id,sail_count,ships_in_port,frozen_traders,cargo_dan_json,avg_daily_margin_li thin
+GROUP=A0_d360 SEED=1 FILE=commit_sha.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=1 FILE=product_base_sha.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=1 FILE=trader_registry_blob.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=1 FILE=timing.txt ROWS=22 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=1 FILE=runner_specs.txt ROWS=67 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=1 FILE=progress_snip.log ROWS=5 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=1 FILE=day_progress_tail.log ROWS=5 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=1 FILE=diag_info_lines.txt ROWS=444 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=1 FILE=explore_arm.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=1 FILE=baseline_goods_blob.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=1 FILE=baseline_intel_blob.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=1 FILE=baseline_trader_blob.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=1 FILE=goods_ledger_blob.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=1 FILE=intel_ledger_blob.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=1 FILE=season_cells.csv ROWS=1792 COLS=run_id,seed,season_index,port_id,good_id,stock,mid_li,stock_weeks,band,produced,consumed,relocated_in,relocated_out,excess_consumed from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=1 FILE=combos.csv ROWS=缺 COLS=缺 from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=1 FILE=obs_ext.csv ROWS=缺 COLS=缺 from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=1 FILE=scenario.json ROWS=缺 COLS=缺 from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=1 FILE=sim_runner.log ROWS=缺 COLS=缺 from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=1 FILE=progress_timed.txt ROWS=缺 COLS=缺 from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=1 FILE=product_tree_sha.txt ROWS=缺 COLS=缺 from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=1 FILE=probe/diag_info_departures.csv ROWS=4054 COLS=day,tick,ship_id,from_port,dest,trader_id,explore,qty from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=1 FILE=probe/diag_info_arrivals.csv ROWS=缺 COLS=缺 from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=1 FILE=probe/diag_info_route_sailed.txt ROWS=96 COLS=(non-csv) from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=1 FILE=probe/diag_info_stays.txt ROWS=18 COLS=(non-csv) from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=1 FILE=probe/diag_info_skip_totals.txt ROWS=749 COLS=(non-csv) from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=1 FILE=probe/diag_info_explore_dest_reasons.csv ROWS=686 COLS=from_port,dest,reason,n from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=1 FILE=probe/diag_info_explore_joined.csv ROWS=1076 COLS=ship_id,tid,from,to,good,qty,depart_day,arrive_day,sell_ok,sell_reason,next_depart_day,next_from,next_to,d_on_next_board_n from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=1 FILE=probe/diag_info_gap_picks.csv ROWS=1076 COLS=day,ship_id,from_port,dest,gap_d,max_gap_eligible,eligible_n from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=1 FILE=probe/diag_info_gap_table.csv ROWS=1168 COLS=day,season,dest,gap from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=1 FILE=probe/diag_info_intel_coverage.csv ROWS=17520 COLS=day,season,port_p,origin_d,n,newest_age_days,has_opening from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=1 FILE=probe/diag_info_intel_zero.csv ROWS=73 COLS=day,season,n0_pairs from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=1 FILE=probe/diag_info_publish_by_origin.txt ROWS=60 COLS=(non-csv) from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=1 FILE=A0_d360_s1_full.zip ROWS=1 COLS=(zip archive) BYTES=361688
+GROUP=A0_d360 SEED=2 FILE=summary.csv ROWS=1 COLS=run_id,combo_index,seed,combo,aborted,abort_reason,MET-01,MET-01_pass,MET-02,MET-02_pass,MET-03,MET-03_pass,MET-04,MET-04_pass,MET-05a,MET-05a_pass,MET-05b,MET-05b_pass,MET-06,MET-06_pass,OBS-01,OBS-02,OBS-03,elapsed_ms thin
+GROUP=A0_d360 SEED=2 FILE=season_ports.csv ROWS=64 COLS=run_id,seed,season_index,port_id,rich,citizen,poor,beggar,sat_weighted,workplaces,beds,city_balance_li,queue_position,land_rent_li,vacancy_tax_li,city_spend_json,queue_state,sat_poor,sat_citizen,sat_rich,job_cap,cap_sat_up1,cap_sat_up2,pf1,pf2,pf3,pf4,pf5,pf6,unmet_poor_top3,unmet_citizen_top3,unmet_rich_top3,city_auto_housing thin
+GROUP=A0_d360 SEED=2 FILE=trader_summary.csv ROWS=64 COLS=run_id,seed,season_index,port_id,sail_count,ships_in_port,frozen_traders,cargo_dan_json,avg_daily_margin_li thin
+GROUP=A0_d360 SEED=2 FILE=commit_sha.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=2 FILE=product_base_sha.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=2 FILE=trader_registry_blob.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=2 FILE=timing.txt ROWS=22 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=2 FILE=runner_specs.txt ROWS=67 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=2 FILE=progress_snip.log ROWS=5 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=2 FILE=day_progress_tail.log ROWS=5 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=2 FILE=diag_info_lines.txt ROWS=444 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=2 FILE=explore_arm.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=2 FILE=baseline_goods_blob.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=2 FILE=baseline_intel_blob.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=2 FILE=baseline_trader_blob.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=2 FILE=goods_ledger_blob.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=2 FILE=intel_ledger_blob.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=2 FILE=season_cells.csv ROWS=1792 COLS=run_id,seed,season_index,port_id,good_id,stock,mid_li,stock_weeks,band,produced,consumed,relocated_in,relocated_out,excess_consumed from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=2 FILE=combos.csv ROWS=缺 COLS=缺 from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=2 FILE=obs_ext.csv ROWS=缺 COLS=缺 from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=2 FILE=scenario.json ROWS=缺 COLS=缺 from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=2 FILE=sim_runner.log ROWS=缺 COLS=缺 from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=2 FILE=progress_timed.txt ROWS=缺 COLS=缺 from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=2 FILE=product_tree_sha.txt ROWS=缺 COLS=缺 from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=2 FILE=probe/diag_info_departures.csv ROWS=4073 COLS=day,tick,ship_id,from_port,dest,trader_id,explore,qty from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=2 FILE=probe/diag_info_arrivals.csv ROWS=缺 COLS=缺 from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=2 FILE=probe/diag_info_route_sailed.txt ROWS=100 COLS=(non-csv) from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=2 FILE=probe/diag_info_stays.txt ROWS=18 COLS=(non-csv) from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=2 FILE=probe/diag_info_skip_totals.txt ROWS=812 COLS=(non-csv) from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=2 FILE=probe/diag_info_explore_dest_reasons.csv ROWS=720 COLS=from_port,dest,reason,n from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=2 FILE=probe/diag_info_explore_joined.csv ROWS=1047 COLS=ship_id,tid,from,to,good,qty,depart_day,arrive_day,sell_ok,sell_reason,next_depart_day,next_from,next_to,d_on_next_board_n from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=2 FILE=probe/diag_info_gap_picks.csv ROWS=1047 COLS=day,ship_id,from_port,dest,gap_d,max_gap_eligible,eligible_n from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=2 FILE=probe/diag_info_gap_table.csv ROWS=1168 COLS=day,season,dest,gap from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=2 FILE=probe/diag_info_intel_coverage.csv ROWS=17520 COLS=day,season,port_p,origin_d,n,newest_age_days,has_opening from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=2 FILE=probe/diag_info_intel_zero.csv ROWS=73 COLS=day,season,n0_pairs from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=2 FILE=probe/diag_info_publish_by_origin.txt ROWS=63 COLS=(non-csv) from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=2 FILE=A0_d360_s2_full.zip ROWS=1 COLS=(zip archive) BYTES=385169
+GROUP=A0_d360 SEED=3 FILE=summary.csv ROWS=1 COLS=run_id,combo_index,seed,combo,aborted,abort_reason,MET-01,MET-01_pass,MET-02,MET-02_pass,MET-03,MET-03_pass,MET-04,MET-04_pass,MET-05a,MET-05a_pass,MET-05b,MET-05b_pass,MET-06,MET-06_pass,OBS-01,OBS-02,OBS-03,elapsed_ms thin
+GROUP=A0_d360 SEED=3 FILE=season_ports.csv ROWS=64 COLS=run_id,seed,season_index,port_id,rich,citizen,poor,beggar,sat_weighted,workplaces,beds,city_balance_li,queue_position,land_rent_li,vacancy_tax_li,city_spend_json,queue_state,sat_poor,sat_citizen,sat_rich,job_cap,cap_sat_up1,cap_sat_up2,pf1,pf2,pf3,pf4,pf5,pf6,unmet_poor_top3,unmet_citizen_top3,unmet_rich_top3,city_auto_housing thin
+GROUP=A0_d360 SEED=3 FILE=trader_summary.csv ROWS=64 COLS=run_id,seed,season_index,port_id,sail_count,ships_in_port,frozen_traders,cargo_dan_json,avg_daily_margin_li thin
+GROUP=A0_d360 SEED=3 FILE=commit_sha.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=3 FILE=product_base_sha.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=3 FILE=trader_registry_blob.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=3 FILE=timing.txt ROWS=22 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=3 FILE=runner_specs.txt ROWS=70 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=3 FILE=progress_snip.log ROWS=5 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=3 FILE=day_progress_tail.log ROWS=5 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=3 FILE=diag_info_lines.txt ROWS=444 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=3 FILE=explore_arm.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=3 FILE=baseline_goods_blob.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=3 FILE=baseline_intel_blob.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=3 FILE=baseline_trader_blob.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=3 FILE=goods_ledger_blob.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=3 FILE=intel_ledger_blob.txt ROWS=1 COLS=(non-csv) thin
+GROUP=A0_d360 SEED=3 FILE=season_cells.csv ROWS=1792 COLS=run_id,seed,season_index,port_id,good_id,stock,mid_li,stock_weeks,band,produced,consumed,relocated_in,relocated_out,excess_consumed from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=3 FILE=combos.csv ROWS=缺 COLS=缺 from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=3 FILE=obs_ext.csv ROWS=缺 COLS=缺 from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=3 FILE=scenario.json ROWS=缺 COLS=缺 from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=3 FILE=sim_runner.log ROWS=缺 COLS=缺 from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=3 FILE=progress_timed.txt ROWS=缺 COLS=缺 from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=3 FILE=product_tree_sha.txt ROWS=缺 COLS=缺 from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=3 FILE=probe/diag_info_departures.csv ROWS=4079 COLS=day,tick,ship_id,from_port,dest,trader_id,explore,qty from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=3 FILE=probe/diag_info_arrivals.csv ROWS=缺 COLS=缺 from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=3 FILE=probe/diag_info_route_sailed.txt ROWS=100 COLS=(non-csv) from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=3 FILE=probe/diag_info_stays.txt ROWS=18 COLS=(non-csv) from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=3 FILE=probe/diag_info_skip_totals.txt ROWS=796 COLS=(non-csv) from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=3 FILE=probe/diag_info_explore_dest_reasons.csv ROWS=716 COLS=from_port,dest,reason,n from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=3 FILE=probe/diag_info_explore_joined.csv ROWS=1073 COLS=ship_id,tid,from,to,good,qty,depart_day,arrive_day,sell_ok,sell_reason,next_depart_day,next_from,next_to,d_on_next_board_n from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=3 FILE=probe/diag_info_gap_picks.csv ROWS=1073 COLS=day,ship_id,from_port,dest,gap_d,max_gap_eligible,eligible_n from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=3 FILE=probe/diag_info_gap_table.csv ROWS=1168 COLS=day,season,dest,gap from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=3 FILE=probe/diag_info_intel_coverage.csv ROWS=17520 COLS=day,season,port_p,origin_d,n,newest_age_days,has_opening from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=3 FILE=probe/diag_info_intel_zero.csv ROWS=73 COLS=day,season,n0_pairs from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=3 FILE=probe/diag_info_publish_by_origin.txt ROWS=63 COLS=(non-csv) from_full_zip_or_thin_probe
+GROUP=A0_d360 SEED=3 FILE=A0_d360_s3_full.zip ROWS=1 COLS=(zip archive) BYTES=371303
+
+## FIELD SETS (union by filename; identical across seeds when present)
+FILENAME=combos.csv FIELD_SET=combo_index,combo,MET-01_avg,MET-01_min,MET-01_max,MET-02_avg,MET-02_min,MET-02_max,MET-03_avg,MET-03_min,MET-03_max,MET-04_avg,MET-04_min,MET-04_max,MET-05a_avg,MET-05a_min,MET-05a_max,MET-05b_avg,MET-05b_min,MET-05b_max,MET-06_avg,MET-06_min,MET-06_max,combo_pass
+FILENAME=diag_info_departures.csv FIELD_SET=day,tick,ship_id,from_port,dest,trader_id,explore,qty
+FILENAME=diag_info_explore_dest_reasons.csv FIELD_SET=from_port,dest,reason,n
+FILENAME=diag_info_explore_joined.csv FIELD_SET=ship_id,tid,from,to,good,qty,depart_day,arrive_day,sell_ok,sell_reason,next_depart_day,next_from,next_to,d_on_next_board_n
+FILENAME=diag_info_gap_picks.csv FIELD_SET=day,ship_id,from_port,dest,gap_d,max_gap_eligible,eligible_n
+FILENAME=diag_info_gap_table.csv FIELD_SET=day,season,dest,gap
+FILENAME=diag_info_intel_coverage.csv FIELD_SET=day,season,port_p,origin_d,n,newest_age_days,has_opening
+FILENAME=diag_info_intel_zero.csv FIELD_SET=day,season,n0_pairs
+FILENAME=obs_ext.csv FIELD_SET=scenario_id,combo_index,seed,season_index,port_id,good_id,obs_id,key,value
+FILENAME=season_cells.csv FIELD_SET=run_id,seed,season_index,port_id,good_id,stock,mid_li,stock_weeks,band,produced,consumed,relocated_in,relocated_out,excess_consumed
+FILENAME=season_ports.csv FIELD_SET=run_id,seed,season_index,port_id,rich,citizen,poor,beggar,sat_weighted,workplaces,beds,city_balance_li,queue_position,land_rent_li,vacancy_tax_li,city_spend_json,queue_state,sat_poor,sat_citizen,sat_rich,job_cap,cap_sat_up1,cap_sat_up2,pf1,pf2,pf3,pf4,pf5,pf6,unmet_poor_top3,unmet_citizen_top3,unmet_rich_top3,city_auto_housing
+FILENAME=summary.csv FIELD_SET=run_id,combo_index,seed,combo,aborted,abort_reason,MET-01,MET-01_pass,MET-02,MET-02_pass,MET-03,MET-03_pass,MET-04,MET-04_pass,MET-05a,MET-05a_pass,MET-05b,MET-05b_pass,MET-06,MET-06_pass,OBS-01,OBS-02,OBS-03,elapsed_ms
+FILENAME=trader_summary.csv FIELD_SET=run_id,seed,season_index,port_id,sail_count,ships_in_port,frozen_traders,cargo_dan_json,avg_daily_margin_li
