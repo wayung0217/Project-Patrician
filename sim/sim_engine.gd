@@ -291,6 +291,8 @@ func _run_one_job(
 		## Daily detail after day's writes／signals／relocate.
 		for pid_v in daily_ports:
 			sampler.sample_daily(run_id, seed, Clock.day, String(pid_v))
+		## 17-97 LINER LN4: flush per-day decision counts (no-op when arm off / C6).
+		M1bLiner1797.note_day_boundary(int(Clock.day))
 		## 17-85 B: after day's writes／signals／relocate／sample_daily — day+total only.
 		if print_day_progress and not bool(run_state["aborted"]):
 			_emit_day_progress(int(Clock.day), total_days)

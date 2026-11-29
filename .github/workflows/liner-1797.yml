@@ -262,6 +262,8 @@ jobs:
             out/m1b_liner/c6-equal.txt
 
   tier1:
+    # Skip on [tier2] commits (B-11: Tier-2 new commit; Tier-1 already delivered).
+    if: ${{ !contains(github.event.head_commit.message, '[tier2]') }}
     needs: [c6, smoke-budget]
     runs-on: ubuntu-latest
     timeout-minutes: 345
@@ -361,3 +363,107 @@ jobs:
         with:
           name: liner-${{ matrix.arm }}-d${{ matrix.days }}-s${{ matrix.seed }}
           path: out/m1b_liner/${{ matrix.arm }}-d${{ matrix.days }}-s${{ matrix.seed }}
+
+  tier2:
+    # B-11: Tier-2 seeds 1,2 × 1800d; -2 filenames; only on [tier2] commits.
+    if: ${{ contains(github.event.head_commit.message, '[tier2]') }}
+    needs: [c6, smoke-budget]
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        arm: [L1]
+        seed: ["1", "2"]
+        days: ["1800"]
+    env:
+      M1B_DAYS: ${{ matrix.days }}
+      M1B_SEED: ${{ matrix.seed }}
+      M1B_LINER_ARM: ${{ matrix.arm }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download Godot 4.7.2-stable
+        run: |
+          set -euo pipefail
+          curl -fsSL -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          chmod +x Godot_v4.7.2-stable_linux.x86_64
+          mv Godot_v4.7.2-stable_linux.x86_64 godot
+      - name: Import project
+        run: ./godot --headless --path . --import
+      - name: Run Tier-2 ${{ matrix.arm }} d${{ matrix.days }} s${{ matrix.seed }}
+        timeout-minutes: 345
+        env:
+          M1B_GROUP_NAME: Za_G0_A0
+          M1B_GROUP_I: "1"
+          M1B_GROUP_N: "1"
+          M1B_FLOW_1796: "1"
+          M1B_FLOW_1796_OUT: out/m1b_liner/${{ matrix.arm }}-d${{ matrix.days }}-s${{ matrix.seed }}-2/probe
+          M1B_LINER_OUT: out/m1b_liner/${{ matrix.arm }}-d${{ matrix.days }}-s${{ matrix.seed }}-2/probe
+          M1B_LINER_ARM: ${{ matrix.arm }}
+        run: |
+          set -euo pipefail
+          G=Za_G0_A0
+          DAYS="${M1B_DAYS}"
+          SEED="${M1B_SEED}"
+          ARM="${M1B_LINER_ARM}"
+          OUT="out/m1b_liner/${ARM}-d${DAYS}-s${SEED}-2"
+          mkdir -p "$OUT/probe" out/m1b_liner/_scenarios
+          {
+            echo "=== runner specs START ==="
+            echo "cpu_model=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')"
+            echo "arm=$ARM days=$DAYS seed=$SEED tier=2"
+            echo "workflow_head_sha=$(git rev-parse HEAD)"
+            echo "product_tree_sha=${PRODUCT_TREE_SHA}"
+            lscpu || true
+          } | tee "$OUT/runner_specs.txt"
+          python3 tools/m1b_prepare_scenario.py --group "$G" --out "out/m1b_liner/_scenarios/${ARM}_d${DAYS}_s${SEED}_t2.json"
+          python3 - <<PY
+          import json
+          from pathlib import Path
+          p = Path("out/m1b_liner/_scenarios/${ARM}_d${DAYS}_s${SEED}_t2.json")
+          obj = json.loads(p.read_text(encoding="utf-8"))
+          obj["seeds"] = [int("${SEED}")]
+          p.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          PY
+          START_EPOCH=$(date -u +%s)
+          set +e
+          ./godot --headless --path . -s res://sim/sim_runner.gd -- \
+            --scenario "$(pwd)/out/m1b_liner/_scenarios/${ARM}_d${DAYS}_s${SEED}_t2.json" \
+            --inline --season-progress --day-progress --days "$DAYS" \
+            --out-dir "$(pwd)/$OUT" \
+            2>&1 | tee "$OUT/sim_runner.log"
+          RC=${PIPESTATUS[0]}
+          set -e
+          END_EPOCH=$(date -u +%s)
+          DUR_S=$((END_EPOCH - START_EPOCH))
+          CPU=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')
+          {
+            echo "duration_s=${DUR_S}"
+            echo "exit_code=$RC"
+            echo "days=$DAYS"
+            echo "seed=$SEED"
+            echo "arm=$ARM"
+            echo "tier=2"
+            echo "cpu_model=$CPU"
+          } | tee "$OUT/timing.txt"
+          grep -E '^FLOW_1796|^LINER_1797' "$OUT/sim_runner.log" | tee "$OUT/probe_lines.txt" || true
+          if [[ -f "$OUT/probe/y-replay.csv" ]]; then
+            if grep -E 'FAIL|conservation_violated' "$OUT/probe/y-replay.csv" "$OUT/probe/y-state.txt" 2>/dev/null; then
+              echo "::error::y-replay conservation issue"
+              echo "CONSERVATION_FLAG=1" >> "$OUT/timing.txt"
+            fi
+          fi
+          python3 tools/liner_scorecard_1797.py \
+            --out-dir "$OUT" --days "$DAYS" --cpu "$CPU" --repo . \
+            --scorecard "$OUT/scorecard.csv"
+          test "$RC" -eq 0
+          test -f "$OUT/summary.csv"
+          test -f "$OUT/scorecard.csv"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: liner-${{ matrix.arm }}-d${{ matrix.days }}-s${{ matrix.seed }}-2
+          path: out/m1b_liner/${{ matrix.arm }}-d${{ matrix.days }}-s${{ matrix.seed }}-2
