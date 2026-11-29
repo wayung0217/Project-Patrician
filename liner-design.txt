@@ -1,0 +1,123 @@
+liner-design.txt
+# 17-97 LINER design (C5 — committed before runs; do not edit for looks after scores)
+
+LANE=LINER
+BRANCH=exp-1797-liner
+ARM=L1
+INT_PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+INT_MERGES=#107 abcce0e0ad0e6bbe08236012226d5f8a7f8d4510 → #109 de2ab9bc310a8f58bcc70db0e9c65ec35b78ad99 → #108 e84ba7c3ca061f630ccce7eb14ab32a1731d28fb
+INT_TREE=ad2b684e9ab705f19c1670b68259dcfbd1196397
+SCENARIO=Za_G0_A0 (tools/m1b_prepare_scenario.py ← docs/spec/scenario_M1b_G0.json)
+COMMAND=./godot --headless --path . -s res://sim/sim_runner.gd -- --scenario <json> --inline --season-progress --day-progress --days <N> --out-dir <out>
+Y_PROBE=M1B_FLOW_1796=1 (review/overnight-17-96-Y y-probe-diff)
+ENV_SWITCH=M1B_LINER_ARM (empty/unset = off = INT behaviour for C6; arm L1 = "L1")
+COLD5=PT-04,PT-05,PT-08,PT-09,PT-11
+PRM-SYS04-CURVE_W5=缺 (not in params.json / scenario overrides; SC3 threshold uses literal 10 per brief)
+
+## Concept (Owner LN1–LN4)
+Replace all trader destination+goods selection with fixed circular liner routes.
+On each port call: sell hold cargo under current TradeDesk rules; then choose among ~28 goods
+the one with largest deficit at the next port, subject to origin stock > 6 weeks consumption;
+buy up to hold / stock / affordability; skip draft-blocked next ports along the ring.
+Cash/bankruptcy unchanged (no respawn). Quantify daily decision count + elapsed (LN4).
+
+## LN1 Route construction algorithm (locked; no revision after scores)
+
+Source graph: docs/spec/lanes.csv (undirected). Ports PT-01..PT-16 are stops; JN-* are transit only.
+
+Algorithm (deterministic, fixed before any run):
+1. Partition the 16 ports into 8 overlapping circular routes of length ≤ 6.
+2. Route port order follows a fixed clockwise coastal/island sequence derived from the
+   lanes regions: Taiwan Strait (RG-01) → North Taiwan (RG-07) → Ningbo (RG-02) →
+   Ryukyu (RG-04) → Japan/Korea (RG-05/RG-06), using NEIGHBOR edges where present and
+   otherwise the unique shortest spur+trunk corridor between consecutive stops.
+3. Coverage constraints checked statically before commit:
+   - each route ≤ 6 distinct ports
+   - each of 16 ports appears on ≥ 2 routes
+   - each of COLD5 appears on ≥ 2 routes
+4. Direction: every ship sails the listed order, wrapping to index 0 (same direction).
+5. Ship→route assignment (after roster/ships exist; ship_id ascending):
+   - Let ships = all non-retired trader ships sorted by (trader_id, ship_id) ascending.
+   - route_id = ships[k] assigned to R((k % 8) + 1)  (R1..R8).
+   - Within each route bucket (ship order preserved), start_index = i % route_len
+     (staggered starts; same direction).
+6. If a ship is docked at a port not on its assigned route: treat next target as
+   route[start_index], then continue around the ring (minimal assumption A1).
+
+### Locked routes (port visit order; circular)
+
+R1: PT-01 → PT-02 → PT-06 → PT-10 → PT-07 → PT-03 → (wrap)
+R2: PT-02 → PT-03 → PT-08 → PT-09 → PT-01 → PT-06 → (wrap)
+R3: PT-08 → PT-09 → PT-04 → PT-05 → PT-03 → PT-02 → (wrap)
+R4: PT-04 → PT-05 → PT-11 → PT-12 → PT-15 → (wrap)
+R5: PT-11 → PT-12 → PT-13 → PT-14 → PT-16 → PT-15 → (wrap)
+R6: PT-10 → PT-06 → PT-11 → PT-13 → PT-12 → PT-15 → (wrap)
+R7: PT-01 → PT-02 → PT-07 → PT-10 → PT-11 → PT-04 → (wrap)
+R8: PT-05 → PT-04 → PT-16 → PT-14 → PT-13 → PT-12 → (wrap)
+
+Coverage (port → route count): PT-01:3 PT-02:4 PT-03:3 PT-04:4 PT-05:3 PT-06:3
+PT-07:2 PT-08:2 PT-09:2 PT-10:3 PT-11:4 PT-12:4 PT-13:3 PT-14:2 PT-15:3 PT-16:2
+COLD5 all ≥2. n_routes=8. max_len=6.
+
+## LN2 Port call rules (minimal assumptions named)
+
+On arrival day (STATE_DOCKED + OUTBOUND plan), before buy/sail:
+S1. Sell: for every good_id with hold qty>0, sell all qty via TradeDesk.execute_trade
+    SIDE_SELL under current quote/preview rules; goods processed in good_id ascending.
+    If any sell rejects, keep remaining hold goods and retry those next day (same as
+    current FRM-SYS17-05 stay-on-reject), but continue attempting other goods same day.
+    (Minimal assumption A2: multi-good sell; current production sells only plan.good_id.)
+
+After hold empty / idle docked:
+N1. Resolve next_port on assigned ring:
+    - If current port is on route at indices I (may be multiple; pick smallest index ≥
+      last_stop_index, else smallest index): next_cand = route[(idx+1) % len].
+    - Else (not on route): next_cand = route[start_index] (A1).
+N2. Draft skip (Owner): while not _draft_ok(ship, next_cand) and not _can_enter(acct, next_cand)
+    and voyage_days(current,next_cand)≥1, advance next_cand one step along the ring.
+    If a full lap returns to the first candidate with no enterable port → idle +1 day
+    (Minimal assumption A3: no cargo buy when no enterable next).
+N3. Goods choice among GoodCatalog.all_ids() sorted ascending (~28):
+    Eligible if:
+      - can trade BUY at current and SELL at next (QUAL_OPEN path),
+      - origin market stock ≥ 1,
+      - origin stock_weeks(current,g) is numeric and > 6.0
+        (MarketPricer.stock_weeks; if null → ineligible) (A4: "高於 6 週消耗量"),
+      - dest deficit > 0 where
+        deficit = max(0, 3 * weekly_potential_demand(next,g) − dest_stock)
+        dest_stock from GoodsLedger market qty (A5: true stock, not board-only;
+        "合併船報" used only as secondary mid when ranking ties — see A6),
+      - afford = CashLedger.max_affordable_qty ≥ 1,
+      - free_cap ≥ 1.
+    Rank: larger deficit first; tie → larger origin surplus_weeks
+      (stock_weeks − 6); tie → good_id ascending.
+    "約 28 組" = one evaluation per good for the fixed next_port (A6).
+N4. qty = MIN(afford, free_cap, origin_stock). Buy via TradeDesk SIDE_BUY; sail via
+    ShipRegistry.sail to next_port; set OUTBOUND plan (good/qty/from/to).
+N5. If no eligible good: still sail empty to next_port when draft/voyage ok
+    (Minimal assumption A7: keep liner schedule; plan phase NONE → sail with empty
+    hold by setting plan good="" qty=0 and skipping buy; on arrival empty sell is no-op).
+    If sail fails → idle +1.
+
+## LN3 Cash / bankruptcy
+Unchanged. No respawn / top-up. Frozen traders skipped as today.
+
+## LN4 Metrics
+When arm L1: each docked evaluation increments liner_decisions_day;
+accumulate usec wall via Time.get_ticks_usec around the L1 evaluate path.
+Emit LINER_1797_DAY day=… decisions=… usec=… lines and write
+liner-decisions.csv under M1B_LINER_OUT (default M1B_FLOW_1796_OUT).
+
+## C5 / C6 / probe
+C5: this file committed before any L1 product change / run.
+C6: M1B_LINER_ARM unset → byte-identical to INT (+Y probe observation) for seed1 --days 90
+    after stripping elapsed_ms from summary.csv; sha256 both sides.
+Y probe always on for measured jobs (M1B_FLOW_1796=1). If sim_engine hook conflicts → stop that job.
+
+## Non-determinism (B-12)
+None intended beyond existing INT surfaces. Route assignment and goods ties fully ordered.
+RNG explore lottery is skipped when arm L1 (decisions replaced).
+
+## Out of scope
+No PR. No merge. No docs/spec / workbook / golden edits. No param/scenario file edits
+(arm is env-only). Keep branch exp-1797-liner.
