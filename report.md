@@ -71,4 +71,16 @@ LOG_25a3984_to_origin_main=(empty)
 
 ## FILES_TOTAL
 
-見交付目錄 ls 與本報告末（orphan 推送後填齊）。
+```
+lane.txt
+ls-tree.txt
+orphan_push.log
+orphan_sha.txt
+q1-trader.txt
+q2-cols.txt
+q3-intel.txt
+q4-ships.txt
+q5-met.txt
+report.md
+FILES_TOTAL=10
+```
