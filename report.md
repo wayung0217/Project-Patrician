@@ -117,4 +117,7 @@ CI 綠後只回報，等 Owner 批准（C-15）。不合併。分支保留。
 
 ## FILES_TOTAL
 
-見下方 ls；本報告計入。
+FILES_TOTAL=13
+orphan_sha=ba5a9ff4c007b6584b4bdd9bcd303f3868b48f0b
+orphan_tip=f620bf0de7862bd7edad22c8cee596b94a5edf51
+見 FILES_TOTAL.txt／ls-tree.txt／orphan_sha.txt。本報告計入。
