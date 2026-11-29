@@ -279,6 +279,7 @@ static func _process_sells() -> void:
 			continue
 		var good: StringName = StringName(plan.get("good", &""))
 		var hold: Dictionary = GoodsLedger.make_hold(String(sid), String(ACCOUNT_ID))
+		var hold_id: StringName = StringName(GoodsLedger.CONTAINER_ID_FMT_HOLD % String(sid))
 		var qty: int = GoodsLedger.get_qty(hold, good)
 		if qty < 1:
 			_plans.erase(String(sid))
@@ -286,7 +287,7 @@ static func _process_sells() -> void:
 		var quote: Dictionary = MarketPricer.quote(port, good, MarketPricer.SIDE_SELL, qty)
 		var preview: int = int(quote.get(MarketPricer.KEY_TOTAL_LI, 0))
 		var seq: int = TradeDesk.execute_trade(
-			ACCOUNT_ID, hold, port, good, MarketPricer.SIDE_SELL, qty, preview
+			ACCOUNT_ID, hold_id, port, good, MarketPricer.SIDE_SELL, qty, preview
 		)
 		if seq < 1:
 			continue
@@ -459,6 +460,7 @@ static func _assign_idle_ships() -> void:
 		if dest_draft < ship_draft:
 			continue
 		var hold: Dictionary = GoodsLedger.make_hold(String(sid), String(ACCOUNT_ID))
+		var hold_id: StringName = StringName(GoodsLedger.CONTAINER_ID_FMT_HOLD % String(sid))
 		var used: int = 0
 		if GoodCatalog.is_loaded():
 			for g in GoodCatalog.all_ids():
@@ -492,7 +494,7 @@ static func _assign_idle_ships() -> void:
 		var buy: Dictionary = MarketPricer.quote(from_port, good, MarketPricer.SIDE_BUY, qty)
 		var preview: int = int(buy.get(MarketPricer.KEY_TOTAL_LI, 0))
 		var seq: int = TradeDesk.execute_trade(
-			ACCOUNT_ID, hold, from_port, good, MarketPricer.SIDE_BUY, qty, preview
+			ACCOUNT_ID, hold_id, from_port, good, MarketPricer.SIDE_BUY, qty, preview
 		)
 		if seq < 1:
 			continue
