@@ -1,6 +1,6 @@
-ASOF_HKT=2026-11-29 13:58:14 Asia/Hong_Kong
-FILES_TOTAL=107
-BYTES_TOTAL=837678
+ASOF_HKT=2026-11-29 13:58:45 Asia/Hong_Kong
+FILES_TOTAL=110
+BYTES_TOTAL=841236
 ---
 artifacts/a1/combos.csv
 artifacts/a1/commit_sha.txt
@@ -107,5 +107,8 @@ dispatch-b.txt
 failed-runs.txt
 FILES_TOTAL.txt
 lane.txt
+ls-tree.txt
+orphan_push.log
+orphan_sha.txt
 pin-log.txt
 report.md
