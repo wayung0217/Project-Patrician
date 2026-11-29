@@ -1,0 +1,13 @@
+info-fixlog.txt
+PACK=overnight-17-97-INFO
+ASOF_HKT=2026-11-29 23:50 Asia/Hong_Kong
+
+## Fix 1 — I0 coverage detail truncation
+BEFORE: _sample_coverage wrote one CSV row per (P,D,G) and set _sampled before finish. Wave-1 budget-I0 d90: days 1/2/10/20/27 complete (6720 rows each); days 28/29/60/90 partial (168/168/56/56) with no summary lines; INFO_1797_I0 prints only for first five days.
+AFTER: summary-only census (n_pairs/n_empty/n_usable/n_no_actor + ratios); mark _sampled only after complete; keep one compact day_total line. Ratios unchanged in meaning (board_for empty/usable over actor-present triples).
+WHY: product memory/string growth mid-census; deliverable needs ratios on days 1,2,10,20,27,28,29,60,90,180,360.
+
+## Fix 2 — Tier-1 workflow matrix
+BEFORE: draft used matrix.arm×seed plus include rows that only set arm flags (risk of extra incomplete jobs).
+AFTER: matrix arm×seed only; i0/i1/i2 derived from arm in the run step via case.
+WHY: avoid GitHub Actions include expansion surprise; ensure exactly 24 jobs.

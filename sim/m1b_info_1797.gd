@@ -239,10 +239,10 @@ static func _flush_i3_day(new_day: int) -> void:
 
 
 static func _sample_coverage(day: int) -> void:
+	## Summary-only census (wave-1 fixlog: full P×D×G detail truncated mid-day 28).
 	var key := str(day)
 	if _sampled.has(key):
 		return
-	_sampled[key] = true
 	if not PortRegistry.is_loaded() or not GoodCatalog.is_loaded() or not IntelLedger.is_loaded():
 		return
 	var season: int = int(Clock.season_index) if Clock != null else 0
@@ -269,26 +269,15 @@ static func _sample_coverage(day: int) -> void:
 				n_pairs += 1
 				if actor_s.is_empty():
 					n_no_actor += 1
-					_cov_lines.append(
-						"%d,%d,census,%s,%s,%s,-1,0,0,1,-1," % [day, season, p, d, g]
-					)
 					continue
 				var board: Dictionary = IntelLedger.board_for(
 					StringName(actor_s), StringName(p), StringName(d), StringName(g)
 				)
-				var empty: bool = _is_empty_board(board)
-				var n: int = int(board.get(IntelLedger.KEY_N, 0)) if not board.is_empty() else 0
-				var age: int = int(board.get(IntelLedger.KEY_NEWEST_AGE, -1)) if not board.is_empty() else -1
-				var usable_i := 0 if empty else 1
-				var empty_i := 1 if empty else 0
-				if empty:
+				if _is_empty_board(board):
 					n_empty += 1
 				else:
 					n_usable += 1
-				_cov_lines.append(
-					"%d,%d,census,%s,%s,%s,%d,%d,%d,0,%d,%s"
-					% [day, season, p, d, g, n, usable_i, empty_i, age, actor_s]
-				)
+	_in_census = false
 	var den: int = n_empty + n_usable
 	var empty_r := ""
 	var usable_r := ""
@@ -299,7 +288,12 @@ static func _sample_coverage(day: int) -> void:
 		"%d,%d,summary,%d,%d,%d,%d,%s,%s"
 		% [day, season, n_pairs, n_empty, n_usable, n_no_actor, empty_r, usable_r]
 	)
-	_in_census = false
+	## Compact per-day row also in detail section for orphan readability.
+	_cov_lines.append(
+		"%d,%d,day_total,,,%d,%d,%d,%d,,,"
+		% [day, season, n_pairs, n_usable, n_empty, n_no_actor]
+	)
+	_sampled[key] = true
 	print(
 		"INFO_1797_I0 day=%d season=%d pairs=%d empty=%d usable=%d no_actor=%d empty_ratio=%s usable_ratio=%s"
 		% [day, season, n_pairs, n_empty, n_usable, n_no_actor, empty_r, usable_r]
@@ -338,12 +332,14 @@ static func _docked_actor_by_port() -> Dictionary:
 static func _fmt_coverage() -> String:
 	var lines: PackedStringArray = PackedStringArray()
 	lines.append(
-		"day,season,kind,port_p,origin_d,good_id,n,usable,empty,no_actor,newest_age,actor"
+		"day,season,kind,n_pairs,n_empty,n_usable,n_no_actor,empty_ratio,usable_ratio"
+	)
+	for s in _cov_sum_lines:
+		lines.append(String(s))
+	lines.append(
+		"day,season,kind,port_p,origin_d,n_pairs,n_usable,n_empty,n_no_actor,newest_age,actor"
 	)
 	for s in _cov_lines:
-		lines.append(String(s))
-	lines.append("day,season,kind,n_pairs,n_empty,n_usable,n_no_actor,empty_ratio,usable_ratio")
-	for s in _cov_sum_lines:
 		lines.append(String(s))
 	return "\n".join(lines) + "\n"
 
