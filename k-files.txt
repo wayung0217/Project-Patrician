@@ -1,0 +1,51 @@
+k-files.txt
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+TIP_DOCS=e3f84aa7597bf7f7335ef7cdd587f0c76bfae320
+SCOPE=docs/spec/*.csv at PIN (product pin) + tip note for B9
+B9_AT_PIN=v6.99.293
+B9_AT_TIP=v6.99.350
+
+path	bytes	sha256	rows_incl_header	cols_header	BOM	importable	note
+/tmp/pp-pin-25a3984/docs/spec/00_Overview.csv	48720	fc33349002d08a14ff7b1dddf7d369bdf66422240cc08921c7263611e0a205fb	143	5	1	no	
+/tmp/pp-pin-25a3984/docs/spec/03_Systems.csv	648942	93b5a4f0290aa2b605d13eb2136f8c5bb845567f75c47e3bd8cbd301b0ebe288	3207	21	1	no	
+/tmp/pp-pin-25a3984/docs/spec/05_TechSpec.csv	1269065	0e508850dbdce9424e579d333ab1ff97d1fc1fcab825db5d5003b930f69c8b46	974	10	1	no	
+/tmp/pp-pin-25a3984/docs/spec/AI_README.csv	363861	416b5779803bc16d2923e62f65bc54513fd26e34cfd39b33a3adb681c8e97d06	658	6	1	no	
+/tmp/pp-pin-25a3984/docs/spec/acct_reason_map.csv	984	3f64515d2b3814e4fd537bbc8cf68439709a446639172c5f6e502f7bde0efcd3	15	5	1	no	
+/tmp/pp-pin-25a3984/docs/spec/ai_profiles.csv	180	3c7ddbb32d17222a55c42d00ddf808a317e92aa503d25a8afc2ca5db2f4f0727	5	4	1	no	
+/tmp/pp-pin-25a3984/docs/spec/build_queue.csv	5892	9b8ac3c2cae2ebc2680a53352f3bc556f94d5ac8400214a69dceb371e26d1658	354	4	1	yes	
+/tmp/pp-pin-25a3984/docs/spec/buildings.csv	1801	29fc31e498f954174a04749201daa0029dc8a1525bd3330d05c82fb387ef6b30	49	10	1	yes	
+/tmp/pp-pin-25a3984/docs/spec/city_center.csv	163	ca5f544bfa4ebbed4416c85946c8d0bcaef5fd420f020cae8cbf81aa7a5d05d5	17	2	1	yes	
+/tmp/pp-pin-25a3984/docs/spec/demand_rates.csv	685	a0df7b46da40a3ddaf225154f391ec1b3d308c44a46d3e28a18f4afea3fbd3bb	29	4	1	yes	
+/tmp/pp-pin-25a3984/docs/spec/event_defs.csv	124	7ee960e67de55ec9c2befb3adef285a208128fa780455e667eaf5125b264355d	1	11	1	no	
+/tmp/pp-pin-25a3984/docs/spec/event_script.csv	56	bfe36649ce89fe9f79e69c12bb0e383c35fb2296dc7df0905fa85c5277046eac	1	5	1	no	
+/tmp/pp-pin-25a3984/docs/spec/frm_examples.csv	17610	9873db8e27a820369bad7c51e8ddc201cbc7fe2f5445e6ec7a28a4cf1ee89ec7	47	9	1	no	
+/tmp/pp-pin-25a3984/docs/spec/goods.csv	1249	2d86ec30b25bc290e1cf92601faa166fa32de0972169359a5c1a7d990d493427	29	8	1	yes	
+/tmp/pp-pin-25a3984/docs/spec/lanes.csv	2094	c8e3a78a69a66c5d74f34b67c2b54d6534e3232eb93ddfcbeb9dbc0141e430ed	56	7	1	yes	
+/tmp/pp-pin-25a3984/docs/spec/nodes.csv	951	89781814896fdf6dc86ee9e943f8b8f37d082b94d40ef416aa3e522ee54a277a	30	5	1	yes	
+/tmp/pp-pin-25a3984/docs/spec/opening_population.csv	322	fa87375f036dd7ed17e1b6dd10c19929061b0586cb73c89ac56791302125704b	17	4	1	yes	
+/tmp/pp-pin-25a3984/docs/spec/opening_public.csv	1647	784e498d675366cdc7ae44d5cc58265dbf699b267ff7211ef7d41549a92fe88a	117	3	1	yes	
+/tmp/pp-pin-25a3984/docs/spec/opening_workshops.csv	1349	acc0095015d0f16d42b0599932c6239622d655444ac014276980aa15dcbba9fb	89	3	1	yes	
+/tmp/pp-pin-25a3984/docs/spec/ports.csv	613	257b64865198f7120a739927535367752e59942c2bed1eb89faf3566fa0d00de	17	5	1	yes	
+/tmp/pp-pin-25a3984/docs/spec/price_curve.csv	39	afa4d577550c586219c1940a9e168870c659edc1dc8d4eaecd180264dbd62f4e	6	2	1	yes	
+/tmp/pp-pin-25a3984/docs/spec/regions.csv	556	e4358e8a580ea688a09910e984dd95fa4edc45271f231750dfb7767f25f3f797	8	3	1	yes	
+/tmp/pp-pin-25a3984/docs/spec/role_cells.csv	11528	5c4b5e2287dcf47d4d7361ffedd282f88f506e5b1d9b3e3d371bac97bf809af6	449	5	1	yes	
+/tmp/pp-pin-25a3984/docs/spec/satisfaction_weights.csv	445	9c97cf7ba18eee2870c9155261f115e6408d17dcbfd05b9e6b666fb7a97d4dfc	29	4	1	yes	
+/tmp/pp-pin-25a3984/docs/spec/sim_overrides_draft.csv	15387	ec96fcc827e72a61b8b02e688b4d1dffcd228613f7878d1ab8058f17b4a2569d	99	8	1	no	draft_PRM_table
+/tmp/pp-pin-25a3984/docs/spec/substitutions.csv	199	6e33c8a96a0a371d79d035a5fe877c490f1bd25b7125b5f3fb8433da399c4a63	8	4	1	yes	
+/tmp/pp-pin-25a3984/docs/spec/tax_rates.csv	302	2e41a38351291f98ad6817e6095163099bf1cd30d2fbf04021621fb44f61af2f	21	3	1	no	
+/tmp/pp-pin-25a3984/docs/spec/zones.csv	1289	9ca8b45e6050a9f880d26aebf7af3a4659c64726201b917b3dae7bfffc64b9fc	62	6	1	yes	
+
+non_csv_docs_spec:
+Project Patrician.xlsx	2200576	.xlsx
+scenario_L1_baseline.json	7497	.json
+scenario_L2_f005.json	7420	.json
+scenario_L2_f010.json	7419	.json
+scenario_L2_f020.json	7419	.json
+scenario_M1b_G0.json	7562	.json
+scenario_M1b_G0H.json	7562	.json
+scenario_M1b_G1.json	7561	.json
+scenario_M1b_G2.json	7563	.json
+
+CSV_COUNT=28
+IMPORTABLE_COUNT=17
+NON_IMPORTABLE_COUNT=11

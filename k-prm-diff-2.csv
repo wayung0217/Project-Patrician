@@ -1,0 +1,23 @@
+category,prm_id,source_a,value_a,source_b,value_b,note
+known_old_sentinel,PRM-SYS08-ZONE_POP_MIN,scenario_old_sentinel,"[2500,4500,6500,8500]",scenario_M1b_G0H.json,"[2500,4500,6500,8500]","draft_rows=L91=[0,1500,2000,3000,4000]; params=缺"
+known_old_sentinel,PRM-SYS08-ZONE_POP_MIN,scenario_old_sentinel,"[2500,4500,6500,8500]",scenario_M1b_G1.json,"[2500,4500,6500,8500]","draft_rows=L91=[0,1500,2000,3000,4000]; params=缺"
+known_old_sentinel,PRM-SYS08-ZONE_POP_MIN,scenario_old_sentinel,"[2500,4500,6500,8500]",scenario_M1b_G2.json,"[2500,4500,6500,8500]","draft_rows=L91=[0,1500,2000,3000,4000]; params=缺"
+known_old_sentinel,PRM-SYS08-ZONE_OPEN_COST_LI,scenario_old_sentinel,"[2000000,4000000,6000000,8000000]",scenario_L1_baseline.json,"[2000000,4000000,6000000,8000000]","draft_rows=L71=[2000000,4000000,6000000,8000000] | L92=[0,5000000,10000000,20000000,40000000]; params=缺"
+known_old_sentinel,PRM-SYS08-ZONE_OPEN_COST_LI,scenario_old_sentinel,"[2000000,4000000,6000000,8000000]",scenario_L2_f005.json,"[2000000,4000000,6000000,8000000]","draft_rows=L71=[2000000,4000000,6000000,8000000] | L92=[0,5000000,10000000,20000000,40000000]; params=缺"
+known_old_sentinel,PRM-SYS08-ZONE_OPEN_COST_LI,scenario_old_sentinel,"[2000000,4000000,6000000,8000000]",scenario_L2_f010.json,"[2000000,4000000,6000000,8000000]","draft_rows=L71=[2000000,4000000,6000000,8000000] | L92=[0,5000000,10000000,20000000,40000000]; params=缺"
+known_old_sentinel,PRM-SYS08-ZONE_OPEN_COST_LI,scenario_old_sentinel,"[2000000,4000000,6000000,8000000]",scenario_L2_f020.json,"[2000000,4000000,6000000,8000000]","draft_rows=L71=[2000000,4000000,6000000,8000000] | L92=[0,5000000,10000000,20000000,40000000]; params=缺"
+known_old_sentinel,PRM-SYS08-ZONE_OPEN_COST_LI,scenario_old_sentinel,"[2000000,4000000,6000000,8000000]",scenario_M1b_G0.json,"[2000000,4000000,6000000,8000000]","draft_rows=L71=[2000000,4000000,6000000,8000000] | L92=[0,5000000,10000000,20000000,40000000]; params=缺"
+known_old_sentinel,PRM-SYS08-ZONE_OPEN_COST_LI,scenario_old_sentinel,"[2000000,4000000,6000000,8000000]",scenario_M1b_G0H.json,"[2000000,4000000,6000000,8000000]","draft_rows=L71=[2000000,4000000,6000000,8000000] | L92=[0,5000000,10000000,20000000,40000000]; params=缺"
+known_old_sentinel,PRM-SYS08-ZONE_OPEN_COST_LI,scenario_old_sentinel,"[2000000,4000000,6000000,8000000]",scenario_M1b_G1.json,"[2000000,4000000,6000000,8000000]","draft_rows=L71=[2000000,4000000,6000000,8000000] | L92=[0,5000000,10000000,20000000,40000000]; params=缺"
+known_old_sentinel,PRM-SYS08-ZONE_OPEN_COST_LI,scenario_old_sentinel,"[2000000,4000000,6000000,8000000]",scenario_M1b_G2.json,"[2000000,4000000,6000000,8000000]","draft_rows=L71=[2000000,4000000,6000000,8000000] | L92=[0,5000000,10000000,20000000,40000000]; params=缺"
+known_old_sentinel,PRM-SYS15-PUBLIC_DELAY_TICKS,scenario_old_sentinel,0,scenario_L1_baseline.json,0,draft_rows=L90=24; params=缺
+known_old_sentinel,PRM-SYS15-PUBLIC_DELAY_TICKS,scenario_old_sentinel,0,scenario_L2_f005.json,0,draft_rows=L90=24; params=缺
+known_old_sentinel,PRM-SYS15-PUBLIC_DELAY_TICKS,scenario_old_sentinel,0,scenario_L2_f010.json,0,draft_rows=L90=24; params=缺
+known_old_sentinel,PRM-SYS15-PUBLIC_DELAY_TICKS,scenario_old_sentinel,0,scenario_L2_f020.json,0,draft_rows=L90=24; params=缺
+known_old_sentinel,PRM-SYS15-PUBLIC_DELAY_TICKS,scenario_old_sentinel,0,scenario_M1b_G0.json,0,draft_rows=L90=24; params=缺
+known_old_sentinel,PRM-SYS15-PUBLIC_DELAY_TICKS,scenario_old_sentinel,0,scenario_M1b_G0H.json,0,draft_rows=L90=24; params=缺
+known_old_sentinel,PRM-SYS15-PUBLIC_DELAY_TICKS,scenario_old_sentinel,0,scenario_M1b_G1.json,0,draft_rows=L90=24; params=缺
+known_old_sentinel,PRM-SYS15-PUBLIC_DELAY_TICKS,scenario_old_sentinel,0,scenario_M1b_G2.json,0,draft_rows=L90=24; params=缺
+spec_mention,PRM-SYS08-ZONE_POP_MIN,03_Systems.csv,"lines=1411,1411",count,2,
+spec_mention,PRM-SYS08-ZONE_OPEN_COST_LI,03_Systems.csv,"lines=1414,1414",count,2,
+spec_mention,PRM-SYS15-PUBLIC_DELAY_TICKS,03_Systems.csv,"lines=2689,2704,2713,2721",count,4,

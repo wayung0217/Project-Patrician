@@ -1,0 +1,46 @@
+k-ref-check.txt
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+METHOD=static_csv_id_xref_at_PIN_docs_spec
+
+PASS	xref_role_cells.csv_port_id_in_ports.csv	missing=0 empty=0 allow_empty=False	0 missing
+PASS	xref_role_cells.csv_good_id_in_goods.csv	missing=0 empty=0 allow_empty=False	0 missing
+PASS	xref_opening_workshops.csv_port_id_in_ports.csv	missing=0 empty=0 allow_empty=False	0 missing
+PASS	xref_opening_workshops.csv_good_id_in_goods.csv	missing=0 empty=0 allow_empty=False	0 missing
+PASS	xref_opening_population.csv_port_id_in_ports.csv	missing=0 empty=0 allow_empty=False	0 missing
+PASS	xref_opening_public.csv_port_id_in_ports.csv	missing=0 empty=0 allow_empty=False	0 missing
+PASS	xref_opening_public.csv_cb_id_in_buildings.csv	missing=0 empty=0 allow_empty=False	0 missing
+PASS	xref_build_queue.csv_port_id_in_ports.csv	missing=0 empty=0 allow_empty=False	0 missing
+PASS	xref_build_queue.csv_cb_id_in_buildings.csv	missing=0 empty=0 allow_empty=False	0 missing
+PASS	xref_zones.csv_port_id_in_ports.csv	missing=0 empty=0 allow_empty=False	0 missing
+PASS	xref_city_center.csv_port_id_in_ports.csv	missing=0 empty=0 allow_empty=False	0 missing
+PASS	xref_tax_rates.csv_port_id_in_ports.csv	missing=0 empty=0 allow_empty=False	0 missing
+PASS	xref_demand_rates.csv_good_id_in_goods.csv	missing=0 empty=0 allow_empty=False	0 missing
+PASS	xref_satisfaction_weights.csv_good_id_in_goods.csv	missing=0 empty=0 allow_empty=False	0 missing
+PASS	xref_substitutions.csv_good_id_in_goods.csv	missing=0 empty=0 allow_empty=False	0 missing
+PASS	xref_substitutions.csv_substitute_id_in_goods.csv	missing=0 empty=0 allow_empty=False	0 missing
+PASS	xref_lanes.csv_node_a_in_nodes.csv	missing=0 empty=0 allow_empty=False	0 missing
+PASS	xref_lanes.csv_node_b_in_nodes.csv	missing=0 empty=0 allow_empty=False	0 missing
+PASS	xref_lanes.csv_region_id_in_regions.csv	missing=0 empty=0 allow_empty=False	0 missing
+PASS	nodes_PT_in_ports	missing=0 kinds=['JUNCTION', 'PORT']	0
+PASS	xref_buildings_output_good_id_in_goods	missing=0 empty=20	0 missing; empty=20
+PASS	xref_buildings_input1_good_id_in_goods	missing=0 empty=32	0 missing; empty=32
+PASS	xref_buildings_input2_good_id_in_goods	missing=0 empty=42	0 missing; empty=42
+PASS	acct_reason_map_present	rows=14 hdr=['reason', 'line_code', 'accrual_kind', 'activity', 'note']	
+PASS	event_defs.csv_data_rows	n=0	fact_only_empty_ok
+PASS	event_script.csv_data_rows	n=0	fact_only_empty_ok
+PASS	unique_goods.csv_good_id	dup_groups=0	0
+PASS	unique_ports.csv_port_id	dup_groups=0	0
+PASS	unique_nodes.csv_node_id	dup_groups=0	0
+PASS	unique_regions.csv_region_id	dup_groups=0	0
+PASS	unique_lanes.csv_lane_id	dup_groups=0	0
+PASS	unique_role_cells.csv_port_id+good_id	dup_groups=0	0
+PASS	unique_opening_workshops.csv_port_id+good_id	dup_groups=0	0
+
+CHECK_COUNT=33
+FAIL_COUNT=0
+PASS_COUNT=33
+PORT_COUNT=16
+GOOD_COUNT=28
+NODE_COUNT=29
+LANE_COUNT=55
+REGION_COUNT=7

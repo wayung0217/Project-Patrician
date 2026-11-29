@@ -1,0 +1,25 @@
+k-import-diff.txt
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+METHOD=worktree_copy_docs_spec_CSV_to_data_import_+_godot_step0_csv_import_all.gd
+GODOT=4.7.2.stable.official.ed1daf0bf
+BASELINE=/tmp/pp-data-baseline/data (pre-import copy of PIN data/)
+REIMPORT=worktree data/ after CSV_IMPORT_ALL ok=true
+IMPORT_LOG:
+BATCH D-08i ok=true written=45 errors=0
+BATCH WP-17 ok=true written=550 errors=0
+BATCH WP-18 ok=true written=132 errors=0
+BATCH opening_population ok=true written=16 errors=0
+BATCH WP-29 ok=true written=91 errors=0
+BATCH WP-34 ok=true written=63 errors=0
+CSV_IMPORT_ALL ok=true
+
+=== diff -rq (exclude data/import staging CSVs; compare .tres + dirs) ===
+
+=== per-.tres content diffs (unified; empty means byte-identical) ===
+
+=== files only in reimport (new tres) ===
+=== files only in baseline (deleted by import) ===
+
+=== SUMMARY ===
+TRES_CONTENT_DIFF_COUNT=0
+CSV_IMPORT_ALL=ok=true

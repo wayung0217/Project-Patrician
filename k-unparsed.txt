@@ -1,0 +1,120 @@
+k-unparsed.txt
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+
+## draft value parse failures / non-PRM rows
+(none)
+
+## draft rows full dump (for audit)
+L2	PRM-SYS00-DAYS_PER_SEASON	kind=int	raw='90'	status=正式 params.json 已有（不覆寫）
+L3	PRM-SYS03-OFFTAKE_WINDOW_DAYS	kind=int	raw='28'	status=試驗值（非正式）
+L4	PRM-SYS04-DAYS_PER_WEEK	kind=int	raw='7'	status=正式 params.json 已有（不覆寫）
+L5	PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT	kind=int	raw='4'	status=試驗值（非正式）
+L6	PRM-SYS05-START_CASH	kind=int	raw='150000'	status=試驗值（非正式）
+L7	PRM-SYS06-JIN_PER_DAN	kind=int	raw='100'	status=正式 params.json 已有（不覆寫）
+L8	PRM-SYS06-PPM_SCALE	kind=int	raw='1000000'	status=正式 params.json 已有（不覆寫）
+L9	PRM-SYS06-RATE_SCALE	kind=int	raw='100'	status=正式 params.json 已有（不覆寫）
+L10	PRM-SYS06-WEIGHT_SUM	kind=int	raw='100'	status=正式 params.json 已有（不覆寫）
+L11	PRM-SYS07-ACADEMY_MULT	kind=json	raw='[1000,1500,2000]'	status=規格值
+L12	PRM-SYS07-ALMS_FLOOR	kind=json	raw='[50,100,180]'	status=規格值
+L13	PRM-SYS07-HOUSEHOLD_SIZE	kind=int	raw='4'	status=規格值
+L14	PRM-SYS07-HOUSE_CAPACITY	kind=int	raw='100'	status=規格值
+L15	PRM-SYS07-LAMBDA_RING	kind=float	raw='0.35'	status=規格值
+L16	PRM-SYS07-LOOK_MANSION_RICH	kind=int	raw='500'	status=規格值
+L17	PRM-SYS07-LOOK_TILE_MID	kind=int	raw='400'	status=規格值
+L18	PRM-SYS07-PF1_RATE_WK	kind=int	raw='50000'	status=規格值
+L19	PRM-SYS07-PF2_RATE_WK	kind=int	raw='10000'	status=規格值
+L20	PRM-SYS07-PF3_RATE_WK	kind=int	raw='5000'	status=規格值
+L21	PRM-SYS07-PF4_RATE_WK	kind=int	raw='20000'	status=規格值
+L22	PRM-SYS07-PF5_RATE_WK	kind=int	raw='20000'	status=規格值
+L23	PRM-SYS07-PF6_BEGGAR_RATE_WK	kind=int	raw='60000'	status=試驗值（非正式）
+L24	PRM-SYS07-PF6_RATE_WK	kind=int	raw='30000'	status=規格值
+L25	PRM-SYS07-RATE_SCALE	kind=int	raw='1000000'	status=規格值
+L26	PRM-SYS07-SAT_DOWN_MAX	kind=int	raw='400'	status=規格值
+L27	PRM-SYS07-SAT_IN_MIN	kind=int	raw='400'	status=規格值
+L28	PRM-SYS07-SAT_MAX_STEP	kind=int	raw='10'	status=試驗值（非正式）
+L29	PRM-SYS07-SAT_OUT_MAX	kind=int	raw='300'	status=規格值
+L30	PRM-SYS07-SAT_SCALE	kind=int	raw='1000'	status=規格值
+L31	PRM-SYS07-SAT_UP1_MIN	kind=int	raw='600'	status=規格值
+L32	PRM-SYS07-SAT_UP2_MIN	kind=int	raw='700'	status=規格值
+L33	PRM-SYS07-TEMPLE_BONUS	kind=json	raw='[20,40,70]'	status=規格值
+L34	PRM-SYS07-TIER2_MIN_ACTIVE	kind=int	raw='2'	status=規格值
+L35	PRM-SYS07-TIER3_MIN_ACTIVE	kind=int	raw='1'	status=規格值
+L36	PRM-SYS07-UNEMPLOYED_CAP_PPM	kind=int	raw='100000'	status=試驗值（非正式）
+L37	PRM-SYS07-UP1_STREAK_DAYS	kind=int	raw='28'	status=規格值
+L38	PRM-SYS07-UP2_STREAK_DAYS	kind=int	raw='56'	status=規格值
+L39	PRM-SYS08-ACC_SCALE	kind=int	raw='1000000'	status=規格值
+L40	PRM-SYS08-ARMS_PER_SOLDIER_WK	kind=float	raw='0.01'	status=試驗值（非正式）
+L41	PRM-SYS08-BASE_LAND_LI	kind=int	raw='212000'	status=規格值
+L42	PRM-SYS08-BUILD_CASH_LI	kind=json	raw='{"RESIDENCE":100000,"WAREHOUSE":80000,"IND1":150000,"IND2":200000,"IND3":300000,"PUBLIC":500000,"KONTOR":500000}'	status=規格值
+L43	PRM-SYS08-BUILD_DAYS	kind=json	raw='{"RESIDENCE":28,"WAREHOUSE":21,"IND1":42,"IND2":56,"IND3":70,"PUBLIC":84,"KONTOR":84}'	status=規格值
+L44	PRM-SYS08-BUILD_MAT	kind=json	raw='{"RESIDENCE":{"GD-003":40,"GD-004":50},"WAREHOUSE":{"GD-003":50,"GD-004":30},"IND1":{"GD-003":60,"GD-004":40},"IND2":{"GD-003":80,"GD-004":100},"IND3":{"GD-003":100,"GD-004":150,"GD-021":10},"PUBLIC":{"GD-003":150,"GD-004":250},"KONTOR":{"GD-003":150,"GD-004":250}}'	status=規格值
+L45	PRM-SYS08-CLASS_SPEND_LI	kind=json	raw='{"POOR":568,"CITIZEN":1561,"RICH":3372}'	status=規格值
+L46	PRM-SYS08-COMPENSATION_WEEKS	kind=int	raw='52'	status=規格值
+L47	PRM-SYS08-DEMAND_BASIS	kind=int	raw='2'	status=規格值（D-103 定案）
+L48	PRM-SYS08-GARRISON	kind=json	raw='[50,150,400]'	status=規格值
+L49	PRM-SYS08-HOUSING_SHARE	kind=float	raw='0.15'	status=規格值
+L50	PRM-SYS08-KONTOR_CAP	kind=json	raw='[2000,3500,5000]'	status=規格值
+L51	PRM-SYS08-KONTOR_PLOTS	kind=int	raw='5'	status=規格值
+L52	PRM-SYS08-KONTOR_UPGRADE	kind=json	raw='[{"CASH_LI":0,"DAYS":1,"GD-003":0},{"CASH_LI":0,"DAYS":1,"GD-003":0}]'	status=占位（非設計值）
+L53	PRM-SYS08-LAND_RENT_RATE_YEAR	kind=float	raw='0.06'	status=規格值
+L54	PRM-SYS08-LEVY_RATE	kind=int	raw='0'	status=試驗值（非正式）
+L55	PRM-SYS08-LEVY_THRESHOLD_SEASONS	kind=int	raw='4'	status=占位（非設計值）
+L56	PRM-SYS08-MGMT_FEE	kind=float	raw='0.3'	status=規格值
+L57	PRM-SYS08-OPENING_MIN_WORKSHOPS	kind=int	raw='1'	status=規格值
+L58	PRM-SYS08-OUTPUT_PER_WORKER_K	kind=float	raw='1.83'	status=規格值
+L59	PRM-SYS08-POP_UNIT	kind=int	raw='1000'	status=規格值
+L60	PRM-SYS08-POWDER_PER_SOLDIER_WK	kind=float	raw='0.01'	status=試驗值（非正式）
+L61	PRM-SYS08-RECIPE_KEEP_N	kind=float	raw='0.6'	status=規格值
+L62	PRM-SYS08-RING_ALPHA	kind=float	raw='0.25'	status=規格值
+L63	PRM-SYS08-SCARCITY_FLOOR	kind=float	raw='0.15'	status=規格值
+L64	PRM-SYS08-TRANSFER_PREMIUM	kind=float	raw='0.25'	status=規格值
+L65	PRM-SYS08-UPGRADE_PER_CAPITA	kind=json	raw='[{"CASH_LI":10000,"GD-003":0.3,"GD-004":0.5},{"CASH_LI":40000,"GD-003":1,"GD-004":1.5,"GD-021":0.1}]'	status=規格值
+L66	PRM-SYS08-VACANCY_GRACE_DAYS	kind=int	raw='84'	status=規格值
+L67	PRM-SYS08-VACANCY_RATE	kind=json	raw='[0.20,0.35,0.50]'	status=規格值
+L68	PRM-SYS08-WAGE_BASE_LI	kind=int	raw='2500'	status=規格值
+L69	PRM-SYS08-WAGE_SHARE_W	kind=int	raw='1'	status=規格值
+L70	PRM-SYS08-WAREHOUSE_CAP	kind=int	raw='1000'	status=規格值
+L71	PRM-SYS08-ZONE_OPEN_COST_LI	kind=json	raw='[2000000,4000000,6000000,8000000]'	status=試驗值（非正式）
+L72	PRM-SYS08-ZONE_SAT_DAYS	kind=int	raw='28'	status=試驗值（非正式）
+L73	PRM-SYS08-ZONE_SAT_MIN	kind=int	raw='600'	status=試驗值（非正式）
+L74	PRM-SYS13-BUILD_DAYS	kind=json	raw='{"SH-01":1,"SH-02":1,"SH-03":1,"SH-04":1}'	status=占位（非設計值）
+L75	PRM-SYS13-BUILD_MATERIALS	kind=json	raw='{"SH-01":{"GD-003":0,"GD-017":0,"GD-021":0},"SH-02":{"GD-003":0,"GD-017":0,"GD-021":0},"SH-03":{"GD-003":0,"GD-017":0,"GD-021":0},"SH-04":{"GD-003":0,"GD-017":0,"GD-021":0}}'	status=占位（非設計值）
+L76	PRM-SYS13-CAPACITY	kind=json	raw='{"SH-01":1,"SH-02":1,"SH-03":1,"SH-04":1}'	status=占位（非設計值）
+L77	PRM-SYS13-CREW	kind=json	raw='{"SH-01":1,"SH-02":1,"SH-03":1,"SH-04":1}'	status=占位（非設計值）
+L78	PRM-SYS13-CREW_WAGE_WK	kind=int	raw='0'	status=占位（非設計值）
+L79	PRM-SYS13-PRICE_CASH	kind=json	raw='{"SH-01":0,"SH-02":0,"SH-03":0,"SH-04":0}'	status=占位（非設計值）
+L80	PRM-SYS13-REPAIR_RATE_SEASON	kind=int	raw='0'	status=占位（非設計值）
+L81	PRM-SYS13-SALVAGE_RATE	kind=float	raw='0.5'	status=規格值
+L82	PRM-SYS13-TICKS_PER_WAYPOINT	kind=json	raw='{"SH-01":1,"SH-02":1,"SH-03":1,"SH-04":1}'	status=占位（非設計值）
+L83	PRM-SYS13-YARD_CONCURRENT	kind=json	raw='[1,2,3]'	status=規格值
+L84	PRM-SYS15-WEEKS_SCALE	kind=int	raw='100'	status=試驗值（非正式）
+L85	PRM-SYS15-WINDOW_DAYS	kind=int	raw='28'	status=試驗值（非正式）
+L86	PRM-SYS15-DECAY_DAYS	kind=int	raw='28'	status=試驗值（非正式）
+L87	PRM-SYS15-DIVERGENCE_LO_PPM	kind=int	raw='100000'	status=試驗值（非正式）
+L88	PRM-SYS15-DIVERGENCE_HI_PPM	kind=int	raw='300000'	status=試驗值（非正式）
+L89	PRM-SYS15-DIRECTION_DEADBAND_PPM	kind=int	raw='20000'	status=試驗值（非正式）
+L90	PRM-SYS15-PUBLIC_DELAY_TICKS	kind=int	raw='24'	status=試驗值（非正式）
+L91	PRM-SYS08-ZONE_POP_MIN	kind=json	raw='[0,1500,2000,3000,4000]'	status=試驗值（非正式）
+L92	PRM-SYS08-ZONE_OPEN_COST_LI	kind=json	raw='[0,5000000,10000000,20000000,40000000]'	status=試驗值（非正式）
+L93	PRM-SYS08-ZONE_USED_MIN_PPM	kind=int	raw='700000'	status=試驗值（非正式）
+L94	PRM-SYS00-WARMUP_DAYS	kind=int	raw='0'	status=試驗值（非正式）
+L95	PRM-SYS08-CITY_HOUSING_RESERVE_MULT	kind=int	raw='2'	status=試驗值（非正式）
+L96	PRM-SYS08-CITY_HOUSING_MAX_PER_SEASON	kind=int	raw='1'	status=試驗值（非正式）
+L97	PRM-SYS16-DETAIL_FEE_LI	kind=int	raw='1000'	status=試驗值（非正式）
+L98	PRM-SYS15-BROKER_MIN_TIER_BY_LADDER	kind=json	raw='[2,2,2]'	status=試驗值（非正式）
+L99	PRM-SYS17-TOP_N_PRECISE	kind=int	raw='3'	status=試驗值（非正式）
+
+## 03_Systems value candidates that failed parse (known keys)
+
+DRAFT_ROW_COUNT=98
+DRAFT_UNPARSED_COUNT=0
+PARAMS_KEY_COUNT=26
+SCHEMA_KEY_COUNT=129
+SCENARIO_COUNT=8
+DIFF_ROW_COUNT=310
+CONTAINS_ZONE_OPEN_COST_LI=1
+CONTAINS_ZONE_POP_MIN=1
+CONTAINS_PUBLIC_DELAY_TICKS=1
+CONTAINS_2000000=1
+CONTAINS_2500=1
+CONTAINS_known_old=1

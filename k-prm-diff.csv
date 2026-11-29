@@ -1,0 +1,5 @@
+k-prm-diff.csv
+SPLIT=yes PARTS=2 DATA_ROWS_TOTAL=310
+NOTE=single file exceeded 40KB; parts k-prm-diff-1.csv …
+PART1=k-prm-diff-1.csv ROWS=288 BYTES=39191
+PART2=k-prm-diff-2.csv ROWS=22 BYTES=4047
