@@ -1,0 +1,32 @@
+base-c6.txt
+C6 probe-off (base-1797 M1B_FLOW_1796=0) vs INT (int-1797) seed1 days90
+sans elapsed_ms for summary.csv
+SMOKE_RUN=46274862223
+
+season_ports.csv equal=True off_sha=6f1ec8a62a9fcad27cde8288a593369eb36d20d8f9167ef0709f711cef026b15 off_bytes=4727 int_sha=6f1ec8a62a9fcad27cde8288a593369eb36d20d8f9167ef0709f711cef026b15 int_bytes=4727
+season_cells.csv equal=True off_sha=8b87e8ba6ad71a8e26863e41ef81e7d5c9dd91c39a5abdd831780df8930729ae off_bytes=22940 int_sha=8b87e8ba6ad71a8e26863e41ef81e7d5c9dd91c39a5abdd831780df8930729ae int_bytes=22940
+trader_summary.csv equal=True off_sha=d032570be1e088b4f5728947fbaa01182bb7ba80e48d974fc65cbdd83bbb0d56 off_bytes=4165 int_sha=d032570be1e088b4f5728947fbaa01182bb7ba80e48d974fc65cbdd83bbb0d56 int_bytes=4165
+obs_ext.csv equal=True off_sha=03fe2f27fc38c62c16911064754a47774bddf80b5e1d1321c392e5a339ab852b off_bytes=75 int_sha=03fe2f27fc38c62c16911064754a47774bddf80b5e1d1321c392e5a339ab852b int_bytes=75
+summary.csv sans_elapsed_ms equal=True off_sha=52e299285dec9dd337fcd6e62e4386b4ed48844a95d1393c32a894e732b67ce4 int_sha=52e299285dec9dd337fcd6e62e4386b4ed48844a95d1393c32a894e732b67ce4
+summary.csv full equal=False off_sha=5b2d1a700dc172fe81368d8faf3890492a63e7389548245cf0615c203456fddc int_sha=bcc8333f59fea229d1f41cfeecdd4b22e2aab854177864795a59e71970555886
+
+## y-replay smoke-d90-s1 (probe on)
+y-replay_lines=60
+equal_no_or_fail_count=0
+conservation_equal_no=0
+--- y-state ---
+day=90
+season_index=0
+seasons_closed=1
+sum_all_balances=0
+check_conservation_rc=0
+cash_delta_all=0
+frm_sys05_01_post_ok=3824
+frm_sys05_01_post_fail=0
+cash_by_reason_keys=7
+goods_by_reason_keys=125
+balance_rows=67
+city_rows=16
+dormant_rows=0
+
+C6_PASS=True

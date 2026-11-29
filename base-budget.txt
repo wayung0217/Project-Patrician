@@ -1,0 +1,58 @@
+base-budget.txt
+PACK=overnight-17-97-BASE
+LANE=BASE
+ASOF_HKT=2026-11-29 23:15 Asia/Hong_Kong
+SMOKE_RUN=https://github.com/wayung0217/Project-Patrician/actions/runs/46274862223
+SMOKE_CONCLUSION=success 4/4
+COMMAND=./godot --headless --path . -s res://sim/sim_runner.gd -- --scenario <json> --inline --season-progress --day-progress --days <N> --out-dir <out>
+MAX_PARALLEL=2
+TIMEOUT_MIN=345
+C6_PASS=True
+
+## smoke facts
+smoke-1d seed1 probe=1 duration_s=62 elapsed_ms=61084 cpu=AMD EPYC 9V74 80-Core Processor
+smoke-90d seed1 probe=1 duration_s=505 elapsed_ms=503685 cpu=AMD EPYC 9V45 96-Core Processor
+c6-off-90d seed1 probe=0 duration_s=515 cpu=AMD EPYC 9V45 96-Core Processor
+c6-int-90d seed1 probe=0 duration_s=882 cpu=AMD EPYC 7763 64-Core Processor
+
+## s_per_day from smoke-90d (wall duration_s)
+s_per_day_wall=5.611111111111111
+s_per_day_elapsed_ms=5596.5
+NOTE=do not cross-CPU compare (C8/B-11)
+
+## Tier-1 estimate (seeds 1-8 × days 360 × probe on)
+jobs=8
+est_s_per_job=2019.9999999999998
+est_job_hours_sum=4.488888888888889
+est_wall_hours_max_parallel_2=2.2444444444444445
+est_min_per_job=33.666666666666664
+CUT=none (within 345)
+
+## Tier-2 estimate (seeds 1,2 × days 1800)
+jobs=2
+est_s_per_job=10099.999999999998
+est_min_per_job=168.33333333333331
+est_job_hours_sum=5.61111111111111
+est_wall_hours_max_parallel_2=2.8055555555555554
+TIER2_DAYS=1800
+TIER2_DAYS_REASON=est_min_per_job 168.3 < 345
+
+## total
+total_jobs_after_smoke=10
+total_est_job_hours=10.1
+total_est_wall_hours_mp2≈5.05
+ARM_CUT=none
+SEED_TAIL_CUT=none
+
+## Tier-1 actual (run 46277620616)
+actual_duration_s_by_seed=1:2635,2:2611,3:1865,4:2729,5:2600,6:1851,7:2783,8:2055
+actual_mean_s_per_day=6.642013888888889
+actual_max_s_per_day=7.730555555555555
+actual_job_hours_sum=5.313611111111111
+NOTE=do not cross-CPU compare
+
+## Tier-2 re-estimate from Tier-1 max s/day
+TIER2_DAYS=1800
+est_max_min_per_job=231.91666666666666
+est_mean_min_per_job=199.26041666666666
+TIER2_DAYS_REASON=max est 231.9 < 345; keep 1800

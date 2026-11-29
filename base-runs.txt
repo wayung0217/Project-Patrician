@@ -1,0 +1,21 @@
+base-runs.txt
+PACK=overnight-17-97-BASE
+TIER1_RUN=46277620616
+URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46277620616
+STATUS=success
+HEAD=92b700d4bc908ee47e1dbf8a42140194fe621007
+MAX_PARALLEL=2
+TIMEOUT_MIN=345
+RETRIES=0
+COMMAND=./godot --headless --path . -s res://sim/sim_runner.gd -- --scenario <json> --inline --season-progress --day-progress --days 360 --out-dir <out>
+PROBE=M1B_FLOW_1796=1
+
+seed,job,conclusion,duration_s,elapsed_ms,cpu_model,s_per_day_wall
+1,t1-d360-s1,success,2635,2634178,AMD EPYC 7763 64-Core Processor,7.319444444444445
+2,t1-d360-s2,success,2611,2609578,AMD EPYC 7763 64-Core Processor,7.252777777777778
+3,t1-d360-s3,success,1865,1863538,AMD EPYC 9V74 80-Core Processor,5.180555555555555
+4,t1-d360-s4,success,2729,2727838,AMD EPYC 7763 64-Core Processor,7.580555555555556
+5,t1-d360-s5,success,2600,2599007,AMD EPYC 7763 64-Core Processor,7.222222222222222
+6,t1-d360-s6,success,1851,1850205,Intel(R) Xeon(R) 6975P-C,5.141666666666667
+7,t1-d360-s7,success,2783,2781729,AMD EPYC 7763 64-Core Processor,7.730555555555555
+8,t1-d360-s8,success,2055,2053719,INTEL(R) XEON(R) PLATINUM 8573C,5.708333333333333
