@@ -1,7 +1,7 @@
 orphan_push.log
 === orphan push review/overnight-17-96-L 2026-11-29 13:40:07 Asia/Hong_Kong ===
 orphan_sha.txt=ba02ba242682f78334209784ae1e22d160e85793
-branch_tip=ba02ba242682f78334209784ae1e22d160e85793
+branch_tip=PENDING
 === git ls-tree -r -l ===
 100644 blob d8f9baee6d6cba1996b7d143e8c447e7742184e8    1295	l-c04.txt
 100644 blob 18d13027d61289c4989353032645a678fd8f3ead    8860	l-c07.txt
@@ -15,7 +15,10 @@ branch_tip=ba02ba242682f78334209784ae1e22d160e85793
 100644 blob bce8df23b40b26c65eb8b9626c7c7dec792940d7    2429	l-method.txt
 100644 blob 266d8d96797a6513d193d6068a9b7f653404b6d9     855	l-summary.txt
 100644 blob 034458fae8d85d56a6b55a5b87493dc3aefeb108     674	lane.txt
+100644 blob c979d5c366a9415e2b5bebd73ea93eae6dcc2c4c     972	ls-tree.txt
+100644 blob 299d3f75713a4586e332f16229739b90a40bee34    1319	orphan_push.log
+100644 blob ffb292a2ce84c09453fc3afc19ed607d1fffba74      41	orphan_sha.txt
 100644 blob 3186c0f13c8adb061834cc0cbe0b441765455bce    3328	report.md
 NO_PR=yes
 NO_MERGE=yes
-NOTE=B-6: orphan_sha.txt=ba02ba242682f78334209784ae1e22d160e85793. FILES_TOTAL=13 (pre-meta).
+NOTE=B-6: orphan_sha.txt=ba02ba242682f78334209784ae1e22d160e85793 matches orphan_sha.txt. FILES_TOTAL=16.
