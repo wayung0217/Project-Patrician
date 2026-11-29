@@ -134,7 +134,7 @@ docs/spec 情境（2.1 內）:
 
 - Branch: `review/overnight-17-94-M`
 - orphan_sha (payload): `e14c7262ccb9273cf5ce9fbf491feafc7d2564f0`
-- orphan_tip: `4b7e319787b79fb756d377ba8c0474d5a5f1ab71`
+- orphan_tip: `3027d357d8a9dab626a11ab5cfe4c09fbd14320c`
 - orphan_push.log present; FILES_TOTAL=15
 - URL: https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-94-M
 
