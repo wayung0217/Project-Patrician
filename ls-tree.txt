@@ -1,4 +1,5 @@
 ls-tree.txt
+FILES_TOTAL.txt
 artifacts/base-scorecard-INT-73a8c89.csv
 artifacts/c6/c6-equal.txt
 artifacts/c6/c6-int/combos.csv
@@ -450,6 +451,10 @@ artifacts/tier1/R2-d360-s8/timing.txt
 artifacts/tier1/R2-d360-s8/trader_summary.csv
 failed-runs.txt
 lane.txt
+ls-tree.txt
+orphan_push.log
+orphan_sha.txt
+orphan_tip.txt
 paired.csv
 report.md
 rule-budget.txt
