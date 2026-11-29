@@ -106,5 +106,8 @@ failed-runs.txt=none; retries=0.
 ## Orphan / cleanup
 
 - Orphan: `review/overnight-17-94-DS`
-- Temp branches deleted after pack: `integ-dm-1794`, `integ-dmx-1794`
+- orphan_sha (payload)=`64af49260354e8923f47b9893407e0436fd39562`
+- orphan_tip=`72c04ab8a47a641408523c08cf778917b18a3b7d`
+- URL: https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-94-DS
+- Temp branches deleted after pack: `integ-dm-1794`, `integ-dmx-1794` (ls-remote empty)
 - PR branches NOT deleted: fix-draft-1794-d / ship-mix-1794-m / a1-explore-1794-x
