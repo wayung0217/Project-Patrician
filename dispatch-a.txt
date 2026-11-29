@@ -1,0 +1,14 @@
+METHOD=push det-1796-dt (workflow a first; b after a completes)
+WORKFLOW=.github/workflows/det-1796-dt-a.yml
+REF=det-1796-dt @ 9a53c510bbc695cd5b16d6ca09a921e9b91b92b0
+PRODUCT_BASE=25a398492fa568a223fb4802adbb4f15bc40bcbb
+PRODUCT_TREE=adc21ebce033a02bd00f5225dca1d5a717fe0dc9
+TRADER_REGISTRY_BLOB=bdb1601f212a2f286033596cddc2d0fbd5a1819c
+JOB=a1 days=360 seed=1
+COMMAND_PATTERN=17-93 L: ./godot --headless --path . -s res://sim/sim_runner.gd -- --scenario <json> --inline --season-progress --day-progress --days <N> --out-dir <out>
+NO_FORCE_PUSH=yes
+NO_CODE_PARAM_CHANGE=yes
+NO_TOUCH_17-94_17-95=yes
+ASOF_UTC=2026-11-29T05:19:38Z
+ASOF_HKT=2026-11-29 13:19:38 Asia/Hong_Kong
+RUN_A=46228658933

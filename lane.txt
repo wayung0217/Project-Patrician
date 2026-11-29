@@ -1,0 +1,11 @@
+LANE=DET
+NAME=DETERMINISM
+PREFIX=L-甲
+PACK=overnight-17-96-DET
+ORPHAN=review/overnight-17-96-DET
+BRANCH=det-1796-dt
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+WORKFLOWS=det-1796-dt-a.yml then det-1796-dt-b.yml (separate runs)
+RUN_A=46228658933
+RUN_B=46229564015
+NO_PR=yes

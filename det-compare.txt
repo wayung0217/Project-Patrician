@@ -1,0 +1,59 @@
+DET3 strip rules (documented):
+  summary.csv: drop column elapsed_ms
+  other CSVs (season_ports/season_cells/trader_summary/obs_ext/combos): no timing/timestamp columns in headers → strip=none
+  progress_snip.log / PROGRESS lines in progress_timed: drop fields elapsed= and eta= (timing)
+  progress_timed.txt: drop filename banner; strip ISO timestamp prefix; START keep days= seed= only (drop utc/epoch/commit/job/variant labels); strip elapsed=/eta= on PROGRESS lines
+  (iv) season1 = season_index==0; progress first 90d = DAY_PROGRESS day<=90 with total=NORM
+  no tuning
+
+
+## i_a1_vs_b1
+  summary.csv: byte_identical=True left_sha16=bebd1f131b508255 right_sha16=bebd1f131b508255 left_bytes=297 right_bytes=297 strip=strip_cols=elapsed_ms diff_lines=0 first_diff_line=None
+  season_ports.csv: byte_identical=True left_sha16=f03e27e62acc24df right_sha16=f03e27e62acc24df left_bytes=17976 right_bytes=17976 strip=strip=none diff_lines=0 first_diff_line=None
+  season_cells.csv: byte_identical=True left_sha16=e1871f22282cc73b right_sha16=e1871f22282cc73b left_bytes=88200 right_bytes=88200 strip=strip=none diff_lines=0 first_diff_line=None
+  trader_summary.csv: byte_identical=True left_sha16=59a874b9e76aff4e right_sha16=59a874b9e76aff4e left_bytes=11740 right_bytes=11740 strip=strip=none diff_lines=0 first_diff_line=None
+  obs_ext.csv: byte_identical=True left_sha16=03fe2f27fc38c62c right_sha16=03fe2f27fc38c62c left_bytes=75 right_bytes=75 strip=strip=none diff_lines=0 first_diff_line=None
+  combos.csv: byte_identical=True left_sha16=af25e1bb118e2ba8 right_sha16=af25e1bb118e2ba8 left_bytes=338 right_bytes=338 strip=strip=none diff_lines=0 first_diff_line=None
+  progress_snip.log: byte_identical=True left_sha16=026d3bc3146e644e right_sha16=026d3bc3146e644e left_bytes=374 right_bytes=374 strip=strip=elapsed/eta fields diff_lines=0 first_diff_line=None
+  day_progress_all.log: byte_identical=True left_sha16=905826e05c6b5d70 right_sha16=905826e05c6b5d70 left_bytes=11052 right_bytes=11052 strip=strip=none diff_lines=0 first_diff_line=None
+  progress_timed.txt: byte_identical=False left_sha16=eecd4ca780c2aad0 right_sha16=78d3372ff2d64847 left_bytes=11779 right_bytes=11779 strip=strip=ISO-ts + START utc/epoch/commit/job/variant + elapsed/eta diff_lines=1 first_diff_line=372
+  PAIR_FIRST_DIFF_FILE=progress_timed.txt PAIR_FIRST_DIFF_LINE=372 PAIR_TOTAL_DIFF_LINES=1
+
+## ii_a1_vs_b2
+  summary.csv: byte_identical=True left_sha16=bebd1f131b508255 right_sha16=bebd1f131b508255 left_bytes=297 right_bytes=297 strip=strip_cols=elapsed_ms diff_lines=0 first_diff_line=None
+  season_ports.csv: byte_identical=True left_sha16=f03e27e62acc24df right_sha16=f03e27e62acc24df left_bytes=17976 right_bytes=17976 strip=strip=none diff_lines=0 first_diff_line=None
+  season_cells.csv: byte_identical=True left_sha16=e1871f22282cc73b right_sha16=e1871f22282cc73b left_bytes=88200 right_bytes=88200 strip=strip=none diff_lines=0 first_diff_line=None
+  trader_summary.csv: byte_identical=True left_sha16=59a874b9e76aff4e right_sha16=59a874b9e76aff4e left_bytes=11740 right_bytes=11740 strip=strip=none diff_lines=0 first_diff_line=None
+  obs_ext.csv: byte_identical=True left_sha16=03fe2f27fc38c62c right_sha16=03fe2f27fc38c62c left_bytes=75 right_bytes=75 strip=strip=none diff_lines=0 first_diff_line=None
+  combos.csv: byte_identical=True left_sha16=af25e1bb118e2ba8 right_sha16=af25e1bb118e2ba8 left_bytes=338 right_bytes=338 strip=strip=none diff_lines=0 first_diff_line=None
+  progress_snip.log: byte_identical=True left_sha16=026d3bc3146e644e right_sha16=026d3bc3146e644e left_bytes=374 right_bytes=374 strip=strip=elapsed/eta fields diff_lines=0 first_diff_line=None
+  day_progress_all.log: byte_identical=True left_sha16=905826e05c6b5d70 right_sha16=905826e05c6b5d70 left_bytes=11052 right_bytes=11052 strip=strip=none diff_lines=0 first_diff_line=None
+  progress_timed.txt: byte_identical=False left_sha16=eecd4ca780c2aad0 right_sha16=9a75427c88133bc4 left_bytes=11779 right_bytes=11779 strip=strip=ISO-ts + START utc/epoch/commit/job/variant + elapsed/eta diff_lines=1 first_diff_line=372
+  PAIR_FIRST_DIFF_FILE=progress_timed.txt PAIR_FIRST_DIFF_LINE=372 PAIR_TOTAL_DIFF_LINES=1
+
+## iii_a1_vs_17-92-P_A0_d360_s1
+  summary.csv: byte_identical=True left_sha16=bebd1f131b508255 right_sha16=bebd1f131b508255 left_bytes=297 right_bytes=297 strip=strip_cols=elapsed_ms diff_lines=0 first_diff_line=None
+  season_ports.csv: byte_identical=True left_sha16=f03e27e62acc24df right_sha16=f03e27e62acc24df left_bytes=17976 right_bytes=17976 strip=strip=none diff_lines=0 first_diff_line=None
+  season_cells.csv: byte_identical=True left_sha16=e1871f22282cc73b right_sha16=e1871f22282cc73b left_bytes=88200 right_bytes=88200 strip=strip=none diff_lines=0 first_diff_line=None
+  trader_summary.csv: byte_identical=True left_sha16=59a874b9e76aff4e right_sha16=59a874b9e76aff4e left_bytes=11740 right_bytes=11740 strip=strip=none diff_lines=0 first_diff_line=None
+  obs_ext.csv: byte_identical=True left_sha16=03fe2f27fc38c62c right_sha16=03fe2f27fc38c62c left_bytes=75 right_bytes=75 strip=strip=none diff_lines=0 first_diff_line=None
+  combos.csv: byte_identical=True left_sha16=af25e1bb118e2ba8 right_sha16=af25e1bb118e2ba8 left_bytes=338 right_bytes=338 strip=strip=none diff_lines=0 first_diff_line=None
+  progress_snip.log: byte_identical=False left_sha16=026d3bc3146e644e right_sha16=49d6b41e92983221 left_bytes=374 right_bytes=399 strip=strip=elapsed/eta fields diff_lines=5 first_diff_line=1
+  progress_timed.txt: byte_identical=False left_sha16=eecd4ca780c2aad0 right_sha16=bdffad0efefdf63f left_bytes=11779 right_bytes=32238 strip=strip=ISO-ts + START utc/epoch/commit/job/variant + elapsed/eta diff_lines=811 first_diff_line=6
+  day_progress_all.log: 缺 left_exists=True right_exists=False ref has no day_progress_all.log (only day_progress_tail.log)
+  PAIR_FIRST_DIFF_FILE=progress_snip.log PAIR_FIRST_DIFF_LINE=1 PAIR_TOTAL_DIFF_LINES=816
+
+## iv_b3_vs_a1_season1
+  season_ports.csv#season_index==0: byte_identical=True left_sha16=2733ff61c5af7103 right_sha16=2733ff61c5af7103 left_bytes=4741 right_bytes=4741 strip=filter season_index==0 diff_lines=0 first_diff_line=None
+  season_cells.csv#season_index==0: byte_identical=True left_sha16=138f431a7e2139e2 right_sha16=138f431a7e2139e2 left_bytes=22685 right_bytes=22685 strip=filter season_index==0 diff_lines=0 first_diff_line=None
+  trader_summary.csv#season_index==0: byte_identical=True left_sha16=aad976b783c038c8 right_sha16=aad976b783c038c8 left_bytes=3131 right_bytes=3131 strip=filter season_index==0 diff_lines=0 first_diff_line=None
+  PAIR_RESULT=identical_after_strip
+
+## iv_b3_vs_a1_progress_first90d
+  progress_timed.txt#DAY_PROGRESS_day<=90_totalNORM: byte_identical=True left_sha16=c883c5f2d158ed5c right_sha16=c883c5f2d158ed5c left_bytes=2781 right_bytes=2781 strip=ISO-ts+START labels+elapsed/eta; DAY_PROGRESS day<=90; total=NORM diff_lines=0 first_diff_line=None
+  PAIR_RESULT=identical_after_strip
+
+## iv_b3_vs_a1_day_progress_first90d
+  day_progress_all.log#day<=90_totalNORM: byte_identical=True left_sha16=c883c5f2d158ed5c right_sha16=c883c5f2d158ed5c left_bytes=2781 right_bytes=2781 strip=total=NORM; day<=90 diff_lines=0 first_diff_line=None
+  PAIR_RESULT=identical_after_strip
+

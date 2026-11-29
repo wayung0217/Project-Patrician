@@ -1,0 +1,17 @@
+DET first diffs (per pair):
+
+i_a1_vs_b1: FIRST_DIFF file=progress_timed.txt line=372
+  a_sample='sim_runner: copied outputs to /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_det/a1'
+  b_sample='sim_runner: copied outputs to /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_det/b1'
+  note=
+ii_a1_vs_b2: FIRST_DIFF file=progress_timed.txt line=372
+  a_sample='sim_runner: copied outputs to /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_det/a1'
+  b_sample='sim_runner: copied outputs to /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_det/b2'
+  note=
+iii_a1_vs_17-92-P_A0_d360_s1: FIRST_DIFF file=progress_snip.log line=1
+  a_sample='PROGRESS pct=25 all_pct=25 group=1/1 job y=1 q=1 pop=34451 sails_cum=1024'
+  b_sample='PROGRESS pct=25 all_pct=25 group=1/1 Za_G0_A0 y=1 q=1 pop=34451 sails_cum=1024'
+  note=
+iv_b3_vs_a1_season1: FIRST_DIFF=none (all compared files byte_identical after strip)
+iv_b3_vs_a1_progress_first90d: FIRST_DIFF=none (all compared files byte_identical after strip)
+iv_b3_vs_a1_day_progress_first90d: FIRST_DIFF=none (all compared files byte_identical after strip)

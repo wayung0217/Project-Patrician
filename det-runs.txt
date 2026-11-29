@@ -1,0 +1,17 @@
+PACK=overnight-17-96-DET
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+PRODUCT_TREE=adc21ebce033a02bd00f5225dca1d5a717fe0dc9
+TRADER_REGISTRY_BLOB=bdb1601f212a2f286033596cddc2d0fbd5a1819c
+BRANCH=det-1796-dt
+WORKFLOW_A=.github/workflows/det-1796-dt-a.yml head_a=9a53c510bbc695cd5b16d6ca09a921e9b91b92b0
+WORKFLOW_B=.github/workflows/det-1796-dt-b.yml head_b=b80613ce2a949c1089585f762f7e838340e53e7d
+RUN_A=46228658933 conclusion=success url=https://github.com/wayung0217/Project-Patrician/actions/runs/46228658933
+RUN_B=46229564015 conclusion=success url=https://github.com/wayung0217/Project-Patrician/actions/runs/46229564015
+MAX_PARALLEL_B=2
+COMMAND=./godot --headless --path . -s res://sim/sim_runner.gd -- --scenario <json> --inline --season-progress --day-progress --days <N> --out-dir <out>
+a1 days=360 seed=1 duration_s=633 exit=0 cpu=AMD EPYC 9V45 96-Core Processor
+b1 days=360 seed=1 duration_s=1137 exit=0 cpu=AMD EPYC 7763 64-Core Processor variant=same
+b2 days=360 seed=1 duration_s=789 exit=0 cpu=Intel(R) Xeon(R) 6975P-C variant=env
+b3 days=90 seed=1 duration_s=277 exit=0 cpu=AMD EPYC 9V74 80-Core Processor variant=same
+FAILED_RUNS=none
+RETRIES=0

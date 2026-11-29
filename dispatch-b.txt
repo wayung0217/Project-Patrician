@@ -1,0 +1,10 @@
+METHOD=push det-1796-dt (workflow b AFTER a success)
+WORKFLOW=.github/workflows/det-1796-dt-b.yml
+REF=det-1796-dt @ b80613ce2a949c1089585f762f7e838340e53e7d
+PRODUCT_BASE=25a398492fa568a223fb4802adbb4f15bc40bcbb
+JOBS=b1 days=360 same; b2 days=360 env(TZ=Pacific/Auckland LC_ALL=C.UTF-8 alt cwd+user-data); b3 days=90 same
+MAX_PARALLEL=2
+PRIOR_A_RUN=46228658933 success
+ASOF_UTC=2026-11-29T05:32:03Z
+ASOF_HKT=2026-11-29 13:32:03 Asia/Hong_Kong
+RUN_B=46229564015
