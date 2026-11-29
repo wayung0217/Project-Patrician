@@ -1,0 +1,27 @@
+# F3 TD-04 tests (C-13／D-60e)
+FILE=tests/unit/test_csv_import_td04.gd
+9:func test_17_96_F_TD04_expect_int_rejects_float() -> void:
+18:func test_17_96_F_TD04_row_int_zones_fields() -> void:
+23:func test_17_96_F_TD04_row_int_buildings_fields() -> void:
+28:func test_17_96_F_TD04_row_int_opening_workshops_count() -> void:
+33:func test_17_96_F_TD04_row_int_build_queue_fields() -> void:
+38:func test_17_96_F_TD04_row_int_opening_population_fields() -> void:
+43:func test_17_96_F_TD04_row_int_lanes_waypoints() -> void:
+48:func test_17_96_F_TD04_row_int_city_center_public_slots() -> void:
+53:func test_17_96_F_TD04_row_int_opening_public_level() -> void:
+58:func test_17_96_F_TD04_row_int_write_zone_fields() -> void:
+63:func test_17_96_F_TD04_row_int_write_opening_population() -> void:
+68:func test_17_96_F_TD04_row_int_write_sea_node_xy() -> void:
+73:func test_17_96_F_TD04_row_int_write_sea_lane_waypoints() -> void:
+78:func test_17_96_F_TD04_row_int_write_city_center() -> void:
+83:func test_17_96_F_TD04_row_int_write_opening_public() -> void:
+88:func test_17_96_F_TD04_row_int_write_building() -> void:
+93:func test_17_96_F_TD04_row_int_write_opening_workshop() -> void:
+98:func test_17_96_F_TD04_row_int_write_build_step() -> void:
+103:func test_17_96_F_TD04_row_int_write_good() -> void:
+108:func test_17_96_F_TD04_row_int_write_role_cell_and_port() -> void:
+114:func test_17_96_F_TD04_collect_zones_rejects_float_row() -> void:
+130:func test_17_96_F_TD04_collect_opening_population_no_get_default() -> void:
+140:func test_17_96_F_TD04_no_bare_int_row_remain() -> void:
+---
+TEST_FUNC_COUNT=23

@@ -1,0 +1,29 @@
+# F CI — 17-96 F FIX-TD04
+PR_URL=https://github.com/wayung0217/Project-Patrician/pull/110
+PR_BRANCH=fix-td04-1796-f
+PR_TIP=df93b8c58aa23821a2d8e626287ce487f0f958a1
+WORKFLOW_DIFF_FILES=
+NO_WORKFLOW_ON_PR=yes
+CI_STATUS=success
+CI_RUN_URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46228980277
+CI_WORKFLOW=CI
+CI_EVENT=pull_request
+JOBS_TOTAL=10
+JOBS_SUCCESS=7
+JOBS_SKIPPED=3
+JOBS_FAILED=0
+NOTIFICATION_CHECKS=10
+NOTIFICATION_CONCLUSION=success
+--- jobs ---
+success|gut-ui|https://github.com/wayung0217/Project-Patrician/actions/runs/46228980277/job/141240301443
+success|gut-unit (3)|https://github.com/wayung0217/Project-Patrician/actions/runs/46228980277/job/141240301591
+success|golden-30d-compare|https://github.com/wayung0217/Project-Patrician/actions/runs/46228980277/job/141240301619
+success|gut-unit (0)|https://github.com/wayung0217/Project-Patrician/actions/runs/46228980277/job/141240301627
+success|gut-unit (2)|https://github.com/wayung0217/Project-Patrician/actions/runs/46228980277/job/141240301713
+success|gut-unit (1)|https://github.com/wayung0217/Project-Patrician/actions/runs/46228980277/job/141240301741
+skipped|m1b-w4-inline-cmp|https://github.com/wayung0217/Project-Patrician/actions/runs/46228980277/job/141240302475
+skipped|golden-30d-baseline|https://github.com/wayung0217/Project-Patrician/actions/runs/46228980277/job/141240302557
+skipped|m1b-h4-smoke|https://github.com/wayung0217/Project-Patrician/actions/runs/46228980277/job/141240302614
+success|gut-unit-gate|https://github.com/wayung0217/Project-Patrician/actions/runs/46228980277/job/141244004955
+--- runs ---
+success|df93b8c58aa23821a2d8e626287ce487f0f958a1|CI|https://github.com/wayung0217/Project-Patrician/actions/runs/46228980277
