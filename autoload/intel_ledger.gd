@@ -82,6 +82,9 @@ var _last_error: Dictionary = {}
 var _ship_snap: Dictionary = {} ## ship_id:String → Dictionary
 var _own_snap: Dictionary = {} ## owner:String → {origin:String → snap}
 var _rec: Dictionary = {} ## port:String → {pair_key:String → {snapshot, tick_arrived}}
+## 17-97 O2／C-08：_rec[port] pair 鍵的排序視圖；成員隨 _rec 筆數／缺鍵失效，內容仍讀 _rec。
+var _sorted_pairs_port: String = ""
+var _sorted_pairs: Array = []
 var _contact: Dictionary = {} ## actor:String → {port:String → 1}
 var _pending_errors: Array = []
 var _pending_board_signals: Array = [] ## {port_id, tick}
@@ -509,6 +512,8 @@ func _clear_runtime(keep_broker: bool = false) -> void:
 	_ship_snap = {}
 	_own_snap = {}
 	_rec = {}
+	_sorted_pairs_port = ""
+	_sorted_pairs = []
 	_contact = {}
 	_pending_errors = []
 	_pending_board_signals = []
@@ -622,6 +627,25 @@ func _sample_visible(actor_id: StringName, port_id: StringName, tick_arrived: in
 	return _is_broker_qualified(actor_id, port_id)
 
 
+func _sorted_board_pair_keys(port_s: String, board: Dictionary) -> Array:
+	## 17-97 O2／FRM-SYS15-06／C-08：同一港連續 board_for 重用已排序 pair 鍵。
+	## 筆數或缺鍵則重建；樣本內容仍從 board／_rec 讀，測試直接寫 _rec 仍可見。
+	var n: int = board.size()
+	if port_s == _sorted_pairs_port and _sorted_pairs.size() == n:
+		var coherent := true
+		for k_v in _sorted_pairs:
+			if not board.has(k_v):
+				coherent = false
+				break
+		if coherent:
+			return _sorted_pairs
+	var pair_keys: Array = board.keys()
+	pair_keys.sort()
+	_sorted_pairs_port = port_s
+	_sorted_pairs = pair_keys
+	return pair_keys
+
+
 func _visible_samples(
 	actor_id: StringName, port_id: StringName, origin_port: StringName, good_id: StringName
 ) -> Array:
@@ -629,8 +653,7 @@ func _visible_samples(
 	var today: int = Clock.day
 	var board: Dictionary = _rec.get(String(port_id), {})
 	var out: Array = []
-	var pair_keys: Array = board.keys()
-	pair_keys.sort()
+	var pair_keys: Array = _sorted_board_pair_keys(String(port_id), board)
 	for pair_variant in pair_keys:
 		var entry: Dictionary = board[pair_variant]
 		var snap: Dictionary = entry.get(KEY_SNAPSHOT, {})
