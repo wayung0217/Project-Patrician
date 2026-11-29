@@ -1,0 +1,79 @@
+x-scans-e.txt
+=== E1 non-0/1 numeric literals in changed .gd (product) ===
++	## FRM-SYS17-04（D-150）：唯讀——港 P 牙行板上 origin_port＝D 的船報筆數與最新日齡。
++## FRM-SYS17-04（D-150）：explore gap(D) 日內快取（當日散商處理前牙行板；日內不更新）。
++	## FRM-SYS17-04（D-150）：gap(D) 於當日散商處理前快取一次。
++	## FRM-SYS17-04（D-150）：explore 目的港＝gap(D) 最大（同值 port_id 升序）；
++	## 非探索路徑保留；explore（D-150 A1）不再呼叫本函。
++	## FRM-SYS17-04（D-150）：gap(D)＝別港 P 中無 origin＝D 且日齡 < WINDOW 船報的 P 個數。
++	## FRM-SYS17-04（D-150）：讀日內 gap 快取（測試／唯讀）。
++	## FRM-SYS17-04（D-150）：候選 D＝粗篩資格全集；取 gap 最大；貨＝粗篩分最高（同分貨 id 升序）。
+=== E2 cross-module _ member access in product + tests (changed) ===
++	TraderRegistry._clear_runtime()
++	IntelLedger._rec.clear()
++	Clock._tick = 100 * tpd
++	TraderRegistry._clear_runtime()
++	IntelLedger._rec.clear()
++		Clock._tick = 0
++	TraderRegistry._cache_explore_gaps(100)
++	TraderRegistry._gap_day = -1
++	TraderRegistry._gap_by_dest.clear()
++	TraderRegistry._cache_explore_gaps(100)
++	TraderRegistry._cache_explore_gaps(100)
++	TraderRegistry._gap_day = 100
++	TraderRegistry._gap_by_dest = {"PT-05": 3, "PT-02": 7, "PT-04": 7, "PT-01": 2}
++	var picked: String = TraderRegistry._select_dest_by_gap(["PT-01", "PT-02", "PT-04", "PT-05"])
++	assert_eq(TraderRegistry._select_dest_by_gap(["PT-01", "PT-05"]), "PT-05")
++	TraderRegistry._gap_day = 100
++	TraderRegistry._gap_by_dest = {"PT-03": 5, "PT-07": 5, "PT-09": 4}
++	var a: String = TraderRegistry._select_dest_by_gap(["PT-03", "PT-07", "PT-09"])
++	var b: String = TraderRegistry._select_dest_by_gap(["PT-09", "PT-07", "PT-03"])
++	var out: Array = TraderRegistry._precise_candidates_explore_by_gap([], &"PT-01", &"ACT-TR-001")
++	var cold: Array = TraderRegistry._filter_explore_candidates([], &"PT-01")
++	TraderRegistry._gap_day = 100
++	TraderRegistry._gap_by_dest = {"PT-02": 9, "PT-03": 4}
++	var best_d: String = TraderRegistry._select_dest_by_gap(eligible)
++	if not IntelLedger._rec.has(port):
++		IntelLedger._rec[port] = {}
++	(IntelLedger._rec[port] as Dictionary)[pair] = {
+=== E3 int(/round(/roundi( in +lines ===
++			var q2: int = int(c["qty"])
++			var days2: int = int(c["voyage_days"])
++			var buy_cost: int = int(buy_q.get(MarketPricer.KEY_TOTAL_LI, 0))
++				dest2, good2, q2, int(c["mid_li"]), c.get("weeks", 0.0), int(c["weekly"])
++			var n: int = int(st.get("n", 0))
++			var age: int = int(st.get("newest_age_days", -1))
++	return int(_gap_by_dest.get(String(dest), 0))
++	var q2a: int = int(picked_c["qty"])
++	var days2a: int = int(picked_c["voyage_days"])
++	var buy_costa: int = int(buy_qa.get(MarketPricer.KEY_TOTAL_LI, 0))
++		dest2a, good2a, q2a, int(picked_c["mid_li"]), picked_c.get("weeks", 0.0), int(picked_c["weekly"])
++	assert_eq(int(fresh["n"]), 1)
++	assert_eq(int(fresh["newest_age_days"]), 10)
++	assert_eq(int(stale["n"]), 1)
++	assert_eq(int(stale["newest_age_days"]), 90)
++	assert_eq(int(empty["n"]), 0)
++	assert_eq(int(empty["newest_age_days"]), -1)
++	assert_eq(int(picked["qty"]), 2)
+=== E4 await/call_deferred/Timer/randi/randf/Time./OS.get_ticks ===
+無
+=== E5 Dictionary iteration + sort in +lines ===
++	for pair_v in (board_v as Dictionary).keys():
++		for c in top:
++	for p in PortRegistry.all_ids():
++	ports.sort()
++	for d in ports:
++		for p in ports:
++	for ds in eligible_dests:
++	for c0 in coarse:
++	eligible_dests.sort()
++	for c1 in coarse:
+=== E6 FRM/ERR/PRM comment presence on new blocks ===
++	## FRM-SYS17-04（D-150）：唯讀——港 P 牙行板上 origin_port＝D 的船報筆數與最新日齡。
++## FRM-SYS17-04（D-150）：explore gap(D) 日內快取（當日散商處理前牙行板；日內不更新）。
++	## FRM-SYS17-04（D-150）：gap(D) 於當日散商處理前快取一次。
++	## FRM-SYS17-04（D-150）：explore 目的港＝gap(D) 最大（同值 port_id 升序）；
++	## 非探索路徑保留；explore（D-150 A1）不再呼叫本函。
++	## FRM-SYS17-04（D-150）：gap(D)＝別港 P 中無 origin＝D 且日齡 < WINDOW 船報的 P 個數。
++	## FRM-SYS17-04（D-150）：讀日內 gap 快取（測試／唯讀）。
++	## FRM-SYS17-04（D-150）：候選 D＝粗篩資格全集；取 gap 最大；貨＝粗篩分最高（同分貨 id 升序）。

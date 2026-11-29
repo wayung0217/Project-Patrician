@@ -1,0 +1,12 @@
+x-runs.txt
+SIM_RUN=https://github.com/wayung0217/Project-Patrician/actions/runs/46211428089
+SIM_CONCLUSION=success
+SIM_HEAD=6710d1bc309c50c48306f024b4ca708b8d67c4c5
+MATRIX=360×s123 + 3600×s123 = 6/6 success
+
+d360_s1 status=ok duration_s=506 cpu_model=AMD EPYC 9V45 96-Core Processor
+d360_s2 status=ok duration_s=868 cpu_model=AMD EPYC 7763 64-Core Processor
+d360_s3 status=ok duration_s=607 cpu_model=AMD EPYC 9V74 80-Core Processor
+d3600_s1 status=ok duration_s=3967 cpu_model=AMD EPYC 9V45 96-Core Processor
+d3600_s2 status=ok duration_s=4405 cpu_model=Intel(R) Xeon(R) 6975P-C
+d3600_s3 status=ok duration_s=4339 cpu_model=AMD EPYC 9V74 80-Core Processor

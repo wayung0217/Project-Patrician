@@ -1,0 +1,21 @@
+lane.txt
+PACK=overnight-17-94-X
+LANE=X
+ROLE=A1-IMPL
+GRADE=L-丙
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+PR_BRANCH=a1-explore-1794-x
+PR_HEAD=e84ba7c3ca061f630ccce7eb14ab32a1731d28fb
+PR_URL=https://github.com/wayung0217/Project-Patrician/pull/108
+PR_NO_MERGE=yes
+SIM_BRANCH=a1-sim-1794-x
+SIM_RUN_HEAD=6710d1bc309c50c48306f024b4ca708b8d67c4c5
+SIM_RUN=https://github.com/wayung0217/Project-Patrician/actions/runs/46211428089
+SIM_CONCLUSION=success 6/6
+CI_PASS=https://github.com/wayung0217/Project-Patrician/actions/runs/46211530120
+CI_FAIL_THEN_FIX=46211370265 missing .uid → e84ba7c
+X3=PASS byte_identical vs overnight-17-92-P A1 d360 season_ports+trader_summary
+ORIGIN_MAIN_LISTED=e3f84aa7597bf7f7335ef7cdd587f0c76bfae320 (docs only; not merged into lane)
+TRADER_BLOB=b077a19db90de7e4e0a64bfe1dead271e0ad9fc3
+INTEL_BLOB=11b6708ac03053f276852907588d6327e0c22000
+ORPHAN=review/overnight-17-94-X

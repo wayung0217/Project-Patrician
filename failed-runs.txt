@@ -1,0 +1,6 @@
+failed-runs.txt
+1. CI run 46211370265 head=def141e conclusion=failure
+   cause=godot --import dirtied tree; missing tests/unit/test_a1_explore_gap_1794.gd.uid
+   checks=golden-30d-compare,gut-unit(0..3),gut-ui (all import-clean gate)
+   fix=commit uid e84ba7c; PASS_RUN=46211530120 success
+2. a1-sim 46211428089: no failures (6/6 success). retries=0.
