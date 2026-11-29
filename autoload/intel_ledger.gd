@@ -82,6 +82,12 @@ var _last_error: Dictionary = {}
 var _ship_snap: Dictionary = {} ## ship_id:String → Dictionary
 var _own_snap: Dictionary = {} ## owner:String → {origin:String → snap}
 var _rec: Dictionary = {} ## port:String → {pair_key:String → {snapshot, tick_arrived}}
+## 17-97 O2／C-08：_rec[port] pair 鍵的排序視圖；成員隨 _rec 筆數／缺鍵失效，內容仍讀 _rec。
+var _sorted_pairs_port: String = ""
+var _sorted_pairs: Array = []
+## 17-97 O3／C-08：港／貨 id 靜態表（不依市場狀態）；鍵＝String(id)。
+var _port_ids: Dictionary = {}
+var _good_ids: Dictionary = {}
 var _contact: Dictionary = {} ## actor:String → {port:String → 1}
 var _pending_errors: Array = []
 var _pending_board_signals: Array = [] ## {port_id, tick}
@@ -161,6 +167,7 @@ func load_and_validate() -> Array:
 			errors.append(_err(ERR_SYS15_02, PRM_DIV_LO, lo, "DIVERGENCE_LO > HI"))
 	if errors.is_empty():
 		_loaded = true
+		_refresh_id_tables()
 	else:
 		_loaded = false
 		_emit_errors(errors)
@@ -509,6 +516,10 @@ func _clear_runtime(keep_broker: bool = false) -> void:
 	_ship_snap = {}
 	_own_snap = {}
 	_rec = {}
+	_sorted_pairs_port = ""
+	_sorted_pairs = []
+	_port_ids = {}
+	_good_ids = {}
 	_contact = {}
 	_pending_errors = []
 	_pending_board_signals = []
@@ -560,23 +571,30 @@ func _bump_contact(owner_id: StringName, port_id: StringName) -> void:
 		(_contact[actor_s] as Dictionary)[port_s] = 1
 
 
+func _refresh_id_tables() -> void:
+	## 17-97 O3／C-08：靜態 id 集合，不掃 all_ids 線性比對。不呼叫 get_port／get_good（避免 last_error）。
+	_port_ids = {}
+	_good_ids = {}
+	if PortRegistry.is_loaded():
+		for p in PortRegistry.all_ids():
+			_port_ids[String(p)] = true
+	if GoodCatalog.is_loaded():
+		for g in GoodCatalog.all_ids():
+			_good_ids[String(g)] = true
+
+
 func _ids_ok(port_id: StringName, origin_port: StringName, good_id: StringName) -> bool:
 	if not PortRegistry.is_loaded() or not GoodCatalog.is_loaded():
 		return false
-	var port_ok := false
-	var origin_ok := false
-	for p in PortRegistry.all_ids():
-		var ps: String = String(p)
-		if ps == String(port_id):
-			port_ok = true
-		if ps == String(origin_port):
-			origin_ok = true
-	if not port_ok or not origin_ok:
-		return false
-	for g in GoodCatalog.all_ids():
-		if String(g) == String(good_id):
-			return true
-	return false
+	var ports: PackedStringArray = PortRegistry.all_ids()
+	var goods: PackedStringArray = GoodCatalog.all_ids()
+	if _port_ids.size() != ports.size() or _good_ids.size() != goods.size():
+		_refresh_id_tables()
+	return (
+		_port_ids.has(String(port_id))
+		and _port_ids.has(String(origin_port))
+		and _good_ids.has(String(good_id))
+	)
 
 
 func _actor_present(actor_id: StringName, port_id: StringName) -> bool:
@@ -622,6 +640,25 @@ func _sample_visible(actor_id: StringName, port_id: StringName, tick_arrived: in
 	return _is_broker_qualified(actor_id, port_id)
 
 
+func _sorted_board_pair_keys(port_s: String, board: Dictionary) -> Array:
+	## 17-97 O2／FRM-SYS15-06／C-08：同一港連續 board_for 重用已排序 pair 鍵。
+	## 筆數或缺鍵則重建；樣本內容仍從 board／_rec 讀，測試直接寫 _rec 仍可見。
+	var n: int = board.size()
+	if port_s == _sorted_pairs_port and _sorted_pairs.size() == n:
+		var coherent := true
+		for k_v in _sorted_pairs:
+			if not board.has(k_v):
+				coherent = false
+				break
+		if coherent:
+			return _sorted_pairs
+	var pair_keys: Array = board.keys()
+	pair_keys.sort()
+	_sorted_pairs_port = port_s
+	_sorted_pairs = pair_keys
+	return pair_keys
+
+
 func _visible_samples(
 	actor_id: StringName, port_id: StringName, origin_port: StringName, good_id: StringName
 ) -> Array:
@@ -629,8 +666,7 @@ func _visible_samples(
 	var today: int = Clock.day
 	var board: Dictionary = _rec.get(String(port_id), {})
 	var out: Array = []
-	var pair_keys: Array = board.keys()
-	pair_keys.sort()
+	var pair_keys: Array = _sorted_board_pair_keys(String(port_id), board)
 	for pair_variant in pair_keys:
 		var entry: Dictionary = board[pair_variant]
 		var snap: Dictionary = entry.get(KEY_SNAPSHOT, {})
