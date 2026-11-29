@@ -1,0 +1,18 @@
+v-entry.txt
+# 17-96-V public validation entry points (PIN 25a3984)
+
+Params.load_and_validate
+  file=autoload/params.gd:43
+  sig=func load_and_validate(params_path: String = PARAMS_PATH) -> Array:
+
+SimScenarioValidator.validate_file
+  file=sim/scenario_validator.gd:57
+  sig=static func validate_file(scenario_path: String, ports_dir: String = "") -> Dictionary:
+
+SimScenarioValidator.validate_dict
+  file=sim/scenario_validator.gd:75
+  sig=static func validate_dict(scenario: Dictionary, ports_dir: String = "") -> Dictionary:
+
+SimLoop.boot
+  file=autoload/sim_loop.gd:78
+  sig=func boot( params_path: String = Params.PARAMS_PATH, goods_dir: String = GoodCatalog.GOODS_DIR, ports_dir: String = PortRegistry.PORTS_DIR, curve_path: String = MarketPricer.CURVE_PATH, sea_nodes_dir: String = SeaLanes.NODES_DIR, sea_regions_dir: String = SeaLanes.REGIONS_DIR, sea_lanes_dir: String = SeaLanes.LANES_DIR, demand_tables_path: String = DemandModel.TABLES_PATH ) -> Array:

@@ -1,0 +1,38 @@
+v-method.txt
+LANE=V VALIDATION-FUZZ
+GRADE=L-甲
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+PRODUCT_TREE=adc21ebce033a02bd00f5225dca1d5a717fe0dc9
+BRANCH=fuzz-1796-v
+WORKFLOW=.github/workflows/fuzz-1796-v.yml
+WORKFLOW_HEAD=21a47b2bb03a7d20e90afc3261ba902a439c1c78
+RUN=46229638377
+URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46229638377
+MAX_PARALLEL=4
+NO_CLOCK=yes
+D91=fresh headless Godot process per mutant (no test-reset API)
+NO_PR=yes
+NO_FORCE_PUSH=yes
+B10=no touch 17-94/17-95 branches or review/overnight-17-94-* / 17-95-*
+
+## Entry paths (see v-entry.txt)
+Params.load_and_validate @ autoload/params.gd:43
+SimScenarioValidator.validate_file @ sim/scenario_validator.gd:57
+SimScenarioValidator.validate_dict @ sim/scenario_validator.gd:75
+SimLoop.boot @ autoload/sim_loop.gd:78
+
+## Surfaces
+1) params.json keys (n=26) on merged Za baseline → Params.load_and_validate
+2) Za_G0_A0 overrides (n=104) → SimScenarioValidator + merge + Params + SimLoop.boot (no Clock tick)
+3) docs/spec/scenario_*.json top-level keys (files=8) → SimScenarioValidator.validate_file
+4) dual-bad 30 pairs → C-06 collect-all
+
+## Mutants
+M1 delete; M2 type-wrong; M3 below min; M4 above max; M5 non-int for int (缺 when N/A)
+
+## Timing cut rule
+time 20 mutants; if est full wall at max-parallel4 >5h → cut to M1+M2 only.
+Actions timing_decision: cut=full mean_ms=912.9 est_s=165.463125
+
+## Authoritative source
+GitHub Actions artifacts from run 46229638377 (plan + shard0..3 summaries).

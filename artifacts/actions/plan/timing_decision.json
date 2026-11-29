@@ -1,0 +1,43 @@
+{
+  "mean_ms": 912.9,
+  "timing_n": 20,
+  "walls_ms": [
+    1010,
+    907,
+    907,
+    908,
+    907,
+    910,
+    914,
+    908,
+    907,
+    907,
+    908,
+    909,
+    908,
+    906,
+    906,
+    907,
+    908,
+    907,
+    907,
+    907
+  ],
+  "planned_full_before_cut": 725,
+  "est_s_full_at_p4": 165.463125,
+  "five_h_s": 18000.0,
+  "cut": "full",
+  "planned_after": 725,
+  "meta": {
+    "params_keys": 26,
+    "schema_keys": 129,
+    "za_overrides": 104,
+    "scenario_files": 8,
+    "rows_total": 1055,
+    "rows_planned": 725,
+    "rows_na": 330,
+    "rows_cut": 0,
+    "dual_planned": 30,
+    "cut": "full"
+  }
+}

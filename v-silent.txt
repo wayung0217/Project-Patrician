@@ -1,0 +1,37 @@
+# v-silent.txt — mutants with expect_bad but error_count=0 and ok=true
+Z|PRM-SYS08-OPENING_STOCK_DEMAND_WEEKS|M1	surface=za_overrides	mtype=M1	key=PRM-SYS08-OPENING_STOCK_DEMAND_WEEKS	codes=
+Z|PRM-SYS08-OPENING_STOCK_OUTPUT_WEEKS|M1	surface=za_overrides	mtype=M1	key=PRM-SYS08-OPENING_STOCK_OUTPUT_WEEKS	codes=
+S|scenario_L1_baseline.json|daily_detail_ports|M1	surface=scenario_keys	mtype=M1	key=daily_detail_ports	codes=
+S|scenario_L1_baseline.json|grid|M1	surface=scenario_keys	mtype=M1	key=grid	codes=
+S|scenario_L1_baseline.json|overrides|M1	surface=scenario_keys	mtype=M1	key=overrides	codes=
+S|scenario_L1_baseline.json|thresholds|M1	surface=scenario_keys	mtype=M1	key=thresholds	codes=
+S|scenario_L2_f005.json|daily_detail_ports|M1	surface=scenario_keys	mtype=M1	key=daily_detail_ports	codes=
+S|scenario_L2_f005.json|grid|M1	surface=scenario_keys	mtype=M1	key=grid	codes=
+S|scenario_L2_f005.json|overrides|M1	surface=scenario_keys	mtype=M1	key=overrides	codes=
+S|scenario_L2_f005.json|thresholds|M1	surface=scenario_keys	mtype=M1	key=thresholds	codes=
+S|scenario_L2_f010.json|daily_detail_ports|M1	surface=scenario_keys	mtype=M1	key=daily_detail_ports	codes=
+S|scenario_L2_f010.json|grid|M1	surface=scenario_keys	mtype=M1	key=grid	codes=
+S|scenario_L2_f010.json|overrides|M1	surface=scenario_keys	mtype=M1	key=overrides	codes=
+S|scenario_L2_f010.json|thresholds|M1	surface=scenario_keys	mtype=M1	key=thresholds	codes=
+S|scenario_L2_f020.json|daily_detail_ports|M1	surface=scenario_keys	mtype=M1	key=daily_detail_ports	codes=
+S|scenario_L2_f020.json|grid|M1	surface=scenario_keys	mtype=M1	key=grid	codes=
+S|scenario_L2_f020.json|overrides|M1	surface=scenario_keys	mtype=M1	key=overrides	codes=
+S|scenario_L2_f020.json|thresholds|M1	surface=scenario_keys	mtype=M1	key=thresholds	codes=
+S|scenario_M1b_G0.json|daily_detail_ports|M1	surface=scenario_keys	mtype=M1	key=daily_detail_ports	codes=
+S|scenario_M1b_G0.json|grid|M1	surface=scenario_keys	mtype=M1	key=grid	codes=
+S|scenario_M1b_G0.json|overrides|M1	surface=scenario_keys	mtype=M1	key=overrides	codes=
+S|scenario_M1b_G0.json|thresholds|M1	surface=scenario_keys	mtype=M1	key=thresholds	codes=
+S|scenario_M1b_G0H.json|daily_detail_ports|M1	surface=scenario_keys	mtype=M1	key=daily_detail_ports	codes=
+S|scenario_M1b_G0H.json|grid|M1	surface=scenario_keys	mtype=M1	key=grid	codes=
+S|scenario_M1b_G0H.json|overrides|M1	surface=scenario_keys	mtype=M1	key=overrides	codes=
+S|scenario_M1b_G0H.json|thresholds|M1	surface=scenario_keys	mtype=M1	key=thresholds	codes=
+S|scenario_M1b_G1.json|daily_detail_ports|M1	surface=scenario_keys	mtype=M1	key=daily_detail_ports	codes=
+S|scenario_M1b_G1.json|grid|M1	surface=scenario_keys	mtype=M1	key=grid	codes=
+S|scenario_M1b_G1.json|overrides|M1	surface=scenario_keys	mtype=M1	key=overrides	codes=
+S|scenario_M1b_G1.json|thresholds|M1	surface=scenario_keys	mtype=M1	key=thresholds	codes=
+S|scenario_M1b_G2.json|daily_detail_ports|M1	surface=scenario_keys	mtype=M1	key=daily_detail_ports	codes=
+S|scenario_M1b_G2.json|grid|M1	surface=scenario_keys	mtype=M1	key=grid	codes=
+S|scenario_M1b_G2.json|overrides|M1	surface=scenario_keys	mtype=M1	key=overrides	codes=
+S|scenario_M1b_G2.json|thresholds|M1	surface=scenario_keys	mtype=M1	key=thresholds	codes=
+
+SILENT_N=34

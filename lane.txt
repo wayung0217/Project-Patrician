@@ -1,0 +1,19 @@
+lane.txt
+17-96 Lane V = VALIDATION-FUZZ
+grade=L-甲
+no_product_PR=yes
+no_clock=yes
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+PRODUCT_TREE=adc21ebce033a02bd00f5225dca1d5a717fe0dc9
+BRANCH=fuzz-1796-v
+WORKFLOW=.github/workflows/fuzz-1796-v.yml
+WORKFLOW_HEAD=21a47b2bb03a7d20e90afc3261ba902a439c1c78
+RUN=46229638377
+URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46229638377
+MAX_PARALLEL=4
+CUT=full
+RAN_N=725
+SILENT_N=34
+DUAL_MULTI_OK=30/30
+ORPHAN=review/overnight-17-96-V
+PACK=/cursor/stores/bc-384468d1-b190-4297-a5ea-281d48ea7ac0/overnight-17-96-V/

@@ -1,0 +1,13 @@
+LANE=V VALIDATION-FUZZ
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+BRANCH=fuzz-1796-v
+WORKFLOW=.github/workflows/fuzz-1796-v.yml
+WORKFLOW_HEAD=21a47b2bb03a7d20e90afc3261ba902a439c1c78
+RUN=46229638377
+URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46229638377
+MAX_PARALLEL=4
+CUT=full
+NO_PR=yes
+NO_CLOCK=yes
+D91_FRESH_PROCESS=yes
+ASOF_HKT=2026-11-29 Asia/Hong_Kong
