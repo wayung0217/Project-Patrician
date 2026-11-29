@@ -133,7 +133,9 @@ docs/spec 情境（2.1 內）:
 ## Orphan (S9d)
 
 - Branch: `review/overnight-17-94-M`
-- orphan_sha / orphan_tip / orphan_push.log / ls-tree.txt — filled after push
+- - orphan_sha (payload): `e14c7262ccb9273cf5ce9fbf491feafc7d2564f0`
+- orphan_tip: `779e19656f0ae8fa5cdf65054c0d9cc83d0f68cc`
+- orphan_push.log present; FILES_TOTAL=15
 - URL: https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-94-M
 
 ## FILES_TOTAL
