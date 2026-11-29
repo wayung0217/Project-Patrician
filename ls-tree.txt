@@ -1,4 +1,5 @@
 ls-tree.txt
+FILES_TOTAL.txt
 artifacts/y-d360-s2/combos.csv
 artifacts/y-d360-s2/commit_sha.txt
 artifacts/y-d360-s2/day_progress_tail.log
@@ -59,7 +60,11 @@ artifacts/y-d3600-s1/trader_summary.csv
 artifacts/y-d3600-s1_full.zip
 failed-runs.txt
 lane.txt
+ls-tree.txt
+orphan_push.log
+orphan_sha.txt
 report.md
+verify-branch-deleted.txt
 y-balances.txt
 y-cash-by-reason.txt
 y-cities.txt
