@@ -179,7 +179,7 @@ func test_TST_SYS14_05_fuzhou_naha_arrival_tick() -> void:
 
 func test_TST_SYS14_07_deep_ship_shallow_port_err02() -> void:
 	_boot_ship_registry()
-	# PT-10 draft_limit_class=0 (淺); SH-04 draft=DEEP=2.
+	# PT-10 draft_limit_class=DRAFT_SHALLOW (淺); SH-04 draft=DRAFT_DEEP. D-149.
 	var cap: int = int(Params.get_value(StringName(PRM_CREW))["SH-04"])
 	var sid: StringName = ShipRegistry.spawn_docked_ship(&"SH-04", ACTOR, StringName(PT_FUZHOU), cap)
 	var before: Dictionary = ShipRegistry.ship_info(sid)
@@ -277,10 +277,10 @@ func test_TST_SYS13_13_hold_trade_while_sailing_err03() -> void:
 
 func test_TST_SYS13_14_songjiang_dock_draft_ladder() -> void:
 	_boot_ship_registry()
-	# Ensure Songjiang base draft = 淺 (0).
+	# Ensure Songjiang base draft = 淺（DRAFT_SHALLOW）. D-149.
 	var port: PortDef = PortRegistry.get_port(PT_SONG)
 	assert_true(port != null)
-	assert_eq(int(port.draft_limit_class), 0)
+	assert_eq(int(port.draft_limit_class), ShipRegistry.DRAFT_SHALLOW)
 	# Force BuildingEconomy loaded flag so public_level is consulted.
 	BuildingEconomy._loaded = true
 	BuildingEconomy._buildings_by_port[PT_SONG] = []
@@ -293,6 +293,55 @@ func test_TST_SYS13_14_songjiang_dock_draft_ladder() -> void:
 	assert_eq(ShipRegistry.port_draft(StringName(PT_SONG)), ShipRegistry.DRAFT_DEEP)
 	BuildingEconomy._loaded = false
 	BuildingEconomy._buildings_by_port = {}
+
+
+func test_D149_draft_unify_proofs() -> void:
+	## D-149／D4: SH-03→淺拒、SH-04→中拒、SH-01任何港可、碼頭升級解除。
+	_boot_ship_registry()
+	assert_eq(ShipRegistry.DRAFT_SHALLOW, 1)
+	assert_eq(ShipRegistry.DRAFT_MEDIUM, 2)
+	assert_eq(ShipRegistry.DRAFT_DEEP, 3)
+	assert_eq(int(ShipRegistry.SHIP_DRAFT["SH-01"]), ShipRegistry.DRAFT_SHALLOW)
+	assert_eq(int(ShipRegistry.SHIP_DRAFT["SH-03"]), ShipRegistry.DRAFT_MEDIUM)
+	assert_eq(int(ShipRegistry.SHIP_DRAFT["SH-04"]), ShipRegistry.DRAFT_DEEP)
+	# Fixture ladder: SONG/WANG=淺, FUZHOU=中, NAHA=深.
+	assert_eq(ShipRegistry.port_draft(StringName(PT_SONG)), ShipRegistry.DRAFT_SHALLOW)
+	assert_eq(ShipRegistry.port_draft(StringName(PT_WANG)), ShipRegistry.DRAFT_SHALLOW)
+	assert_eq(ShipRegistry.port_draft(StringName(PT_FUZHOU)), ShipRegistry.DRAFT_MEDIUM)
+	assert_eq(ShipRegistry.port_draft(StringName(PT_NAHA)), ShipRegistry.DRAFT_DEEP)
+
+	var crew01: int = int(Params.get_value(StringName(PRM_CREW))["SH-01"])
+	var crew03: int = int(Params.get_value(StringName(PRM_CREW))["SH-03"])
+	var crew04: int = int(Params.get_value(StringName(PRM_CREW))["SH-04"])
+
+	# SH-03 → 淺港拒（ERR-SYS14-02）.
+	var sid03: StringName = ShipRegistry.spawn_docked_ship(&"SH-03", ACTOR, StringName(PT_FUZHOU), crew03)
+	assert_eq(ShipRegistry.sail(ACTOR, sid03, StringName(PT_WANG)), 0)
+	assert_eq(StringName(ShipRegistry.last_error().get(ErrorInfoUtil.KEY_CODE, &"")), ShipRegistry.ERR_SYS14_02)
+
+	# SH-04 → 中港拒（ERR-SYS14-02）.
+	var sid04: StringName = ShipRegistry.spawn_docked_ship(&"SH-04", ACTOR, StringName(PT_NAHA), crew04)
+	assert_eq(ShipRegistry.sail(ACTOR, sid04, StringName(PT_FUZHOU)), 0)
+	assert_eq(StringName(ShipRegistry.last_error().get(ErrorInfoUtil.KEY_CODE, &"")), ShipRegistry.ERR_SYS14_02)
+
+	# SH-01 → 淺／中／深 皆可.
+	var sid01a: StringName = ShipRegistry.spawn_docked_ship(&"SH-01", ACTOR, StringName(PT_FUZHOU), crew01)
+	assert_gt(ShipRegistry.sail(ACTOR, sid01a, StringName(PT_WANG)), 0)
+	var sid01b: StringName = ShipRegistry.spawn_docked_ship(&"SH-01", ACTOR, StringName(PT_WANG), crew01)
+	assert_gt(ShipRegistry.sail(ACTOR, sid01b, StringName(PT_FUZHOU)), 0)
+	var sid01c: StringName = ShipRegistry.spawn_docked_ship(&"SH-01", ACTOR, StringName(PT_FUZHOU), crew01)
+	assert_gt(ShipRegistry.sail(ACTOR, sid01c, StringName(PT_NAHA)), 0)
+
+	# 碼頭升級解除：松江升至二級 → port_draft=中 → SH-03 可進.
+	BuildingEconomy._loaded = true
+	BuildingEconomy._buildings_by_port[PT_SONG] = []
+	_set_dock_level(PT_SONG, 2)
+	assert_eq(ShipRegistry.port_draft(StringName(PT_SONG)), ShipRegistry.DRAFT_MEDIUM)
+	var sid03b: StringName = ShipRegistry.spawn_docked_ship(&"SH-03", ACTOR, StringName(PT_FUZHOU), crew03)
+	assert_gt(ShipRegistry.sail(ACTOR, sid03b, StringName(PT_SONG)), 0)
+	BuildingEconomy._loaded = false
+	BuildingEconomy._buildings_by_port = {}
+	assert_push_error_count(2)
 
 
 func test_TST_SYS13_08_season_wage_arrears() -> void:
@@ -593,18 +642,18 @@ func _build_valid_goods(dir: String) -> String:
 
 
 func _build_valid_ports(port_count: int, dir: String) -> String:
-	## T6: shared builder + ship-specific draft ladder overrides.
+	## T6: shared builder + ship-specific draft ladder overrides. D-149 1/2/3.
 	FixtureBuilders.build_valid_ports(port_count, dir)
 	for i in range(port_count):
 		var port_id := "PT-%02d" % (i + 1)
 		var path := dir + "%s.tres" % port_id
 		var def: PortDef = load(path) as PortDef
 		if port_id == PT_SONG or port_id == PT_WANG:
-			def.draft_limit_class = 0
+			def.draft_limit_class = ShipRegistry.DRAFT_SHALLOW
 		elif port_id == PT_NAHA:
-			def.draft_limit_class = 2
+			def.draft_limit_class = ShipRegistry.DRAFT_DEEP
 		else:
-			def.draft_limit_class = 1
+			def.draft_limit_class = ShipRegistry.DRAFT_MEDIUM
 		ResourceSaver.save(def, path)
 	return dir
 
