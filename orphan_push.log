@@ -1,14 +1,16 @@
 orphan_push.log
 === orphan push review/overnight-17-94-R 2026-11-29 09:31 Asia/Hong_Kong ===
 orphan_sha.txt=3cc8d6cd6bf3b984f097bc68fe256ee2e8f0c392
-branch_tip=3b0174c859d34a694610b748dd6cb32ce7776f45
-=== git ls-tree -r -l 3b0174c859d34a694610b748dd6cb32ce7776f45 ===
+branch_tip=22e84936174a661b15c32b0e7b67b9ca60c2ed9a
+=== git ls-tree -r -l ===
 100644 blob 4ee10d8b93500fe6e3f67ab50c5b7b8b10d8d2e9     557	lane.txt
-100644 blob 0624c6ac952e513994d2081c78636dd2042daf6c      73	ls-tree.txt
-100644 blob 62b7b66eea95e9000f8d22aadeae0cda46a04da9     280	orphan_push.log
+100644 blob 06acac35cfb919a731969a9e391520c9addcb628      85	ls-tree.txt
+100644 blob 657c4d9333f726f69767ec62234aeaf4b81f0900     891	orphan_push.log
 100644 blob 79ca1de4d1b57be6f2d987c8afab584b812bc017      56	orphan_sha.txt
 100644 blob b72272b569d31fce55c76c6d9e287952c5cf52c8    9441	r-refs.txt
 100644 blob 32adb37bffe5cfee69b35360b2dac49c9f33d39e    4306	report.md
 NO_PR=yes
 NO_MERGE=yes
-NOTE=B-8: orphan_sha.txt=3cc8d6cd6bf3b984f097bc68fe256ee2e8f0c392 is content root; tip=3b0174c859d34a694610b748dd6cb32ce7776f45 includes S9d meta. FILES_TOTAL=6
+NOTE=B-8: orphan_sha.txt=3cc8d6cd6bf3b984f097bc68fe256ee2e8f0c392 matches content root. tip=22e84936174a661b15c32b0e7b67b9ca60c2ed9a. FILES_TOTAL=6.
+=== ls-remote after push ===
+22e84936174a661b15c32b0e7b67b9ca60c2ed9a	refs/heads/review/overnight-17-94-R

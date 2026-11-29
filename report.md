@@ -91,4 +91,4 @@ OPEN_PR_COUNT=8:
 
 See final count after orphan meta files; recorded in orphan_push.log / FILES_TOTAL line below after push assembly.
 
-FILES_TOTAL=see post-push ls-tree
+FILES_TOTAL=6
