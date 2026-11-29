@@ -28,6 +28,7 @@ const PRM_EXPLORE_QTY := "PRM-SYS17-EXPLORE_QTY"
 const PRM_PROFIT_MIN := "PRM-SYS17-PROFIT_MIN_LI"
 const PRM_IDLE_MAX := "PRM-SYS17-IDLE_DAYS_MAX"
 const PRM_LOSS_TOL := "PRM-SYS17-LOSS_TOL_PPM"
+const PRM_SHALLOW_SHARE := "PRM-SYS17-SHALLOW_SHARE_PPM" ## D-150④
 const PRM_PPM := "PRM-SYS06-PPM_SCALE"
 const PRM_TICKS_PER_DAY := "PRM-SYS00-TICKS_PER_DAY"
 const PRM_ARREARS_LIM := "PRM-SYS05-ARREARS_SEASONS_TO_BANKRUPT"
@@ -39,12 +40,16 @@ const MODE_IDLE := &"IDLE"
 const MODE_SAILING := &"SAILING"
 const MODE_RETIRED := &"RETIRED"
 
-const SHIP_TYPE := &"SH-03" ## D-104(c)／D-94 third type (250 擔)
+const SHIP_TYPE := &"SH-03" ## D-104(c)／D-94 third type (250 擔); non-shallow slot
+const SHIP_TYPE_SHALLOW := &"SH-01" ## D-150④ 沙船 slot
 const TRADER_ID_FMT := "TR-%03d"
 const ACCOUNT_TOKEN_FMT := "TR-%03d"
 const PURPOSE_EXPLORE := "EXPLORE"
 const TAX_LI := 0 ## D-109(b) until WP-39
 const PRM_TOP_N := "PRM-SYS17-TOP_N_PRECISE"
+## D-150④ Owner range for PRM-SYS17-SHALLOW_SHARE_PPM (ppm).
+const SHALLOW_SHARE_PPM_MIN := 600000
+const SHALLOW_SHARE_PPM_MAX := 1000000
 
 ## CashLedger second genesis exception (D-23c); AUTHORIZED_REQUESTERS unchanged.
 
@@ -235,7 +240,8 @@ func load_and_validate() -> Array:
 		return errors
 	for key in [
 		PRM_COUNT, PRM_START_CASH, PRM_SHIP_MIX, PRM_TIER_MIX, PRM_EXPLORE_RATE,
-		PRM_EXPLORE_QTY, PRM_PROFIT_MIN, PRM_IDLE_MAX, PRM_LOSS_TOL, PRM_PPM, PRM_TOP_N
+		PRM_EXPLORE_QTY, PRM_PROFIT_MIN, PRM_IDLE_MAX, PRM_LOSS_TOL, PRM_PPM, PRM_TOP_N,
+		PRM_SHALLOW_SHARE
 	]:
 		if not Params.has_prm(StringName(key)):
 			errors.append(_err(ERR_SYS17_01, key, null, "missing PRM (ERR-SYS17-01)"))
@@ -248,6 +254,17 @@ func load_and_validate() -> Array:
 	var top_n: int = Params.get_int(StringName(PRM_TOP_N))
 	if top_n < 1:
 		errors.append(_err(ERR_SYS17_01, PRM_TOP_N, top_n, "TOP_N_PRECISE must be ≥ 1"))
+	## D-150④: SHALLOW_SHARE_PPM in [600000, 1000000]; no silent default.
+	var shallow_s: int = Params.get_int(StringName(PRM_SHALLOW_SHARE))
+	if shallow_s < SHALLOW_SHARE_PPM_MIN or shallow_s > SHALLOW_SHARE_PPM_MAX:
+		errors.append(
+			_err(
+				ERR_SYS17_01,
+				PRM_SHALLOW_SHARE,
+				shallow_s,
+				"SHALLOW_SHARE_PPM out of range (ERR-SYS17-01)"
+			)
+		)
 	var mix: Variant = Params.get_value(StringName(PRM_SHIP_MIX))
 	if typeof(mix) != TYPE_ARRAY and not (mix is PackedInt32Array) and not (mix is PackedInt64Array):
 		errors.append(_err(ERR_SYS17_01, PRM_SHIP_MIX, mix, "SHIP_MIX must be int array"))
@@ -486,10 +503,13 @@ func _step_assign_ships() -> Array:
 	var port_order: Array = port_slots.keys()
 	port_order.sort()
 	var crew_map: Dictionary = Params.get_value(StringName(PRM_CREW))
-	var crew_n: int = int(crew_map.get(String(SHIP_TYPE), 0))
-	if crew_n < 1:
-		errors.append(_err(ERR_SYS17_04, PRM_CREW, crew_n, "CREW[SH-03] required"))
+	## D-150④: global ship index k (trader id asc, ship seq asc from 0); SH-01／SH-03 by ceili share.
+	var shallow_s: int = Params.get_int(StringName(PRM_SHALLOW_SHARE))
+	var ppm: int = Params.get_int(StringName(PRM_PPM))
+	if ppm < 1:
+		errors.append(_err(ERR_SYS17_01, PRM_PPM, ppm, "PPM_SCALE must be ≥ 1"))
 		return errors
+	var k_global: int = 0
 	for tid in all_trader_ids():
 		var t: Dictionary = _traders[String(tid)]
 		var need: int = int(t["ship_count_planned"])
@@ -513,15 +533,25 @@ func _step_assign_ships() -> Array:
 		if PopulationModel.is_loaded():
 			beggars_before = PopulationModel.beggars(chosen)
 		for _s in range(need):
+			var ship_type: StringName = _ship_type_for_index(k_global, shallow_s, ppm)
+			var crew_n: int = int(crew_map.get(String(ship_type), 0))
+			if crew_n < 1:
+				errors.append(
+					_err(ERR_SYS17_04, PRM_CREW, crew_n, "CREW[%s] required" % String(ship_type))
+				)
+				k_global += 1
+				continue
 			var sid: StringName = ShipRegistry.spawn_docked_ship(
-				SHIP_TYPE, t["account_id"], chosen, crew_n
+				ship_type, t["account_id"], chosen, crew_n
 			)
 			if sid == &"":
 				errors.append(_err(ERR_SYS17_04, "spawn", tid, "ship spawn failed"))
+				k_global += 1
 				continue
 			(t["ship_ids"] as Array).append(sid)
 			(t["plans"] as Dictionary)[String(sid)] = TradeEvaluator.empty_plan()
 			(t["idle_days"] as Dictionary)[String(sid)] = 0
+			k_global += 1
 		if PopulationModel.is_loaded():
 			var beggars_after: int = PopulationModel.beggars(chosen)
 			if beggars_after < beggars_before:
@@ -727,7 +757,9 @@ func _evaluate_and_maybe_sail(
 	var idle_map: Dictionary = t["idle_days"]
 	var idle: int = int(idle_map.get(String(sid), 0))
 	var cap_map: Dictionary = Params.get_value(StringName(PRM_CAPACITY))
-	var hold_cap: int = int(cap_map.get(String(SHIP_TYPE), 0))
+	## D-150④: capacity follows spawned type (SH-01／SH-03), not a fixed SHIP_TYPE.
+	var type_s: String = String(info.get("type", String(SHIP_TYPE)))
+	var hold_cap: int = int(cap_map.get(type_s, 0))
 	var hold_id: StringName = StringName(GoodsLedger.CONTAINER_ID_FMT_HOLD % String(sid))
 	var hold_dict: Dictionary = GoodsLedger.make_hold(String(sid), String(acct))
 	## Free hold space.
@@ -1164,6 +1196,23 @@ func _array_len(v: Variant) -> int:
 	if v is PackedInt64Array:
 		return (v as PackedInt64Array).size()
 	return 0
+
+
+func _ceili_mul_div(numer_a: int, numer_b: int, denom: int) -> int:
+	## Integer ceili((a×b)÷denom) for non-negative ints (D-150④／C-09; no float).
+	assert(denom > 0)
+	assert(numer_a >= 0 and numer_b >= 0)
+	var prod: int = numer_a * numer_b
+	return (prod + denom - 1) / denom
+
+
+func _ship_type_for_index(k: int, shallow_share_ppm: int, ppm_scale: int) -> StringName:
+	## D-150④: SH-01 iff ceili((k+1)×S÷ppm)−ceili(k×S÷ppm)=1 else SH-03.
+	var cur: int = _ceili_mul_div(k + 1, shallow_share_ppm, ppm_scale)
+	var prev: int = _ceili_mul_div(k, shallow_share_ppm, ppm_scale)
+	if cur - prev == 1:
+		return SHIP_TYPE_SHALLOW
+	return SHIP_TYPE
 
 
 func _to_int_array(v: Variant) -> Array:
