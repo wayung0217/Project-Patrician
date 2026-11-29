@@ -1,0 +1,312 @@
+# 17-97 Lane INFO wave-1: C6 90d, 1d smoke, 90d budget. Za_G0_A0.
+# Branch exp-1797-info. Paths filter → this file only. No secrets. No PR. No force-push.
+# Max 1 retry → new filename. Max-parallel 2.
+name: M1b-INFO-1797
+
+on:
+  push:
+    branches:
+      - exp-1797-info
+    paths:
+      - ".github/workflows/exp-1797-info.yml"
+
+jobs:
+  info-wave1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - job: C6-int
+            checkout_ref: int-1797
+            days: "90"
+            seed: "1"
+            arm: INT
+            out_slug: c6-int-d90-s1
+            artifact: m1b-info-c6-int-d90-s1
+            i0: "0"
+            i1: "0"
+            i2: "0"
+            i3: "0"
+            flow: "0"
+          - job: C6-off
+            checkout_ref: ""
+            days: "90"
+            seed: "1"
+            arm: OFF
+            out_slug: c6-off-d90-s1
+            artifact: m1b-info-c6-off-d90-s1
+            i0: "0"
+            i1: "0"
+            i2: "0"
+            i3: "0"
+            flow: "0"
+          - job: smoke-I0
+            checkout_ref: ""
+            days: "1"
+            seed: "1"
+            arm: I0
+            out_slug: smoke-i0-d1-s1
+            artifact: m1b-info-smoke-i0-d1-s1
+            i0: "1"
+            i1: "0"
+            i2: "0"
+            i3: "1"
+            flow: "1"
+          - job: smoke-I1
+            checkout_ref: ""
+            days: "1"
+            seed: "1"
+            arm: I1
+            out_slug: smoke-i1-d1-s1
+            artifact: m1b-info-smoke-i1-d1-s1
+            i0: "0"
+            i1: "1"
+            i2: "0"
+            i3: "1"
+            flow: "1"
+          - job: smoke-I2
+            checkout_ref: ""
+            days: "1"
+            seed: "1"
+            arm: I2
+            out_slug: smoke-i2-d1-s1
+            artifact: m1b-info-smoke-i2-d1-s1
+            i0: "0"
+            i1: "0"
+            i2: "1"
+            i3: "1"
+            flow: "1"
+          - job: budget-I0
+            checkout_ref: ""
+            days: "90"
+            seed: "1"
+            arm: I0
+            out_slug: budget-i0-d90-s1
+            artifact: m1b-info-budget-i0-d90-s1
+            i0: "1"
+            i1: "0"
+            i2: "0"
+            i3: "1"
+            flow: "1"
+          - job: budget-I1
+            checkout_ref: ""
+            days: "90"
+            seed: "1"
+            arm: I1
+            out_slug: budget-i1-d90-s1
+            artifact: m1b-info-budget-i1-d90-s1
+            i0: "0"
+            i1: "1"
+            i2: "0"
+            i3: "1"
+            flow: "1"
+          - job: budget-I2
+            checkout_ref: ""
+            days: "90"
+            seed: "1"
+            arm: I2
+            out_slug: budget-i2-d90-s1
+            artifact: m1b-info-budget-i2-d90-s1
+            i0: "0"
+            i1: "0"
+            i2: "1"
+            i3: "1"
+            flow: "1"
+    env:
+      LANE: INFO
+      PRODUCT_BASE_SHA: 25a398492fa568a223fb4802adbb4f15bc40bcbb
+      INT_TREE_SHA: ad2b684e9ab705f19c1670b68259dcfbd1196397
+      M1B_DAYS: ${{ matrix.days }}
+      M1B_SEED: ${{ matrix.seed }}
+      M1B_INFO_I0: ${{ matrix.i0 }}
+      M1B_INFO_I1: ${{ matrix.i1 }}
+      M1B_INFO_I2: ${{ matrix.i2 }}
+      M1B_INFO_I3: ${{ matrix.i3 }}
+      M1B_FLOW_1796: ${{ matrix.flow }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.checkout_ref != '' && matrix.checkout_ref || github.sha }}
+
+      - name: Record runner specs
+        run: |
+          set -euo pipefail
+          OUT="out/m1b_info/${{ matrix.out_slug }}"
+          mkdir -p "$OUT"
+          {
+            echo "=== runner specs START ==="
+            echo "os=$(uname -s) $(uname -r) $(uname -m)"
+            echo "pretty=$(. /etc/os-release 2>/dev/null && echo "$PRETTY_NAME" || true)"
+            echo "nproc=$(nproc)"
+            echo "cpu_model=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')"
+            echo "mem_total_kb=$(awk '/MemTotal/ {print $2}' /proc/meminfo)"
+            echo "lane=${LANE}"
+            echo "job=${{ matrix.job }}"
+            echo "arm=${{ matrix.arm }}"
+            echo "product_base_sha=${PRODUCT_BASE_SHA}"
+            echo "int_tree_sha=${INT_TREE_SHA}"
+            echo "workflow_head_sha=$(git rev-parse HEAD)"
+            echo "tree_sha=$(git rev-parse HEAD^{tree})"
+            echo "sim_engine_blob=$(git rev-parse HEAD:sim/sim_engine.gd)"
+            echo "days=${M1B_DAYS}"
+            echo "seed=${M1B_SEED}"
+            echo "i0=${M1B_INFO_I0} i1=${M1B_INFO_I1} i2=${M1B_INFO_I2} i3=${M1B_INFO_I3} flow=${M1B_FLOW_1796}"
+            free -h || true
+            echo "=== lscpu START ==="
+            lscpu || true
+          } | tee "$OUT/runner_specs.txt"
+
+      - name: Download Godot 4.7.2-stable
+        run: |
+          set -euo pipefail
+          curl -fsSL -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          chmod +x Godot_v4.7.2-stable_linux.x86_64
+          mv Godot_v4.7.2-stable_linux.x86_64 godot
+          ./godot --version
+
+      - name: Import project
+        run: ./godot --headless --path . --import
+
+      - name: Run ${{ matrix.job }} Za_G0_A0
+        timeout-minutes: 115
+        env:
+          M1B_GROUP_NAME: Za_G0_A0
+          M1B_GROUP_I: "1"
+          M1B_GROUP_N: "1"
+          M1B_FLOW_1796: ${{ matrix.flow }}
+          M1B_FLOW_1796_OUT: out/m1b_info/${{ matrix.out_slug }}/probe
+          M1B_INFO_I0: ${{ matrix.i0 }}
+          M1B_INFO_I1: ${{ matrix.i1 }}
+          M1B_INFO_I2: ${{ matrix.i2 }}
+          M1B_INFO_I3: ${{ matrix.i3 }}
+          M1B_INFO_1797_OUT: out/m1b_info/${{ matrix.out_slug }}/probe
+        run: |
+          set -euo pipefail
+          G=Za_G0_A0
+          DAYS="${M1B_DAYS}"
+          SEED="${M1B_SEED}"
+          OUT="out/m1b_info/${{ matrix.out_slug }}"
+          mkdir -p "$OUT/probe" "out/m1b_info/_scenarios"
+          python3 tools/m1b_prepare_scenario.py --group "$G" --out "out/m1b_info/_scenarios/${G}_d${DAYS}_s${SEED}.json"
+          python3 - <<PY
+          import json
+          from pathlib import Path
+          p = Path("out/m1b_info/_scenarios/${G}_d${DAYS}_s${SEED}.json")
+          obj = json.loads(p.read_text(encoding="utf-8"))
+          obj["seeds"] = [int("${SEED}")]
+          p.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          print("scenario_id", obj.get("scenario_id"), "seeds", obj["seeds"])
+          PY
+          START_EPOCH=$(date -u +%s)
+          START=$(date -u -d "@${START_EPOCH}" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -r "${START_EPOCH}" +%Y-%m-%dT%H:%M:%SZ)
+          SHA=$(git rev-parse HEAD)
+          echo "$SHA" > "$OUT/commit_sha.txt"
+          echo "$PRODUCT_BASE_SHA" > "$OUT/product_base_sha.txt"
+          git rev-parse HEAD^{tree} > "$OUT/product_tree_sha.txt"
+          git rev-parse HEAD:sim/sim_engine.gd > "$OUT/sim_engine_blob.txt"
+          git rev-parse HEAD:autoload/intel_ledger.gd > "$OUT/intel_ledger_blob.txt"
+          git rev-parse HEAD:autoload/trader_registry.gd > "$OUT/trader_registry_blob.txt"
+          echo "${{ matrix.arm }}" > "$OUT/arm.txt"
+          {
+            echo "progress_timed.txt"
+            echo "START utc=$START epoch=$START_EPOCH days=$DAYS seed=$SEED commit=$SHA job=${{ matrix.job }} arm=${{ matrix.arm }}"
+          } > "$OUT/progress_timed.txt"
+          set +e
+          ./godot --headless --path . -s res://sim/sim_runner.gd -- \
+            --scenario "$(pwd)/out/m1b_info/_scenarios/${G}_d${DAYS}_s${SEED}.json" \
+            --inline --season-progress --day-progress --days "$DAYS" \
+            --out-dir "$(pwd)/$OUT" \
+            2>&1 | tee "$OUT/sim_runner.log" | while IFS= read -r l; do
+              printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$l"
+            done >> "$OUT/progress_timed.txt"
+          RC=${PIPESTATUS[0]}
+          set -e
+          END_EPOCH=$(date -u +%s)
+          END=$(date -u -d "@${END_EPOCH}" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -r "${END_EPOCH}" +%Y-%m-%dT%H:%M:%SZ)
+          DUR_S=$((END_EPOCH - START_EPOCH))
+          STATUS=ok
+          if [[ "$RC" -ne 0 ]]; then STATUS=fail; fi
+          CPU=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')
+          SPD=$(python3 -c "print(round($DUR_S/float($DAYS), 6) if $DAYS else 0)")
+          {
+            echo "commit_sha=$SHA"
+            echo "product_base_sha=${PRODUCT_BASE_SHA}"
+            echo "tree_sha=$(cat "$OUT/product_tree_sha.txt")"
+            echo "sim_engine_blob=$(cat "$OUT/sim_engine_blob.txt")"
+            echo "lane=${LANE}"
+            echo "job=${{ matrix.job }}"
+            echo "arm=${{ matrix.arm }}"
+            echo "start=$START"
+            echo "end=$END"
+            echo "duration_s=${DUR_S}"
+            echo "s_per_day=${SPD}"
+            echo "status=$STATUS"
+            echo "exit_code=$RC"
+            echo "days=$DAYS"
+            echo "seed=$SEED"
+            echo "group=$G"
+            echo "m1b_info_i0=${M1B_INFO_I0}"
+            echo "m1b_info_i1=${M1B_INFO_I1}"
+            echo "m1b_info_i2=${M1B_INFO_I2}"
+            echo "m1b_info_i3=${M1B_INFO_I3}"
+            echo "m1b_flow_1796=${M1B_FLOW_1796}"
+            echo "cpu_model=$CPU"
+          } > "$OUT/timing.txt"
+          {
+            echo "=== lscpu END ==="
+            echo "end_utc=$END"
+            echo "duration_s=${DUR_S}"
+            echo "cpu_model=$CPU"
+            lscpu || true
+          } | tee "$OUT/lscpu_end.txt"
+          grep -E '^INFO_1797|^FLOW_1796' "$OUT/sim_runner.log" | tee "$OUT/probe_lines.txt" || true
+          grep -E '^PROGRESS ' "$OUT/sim_runner.log" | tee "$OUT/progress_snip.log" || true
+          grep -E '^DAY_PROGRESS ' "$OUT/sim_runner.log" | tail -n 5 | tee "$OUT/day_progress_tail.log" || true
+          ls -la "$OUT" "$OUT/probe" || true
+          if [[ "$STATUS" != "ok" ]]; then
+            echo "::error::${{ matrix.job }} days=$DAYS seed=$SEED failed exit=$RC"
+            exit "$RC"
+          fi
+          test -f "$OUT/summary.csv"
+          test -f "$OUT/season_ports.csv"
+          test -f "$OUT/trader_summary.csv"
+          echo "INFO_DONE job=${{ matrix.job }} arm=${{ matrix.arm }} days=$DAYS seed=$SEED duration_s=$DUR_S s_per_day=$SPD cpu_model=$CPU"
+
+      - name: Upload ${{ matrix.job }} artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.artifact }}
+          path: out/m1b_info/
+          retention-days: 14
+          if-no-files-found: warn
+
+  c6-compare:
+    needs: info-wave1
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout tools
+        uses: actions/checkout@v7
+
+      - name: Download C6 artifacts
+        uses: actions/download-artifact@v7
+        with:
+          path: artifacts
+
+      - name: Compare INT vs OFF (strip elapsed_ms)
+        run: |
+          set -euo pipefail
+          find artifacts -type f | sort | tee c6-ls.txt
+          INT=$(find artifacts -type d -name 'c6-int-d90-s1' | head -n1)
+          OFF=$(find artifacts -type d -name 'c6-off-d90-s1' | head -n1)
+          echo "INT_DIR=$INT"
+          echo "OFF_DIR=$OFF"
+          test -n "$INT" && test -n "$OFF"
+          python3 tools/info_c6_compare.py "$INT" "$OFF" | tee c6-result.txt

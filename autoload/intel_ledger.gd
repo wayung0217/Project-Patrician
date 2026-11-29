@@ -414,6 +414,18 @@ func board_for(
 	actor_id: StringName, port_id: StringName, origin_port: StringName, good_id: StringName
 ) -> Dictionary:
 	## FRM-SYS15-06 + D-37c visibility.
+	## 17-97 INFO: I3 times this call when M1B_INFO_I3=1; off-path is the same body.
+	var i3: bool = M1bInfo1797.i3_on()
+	var t0: int = Time.get_ticks_usec() if i3 else 0
+	var out: Dictionary = _board_for_core(actor_id, port_id, origin_port, good_id)
+	if i3:
+		M1bInfo1797.note_board_for(Time.get_ticks_usec() - t0, out)
+	return out
+
+
+func _board_for_core(
+	actor_id: StringName, port_id: StringName, origin_port: StringName, good_id: StringName
+) -> Dictionary:
 	assert(_loaded, "IntelLedger.board_for before load")
 	_clear_last()
 	if not _ids_ok(port_id, origin_port, good_id):
@@ -627,38 +639,52 @@ func _visible_samples(
 ) -> Array:
 	var window_d: int = Params.get_int(StringName(PRM_WINDOW_DAYS))
 	var today: int = Clock.day
-	var board: Dictionary = _rec.get(String(port_id), {})
+	## 17-97 INFO I1: merge all recording-port boards; still filter origin + delay + window.
+	var boards: Array = []
+	if M1bInfo1797.i1_on():
+		var rec_keys: Array = _rec.keys()
+		rec_keys.sort()
+		for rk in rec_keys:
+			var b_v: Variant = _rec[rk]
+			if typeof(b_v) == TYPE_DICTIONARY:
+				boards.append(b_v)
+	else:
+		var one_v: Variant = _rec.get(String(port_id), {})
+		if typeof(one_v) == TYPE_DICTIONARY:
+			boards.append(one_v)
 	var out: Array = []
-	var pair_keys: Array = board.keys()
-	pair_keys.sort()
-	for pair_variant in pair_keys:
-		var entry: Dictionary = board[pair_variant]
-		var snap: Dictionary = entry.get(KEY_SNAPSHOT, {})
-		if String(snap.get(KEY_ORIGIN_PORT, "")) != String(origin_port):
-			continue
-		var tick_arrived: int = _dict_int(entry, KEY_TICK_ARRIVED, 0)
-		if not _sample_visible(actor_id, port_id, tick_arrived):
-			continue
-		var day_taken: int = _dict_int(snap, KEY_DAY_TAKEN, 0)
-		var age: int = today - day_taken
-		if age < 0 or age >= window_d:
-			continue
-		var goods: Dictionary = snap.get(KEY_GOODS, {})
-		if not goods.has(String(good_id)):
-			continue
-		var g: Dictionary = goods[String(good_id)]
-		out.append({
-			KEY_SHIP_ID: snap.get(KEY_SHIP_ID, &""),
-			KEY_OWNER_ID: snap.get(KEY_OWNER_ID, &""),
-			KEY_ORIGIN_PORT: origin_port,
-			KEY_TICK_TAKEN: _dict_int(snap, KEY_TICK_TAKEN, 0),
-			KEY_DAY_TAKEN: day_taken,
-			KEY_MID_LI: _dict_int(g, KEY_MID_LI, 0),
-			KEY_BAND: _dict_int(g, KEY_BAND, 0),
-			KEY_WEEKS_X: g.get(KEY_WEEKS_X, null),
-			KEY_TICK_ARRIVED: tick_arrived,
-			KEY_AGE_DAYS: age,
-		})
+	for board_v in boards:
+		var board: Dictionary = board_v
+		var pair_keys: Array = board.keys()
+		pair_keys.sort()
+		for pair_variant in pair_keys:
+			var entry: Dictionary = board[pair_variant]
+			var snap: Dictionary = entry.get(KEY_SNAPSHOT, {})
+			if String(snap.get(KEY_ORIGIN_PORT, "")) != String(origin_port):
+				continue
+			var tick_arrived: int = _dict_int(entry, KEY_TICK_ARRIVED, 0)
+			if not _sample_visible(actor_id, port_id, tick_arrived):
+				continue
+			var day_taken: int = _dict_int(snap, KEY_DAY_TAKEN, 0)
+			var age: int = today - day_taken
+			if age < 0 or age >= window_d:
+				continue
+			var goods: Dictionary = snap.get(KEY_GOODS, {})
+			if not goods.has(String(good_id)):
+				continue
+			var g: Dictionary = goods[String(good_id)]
+			out.append({
+				KEY_SHIP_ID: snap.get(KEY_SHIP_ID, &""),
+				KEY_OWNER_ID: snap.get(KEY_OWNER_ID, &""),
+				KEY_ORIGIN_PORT: origin_port,
+				KEY_TICK_TAKEN: _dict_int(snap, KEY_TICK_TAKEN, 0),
+				KEY_DAY_TAKEN: day_taken,
+				KEY_MID_LI: _dict_int(g, KEY_MID_LI, 0),
+				KEY_BAND: _dict_int(g, KEY_BAND, 0),
+				KEY_WEEKS_X: g.get(KEY_WEEKS_X, null),
+				KEY_TICK_ARRIVED: tick_arrived,
+				KEY_AGE_DAYS: age,
+			})
 	return out
 
 

@@ -393,6 +393,8 @@ func daily_step(day: int) -> Array:
 		return _day_errors
 	_refresh_freeze_from_arrears()
 	_build_board_cache_day()
+	## 17-97 INFO I0: coverage census after IntelLedger prune, before trader eval.
+	M1bInfo1797.on_trader_day_start(day)
 	## FRM-SYS17-04（D-150）：gap(D) 於當日散商處理前快取一次。
 	_cache_explore_gaps(day)
 	## Explore lottery once per day (FRM-SYS17-04).
@@ -1133,9 +1135,23 @@ func _dest_intel(
 	actor: StringName, present_port: StringName, dest: StringName, good: StringName
 ) -> Dictionary:
 	## F2／FRM-SYS15-06 (2026-11-24): board_for(actor, 本港 P, 目的港 O, g).
+	## 17-97 INFO: I2 omniscient dest mid/weeks; I3 times the call. Off = original path.
+	var i3: bool = M1bInfo1797.i3_on()
+	var t0: int = Time.get_ticks_usec() if i3 else 0
+	var out: Dictionary = _dest_intel_core(actor, present_port, dest, good)
+	if i3 or M1bInfo1797.i0_on():
+		M1bInfo1797.note_dest_intel(Time.get_ticks_usec() - t0 if i3 else 0, out)
+	return out
+
+
+func _dest_intel_core(
+	actor: StringName, present_port: StringName, dest: StringName, good: StringName
+) -> Dictionary:
 	var key := "%s|%s" % [String(dest), String(good)]
 	if _intel_override.has(key):
 		return (_intel_override[key] as Dictionary).duplicate(true)
+	if M1bInfo1797.i2_on():
+		return M1bInfo1797.omniscient_dest(dest, good)
 	if IntelLedger.is_loaded():
 		var board: Dictionary = IntelLedger.board_for(actor, present_port, dest, good)
 		if board.is_empty():
