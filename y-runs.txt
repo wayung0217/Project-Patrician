@@ -1,0 +1,42 @@
+y-runs.txt
+PACK=overnight-17-96-Y
+ASOF_HKT=2026-11-29 14:56 Asia/Hong_Kong
+
+## Y-a
+JOB=y-matrix (Y-a)
+WORKFLOW=M1b-Flow-1796-Y
+FILE=.github/workflows/flow-1796-y.yml
+BRANCH=flow-1796-y
+HEAD=e571d6353926d85b8ec58d427527e164dcb36277
+BASE=25a398492fa568a223fb4802adbb4f15bc40bcbb
+RUN=46229008705
+URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46229008705
+JOB_URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46229008705/job/141240386832
+STATUS=success
+DURATION_S=5465
+CPU=Intel(R) Xeon(R) 6975P-C
+TIMEOUT_MIN=345
+DAYS=3600
+SEED=1
+M1B_FLOW_1796=1
+COMMAND=./godot --headless --path . -s res://sim/sim_runner.gd -- --scenario <json> --inline --season-progress --day-progress --days 3600 --out-dir <out>
+Y4_EQUAL=True
+
+## Y-b
+JOB=y-matrix (Y-b)
+WORKFLOW=M1b-Flow-1796-Y
+FILE=.github/workflows/flow-1796-y.yml
+BRANCH=flow-1796-y
+HEAD=e571d6353926d85b8ec58d427527e164dcb36277
+BASE=25a398492fa568a223fb4802adbb4f15bc40bcbb
+RUN=46229008705
+URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46229008705
+JOB_URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46229008705/job/141240387033
+STATUS=success
+DURATION_S=749
+CPU=Intel(R) Xeon(R) 6975P-C
+TIMEOUT_MIN=345
+DAYS=360
+SEED=2
+M1B_FLOW_1796=1
+Y4_EQUAL=True

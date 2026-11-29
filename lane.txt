@@ -1,0 +1,15 @@
+lane.txt
+LANE=Y
+NAME=FLOW-PROBE
+PACK=overnight-17-96-Y
+ORPHAN=review/overnight-17-96-Y
+BRANCH=flow-1796-y
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+Y_HEAD=e571d6353926d85b8ec58d427527e164dcb36277
+PROBE=M1B_FLOW_1796=1
+Y_A=3600×s1 @pin+probe RUN=46229008705 success
+Y_B=360×s2 @pin+probe RUN=46229008705 success
+Y4_EQUAL=True (Y-a vs 17-93-L d3600-s1; Y-b vs 17-92-P A0_d360_s2; summary sans elapsed_ms)
+NO_PR=yes
+NO_MERGE=yes
+TEMP_BRANCHES_TO_DELETE=flow-1796-y

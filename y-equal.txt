@@ -1,0 +1,67 @@
+y-equal.txt
+PACK=overnight-17-96-Y
+COMPARE_YA=Y-a d3600-s1 vs overnight-17-93-L artifacts/d3600-s1
+COMPARE_YB=Y-b d360-s2 vs overnight-17-92-P artifacts/A0_d360_s2
+Y_RUN=46229008705
+Y_HEAD=e571d6353926d85b8ec58d427527e164dcb36277
+PRIOR_PRODUCT=25a398492fa568a223fb4802adbb4f15bc40bcbb
+
+## Y-a vs 17-93-L d3600-s1
+## summary.csv
+y_bytes=483 y_sha256=bf18f242caf393c4779841c2c30bdbf3efd4e356d16a1fc9180a13d502589303
+base_bytes=483 base_sha256=6b2a46d0df4e8dc87e7e7f939f312ef9ea9b4282a1238b567949e2f1135d21fd
+byte_identical=False
+sans_elapsed_ms_identical=True
+sans_elapsed_y=84fa5d0a0c445cfd25023c5e04fa391508fb666bfeb4dddae4fd4d01056d8fc1
+sans_elapsed_base=84fa5d0a0c445cfd25023c5e04fa391508fb666bfeb4dddae4fd4d01056d8fc1
+equal=yes
+
+## season_ports.csv
+y_bytes=176757 y_sha256=d35b44bf606fd95275b028082760dd935da45e86e1706556f5770d3724cd4477
+base_bytes=176757 base_sha256=d35b44bf606fd95275b028082760dd935da45e86e1706556f5770d3724cd4477
+byte_identical=True
+equal=yes
+
+## season_cells.csv
+y_bytes=875081 y_sha256=11fecc60f1e1ef430139f01baad6caedab0ab516a1cfaaaa9eff7ccf02232dd4
+base_bytes=875081 base_sha256=11fecc60f1e1ef430139f01baad6caedab0ab516a1cfaaaa9eff7ccf02232dd4
+byte_identical=True
+equal=yes
+
+## trader_summary.csv
+y_bytes=91450 y_sha256=02a5e653f8650d73424b30692f45733745289dfeff3676df860a5ed9bb5218c0
+base_bytes=91450 base_sha256=02a5e653f8650d73424b30692f45733745289dfeff3676df860a5ed9bb5218c0
+byte_identical=True
+equal=yes
+
+## obs_ext.csv
+y_bytes=156714 y_sha256=2ac2023441ae24c2feb0ac7ccf0616147126e17d3f25e328b47650318972105c
+base_bytes=156714 base_sha256=2ac2023441ae24c2feb0ac7ccf0616147126e17d3f25e328b47650318972105c
+byte_identical=True
+equal=yes
+
+## Y-b vs 17-92-P A0_d360_s2
+## summary.csv
+y_bytes=315 y_sha256=292fa024cee7bdaae58079d30fc8971f6d6df1234c8943ce30aec3c61610c51b
+base_bytes=315 base_sha256=1761999d712bed1255031ad70a59636ae40dd2d70392bcecccbf1aa457600762
+byte_identical=False
+sans_elapsed_ms_identical=True
+sans_elapsed_y=3ef0ef5b4a2aba70ccb16ac0f9baba4b31bd08eb990561c9e31d2e188e681b7b
+sans_elapsed_base=3ef0ef5b4a2aba70ccb16ac0f9baba4b31bd08eb990561c9e31d2e188e681b7b
+equal=yes
+
+## season_ports.csv
+y_bytes=17994 y_sha256=bd7ac09326395ca690c33f29291c1b26743c51f437a997fe11f2746d3ceac74c
+base_bytes=17994 base_sha256=bd7ac09326395ca690c33f29291c1b26743c51f437a997fe11f2746d3ceac74c
+byte_identical=True
+equal=yes
+
+## trader_summary.csv
+y_bytes=12759 y_sha256=00eb9efedcb71298b4c69ea88d6ef19457194befc35d252a643e931a29142222
+base_bytes=12759 base_sha256=00eb9efedcb71298b4c69ea88d6ef19457194befc35d252a643e931a29142222
+byte_identical=True
+equal=yes
+
+Y4_YA_STANDARD_OUTPUT_EQUAL=True
+Y4_YB_STANDARD_OUTPUT_EQUAL=True
+Y4_STANDARD_OUTPUT_EQUAL=True
