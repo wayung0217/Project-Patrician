@@ -386,6 +386,116 @@ func retire(trader_id: StringName) -> Error:
 	return OK
 
 
+func solv_respawn_after_exit(source_account_id: StringName) -> Error:
+	## 17-97 SOLV S4 experiment only (exp-1797-solv). Min assumptions in solv-design.txt.
+	## Spawns one replacement trader after ACT-TR-* bankruptcy_referred / freeze.
+	_clear_last()
+	if not _enabled or not _loaded:
+		_record(ERR_SYS17_04, "solv_respawn", null, "traders not loaded")
+		return FAILED
+	var src_acct := String(source_account_id)
+	if not src_acct.begins_with("ACT-TR-"):
+		_record(ERR_SYS17_03, "account_id", source_account_id, "not ACT-TR")
+		return FAILED
+	## Cap: active (non-frozen, non-retired) < MERCHANT_COUNT_MAX.
+	var lim: int = Params.get_int(StringName(PRM_COUNT))
+	var active_n := 0
+	for tid0 in all_trader_ids():
+		var t0: Dictionary = _traders[String(tid0)]
+		if bool(t0.get("retired", false)) or t0.get("mode") == MODE_RETIRED:
+			continue
+		if is_frozen(t0["account_id"]):
+			continue
+		active_n += 1
+	if active_n >= lim:
+		_record(ERR_SYS17_04, "solv_respawn", active_n, "active>=MERCHANT_COUNT_MAX")
+		return FAILED
+	## Locate source trader by account.
+	var src: Dictionary = {}
+	for tid1 in all_trader_ids():
+		var t1: Dictionary = _traders[String(tid1)]
+		if String(t1.get("account_id", "")) == src_acct:
+			src = t1
+			break
+	if src.is_empty():
+		_record(ERR_SYS17_03, "account_id", source_account_id, "source trader missing")
+		return FAILED
+	## Next index = max numeric suffix + 1.
+	var max_idx := 0
+	for tid2 in all_trader_ids():
+		var s := String(tid2)
+		if s.begins_with("TR-"):
+			var n := int(s.substr(3))
+			if n > max_idx:
+				max_idx = n
+	var new_idx: int = max_idx + 1
+	var new_tid := StringName(TRADER_ID_FMT % new_idx)
+	var new_acct := CashLedger.make_actor_id(ACCOUNT_TOKEN_FMT % new_idx)
+	if CashLedger.create_account(new_acct, Account.Kind.ACTOR, new_tid) != OK:
+		_last_error = CashLedger.last_error().duplicate(true)
+		return FAILED
+	var ships_n: int = int(src.get("ship_count_planned", 0))
+	if ships_n < 1:
+		ships_n = (src["ship_ids"] as Array).size()
+	if ships_n < 1:
+		ships_n = 1
+	var home: StringName = src.get("home_port", &"") as StringName
+	if home == &"":
+		var pids: PackedStringArray = PortRegistry.all_ids()
+		if pids.is_empty():
+			_record(ERR_SYS17_04, "solv_respawn", null, "no ports")
+			return FAILED
+		home = StringName(pids[0])
+	var tier_v: int = 1
+	var quals: Variant = src.get("qualifications", {})
+	if typeof(quals) == TYPE_DICTIONARY:
+		tier_v = int((quals as Dictionary).get("tier", 1))
+	_traders[String(new_tid)] = {
+		"trader_id": new_tid,
+		"account_id": new_acct,
+		"ship_ids": [],
+		"ship_count_planned": ships_n,
+		"qualifications": {"tier": tier_v},
+		"mode": MODE_IDLE,
+		"plans": {},
+		"idle_days": {},
+		"retired": false,
+		"home_port": home,
+	}
+	## Cash: START_CASH × ships via existing TRADER_GENESIS_GRANT exception.
+	var start_per: int = Params.get_int(StringName(PRM_START_CASH))
+	var cash: int = start_per * ships_n
+	var entries: Array = [
+		CashLedger.make_entry(CashLedger.ID_SOURCE, 0 - cash),
+		CashLedger.make_entry(new_acct, cash),
+	]
+	var post_rc: Error = CashLedger.post(
+		entries, CashLedger.REASON_GENESIS_CASH, CashLedger.REQUESTER_TRADER_GENESIS_GRANT
+	)
+	if post_rc != OK:
+		_last_error = CashLedger.last_error().duplicate(true)
+		_traders.erase(String(new_tid))
+		return FAILED
+	## Ships: all SH-01 (design assumption 4).
+	var crew_map: Dictionary = Params.get_value(StringName(PRM_CREW))
+	var crew_n: int = int(crew_map.get(String(SHIP_TYPE_SHALLOW), 0))
+	if crew_n < 1:
+		_record(ERR_SYS17_04, PRM_CREW, crew_n, "CREW[SH-01] required")
+		return FAILED
+	var t_new: Dictionary = _traders[String(new_tid)]
+	for _i in range(ships_n):
+		var sid: StringName = ShipRegistry.spawn_docked_ship(
+			SHIP_TYPE_SHALLOW, new_acct, home, crew_n
+		)
+		if sid == &"":
+			_record(ERR_SYS17_04, "spawn", new_tid, "ship spawn failed")
+			return FAILED
+		(t_new["ship_ids"] as Array).append(sid)
+		(t_new["plans"] as Dictionary)[String(sid)] = TradeEvaluator.empty_plan()
+		(t_new["idle_days"] as Dictionary)[String(sid)] = 0
+	return OK
+
+
 func daily_step(day: int) -> Array:
 	## FRM-SYS17-01／03／05；D-104(c)⑤ perf. Insert after IntelLedger (17.1 F／25.1).
 	_day_errors.clear()

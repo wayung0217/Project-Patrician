@@ -125,8 +125,10 @@ func _run_one_job(
 	var t0: int = Time.get_ticks_msec()
 
 	var merged_path: String = "%srun_%d.json" % [MERGED_PARAMS_DIR, run_id]
+	## 17-97 SOLV: env M1B_SOLV_ARM injects overrides (no-op when unset).
+	var solv_overrides: Dictionary = M1bSolv1797.apply_arm_overrides(overrides)
 	var merge_res: Dictionary = SimParamsMerge.merge_to_user(
-		params_formal_path, overrides, combo, merged_path
+		params_formal_path, solv_overrides, combo, merged_path
 	)
 	if not bool(merge_res["ok"]):
 		return {
@@ -160,6 +162,9 @@ func _run_one_job(
 	TraderRegistry.set_diag_z(diag_z if diag_z.is_active() else null)
 	## 17-96 Lane Y: gated flow probe (env M1B_FLOW_1796=1); no behaviour change when off.
 	M1bFlow1796.begin_from_env()
+	## 17-97 SOLV: gated arms／probe v2 (env M1B_SOLV_ARM); no behaviour change when off.
+	M1bSolv1797.begin_from_env()
+	M1bSolv1797.install_before_day_hook(self)
 
 	# D-60f／D-63b: sim expects successful boot → inject fixtures（not formal always-allow）.
 	# D-120(f): QUAL_OPEN＝1 → SimQualificationOpenFixture (sim/ only); else deny-all.
@@ -196,6 +201,8 @@ func _run_one_job(
 		diag_z.record_roster_after_boot()
 		diag_z.finish()
 		M1bFlow1796.finish()
+		M1bSolv1797.clear_before_day_hook(self)
+		M1bSolv1797.finish()
 		TraderRegistry.set_diag_z(null)
 		acc.disconnect_ledger()
 		sampler.disconnect_unmet()
@@ -220,6 +227,8 @@ func _run_one_job(
 		if not bool(conv.get("ok", false)):
 			diag_z.finish()
 			M1bFlow1796.finish()
+			M1bSolv1797.clear_before_day_hook(self)
+			M1bSolv1797.finish()
 			TraderRegistry.set_diag_z(null)
 			acc.disconnect_ledger()
 			sampler.disconnect_unmet()
@@ -299,6 +308,8 @@ func _run_one_job(
 		_emit_season_progress(si_final, total_days, days_per_season, seasons_y, sampler)
 	diag_z.finish()
 	M1bFlow1796.finish()
+	M1bSolv1797.clear_before_day_hook(self)
+	M1bSolv1797.finish()
 	TraderRegistry.set_diag_z(null)
 	acc.disconnect_ledger()
 	sampler.disconnect_unmet()
