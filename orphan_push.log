@@ -1,10 +1,11 @@
 orphan_push.log
 ORPHAN_BRANCH=review/overnight-17-97-SOLV
 ORPHAN_SHA=18b2a8780fd9c4ea1d6c0546fcda8e8e6541aae2
-ORPHAN_TIP=TBD
+ORPHAN_TIP=8325c42128c5a8cb9cb326e679af99e4d6b566c3
 REMOTE=origin
 PUSHED_UTC=2026-11-29T23:43:46Z
 RUN=46274883379
 HEAD_PRODUCT=83d1bc1f15ddbd54d1d7d71ea7e4dc3f9f19a7b4
 KEPT_BRANCH=exp-1797-solv
 NO_PR=yes
+NOTE=orphan_sha.txt=content commit; tip includes meta; tip file may lag one commit if rewritten
