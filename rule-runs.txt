@@ -1,0 +1,24 @@
+rule-runs.txt
+RUN=46275286869
+STATUS=ALL_SUCCESS 20/20
+TIER1=R1+R2 seeds1-8 days360
+RETRIES=0
+FAILED=none
+
+arm,seed,days,status,duration_s,cpu_model,conservation_equal_no,artifact
+R1,1,360,ok,2697,INTEL(R) XEON(R) PLATINUM 8573C,0,artifacts/tier1/R1-d360-s1
+R1,2,360,ok,1934,Intel(R) Xeon(R) 6975P-C,0,artifacts/tier1/R1-d360-s2
+R1,3,360,ok,1794,AMD EPYC 9V45 96-Core Processor,0,artifacts/tier1/R1-d360-s3
+R1,4,360,ok,2461,AMD EPYC 7763 64-Core Processor,0,artifacts/tier1/R1-d360-s4
+R1,5,360,ok,1501,AMD EPYC 9V45 96-Core Processor,0,artifacts/tier1/R1-d360-s5
+R1,6,360,ok,1894,Intel(R) Xeon(R) 6975P-C,0,artifacts/tier1/R1-d360-s6
+R1,7,360,ok,1633,AMD EPYC 9V45 96-Core Processor,0,artifacts/tier1/R1-d360-s7
+R1,8,360,ok,2591,AMD EPYC 7763 64-Core Processor,0,artifacts/tier1/R1-d360-s8
+R2,1,360,ok,2672,AMD EPYC 7763 64-Core Processor,0,artifacts/tier1/R2-d360-s1
+R2,2,360,ok,2051,Intel(R) Xeon(R) 6975P-C,0,artifacts/tier1/R2-d360-s2
+R2,3,360,ok,1889,AMD EPYC 9V74 80-Core Processor,0,artifacts/tier1/R2-d360-s3
+R2,4,360,ok,1947,AMD EPYC 9V74 80-Core Processor,0,artifacts/tier1/R2-d360-s4
+R2,5,360,ok,1909,AMD EPYC 9V74 80-Core Processor,0,artifacts/tier1/R2-d360-s5
+R2,6,360,ok,1879,AMD EPYC 9V74 80-Core Processor,0,artifacts/tier1/R2-d360-s6
+R2,7,360,ok,1931,AMD EPYC 9V74 80-Core Processor,0,artifacts/tier1/R2-d360-s7
+R2,8,360,ok,2603,AMD EPYC 7763 64-Core Processor,0,artifacts/tier1/R2-d360-s8

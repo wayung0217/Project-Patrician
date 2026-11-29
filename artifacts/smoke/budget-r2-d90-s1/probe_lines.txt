@@ -1,0 +1,6 @@
+FLOW_1796: enabled out=out/m1b_rule/budget-r2-d90-s1/probe
+RULE_1797: arm=R2 out=out/m1b_rule/budget-r2-d90-s1/probe
+FLOW_1796: writing probe files seasons=1 cash_reasons=7 goods_reasons=125 post_ok=2965 post_fail=0
+FLOW_1796: wrote under /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_rule/budget-r2-d90-s1/probe
+RULE_1797: writing r3 arm=R2 eval_calls=12252 eval_usec=664900183 relief_picks=11715 r2_gap=141306
+RULE_1797: wrote under /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_rule/budget-r2-d90-s1/probe

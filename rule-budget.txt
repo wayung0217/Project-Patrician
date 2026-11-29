@@ -1,0 +1,23 @@
+rule-budget.txt
+# 17-97 RULE budget (C3)
+
+LANE=RULE
+MAX_PARALLEL=2
+SCENARIO=Za_G0_A0
+COMMAND=./godot --headless --path . -s res://sim/sim_runner.gd -- --scenario <json> --inline --season-progress --day-progress --days <N> --out-dir <out>
+RUN=46275286869
+
+## Measured smoke
+smoke-1d R1 s1: ok
+budget-90d R1 s1: duration_s=969 ms_per_day=10766 cpu=AMD EPYC 7763 64-Core Processor
+budget-90d R2 s1: duration_s=722 ms_per_day=8022 cpu=Intel(R) Xeon(R) 6975P-C
+NOTE: different CPUs — do not cross-CPU compare (C8).
+
+## Tier-1 measured duration_s (360d)
+R1: 2697,1934,1794,2461,1501,1894,1633,2591
+R2: 2672,2051,1889,1947,1909,1879,1931,2603
+Tier-1 jobs=16; all success. Wall longer than sum/2 due to Actions queue.
+
+## Tier-2 estimate (not run this pack)
+From R1 90d ms_per_day≈10766 → 1800d≈19380s (~323 min) <345 → keep 1800 if/when opened.
+Cut rule: drop seed tail then Tier-2; never drop arm. Not cutting.

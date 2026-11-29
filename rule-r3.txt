@@ -1,0 +1,147 @@
+rule-r3.txt
+R3 eval counts from probe/rule-eval-summary.txt
+
+## R1 s1
+arm=R1
+eval_calls=48777
+eval_usec=2576174455
+eval_candidates_sum=140275
+relief_picks=46744
+r2_gap_ships=0
+usec_per_eval=52815
+
+## R1 s2
+arm=R1
+eval_calls=48442
+eval_usec=1838290385
+eval_candidates_sum=138404
+relief_picks=46421
+r2_gap_ships=0
+usec_per_eval=37948
+
+## R1 s3
+arm=R1
+eval_calls=48248
+eval_usec=1704905876
+eval_candidates_sum=138413
+relief_picks=46274
+r2_gap_ships=0
+usec_per_eval=35336
+
+## R1 s4
+arm=R1
+eval_calls=47200
+eval_usec=2323091425
+eval_candidates_sum=134821
+relief_picks=45230
+r2_gap_ships=0
+usec_per_eval=49218
+
+## R1 s5
+arm=R1
+eval_calls=47377
+eval_usec=1427133218
+eval_candidates_sum=134658
+relief_picks=45431
+r2_gap_ships=0
+usec_per_eval=30122
+
+## R1 s6
+arm=R1
+eval_calls=48990
+eval_usec=1800221371
+eval_candidates_sum=141254
+relief_picks=46897
+r2_gap_ships=0
+usec_per_eval=36746
+
+## R1 s7
+arm=R1
+eval_calls=48326
+eval_usec=1553181802
+eval_candidates_sum=138175
+relief_picks=46303
+r2_gap_ships=0
+usec_per_eval=32139
+
+## R1 s8
+arm=R1
+eval_calls=48124
+eval_usec=2450313301
+eval_candidates_sum=138766
+relief_picks=46168
+r2_gap_ships=0
+usec_per_eval=50916
+
+## R2 s1
+arm=R2
+eval_calls=48651
+eval_usec=2537206053
+eval_candidates_sum=140264
+relief_picks=46634
+r2_gap_ships=406191
+usec_per_eval=52151
+
+## R2 s2
+arm=R2
+eval_calls=49635
+eval_usec=1957617115
+eval_candidates_sum=143466
+relief_picks=47548
+r2_gap_ships=445832
+usec_per_eval=39440
+
+## R2 s3
+arm=R2
+eval_calls=48966
+eval_usec=1784045026
+eval_candidates_sum=141810
+relief_picks=46875
+r2_gap_ships=404397
+usec_per_eval=36434
+
+## R2 s4
+arm=R2
+eval_calls=48993
+eval_usec=1838770114
+eval_candidates_sum=141548
+relief_picks=46974
+r2_gap_ships=439859
+usec_per_eval=37531
+
+## R2 s5
+arm=R2
+eval_calls=48492
+eval_usec=1805367273
+eval_candidates_sum=139980
+relief_picks=46458
+r2_gap_ships=436068
+usec_per_eval=37230
+
+## R2 s6
+arm=R2
+eval_calls=49069
+eval_usec=1774683573
+eval_candidates_sum=141600
+relief_picks=46986
+r2_gap_ships=438550
+usec_per_eval=36167
+
+## R2 s7
+arm=R2
+eval_calls=48217
+eval_usec=1824939645
+eval_candidates_sum=139211
+relief_picks=46201
+r2_gap_ships=469741
+usec_per_eval=37848
+
+## R2 s8
+arm=R2
+eval_calls=49210
+eval_usec=2467287248
+eval_candidates_sum=142417
+relief_picks=47207
+r2_gap_ships=428755
+usec_per_eval=50137
+
