@@ -78,6 +78,9 @@ var _season_sails: Dictionary = {}
 var _season_cargo: Dictionary = {}
 var _season_margin_sum: Dictionary = {}
 var _season_margin_n: Dictionary = {}
+## FRM-SYS17-04（D-150）：explore gap(D) 日內快取（當日散商處理前牙行板；日內不更新）。
+var _gap_by_dest: Dictionary = {} ## dest:String → int
+var _gap_day: int = -1
 
 
 func _ready() -> void:
@@ -390,6 +393,8 @@ func daily_step(day: int) -> Array:
 		return _day_errors
 	_refresh_freeze_from_arrears()
 	_build_board_cache_day()
+	## FRM-SYS17-04（D-150）：gap(D) 於當日散商處理前快取一次。
+	_cache_explore_gaps(day)
 	## Explore lottery once per day (FRM-SYS17-04).
 	var explore_set: Dictionary = _pick_explore_traders(day)
 	## Process (trader_id, ship_id) ascending (D-109 plan-per-ship).
@@ -889,37 +894,44 @@ func _evaluate_and_maybe_sail(
 			return ap < bp
 		return String(a["good_id"]) < String(b["good_id"])
 	)
-	var top_n: int = Params.get_int(StringName(PRM_TOP_N))
-	var top: Array = coarse.slice(0, mini(top_n, coarse.size()))
-	for c in top:
-		var dest2: StringName = c["port_id"]
-		var good2: StringName = c["good_id"]
-		var q2: int = int(c["qty"])
-		var days2: int = int(c["voyage_days"])
-		var buy_q: Dictionary = MarketPricer.quote(from_port, good2, MarketPricer.SIDE_BUY, q2)
-		if buy_q.has(MarketPricer.KEY_ERROR):
-			continue
-		var buy_cost: int = int(buy_q.get(MarketPricer.KEY_TOTAL_LI, 0))
-		## Recompute affordable with precise quote.
-		if buy_cost > CashLedger.balance(acct):
-			continue
-		var sell_rev: int = _estimate_sell_revenue(
-			dest2, good2, q2, int(c["mid_li"]), c.get("weeks", 0.0), int(c["weekly"])
-		)
-		var profit: int = TradeEvaluator.daily_marginal_profit(sell_rev, buy_cost, TAX_LI, days2)
-		candidates.append({
-			"port_id": dest2,
-			"good_id": good2,
-			"qty": q2,
-			"voyage_days": days2,
-			"daily_profit_li": profit,
-			"buy_cost_li": buy_cost,
-			"sell_revenue_li": sell_rev,
-		})
-	stats["evaluable"] = candidates.size()
-	## Explore: destinations with no offtake history preferred; skip profit gate later.
+	## FRM-SYS17-04（D-150）：explore 目的港＝gap(D) 最大（同值 port_id 升序）；
+	## 不經 PRM_TOP_N、不呼叫 _filter_explore_candidates；無隨機。
 	if explore:
-		candidates = _filter_explore_candidates(candidates, from_port)
+		## 無資格目的港 → 待機（Owner lane-X X2）；否則依 gap 精算至多一筆。
+		if coarse.is_empty():
+			idle_map[String(sid)] = idle + 1
+			_clear_plan(t, sid)
+			return stats
+		candidates = _precise_candidates_explore_by_gap(coarse, from_port, acct)
+	else:
+		var top_n: int = Params.get_int(StringName(PRM_TOP_N))
+		var top: Array = coarse.slice(0, mini(top_n, coarse.size()))
+		for c in top:
+			var dest2: StringName = c["port_id"]
+			var good2: StringName = c["good_id"]
+			var q2: int = int(c["qty"])
+			var days2: int = int(c["voyage_days"])
+			var buy_q: Dictionary = MarketPricer.quote(from_port, good2, MarketPricer.SIDE_BUY, q2)
+			if buy_q.has(MarketPricer.KEY_ERROR):
+				continue
+			var buy_cost: int = int(buy_q.get(MarketPricer.KEY_TOTAL_LI, 0))
+			## Recompute affordable with precise quote.
+			if buy_cost > CashLedger.balance(acct):
+				continue
+			var sell_rev: int = _estimate_sell_revenue(
+				dest2, good2, q2, int(c["mid_li"]), c.get("weeks", 0.0), int(c["weekly"])
+			)
+			var profit: int = TradeEvaluator.daily_marginal_profit(sell_rev, buy_cost, TAX_LI, days2)
+			candidates.append({
+				"port_id": dest2,
+				"good_id": good2,
+				"qty": q2,
+				"voyage_days": days2,
+				"daily_profit_li": profit,
+				"buy_cost_li": buy_cost,
+				"sell_revenue_li": sell_rev,
+			})
+	stats["evaluable"] = candidates.size()
 
 	var best: Dictionary = TradeEvaluator.pick_best_candidate(candidates)
 	var profit_min: int = Params.get_int(StringName(PRM_PROFIT_MIN))
@@ -987,6 +999,7 @@ func _evaluate_and_maybe_sail(
 
 func _filter_explore_candidates(candidates: Array, from_port: StringName) -> Array:
 	## Prefer destinations with empty offtake history for any candidate good.
+	## 非探索路徑保留；explore（D-150 A1）不再呼叫本函。
 	var cold: Array = []
 	for c in candidates:
 		var dest: StringName = c["port_id"]
@@ -996,6 +1009,105 @@ func _filter_explore_candidates(candidates: Array, from_port: StringName) -> Arr
 		if wq == 0:
 			cold.append(c)
 	return cold if not cold.is_empty() else candidates
+
+
+func _cache_explore_gaps(day: int) -> void:
+	## FRM-SYS17-04（D-150）：gap(D)＝別港 P 中無 origin＝D 且日齡 < WINDOW 船報的 P 個數。
+	## 以當日散商處理前牙行板為準；日內快取不更新。無隨機。
+	if _gap_day == day and not _gap_by_dest.is_empty():
+		return
+	_gap_by_dest.clear()
+	_gap_day = day
+	if not PortRegistry.is_loaded() or not IntelLedger.is_loaded():
+		return
+	var window_d: int = Params.get_int(StringName(IntelLedger.PRM_WINDOW_DAYS))
+	var ports: Array = []
+	for p in PortRegistry.all_ids():
+		ports.append(String(p))
+	ports.sort()
+	for d in ports:
+		var gap_n := 0
+		for p in ports:
+			if p == d:
+				continue
+			var st: Dictionary = IntelLedger.origin_report_stats(StringName(p), StringName(d))
+			var n: int = int(st.get("n", 0))
+			var age: int = int(st.get("newest_age_days", -1))
+			## Fresh iff some origin=D report with age < WINDOW (newest_age = min age).
+			var fresh: bool = n >= 1 and age >= 0 and age < window_d
+			if not fresh:
+				gap_n += 1
+		_gap_by_dest[d] = gap_n
+
+
+func gap_of(dest: StringName) -> int:
+	## FRM-SYS17-04（D-150）：讀日內 gap 快取（測試／唯讀）。
+	if _gap_day < 0:
+		return 0
+	return int(_gap_by_dest.get(String(dest), 0))
+
+
+func _select_dest_by_gap(eligible_dests: Array) -> String:
+	## max gap(D)；同值取 port_id 字典序小。eligible 須非空且已排序。
+	var best_d: String = String(eligible_dests[0])
+	var best_gap: int = gap_of(StringName(best_d))
+	for ds in eligible_dests:
+		var d_s: String = String(ds)
+		var g: int = gap_of(StringName(d_s))
+		if g > best_gap or (g == best_gap and d_s < best_d):
+			best_gap = g
+			best_d = d_s
+	return best_d
+
+
+func _precise_candidates_explore_by_gap(coarse: Array, from_port: StringName, acct: StringName) -> Array:
+	## FRM-SYS17-04（D-150）：候選 D＝粗篩資格全集；取 gap 最大；貨＝粗篩分最高（同分貨 id 升序）。
+	## 量已於粗篩＝MIN(可負擔,空艙,庫存,EXPLORE_QTY)；精算一筆；不經 TOP_N／_filter_explore_candidates。
+	var out: Array = []
+	var eligible_dests: Array = []
+	var eligible_seen: Dictionary = {}
+	for c0 in coarse:
+		var ds0: String = String(c0["port_id"])
+		if eligible_seen.has(ds0):
+			continue
+		eligible_seen[ds0] = true
+		eligible_dests.append(ds0)
+	eligible_dests.sort()
+	if eligible_dests.is_empty():
+		return out
+	var best_d: String = _select_dest_by_gap(eligible_dests)
+	var picked_c: Dictionary = {}
+	for c1 in coarse:
+		if String(c1["port_id"]) != best_d:
+			continue
+		picked_c = c1
+		break
+	if picked_c.is_empty():
+		return out
+	var dest2a: StringName = picked_c["port_id"]
+	var good2a: StringName = picked_c["good_id"]
+	var q2a: int = int(picked_c["qty"])
+	var days2a: int = int(picked_c["voyage_days"])
+	var buy_qa: Dictionary = MarketPricer.quote(from_port, good2a, MarketPricer.SIDE_BUY, q2a)
+	if buy_qa.has(MarketPricer.KEY_ERROR):
+		return out
+	var buy_costa: int = int(buy_qa.get(MarketPricer.KEY_TOTAL_LI, 0))
+	if buy_costa > CashLedger.balance(acct):
+		return out
+	var sell_reva: int = _estimate_sell_revenue(
+		dest2a, good2a, q2a, int(picked_c["mid_li"]), picked_c.get("weeks", 0.0), int(picked_c["weekly"])
+	)
+	var profita: int = TradeEvaluator.daily_marginal_profit(sell_reva, buy_costa, TAX_LI, days2a)
+	out.append({
+		"port_id": dest2a,
+		"good_id": good2a,
+		"qty": q2a,
+		"voyage_days": days2a,
+		"daily_profit_li": profita,
+		"buy_cost_li": buy_costa,
+		"sell_revenue_li": sell_reva,
+	})
+	return out
 
 
 func _estimate_sell_revenue(
@@ -1151,6 +1263,8 @@ func _clear_runtime() -> void:
 	_season_cargo.clear()
 	_season_margin_sum.clear()
 	_season_margin_n.clear()
+	_gap_by_dest.clear()
+	_gap_day = -1
 	## Keep _diag_z across clear (attached by sim_engine for the job).
 
 
