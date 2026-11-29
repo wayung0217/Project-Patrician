@@ -1,0 +1,11 @@
+verify-branch-deleted.txt
+PACK=overnight-17-97-PROF
+DELETED=spd-1797-p
+SHA_BEFORE_DELETE=70e3369636582aeca17021c34b27a6fe4967a636
+TREE_BEFORE_DELETE=34fa6a257af74c6af503858abe1a80ec459a8534
+LS_REMOTE_AFTER=0
+LS_REMOTE_EMPTY=yes
+ASOF_HKT=2026-11-29 23:21:29 Asia/Hong_Kong
+DELETE_LOG:
+To https://github.com/wayung0217/Project-Patrician
+ - [deleted]         spd-1797-p

@@ -33,11 +33,16 @@ artifacts/m1b-prof-p-main-d90-s1/summary.csv
 artifacts/m1b-prof-p-main-d90-s1/timing.txt
 artifacts/m1b-prof-p-main-d90-s1/trader_summary.csv
 failed-runs.txt
+FILES_TOTAL.txt
 lane.txt
 ls-tree.txt
+orphan_push.log
+orphan_sha.txt
+orphan_tip.txt
 p-calls.csv
 p-days.csv
 p-method.txt
 p-probe-diff.txt
 p-self.csv
 report.md
+verify-branch-deleted.txt
