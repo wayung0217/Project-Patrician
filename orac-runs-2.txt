@@ -1,0 +1,18 @@
+orac-runs-2.txt
+ASOF_HKT=2026-11-30 06:50 Asia/Hong_Kong
+RUN=46303257256 https://github.com/wayung0217/Project-Patrician/actions/runs/46303257256
+WORKFLOW=orac-1797-t2.yml
+CONCLUSION=success
+TIER2=8/8
+O3_DAYS=1080 (CUT; T1 max extrapolate 1800>345min)
+O1_O2_O3u_DAYS=1800
+
+arm,days,seed,status,duration_s,elapsed_ms,cpu_model,exit_code,y_replay_equal_no,artifact
+O1,1800,1,ok,1873,1871631,Intel(R) Xeon(R) 6975P-C,0,0,artifacts/O1_d1800_s1/
+O1,1800,2,ok,2685,2683217,Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz,0,0,artifacts/O1_d1800_s2/
+O2,1800,1,ok,1837,1835099,AMD EPYC 9V74 80-Core Processor,0,0,artifacts/O2_d1800_s1/
+O2,1800,2,ok,2406,2404151,AMD EPYC 7763 64-Core Processor,0,0,artifacts/O2_d1800_s2/
+O3,1080,1,ok,6861,6859678,AMD EPYC 9V45 96-Core Processor,0,0,artifacts/O3_d1080_s1/
+O3,1080,2,ok,7782,7781224,Intel(R) Xeon(R) 6975P-C,0,0,artifacts/O3_d1080_s2/
+O3u,1800,1,ok,296,294730,AMD EPYC 9V74 80-Core Processor,0,0,artifacts/O3u_d1800_s1/
+O3u,1800,2,ok,285,284263,Intel(R) Xeon(R) 6975P-C,0,0,artifacts/O3u_d1800_s2/
