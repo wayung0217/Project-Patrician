@@ -1,0 +1,334 @@
+# 17-97 Lane BOARD: Za_G0_A0 arms B1/B2 + C6.
+# Paths filter → this file only. No secrets. No PR. No force-push. Keep exp-1797-board.
+# Max 1 retry → new filename (e.g. board-1797-b.yml). Never edit this file to re-trigger.
+# Max-parallel 2. Tier-1 first (this file). Tier-2 later commit + -2 filename.
+name: M1b-Board-1797
+
+on:
+  push:
+    branches:
+      - exp-1797-board
+    paths:
+      - ".github/workflows/board-1797.yml"
+
+jobs:
+  board-matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - job: C6-off
+            days: "90"
+            seed: "1"
+            arm: "0"
+            y_probe: "0"
+            use_int: "0"
+            out_slug: board-c6-off-d90-s1
+            artifact: m1b-board-c6-off-d90-s1
+          - job: C6-int
+            days: "90"
+            seed: "1"
+            arm: "0"
+            y_probe: "0"
+            use_int: "1"
+            out_slug: board-c6-int-d90-s1
+            artifact: m1b-board-c6-int-d90-s1
+          - job: B1-s1
+            days: "360"
+            seed: "1"
+            arm: "1"
+            y_probe: "1"
+            use_int: "0"
+            out_slug: board-b1-d360-s1
+            artifact: m1b-board-b1-d360-s1
+          - job: B1-s2
+            days: "360"
+            seed: "2"
+            arm: "1"
+            y_probe: "1"
+            use_int: "0"
+            out_slug: board-b1-d360-s2
+            artifact: m1b-board-b1-d360-s2
+          - job: B1-s3
+            days: "360"
+            seed: "3"
+            arm: "1"
+            y_probe: "1"
+            use_int: "0"
+            out_slug: board-b1-d360-s3
+            artifact: m1b-board-b1-d360-s3
+          - job: B1-s4
+            days: "360"
+            seed: "4"
+            arm: "1"
+            y_probe: "1"
+            use_int: "0"
+            out_slug: board-b1-d360-s4
+            artifact: m1b-board-b1-d360-s4
+          - job: B1-s5
+            days: "360"
+            seed: "5"
+            arm: "1"
+            y_probe: "1"
+            use_int: "0"
+            out_slug: board-b1-d360-s5
+            artifact: m1b-board-b1-d360-s5
+          - job: B1-s6
+            days: "360"
+            seed: "6"
+            arm: "1"
+            y_probe: "1"
+            use_int: "0"
+            out_slug: board-b1-d360-s6
+            artifact: m1b-board-b1-d360-s6
+          - job: B1-s7
+            days: "360"
+            seed: "7"
+            arm: "1"
+            y_probe: "1"
+            use_int: "0"
+            out_slug: board-b1-d360-s7
+            artifact: m1b-board-b1-d360-s7
+          - job: B1-s8
+            days: "360"
+            seed: "8"
+            arm: "1"
+            y_probe: "1"
+            use_int: "0"
+            out_slug: board-b1-d360-s8
+            artifact: m1b-board-b1-d360-s8
+          - job: B2-s1
+            days: "360"
+            seed: "1"
+            arm: "2"
+            y_probe: "1"
+            use_int: "0"
+            out_slug: board-b2-d360-s1
+            artifact: m1b-board-b2-d360-s1
+          - job: B2-s2
+            days: "360"
+            seed: "2"
+            arm: "2"
+            y_probe: "1"
+            use_int: "0"
+            out_slug: board-b2-d360-s2
+            artifact: m1b-board-b2-d360-s2
+          - job: B2-s3
+            days: "360"
+            seed: "3"
+            arm: "2"
+            y_probe: "1"
+            use_int: "0"
+            out_slug: board-b2-d360-s3
+            artifact: m1b-board-b2-d360-s3
+          - job: B2-s4
+            days: "360"
+            seed: "4"
+            arm: "2"
+            y_probe: "1"
+            use_int: "0"
+            out_slug: board-b2-d360-s4
+            artifact: m1b-board-b2-d360-s4
+          - job: B2-s5
+            days: "360"
+            seed: "5"
+            arm: "2"
+            y_probe: "1"
+            use_int: "0"
+            out_slug: board-b2-d360-s5
+            artifact: m1b-board-b2-d360-s5
+          - job: B2-s6
+            days: "360"
+            seed: "6"
+            arm: "2"
+            y_probe: "1"
+            use_int: "0"
+            out_slug: board-b2-d360-s6
+            artifact: m1b-board-b2-d360-s6
+          - job: B2-s7
+            days: "360"
+            seed: "7"
+            arm: "2"
+            y_probe: "1"
+            use_int: "0"
+            out_slug: board-b2-d360-s7
+            artifact: m1b-board-b2-d360-s7
+          - job: B2-s8
+            days: "360"
+            seed: "8"
+            arm: "2"
+            y_probe: "1"
+            use_int: "0"
+            out_slug: board-b2-d360-s8
+            artifact: m1b-board-b2-d360-s8
+    env:
+      LANE: BOARD
+      INT_TREE: ad2b684e9ab705f19c1670b68259dcfbd1196397
+      PRODUCT_BASE_SHA: 25a398492fa568a223fb4802adbb4f15bc40bcbb
+      M1B_DAYS: ${{ matrix.days }}
+      M1B_SEED: ${{ matrix.seed }}
+      M1B_BOARD_1797: ${{ matrix.arm }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Optional INT tree for C6-int
+        if: matrix.use_int == '1'
+        run: |
+          set -euo pipefail
+          git fetch origin int-1797
+          git checkout --force origin/int-1797
+          echo "C6_INT_HEAD=$(git rev-parse HEAD)"
+          echo "C6_INT_TREE=$(git rev-parse HEAD^{tree})"
+
+      - name: Record runner specs (start lscpu)
+        run: |
+          set -euo pipefail
+          OUT="out/m1b_board/${{ matrix.out_slug }}"
+          mkdir -p "$OUT"
+          {
+            echo "=== runner specs START ==="
+            echo "os=$(uname -s) $(uname -r) $(uname -m)"
+            echo "pretty=$(. /etc/os-release 2>/dev/null && echo "$PRETTY_NAME" || true)"
+            echo "nproc=$(nproc)"
+            echo "cpu_model=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')"
+            echo "mem_total_kb=$(awk '/MemTotal/ {print $2}' /proc/meminfo)"
+            echo "lane=${LANE}"
+            echo "job=${{ matrix.job }}"
+            echo "arm=${{ matrix.arm }}"
+            echo "y_probe=${{ matrix.y_probe }}"
+            echo "use_int=${{ matrix.use_int }}"
+            echo "int_tree=${INT_TREE}"
+            echo "product_base_sha=${PRODUCT_BASE_SHA}"
+            echo "workflow_head_sha=$(git rev-parse HEAD)"
+            echo "tree_sha=$(git rev-parse HEAD^{tree})"
+            echo "days=${M1B_DAYS}"
+            echo "seed=${M1B_SEED}"
+            free -h || true
+            echo "=== lscpu START ==="
+            lscpu || true
+          } | tee "$OUT/runner_specs.txt"
+
+      - name: Download Godot 4.7.2-stable
+        run: |
+          set -euo pipefail
+          curl -fsSL -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          chmod +x Godot_v4.7.2-stable_linux.x86_64
+          mv Godot_v4.7.2-stable_linux.x86_64 godot
+          ./godot --version
+
+      - name: Import project
+        run: ./godot --headless --path . --import
+
+      - name: Run ${{ matrix.job }} Za_G0_A0
+        timeout-minutes: 345
+        env:
+          M1B_GROUP_NAME: Za_G0_A0
+          M1B_GROUP_I: "1"
+          M1B_GROUP_N: "1"
+          M1B_BOARD_1797: ${{ matrix.arm }}
+          M1B_BOARD_1797_OUT: out/m1b_board/${{ matrix.out_slug }}/board
+          M1B_FLOW_1796: ${{ matrix.y_probe }}
+          M1B_FLOW_1796_OUT: out/m1b_board/${{ matrix.out_slug }}/probe
+        run: |
+          set -euo pipefail
+          G=Za_G0_A0
+          DAYS="${M1B_DAYS}"
+          SEED="${M1B_SEED}"
+          OUT="out/m1b_board/${{ matrix.out_slug }}"
+          mkdir -p "$OUT/probe" "$OUT/board" "out/m1b_board/_scenarios"
+          python3 tools/m1b_prepare_scenario.py --group "$G" --out "out/m1b_board/_scenarios/${G}_d${DAYS}_s${SEED}.json"
+          python3 - <<PY
+          import json
+          from pathlib import Path
+          p = Path("out/m1b_board/_scenarios/${G}_d${DAYS}_s${SEED}.json")
+          obj = json.loads(p.read_text(encoding="utf-8"))
+          obj["seeds"] = [int("${SEED}")]
+          p.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          print("scenario_id", obj.get("scenario_id"), "seeds", obj["seeds"])
+          PY
+          START_EPOCH=$(date -u +%s)
+          START=$(date -u -d "@${START_EPOCH}" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -r "${START_EPOCH}" +%Y-%m-%dT%H:%M:%SZ)
+          SHA=$(git rev-parse HEAD)
+          TREE=$(git rev-parse HEAD^{tree})
+          echo "$SHA" > "$OUT/commit_sha.txt"
+          echo "$TREE" > "$OUT/product_tree_sha.txt"
+          echo "$PRODUCT_BASE_SHA" > "$OUT/product_base_sha.txt"
+          echo "${{ matrix.arm }}" > "$OUT/board_arm.txt"
+          echo "${{ matrix.job }}" > "$OUT/job.txt"
+          {
+            echo "progress_timed.txt"
+            echo "START utc=$START epoch=$START_EPOCH days=$DAYS seed=$SEED commit=$SHA job=${{ matrix.job }} arm=${{ matrix.arm }}"
+          } > "$OUT/progress_timed.txt"
+          set +e
+          ./godot --headless --path . -s res://sim/sim_runner.gd -- \
+            --scenario "$(pwd)/out/m1b_board/_scenarios/${G}_d${DAYS}_s${SEED}.json" \
+            --inline --season-progress --day-progress --days "$DAYS" \
+            --out-dir "$(pwd)/$OUT" \
+            2>&1 | tee "$OUT/sim_runner.log" | while IFS= read -r l; do
+              printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$l"
+            done >> "$OUT/progress_timed.txt"
+          RC=${PIPESTATUS[0]}
+          set -e
+          END_EPOCH=$(date -u +%s)
+          END=$(date -u -d "@${END_EPOCH}" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -r "${END_EPOCH}" +%Y-%m-%dT%H:%M:%SZ)
+          DUR_S=$((END_EPOCH - START_EPOCH))
+          STATUS=ok
+          if [[ "$RC" -ne 0 ]]; then STATUS=fail; fi
+          CPU=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')
+          {
+            echo "commit_sha=$SHA"
+            echo "tree_sha=$TREE"
+            echo "int_tree=${INT_TREE}"
+            echo "product_base_sha=${PRODUCT_BASE_SHA}"
+            echo "lane=${LANE}"
+            echo "job=${{ matrix.job }}"
+            echo "arm=${{ matrix.arm }}"
+            echo "y_probe=${{ matrix.y_probe }}"
+            echo "use_int=${{ matrix.use_int }}"
+            echo "start=$START"
+            echo "end=$END"
+            echo "duration_s=${DUR_S}"
+            echo "status=$STATUS"
+            echo "exit_code=$RC"
+            echo "days=$DAYS"
+            echo "seed=$SEED"
+            echo "group=$G"
+            echo "m1b_board_1797=${{ matrix.arm }}"
+            echo "m1b_flow_1796=${{ matrix.y_probe }}"
+            echo "cpu_model=$CPU"
+          } > "$OUT/timing.txt"
+          {
+            echo "=== lscpu END ==="
+            echo "end_utc=$END"
+            echo "duration_s=${DUR_S}"
+            echo "cpu_model=$CPU"
+            lscpu || true
+          } | tee "$OUT/lscpu_end.txt"
+          grep -E '^BOARD_1797' "$OUT/sim_runner.log" | tee "$OUT/board_1797_lines.txt" || true
+          grep -E '^FLOW_1796' "$OUT/sim_runner.log" | tee "$OUT/flow_1796_lines.txt" || true
+          grep -E '^PROGRESS ' "$OUT/sim_runner.log" | tee "$OUT/progress_snip.log" || true
+          grep -E '^DAY_PROGRESS ' "$OUT/sim_runner.log" | tail -n 5 | tee "$OUT/day_progress_tail.log" || true
+          ls -la "$OUT" "$OUT/probe" "$OUT/board" || true
+          if [[ "$STATUS" != "ok" ]]; then
+            echo "::error::${{ matrix.job }} days=$DAYS seed=$SEED arm=${{ matrix.arm }} failed exit=$RC"
+            exit "$RC"
+          fi
+          test -f "$OUT/summary.csv"
+          test -f "$OUT/season_ports.csv"
+          test -f "$OUT/trader_summary.csv"
+          echo "BOARD_DONE job=${{ matrix.job }} days=$DAYS seed=$SEED arm=${{ matrix.arm }} duration_s=$DUR_S cpu_model=$CPU"
+
+      - name: Upload ${{ matrix.job }} artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.artifact }}
+          path: out/m1b_board/
+          retention-days: 14
+          if-no-files-found: warn
