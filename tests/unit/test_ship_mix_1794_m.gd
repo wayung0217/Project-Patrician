@@ -9,7 +9,6 @@ const SCENARIOS_TRADERS := [
 	"res://docs/spec/scenario_M1b_G0H.json",
 ]
 const PORT_A := "PT-01"
-const ACTOR := &"ACT-TR-001"
 ## D-150④ Owner range bounds (named; C-03).
 const S_MIN := 600000
 const S_MAX := 1000000
@@ -23,11 +22,14 @@ const EXPECT_N_SH03 := 76
 func before_each() -> void:
 	TraderRegistry.set_layers(false, false)
 	TraderRegistry._clear_runtime()
+	## Isolate from prior shard tests that leave PopulationModel loaded.
+	PopulationModel._loaded = false
 
 
 func after_each() -> void:
 	TraderRegistry.set_layers(false, false)
 	TraderRegistry._clear_runtime()
+	PopulationModel._loaded = false
 
 
 func test_M2_ceili_sequence_S_600000() -> void:
@@ -88,6 +90,7 @@ func test_M2_oob_above_max_refuses() -> void:
 	var errs: Array = TraderRegistry.load_and_validate()
 	assert_gt(errs.size(), 0)
 	assert_false(TraderRegistry.is_loaded())
+	assert_push_error("SHALLOW_SHARE_PPM out of range")
 
 
 func test_M2_traders_scenarios_have_prm_and_fleet_191() -> void:
@@ -108,20 +111,24 @@ func test_M2_traders_scenarios_have_prm_and_fleet_191() -> void:
 
 func test_M2_sixteen_ports_have_enterable_trader_type() -> void:
 	## SH-01 (shallow) or SH-03 (medium) — at least one type enters each of 16 ports.
+	## GoodCatalog must precede PortRegistry (role_cells). Draft from PortDef base class.
 	assert_eq(Params.load_and_validate(PARAMS_FIXTURE).size(), 0)
+	assert_eq(GoodCatalog.load_and_validate(GoodCatalog.GOODS_DIR).size(), 0)
 	assert_eq(PortRegistry.load_and_validate(PortRegistry.PORTS_DIR).size(), 0)
-	assert_eq(ShipRegistry.load_and_validate().size(), 0)
 	var ids: Array = []
 	for p in PortRegistry.all_ids():
 		ids.append(String(p))
 	ids.sort()
 	assert_eq(ids.size(), 16)
+	var sh01_draft: int = int(ShipRegistry.SHIP_DRAFT["SH-01"])
+	var sh03_draft: int = int(ShipRegistry.SHIP_DRAFT["SH-03"])
 	for pid in ids:
-		var port: StringName = StringName(pid)
-		var draft: int = ShipRegistry.port_draft(port)
-		## sail allows ship_draft ≤ port_draft; SH-01=淺 always ≤ any port.
-		var sh01_ok: bool = int(ShipRegistry.SHIP_DRAFT["SH-01"]) <= draft
-		var sh03_ok: bool = int(ShipRegistry.SHIP_DRAFT["SH-03"]) <= draft
+		var port: PortDef = PortRegistry.get_port(pid)
+		assert_true(port != null, pid)
+		var draft: int = int(port.draft_limit_class)
+		## sail: ship_draft ≤ port_draft；SH-01=淺 always ≤ any port class.
+		var sh01_ok: bool = sh01_draft <= draft
+		var sh03_ok: bool = sh03_draft <= draft
 		assert_true(
 			sh01_ok or sh03_ok,
 			"%s draft=%d enterable by SH-01 or SH-03" % [pid, draft]
@@ -160,6 +167,7 @@ func _boot_two_traders_via_assign() -> void:
 	assert_eq(SeaLanes.load_and_validate().size(), 0)
 	assert_eq(GoodsLedger.load_and_validate().size(), 0)
 	assert_eq(CashLedger.load_and_validate().size(), 0)
+	PopulationModel._loaded = false
 	if not ShipRegistry.has_sailor_pool_provider():
 		ShipRegistry.set_sailor_pool_provider(_DummySailors.new())
 	assert_eq(ShipRegistry.load_and_validate().size(), 0)
