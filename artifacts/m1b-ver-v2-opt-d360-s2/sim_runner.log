@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+sim_runner: scenario_id=Za_G0_A0 jobs=1 inline=true
+sim_runner_inline_job: user://sim_jobs/job_0.json
+PROGRESS pct=25 all_pct=25 group=1/1 job y=1 q=1 elapsed=0:10 eta=0:30 pop=34451 sails_cum=1714
+PROGRESS pct=50 all_pct=50 group=1/1 job y=1 q=2 elapsed=0:16 eta=0:16 pop=34459 sails_cum=3430
+PROGRESS pct=75 all_pct=75 group=1/1 job y=1 q=3 elapsed=0:23 eta=0:07 pop=34131 sails_cum=5302
+PROGRESS pct=100 all_pct=100 group=1/1 job y=1 q=4 elapsed=0:30 eta=0:00 pop=33769 sails_cum=7776
+PROGRESS pct=100 all_pct=100 group=1/1 job y=1 q=4 elapsed=0:30 eta=0:00 pop=33769 sails_cum=7776
+sim_runner: wrote outputs under user://sim_out/Za_G0_A0/
+sim_runner: copied outputs to /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_ver/v2-opt-d360-s2

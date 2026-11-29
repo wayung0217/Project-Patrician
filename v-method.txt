@@ -1,0 +1,60 @@
+v-method.txt
+LANE=VER
+ASOF_NOTE=method fixed before CI results; numbers filled from own artifacts only
+
+=== strip elapsed_ms (verbatim) ===
+METHOD_NAME=summary_csv_sans_elapsed_ms
+STEPS=
+1. Read summary.csv as UTF-8 text.
+2. Parse with Python csv.reader (splitlines).
+3. If header contains column name "elapsed_ms", let idx = that column index.
+4. Drop column idx from header and from every data row.
+5. Re-join rows with comma; write bytes = ("\n".join(lines) + "\n").encode("utf-8").
+6. sha256 = hashlib.sha256(those_bytes).hexdigest()
+7. Timing / progress / lscpu / sim_runner.log / runner_specs.txt are excluded from compare set.
+COMPARE_FILES=summary.csv(sans_elapsed_ms), season_ports.csv, season_cells.csv, trader_summary.csv, obs_ext.csv
+
+=== V1 ===
+BASE=origin/int-1797 tree ad2b684e9ab705f19c1670b68259dcfbd1196397
+EACH_OPT_COMMIT_SHAs=
+  89012d3e3f623606a2119c27f6c8646cc2a2a41c O1
+  129d4d872a7fc7521fbe035b411ceb0cfc5b5557 O2
+  af5f551b4c9a7f01987279cbbdc0b7fc3b2762a2 O3
+  fd92fd5956bb670fb1c3e55ed4ca3521a76dd323 O6
+  61f7cc7b18146515d28823a8bf8841f5a4485120 tests tip
+RUN=Za_G0_A0 --days 90 seed 1 --inline --season-progress
+COMPARE=each OPT commit outputs vs INT outputs (sha256 of COMPARE_FILES)
+
+=== V2 ===
+A) OPT tip vs INT: seeds 1,2,3 --days 360 each (6 jobs)
+B) 25a398492fa568a223fb4802adbb4f15bc40bcbb vs ver-1797-v-mainopt
+   mainopt = 25a3984 + OPT O1/O2/O3/O6/tests ported (O1 conflict: kept O1 eval arrays only; did not add INT-only _gap_* fields)
+   SHA mainopt tip=7d824c87df2a682231f1f3b8c831e71744598712
+   RUN=Za_G0_A0 --days 90 seed 1 (83 ships A0 fleet)
+
+=== V3 ===
+Same-job interleaved (17-93 T method), COMMAND原文:
+  for r in 1 2 3; do
+    run_one int "$WT_INT" "$r"
+    run_one opt "$WT_OPT" "$r"
+  done
+  # each run_one:
+  godot --headless --path <wt> -s res://sim/sim_runner.gd -- \
+    --scenario <Za_G0_A0_d90_s1.json> --inline --season-progress --day-progress --days 90 \
+    --out-dir <outdir>
+SEG_2_27 = epoch(DAY_PROGRESS day=27) - epoch(DAY_PROGRESS day=1)
+SEG_28_90 = epoch(DAY_PROGRESS day=90) - epoch(DAY_PROGRESS day=27)
+avg_2_27 = SEG_2_27 / 26
+avg_28_90 = SEG_28_90 / 63
+pct_change = (mean_opt - mean_int) / mean_int * 100
+NOTE=do not cross-job/CPU compare
+
+=== CI ===
+WORKFLOW=M1b-Ver-1797-V
+BRANCH=ver-1797-v
+WORKFLOW_SHA=8b904badf56812a167a51f64dfa9fae1655f12f3
+RUN_URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46275725506
+MAX_PARALLEL=1
+
+CI_CONCLUSION=success
+CI_CHECKS=15/15
