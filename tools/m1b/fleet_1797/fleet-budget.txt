@@ -57,6 +57,14 @@ F1_EST_MIN_EACH=116.4
 F1_EST_WALL_H_AT_P2=8*116.4/60/2=7.76
 F2_EST_SEC_EACH=74.95555555555555*360=26984
 F2_EST_MIN_EACH=449.7
-F2_TIMEOUT_NOTE=449.7>345; F2 workflow timeout-minutes=500 (keep 360d×seeds1-3; no arm cut)
+F2_TIMEOUT_MIN=345
+F2_TIMEOUT_RAISE=forbidden
+F2_CUT_POLICY=keep --days 360; cut seeds from end when est exceeds 345; never raise timeout; never cut arm
+F2_PLANNED_SEEDS=1,2
+F2_CUT_SEEDS=3
+F2_CUT_REASON=est_min_each=449.7>TIMEOUT_MIN=345 (measured t90-x4 s/day=74.955… ×360)
+F2_NOTE=even seeds 1–2 each still est 449.7>345; will run under timeout-minutes=345; timeout failures → failed-runs.txt; no 500m timeout
 C6_EQUAL=True
 WAVE0_STATUS=success
+F1_RUN=46287694518 STATUS=queued_continue
+ASOF_POLICY_FIX_HKT=2026-11-30 01:07 Asia/Hong_Kong

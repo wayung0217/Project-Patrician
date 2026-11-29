@@ -1,0 +1,17 @@
+f2-cut-note.txt
+ASOF_HKT=2026-11-30 01:07 Asia/Hong_Kong
+LANE=FLEET
+ARM=F2_x4
+DAYS=360
+TIMEOUT_MIN=345
+TIMEOUT_RAISE=forbidden
+OWNER_F2_SEEDS_DEFAULT=1,2,3
+MEASURED_X4_S_PER_DAY=74.95555555555555
+EST_MIN_EACH=449.7
+EST_EXCEEDS_345=yes
+ACTION=keep --days 360; cut seeds from end
+CUT=seed 3
+PLANNED_SEEDS=1,2
+NO_500M_TIMEOUT=yes
+NOTE=per-job est still >345 after cut; run under 345; record timeouts in failed-runs.txt
+F1_STATUS=continue queued run 46287694518
