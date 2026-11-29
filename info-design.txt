@@ -1,0 +1,103 @@
+info-design.txt
+PACK=overnight-17-97-INFO
+LANE=INFO
+BRANCH=exp-1797-info
+C5=this file committed before any I0/I1/I2/I3/Y code and before any sim run
+ASOF_HKT=2026-11-29 22:50 Asia/Hong_Kong
+
+## Pin / INT
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+D=#107 abcce0e0ad0e6bbe08236012226d5f8a7f8d4510
+M=#109 de2ab9bc310a8f58bcc70db0e9c65ec35b78ad99
+X=#108 e84ba7c3ca061f630ccce7eb14ab32a1731d28fb
+INT_REF=origin/int-1797
+INT_COMMIT=ed088d1b1fe96e2c312a8b4ece9bbdc1b8268da7
+INT_TREE=ad2b684e9ab705f19c1670b68259dcfbd1196397
+TREE_MATCH_BASE=yes
+METHOD=branch from origin/int-1797 after confirming tree hash (same as local merge D then M then X)
+
+## Purpose
+Measure whether intel visibility is a bottleneck. Do not change decision rules except intel visibility arms I1/I2. Measure only.
+
+## Env switches (all default off; C6)
+M1B_INFO_I0=1     I0 coverage probe (read-only census + call-path empty/usable)
+M1B_INFO_I1=1     I1 shared boards (visibility only)
+M1B_INFO_I2=1     I2 omniscient dest mid_price/stock_weeks (visibility only)
+M1B_INFO_I3=1     I3 call counts + usec around _dest_intel / board_for
+M1B_INFO_1797_OUT=path  probe files (info-coverage.csv, info-i3.csv)
+M1B_FLOW_1796=1   Y probe (17-96 Y); M1B_FLOW_1796_OUT=path
+I1 and I2 are never both 1 on a job. If both set, I2 wins (documented; workflow does not set both).
+
+## I0 — coverage on INT
+Trigger: M1B_INFO_I0=1. No I1/I2. Decision path unchanged.
+Sample days (Clock.day after tick_day writes, also at trader daily_step start which is after IntelLedger prune): 1,2,10,20,27,28,29,60,90,180,360.
+Unit of board_for: (present_port P, origin_port D, good G) with P≠D.
+Census: for each P, if a docked ship owner actor exists at P, call public IntelLedger.board_for(actor, P, D, G) for every D≠P and every good. If no docked actor at P, those triples are tagged no_actor (not counted in empty/usable denominators).
+Empty: board_for returns {} OR n==0 OR consensus_mid_li==null (same as TraderRegistry._dest_intel treating as empty).
+Usable: not empty (n>=1 and consensus_mid_li != null).
+empty_ratio = n_empty / (n_empty+n_usable); usable_ratio = n_usable / (n_empty+n_usable); missing actor ports listed, not imputed.
+Also call-path: every product _dest_intel during eval_sail increments empty or usable that day (I3 shares the counter).
+Does not call quote / extra mid_price / max_affordable_qty. Extra board_for only on I0 sample days.
+
+## I1 — shared boards
+Trigger: M1B_INFO_I1=1.
+Hypothesis (minimal): "不論來源港，所有港與散商看到同一份合併船報；仍有延遲與過期，不增加新資訊"
+= ignore recording port of the ship report (merge _rec across all present-ports); still filter origin_port when answering board_for(..., origin, good); still apply PUBLIC_DELAY visibility and WINDOW_DAYS expiry; still use same _summarize_board weights; no new reports, no true prices, no skipped delay.
+Rejected alternative (not implemented): dropping origin_port filter would mix dest prices into one global good price; that adds a different consensus, not "same reports". I2 already supplies true dest prices.
+Actor presence check on board_for unchanged (eval already has actor at P).
+Broker delay skip unchanged (_sample_visible).
+Decision rules, sort, RNG, explore, profit gate, TOP_N, qty: unchanged.
+
+## I2 — omniscient dest prices
+Trigger: M1B_INFO_I2=1.
+_dest_intel(actor, present, dest, good) skips IntelLedger.board_for.
+Returns {mid_li: roundi(MarketPricer.mid_price(dest, good)), weeks: MarketPricer.stock_weeks(dest, good) or 0.0 if null}.
+roundi is the minimal int conversion matching existing int(mid_li) use. weeks null→0.0 matches current board weeks_f fallback.
+Does not change decision rules, sort, RNG, explore, profit, qty, or other queries.
+Test-only _intel_override still wins if set (product sims have none).
+
+## I3 — call counts and s/day
+Trigger: M1B_INFO_I3=1 (set on I0/I1/I2 sim jobs; off for C6).
+Count: n_dest_intel, n_board_for, n_empty, n_usable, usec_dest_intel, usec_board_for.
+Time: Time.get_ticks_usec around those two functions only; clock read, no RNG.
+s/day from job elapsed_ms / days, labeled with cpu_model from runner (C8: do not cross-CPU compare).
+Output: probe/info-i3.csv (day rows + run total) and stdout INFO_1797_I3 lines.
+
+## Y probe
+Apply review/overnight-17-96-Y y-probe-diff product files: sim/m1b_flow_1796.gd + uid + sim_engine.gd begin/finish next to existing M1bDiagZ hook.
+INT already has M1bDiagZ at the same site; Y inserts after it (same as 17-96 Y vs 25a3984). Not a conflict. Probe on for all measure jobs except C6.
+y-replay conservation must hold (C6); if not, stop and report.
+
+## C6
+Precondition before Tier-1 360d batch.
+Seed 1 --days 90. Compare (strip elapsed_ms column in summary.csv):
+  INT = origin/int-1797, no INFO/Y flags
+  OFF = exp-1797-info, all M1B_INFO_* unset, M1B_FLOW_1796 unset
+Must be byte-identical on summary.csv (minus elapsed_ms), season_ports.csv, season_cells.csv, trader_summary.csv.
+If not, fix before 360d.
+
+## Runs
+Scenario Za_G0_A0. Command = 17-94 DS:
+  ./godot --headless --path . -s res://sim/sim_runner.gd -- --scenario <json> --inline --season-progress --day-progress --days <N> --out-dir <out>
+Wave-1: C6 90d ×2, 1-day smoke × I0/I1/I2 seed1, 90d budget × I0/I1/I2 seed1. max-parallel 2.
+Wave-2 after C6 pass: Tier-1 I0/I1/I2 × seeds 1-8 × --days 360. max-parallel 2.
+Tier-2 seeds 1,2 --days 1800 after Tier-1; if smoke estimates >345 min, 1080. Budget cuts tail seeds / Tier-2 only, never arms.
+Timeout 345. Public repo Actions. No secrets. No PR. Keep exp-1797-info.
+
+## Scorecard SC1–SC9 (C7)
+Per season + all-seasons row. Sources: season_cells.csv, season_ports.csv, trader_summary.csv, y-balances.csv.
+SC1 zero_stock_share = count(stock==0) / count(rows) among 16 ports × 28 goods.
+SC2 high_band_share = count(band in {3,4}) / n_rows.
+SC3 surplus_share = count(stock_weeks>=10) / n_rows with stock_weeks numeric; blank weeks excluded from denominator. PRM-SYS04-CURVE_W5=10 (docs/spec 03_Systems / 05_TechSpec).
+SC4 price_spread = mean over 28 goods of (max_p mid_li/base_price_li − min_p mid_li/base_price_li); base_price_li from docs/spec/goods.csv.
+SC5 ports_with_sails, cold5_sails (PT-04,PT-05,PT-08,PT-09,PT-11), total_sails from trader_summary.sail_count.
+SC6 trader_alive = count ACT-TR-* in y-balances with closing>0 at that season; frozen_sum = sum trader_summary.frozen_traders (unit 待定義 = per-port season count as emitted).
+SC7 map_sat = mean sat_weighted over 16 ports; end_pop = sum poor, citizen, rich.
+SC8 s_per_day = elapsed_ms/1000/days; cpu_model from timing.txt.
+SC9 unmet = season_ports unmet_poor_top3 / unmet_citizen_top3 / unmet_rich_top3 (definition: sampler._unmet_season via DemandModel.demand_unmet, top 3 goods per class with sat_weight_pct>0; total season unmet not in standard CSV → unmet_top3_qty_sum parsed from those strings only; full total = 缺).
+
+## Paired
+paired.csv: for each seed, arm minus I0 (INT+probes on this branch). Also vs BASE artifacts when present. Columns: mean, sample sd (n-1), min, max, n_same_sign across seeds.
+
+## Out of scope
+No spec/param/scenario/golden/workbook edits. No decision-rule changes beyond I1/I2 visibility. No PR. No merge. No 17-94/95/96 branch writes.
