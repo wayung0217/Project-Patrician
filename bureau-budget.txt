@@ -44,3 +44,8 @@ TIER1_RUN=46278546643 SUCCESS 12/12
 durations_s: s1=2016 s2=2123 s3=2066 s4=1804 s5=1776 s6=2753 s7=2097 s8=2814
 C6=PASS
 tier2_days_chosen=1800
+
+== Tier-2 facts ==
+TIER2_RUN=46311567648 SUCCESS 2/2
+days=1800 seeds=1,2
+duration_s: s1=6697 s2=6227

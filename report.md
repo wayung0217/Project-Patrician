@@ -75,7 +75,8 @@ Branch `review/overnight-17-97-BUREAU`. Keep `exp-1797-bureau`. No PR.
 
 ## Tier-2
 
-Pending after Tier-1 orphan: seeds 1–2 @ 1800d (est≈307 min <345); -2 filenames; new commit.
+Done. Run 46311567648 success 2/2; days=1800; duration_s s1=6697 s2=6227.  
+Files: scorecard-2.csv, paired-2.csv, paired-by-seed-2.csv, report-2.md, artifacts/m1b-bureau-bu-d1800-s*.
 
 ## 執行者觀察（標為意見）
 
