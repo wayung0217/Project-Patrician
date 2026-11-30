@@ -1,0 +1,84 @@
+r-literals.txt
+ASOF_HKT=2026-11-30 15:06:45 Asia/Hong_Kong
+SCOPE=product files changed ed088d1..a9524fa (plus whole new sim/m1b_tf_1799.gd)
+C-03=numeric literals after strip comments/strings; allow only 0 / 1 / 0.0 / 1.0
+C-12=public funcs with no FRM-/ERR-/PRM- trace comment in header/body (audit definition)
+
+===== C-03 hits — sim/m1b_tf_1799.gd (new file; full scan) =====
+line	literal	code
+19	2	const ARM_B := 2
+20	3	const ARM_C := 3
+21	4	const ARM_D := 4
+32	-1	static var _rebuild_day: int = -1
+132	-1	_rebuild_day = -1
+317	-1	var newest: int = int(stats.get("newest_age_days", -1))
+323	-999999	var last: int = int(_last_visit_day.get(d, -999999))
+415	2	var mid: int = floori((lo + hi) / 2)
+433	-1.0	var best_w: float = -1.0
+470	5	"K": 5,
+472	28	"STALE_DAYS": 28,
+473	2	"VISIT_CAP": 2,
+474	28	"AGE_MAX": 28,
+475	60	"N_VISIT": 60,
+481	56	p["AGE_MAX"] = 56
+484	56	p["AGE_MAX"] = 56
+488	56	p["AGE_MAX"] = 56
+490	3	p["K"] = 3
+491	2	p["CAP"] = 2
+498	7	var dpw: int = 7
+502	7	dpw = 7
+562	999999999	var weeks_x: int = 999999999
+737	28	IntelLedger.tf_public_board(..., 28)   # SC12 fresh window hardcode
+741	28	if age_v != null and int(age_v) <= 28
+750	-1	var na: int = int(st2.get("newest_age_days", -1))
+755	2	var mid_i: int = floori(cold_ages.size() / 2)
+
+C-03 note: "CAP": 1 and ARM_A:=1 / ARM_OFF:=0 are allowed (literal 0/1) — not listed.
+Arm experiment params (K/CAP/STALE/VISIT_CAP/AGE_MAX/N_VISIT) are hard-coded in _params_for_arm; not Params/PRM reads.
+
+===== C-03 — other TF-touched lines (marker M1bTf1799 / tf_public / 17-99 TF) =====
+No additional non-0/1 numeric literals on the TF exception lines themselves in:
+  autoload/cash_ledger.gd (T8 branches)
+  autoload/trade_desk.gd (T8 branch)
+  autoload/trader_registry.gd (TF daily_step / _try_tf_sail hooks)
+  sim/sim_engine.gd (begin/finish/on_season_end calls)
+intel_ledger.gd new tf_public_board / _tf_public_samples: no non-0/1 literals in those funcs (uses Params.get_int for delay; comparisons to 0 only).
+
+===== Non-numeric hardcodes (fact; outside C-03 digit rule) =====
+sim/m1b_tf_1799.gd:720 cold5 := ["PT-04","PT-05","PT-08","PT-09","PT-11"]  # SC13 probe ports
+ENV_FLAG="M1B_TF_1799" ENV_OUT="M1B_TF_1799_OUT"
+_cpu_label returns "Actions"
+
+===== New / TF param read sites =====
+sim/m1b_tf_1799.gd const declarations:
+  PRM-SYS04-DAYS_PER_WEEK	read _is_week_start:499-500
+  PRM-SYS13-TICKS_PER_WAYPOINT	read voyage_days_for_type:386-388; _ensure_wp:633-635
+  PRM-SYS00-TICKS_PER_DAY	read voyage_days_for_type:381-382; _ensure_wp:628-629
+  PRM-SYS13-HOLD_CAPACITY	declared line 13 — no Params.get_* in m1b_tf_1799.gd (capacity read is trader_registry PRM_CAPACITY in _try_tf_sail:780)
+  PRM-SYS15-PUBLIC_DELAY_TICKS	declared line 14 — no Params.get_* in m1b_tf_1799.gd (delay read is IntelLedger._tf_public_samples:408)
+
+IntelLedger TF path:
+  PRM-SYS15-WINDOW_DAYS	daily_step:365 (when not retain_stale)
+  PRM-SYS15-PUBLIC_DELAY_TICKS	_tf_public_samples:408
+
+TraderRegistry TF path capacity:
+  PRM-SYS13-HOLD_CAPACITY	_try_tf_sail:780 Params.get_value
+
+===== C-12 — public API without FRM-/ERR-/PRM- trace comment =====
+sim/m1b_tf_1799.gd (all public static funcs = HIT; none cite FRM/ERR/PRM IDs):
+  arm, arm_letter, is_on, retain_stale, allow_negative_trader_cash,
+  begin_from_env, reset, finish,
+  on_daily_step_begin, on_daily_step_end, on_season_end,
+  ranking_for, claim_remaining, add_claim, release_claim,
+  note_wait, note_visit, visit_remaining, stale_ports,
+  now_usec, note_eval_usec, note_bsearch_usec,
+  waypoints_between, voyage_days_for_type,
+  band_limited_qty, local_export_good, tf_board_summary, note_arrival_port
+
+autoload/intel_ledger.gd new public:
+  tf_public_board — header cites A1/PUBLIC_DELAY; no FRM-/ERR-/PRM- ID string → C-12 HIT
+
+Private _tf_public_samples not in C-12 public list.
+
+===== voyage_days helper =====
+M1bTf1799.voyage_days_for_type defined (reads TPW/TICKS_PER_DAY) but no call site in TF trader path; _try_tf_sail uses ShipRegistry.sail for timing. _ensure_wp fills _days map but TF scoring uses _wp only.

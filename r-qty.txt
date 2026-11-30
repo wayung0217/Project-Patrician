@@ -1,0 +1,57 @@
+r-qty.txt
+ASOF_HKT=2026-11-30 15:06:45 Asia/Hong_Kong
+TOPIC=T4 buy-qty cap (lamp not to equilibrium)
+DESIGN=tf-design.txt T4 + A6
+IMPL=sim/m1b_tf_1799.gd:397-426 band_limited_qty; trader_registry.gd:813-818/858-859 call sites
+
+===== Design =====
+Buy qty = min(free_cap, market_stock, band_cap) where band_cap = max q s.t.
+  MarketPricer.quote(BUY,q).band_after ∈ {0,1}
+binary search; ≤1 search per accepted listing attempt; SC14 counts each binary search.
+A6: band_after binary search upper bound = min(free_cap, market_stock); lo=0.
+
+Band enums (market_pricer.gd): VERY_LOW=0 LOW=1 EQUILIBRIUM=2 HIGH=3 VERY_HIGH=4.
+"not to equilibrium" = band_after ∈ {0,1} ≡ reject when band_after >= BAND_EQUILIBRIUM (2).
+
+===== Impl band_limited_qty (verbatim structure) =====
+hi_cap = mini(free_cap, market_qty)
+if hi_cap < 1: return 0
+t0 = ticks_usec
+# probe q=1
+q1 = MarketPricer.quote(port, good, SIDE_BUY, 1)
+if error or band_after >= BAND_EQUILIBRIUM:
+  note_bsearch_usec(...); return 0
+lo = 1
+hi = hi_cap + 1          # exclusive upper
+while lo + 1 < hi:
+  mid = floori((lo + hi) / 2)
+  qq = MarketPricer.quote(port, good, SIDE_BUY, mid)
+  if error or band_after >= BAND_EQUILIBRIUM:
+    hi = mid
+  else:
+    lo = mid
+note_bsearch_usec(...); return lo   # = max feasible q in 1..hi_cap
+
+===== Binary-search bounds (fact) =====
+upper_inclusive_cap = min(free_cap, market_qty)     # design A6 upper bound
+search_lo_init      = 1 after q=1 accepted          # design A6 writes lo=0; impl starts lo=1 post-probe
+search_hi_exclusive = hi_cap + 1
+reject_predicate    = quote error OR band_after >= EQUILIBRIUM
+return              = 0 if q=1 infeasible else max lo with band∈{0,1}
+SC14                = note_bsearch_usec once per band_limited_qty call (_day_bsearch_calls++)
+
+===== Order of min(hold, stock, lamp-cap) =====
+Call site T4 (trader_registry.gd:813-818):
+  market_qty = GoodsLedger.get_qty(make_market(from_port), good)
+  if market_qty < 1: continue
+  q = M1bTf1799.band_limited_qty(from_port, good, free_cap, market_qty)
+  # inside: hi_cap=min(free_cap,market_qty); result ≤ hi_cap and satisfies lamp/band
+  # ⇒ q = min(free_cap, market_stock, band_cap) with band_cap computed under that hi
+Call site T5 visit (858-859): same band_limited_qty(from_port, vg, free_cap, market_v)
+
+free_cap computed earlier (779-789): hold_cap(type) − sum GoodsLedger hold qtys; if free_cap < 1 → wait (no bsearch).
+
+===== Design A6 lo=0 vs impl =====
+Design text: lo=0.
+Impl: after successful q=1 probe sets lo=1; never returns a search state with lo=0 except via early return 0.
+Numeric result for max q with band∈{0,1} under upper=min(free_cap,stock) matches the stated max-q rule; init lo differs from A6 wording.

@@ -1,0 +1,128 @@
+r-cash.txt
+ASOF_HKT=2026-11-30 15:06:45 Asia/Hong_Kong
+BOUNDS=readonly product diff int-1797 ed088d1 .. a9524fa (exp-1799-tf tip)
+DESIGN=overnight-17-99-TF/tf-design.txt T8
+IMPL_TREE=186749c2a1be73c596c1271514c4bdef7f1213e6
+
+===== CashLedger.post ACT-TR-* exception (line-by-line; a9524fa) =====
+autoload/cash_ledger.gd:282-291  預檢自願支出非負
+  # 17-99 TF T8: ACT-TR-* may go negative while M1bTf1799 is on (experiment only).
+  for pe3 in parsed:
+    var acc3: Account = _accounts[String(pe3.account_id)]
+    if pe3.amount < 0 and acc3.kind != Account.Kind.SOURCE:
+      var projected: int = acc3.balance + pe3.amount
+      if projected < 0:
+        if M1bTf1799.allow_negative_trader_cash() and String(pe3.account_id).begins_with("ACT-TR-"):
+          continue
+        return _fail(ERR_SYS05_01, FIELD_AMOUNT, pe3.amount, "insufficient cash")
+
+autoload/cash_ledger.gd:326-340  出帳 apply
+      else:
+        # 出帳
+        if not _add_checked(acc4.balance, pe4.amount):
+          _restore_snap(...)
+          return _fail(ERR_SYS05_08, ...)
+        var new_bal: int = acc4.balance + pe4.amount
+        if acc4.kind != Account.Kind.SOURCE and new_bal < 0:
+          if not (
+            M1bTf1799.allow_negative_trader_cash()
+            and String(acc4.id).begins_with("ACT-TR-")
+          ):
+            # ERR-SYS05-03 保底
+            _restore_snap(...)
+            return _fail(ERR_SYS05_03, FIELD_AMOUNT, pe4.amount, "negative balance")
+        acc4.balance = new_bal
+
+===== CashLedger.charge_mandatory ACT-TR-* (line-by-line) =====
+autoload/cash_ledger.gd:631-667
+  # FRM-SYS05-06：paid = MIN(balance, due)；arrears += due − paid；balance 最低到 0
+  # 17-99 TF T8: ACT-TR-* pay full due (balance may go negative); no arrears.
+  ...
+  var tf_tr: bool = (
+    M1bTf1799.allow_negative_trader_cash() and key.begins_with("ACT-TR-")
+  )
+  var paid: int = due
+  if not tf_tr and acc.balance < paid:
+    paid = acc.balance
+  var unpaid: int = due - paid
+  if paid > 0:
+    var err: Error = post([
+      make_entry(id, 0 - paid),
+      make_entry(ID_SINK, paid),
+    ], reason, requester)
+    if err != OK:
+      return 0
+  if unpaid > 0 and not tf_tr:
+    acc.arrears = acc.arrears + unpaid
+    ...
+  return paid
+
+===== CashLedger.close_season ACT-TR-* =====
+autoload/cash_ledger.gd:801-822
+  charge_mandatory(sched.account_id, due, sched.reason, sched.requester)  # still called
+  var tf_skip: bool = (
+    M1bTf1799.allow_negative_trader_cash() and acc_id.begins_with("ACT-TR-")
+  )
+  if tf_skip:
+    acc.arrears = 0
+    acc.arrears_seasons = 0
+    _bankruptcy_referred_ids.erase(acc_id)
+    arrears_changed.emit(...)
+  else:
+    # normal arrears_seasons++ / bankruptcy_referred
+
+===== TradeDesk BUY ACT-TR-* exception (line-by-line) =====
+autoload/trade_desk.gd:247-277
+  # --- (3) FRM-SYS05-11 revalidate (BUY only) ---
+  # 17-99 TF T8: ACT-TR-* skip cash gate while M1bTf1799 on.
+  if side == MarketPricer.SIDE_BUY:
+    var tf_skip_cash: bool = (
+      M1bTf1799.allow_negative_trader_cash()
+      and String(actor_id).begins_with("ACT-TR-")
+    )
+    if not tf_skip_cash:
+      var bal: int = CashLedger.balance(actor_id)
+      if total_li > bal:
+        ... ERR_SYS05_07 / ERR_SYS05_01 ...
+  # --- (4) Build entries ---
+  if side == MarketPricer.SIDE_BUY:
+    entries = [
+      CashLedger.make_entry(actor_id, 0 - total_li),
+      CashLedger.make_entry(CashLedger.ID_SINK, total_li),
+    ]
+  else:
+    entries = [
+      CashLedger.make_entry(CashLedger.ID_SOURCE, 0 - total_li),
+      CashLedger.make_entry(actor_id, total_li),
+    ]
+
+===== TraderRegistry freeze skip =====
+autoload/trader_registry.gd:394-396
+  ## 17-99 TF T8: skip freeze while TF on (no bankruptcy).
+  if not M1bTf1799.is_on():
+    _refresh_freeze_from_arrears()
+
+===== Gate helper =====
+sim/m1b_tf_1799.gd:108-110
+  static func allow_negative_trader_cash() -> bool:
+    ## T8
+    return is_on()
+
+===== Brief questions (facts) =====
+Q_idle_ship_wage_repair_still_charged:
+  YES. ShipRegistry.daily_step (a9524fa ship_registry.gd ~554-565) accrues s.acc_wage += s.crew * PRM-SYS13-CREW_WAGE_WK for every ship (no docked/sailing/idle branch). ShipRegistry.cutoff_step (~569-608) charge_mandatory(s.owner, due_w, CREW_WAGE) then charge_mandatory(s.owner, due_r, SHIP_REPAIR). TF diff does not alter ShipRegistry. Under T8, ACT-TR-* charge_mandatory posts full due (may go negative); unpaid=0.
+
+Q_double_charge:
+  NO second TF wage/repair path. Single ShipRegistry accrual → single cutoff charge_mandatory per season per ship. CashLedger.close_season ChargeSchedule path is separate (register_charge fees) and also uses charge_mandatory once per schedule; TF does not duplicate it.
+
+Q_sell_credit_to_correct_account:
+  YES. TradeDesk SELL entries = SOURCE −total + actor_id +total (trade_desk.gd:273-277). actor_id = trader account (ACT-TR-*). apply_inbound_credit may offset existing arrears before balance credit; under TF charge_mandatory unpaid=0 and close_season clears arrears=0 for ACT-TR-*.
+
+Q_under_T8_can_buy_with_negative_balance:
+  YES. TradeDesk skips BUY cash revalidate for ACT-TR-* when allow_negative_trader_cash(); CashLedger.post skips ERR-SYS05-01/03 for ACT-TR-* projected/new_bal < 0. No balance≥0 precondition on TF buy path.
+
+Q_price_qty_change_when_wallet_negative:
+  NO. TF buy qty = M1bTf1799.band_limited_qty(port, good, free_cap, market_qty) — inputs are hold free + market stock + MarketPricer.quote band_after; does not read CashLedger.balance. MarketPricer.quote does not take wallet. max_affordable_qty not called on TF path (trader_registry _try_tf_sail). Quote total_li still follows market curve independent of balance sign.
+
+Q_freight_subsidy:
+  Absent in ed088d1..a9524fa TF diff (no D-151 subsidy code added). Matches design "No freight subsidy (D-151 ⑦)".
