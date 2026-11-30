@@ -1,0 +1,63 @@
+LANE=TM2
+ASOF_NOTE=method fixed before CI results; numbers filled from own artifacts only
+PACK=17-101
+BRANCH=tm-1801
+MAX_PARALLEL=1
+INT_PIN=ed088d1b1fe96e2c312a8b4ece9bbdc1b8268da7
+INT_TREE=ad2b684e9ab705f19c1670b68259dcfbd1196397
+TF_PIN=a9524fa563b2b4fd0de802085d5642fc717d2e38
+TF_TREE=186749c2a1be73c596c1271514c4bdef7f1213e6
+ENV_OFF=M1B_TF_1799 unset (int-1797 worktree)
+ENV_ARM=M1B_TF_1799=C|A on TF tip a9524fa worktree
+SCENARIO=Za_G0_A0 seed=1 --days 90 (interleaved); seed=1 --days 360 (sc14)
+SAILS_GATE=sum(trader_summary.sail_count)>0 each TF run else void job → tm2-sails-gate.txt
+
+=== strip elapsed_ms (verbatim; compare-only, not used for timing) ===
+METHOD_NAME=summary_csv_sans_elapsed_ms
+STEPS=
+1. Read summary.csv as UTF-8 text.
+2. Parse with Python csv.reader (splitlines).
+3. If header contains column name "elapsed_ms", let idx = that column index.
+4. Drop column idx from header and from every data row.
+5. Re-join rows with comma; write bytes = ("\n".join(lines) + "\n").encode("utf-8").
+6. sha256 = hashlib.sha256(those_bytes).hexdigest()
+7. Timing / progress / lscpu / sim_runner.log / runner_specs.txt are excluded from compare set.
+
+=== Same-job interleaved (17-97 VER / 17-93 T / 17-99 TM method), COMMAND原文 ===
+  for r in 1 2 3; do
+    run_one int "$WT_INT" "$r"
+    run_one tf  "$WT_TF"  "$r"
+  done
+  # each run_one:
+  # INT: M1B_TF_1799 unset
+  # TF:  M1B_TF_1799=<ARM>  (job1 C, job2 A)
+  godot --headless --path <wt> -s res://sim/sim_runner.gd -- \
+    --scenario <Za_G0_A0_d90_s1.json> --inline --season-progress --day-progress --days 90 \
+    --out-dir <outdir>
+SEG_2_27 = epoch(DAY_PROGRESS day=27) - epoch(DAY_PROGRESS day=1)
+SEG_28_90 = epoch(DAY_PROGRESS day=90) - epoch(DAY_PROGRESS day=27)
+avg_2_27 = SEG_2_27 / 26
+avg_28_90 = SEG_28_90 / 63
+pct_change = (mean_tf - mean_int) / mean_int * 100
+NOTE=do not cross-job/CPU compare
+
+=== SC14 360d ratio ===
+TF arm C seed1 --days 360; M1B_TF_1799=C; M1B_TF_1799_OUT=<outdir>/tf
+decision_s = (sum rebuild_usec + eval_usec + bsearch_usec from tf-sc14.csv) / 1e6
+ratio = decision_s / wall_s
+→ tm2-sc14-ratio.txt
+
+=== Jobs ===
+JOB1=arm C: int-1797 (off) vs TF tip a9524fa M1B_TF_1799=C ×3 interleaved
+JOB2=arm A: int-1797 (off) vs TF tip a9524fa M1B_TF_1799=A ×3 interleaved
+JOB3=TF arm C 360d sc14 decision/wall ratio
+WORKFLOW=.github/workflows/tm-1801.yml
+WORKFLOW_SHA=dcf63c82354f518fbd8e6a1a26f93cdc896c41f9
+TM_CI_RUN=46370778111
+URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46370778111
+CI_CONCLUSION=success
+CI_CHECKS=3/3
+CPU_ARM_C=AMD EPYC 9V45 96-Core Processor
+CPU_ARM_A=AMD EPYC 7763 64-Core Processor
+CPU_SC14=AMD EPYC 7763 64-Core Processor
+TF_SHA_BOTH_JOBS=a9524fa563b2b4fd0de802085d5642fc717d2e38

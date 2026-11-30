@@ -1,0 +1,6 @@
+arm,C
+job,sc14-360
+gate,trader_summary.sail_count sum > 0
+tf_C_d360_s1,total_sails,3023
+RESULT,PASS
+JOB_VOID,0

@@ -1,0 +1,38 @@
+tm2-sails-gate.txt
+TF_PIN=a9524fa563b2b4fd0de802085d5642fc717d2e38
+ASOF_NOTE=from job artifacts; JOB_VOID must be 0
+
+=== arm-c interleaved ===
+arm,C
+job,interleaved-C
+gate,trader_summary.sail_count sum > 0 for each TF round
+tf_r1,total_sails,866
+tf_r1,RESULT,PASS
+tf_r2,total_sails,866
+tf_r2,RESULT,PASS
+tf_r3,total_sails,866
+tf_r3,RESULT,PASS
+JOB_VOID,0
+
+=== arm-a interleaved ===
+arm,A
+job,interleaved-A
+gate,trader_summary.sail_count sum > 0 for each TF round
+tf_r1,total_sails,924
+tf_r1,RESULT,PASS
+tf_r2,total_sails,924
+tf_r2,RESULT,PASS
+tf_r3,total_sails,924
+tf_r3,RESULT,PASS
+JOB_VOID,0
+
+=== sc14-360 ===
+arm,C
+job,sc14-360
+gate,trader_summary.sail_count sum > 0
+tf_C_d360_s1,total_sails,3023
+RESULT,PASS
+JOB_VOID,0
+
+OVERALL_VOID=0
+OVERALL_RESULT=PASS

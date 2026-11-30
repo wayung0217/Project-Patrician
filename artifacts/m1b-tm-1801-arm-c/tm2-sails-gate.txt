@@ -1,0 +1,10 @@
+arm,C
+job,interleaved-C
+gate,trader_summary.sail_count sum > 0 for each TF round
+tf_r1,total_sails,866
+tf_r1,RESULT,PASS
+tf_r2,total_sails,866
+tf_r2,RESULT,PASS
+tf_r3,total_sails,866
+tf_r3,RESULT,PASS
+JOB_VOID,0

@@ -1,0 +1,191 @@
+START utc=2026-11-30T08:22:08Z epoch=1796026928 label=tf round=3 commit=a9524fa563b2b4fd0de802085d5642fc717d2e38
+2026-11-30T08:22:08Z Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+2026-11-30T08:22:08Z 
+2026-11-30T08:22:09Z sim_runner: scenario_id=Za_G0_A0 jobs=1 inline=true
+2026-11-30T08:22:09Z sim_runner_inline_job: user://sim_jobs/job_0.json
+2026-11-30T08:22:09Z TF_1799: enabled arm=A K=5 CAP=1 STALE=28 VISIT_CAP=2 AGE_MAX=28 T6=false T7=false out=(stdout-only)
+2026-11-30T08:23:20Z TF_1799 day=1 arm=A rebuilds=1 usec_r=91029 evals=191 usec_e=633365 bsearch=373 usec_b=135822
+2026-11-30T08:23:20Z DAY_PROGRESS day=1 total=90
+2026-11-30T08:23:21Z TF_1799 day=2 arm=A rebuilds=0 usec_r=0 evals=175 usec_e=567838 bsearch=390 usec_b=137394
+2026-11-30T08:23:21Z DAY_PROGRESS day=2 total=90
+2026-11-30T08:23:22Z TF_1799 day=3 arm=A rebuilds=0 usec_r=0 evals=177 usec_e=579543 bsearch=420 usec_b=140924
+2026-11-30T08:23:22Z DAY_PROGRESS day=3 total=90
+2026-11-30T08:23:22Z TF_1799 day=4 arm=A rebuilds=0 usec_r=0 evals=183 usec_e=610138 bsearch=522 usec_b=152743
+2026-11-30T08:23:22Z DAY_PROGRESS day=4 total=90
+2026-11-30T08:23:23Z TF_1799 day=5 arm=A rebuilds=0 usec_r=0 evals=184 usec_e=620702 bsearch=551 usec_b=157213
+2026-11-30T08:23:23Z DAY_PROGRESS day=5 total=90
+2026-11-30T08:23:24Z TF_1799 day=6 arm=A rebuilds=0 usec_r=0 evals=185 usec_e=621197 bsearch=575 usec_b=157543
+2026-11-30T08:23:24Z DAY_PROGRESS day=6 total=90
+2026-11-30T08:23:25Z TF_1799 day=7 arm=A rebuilds=0 usec_r=0 evals=185 usec_e=648339 bsearch=599 usec_b=165457
+2026-11-30T08:23:25Z DAY_PROGRESS day=7 total=90
+2026-11-30T08:23:26Z TF_1799 day=8 arm=A rebuilds=1 usec_r=86731 evals=190 usec_e=640072 bsearch=307 usec_b=137286
+2026-11-30T08:23:26Z DAY_PROGRESS day=8 total=90
+2026-11-30T08:23:26Z TF_1799 day=9 arm=A rebuilds=0 usec_r=0 evals=179 usec_e=587128 bsearch=401 usec_b=138850
+2026-11-30T08:23:26Z DAY_PROGRESS day=9 total=90
+2026-11-30T08:23:27Z TF_1799 day=10 arm=A rebuilds=0 usec_r=0 evals=182 usec_e=597746 bsearch=446 usec_b=143441
+2026-11-30T08:23:27Z DAY_PROGRESS day=10 total=90
+2026-11-30T08:23:28Z TF_1799 day=11 arm=A rebuilds=0 usec_r=0 evals=187 usec_e=628934 bsearch=550 usec_b=153984
+2026-11-30T08:23:28Z DAY_PROGRESS day=11 total=90
+2026-11-30T08:23:28Z TF_1799 day=12 arm=A rebuilds=0 usec_r=0 evals=187 usec_e=627955 bsearch=533 usec_b=152625
+2026-11-30T08:23:28Z DAY_PROGRESS day=12 total=90
+2026-11-30T08:23:29Z TF_1799 day=13 arm=A rebuilds=0 usec_r=0 evals=188 usec_e=622708 bsearch=578 usec_b=149557
+2026-11-30T08:23:29Z DAY_PROGRESS day=13 total=90
+2026-11-30T08:23:30Z TF_1799 day=14 arm=A rebuilds=0 usec_r=0 evals=190 usec_e=640412 bsearch=610 usec_b=154313
+2026-11-30T08:23:30Z DAY_PROGRESS day=14 total=90
+2026-11-30T08:23:31Z TF_1799 day=15 arm=A rebuilds=1 usec_r=93778 evals=190 usec_e=657150 bsearch=363 usec_b=139999
+2026-11-30T08:23:31Z DAY_PROGRESS day=15 total=90
+2026-11-30T08:23:32Z TF_1799 day=16 arm=A rebuilds=0 usec_r=0 evals=180 usec_e=592593 bsearch=477 usec_b=143799
+2026-11-30T08:23:32Z DAY_PROGRESS day=16 total=90
+2026-11-30T08:23:32Z TF_1799 day=17 arm=A rebuilds=0 usec_r=0 evals=185 usec_e=619887 bsearch=568 usec_b=152969
+2026-11-30T08:23:32Z DAY_PROGRESS day=17 total=90
+2026-11-30T08:23:33Z TF_1799 day=18 arm=A rebuilds=0 usec_r=0 evals=183 usec_e=617831 bsearch=555 usec_b=152895
+2026-11-30T08:23:33Z DAY_PROGRESS day=18 total=90
+2026-11-30T08:23:34Z TF_1799 day=19 arm=A rebuilds=0 usec_r=0 evals=186 usec_e=625441 bsearch=535 usec_b=151736
+2026-11-30T08:23:34Z DAY_PROGRESS day=19 total=90
+2026-11-30T08:23:35Z TF_1799 day=20 arm=A rebuilds=0 usec_r=0 evals=185 usec_e=626459 bsearch=511 usec_b=149861
+2026-11-30T08:23:35Z DAY_PROGRESS day=20 total=90
+2026-11-30T08:23:35Z TF_1799 day=21 arm=A rebuilds=0 usec_r=0 evals=185 usec_e=621650 bsearch=526 usec_b=151241
+2026-11-30T08:23:35Z DAY_PROGRESS day=21 total=90
+2026-11-30T08:23:36Z TF_1799 day=22 arm=A rebuilds=1 usec_r=91031 evals=187 usec_e=656588 bsearch=322 usec_b=135400
+2026-11-30T08:23:36Z DAY_PROGRESS day=22 total=90
+2026-11-30T08:23:37Z TF_1799 day=23 arm=A rebuilds=0 usec_r=0 evals=169 usec_e=558947 bsearch=375 usec_b=123774
+2026-11-30T08:23:37Z DAY_PROGRESS day=23 total=90
+2026-11-30T08:23:38Z TF_1799 day=24 arm=A rebuilds=0 usec_r=0 evals=179 usec_e=609120 bsearch=440 usec_b=135827
+2026-11-30T08:23:38Z DAY_PROGRESS day=24 total=90
+2026-11-30T08:23:38Z TF_1799 day=25 arm=A rebuilds=0 usec_r=0 evals=180 usec_e=598842 bsearch=496 usec_b=133480
+2026-11-30T08:23:38Z DAY_PROGRESS day=25 total=90
+2026-11-30T08:23:39Z TF_1799 day=26 arm=A rebuilds=0 usec_r=0 evals=180 usec_e=600630 bsearch=497 usec_b=135047
+2026-11-30T08:23:39Z DAY_PROGRESS day=26 total=90
+2026-11-30T08:23:40Z TF_1799 day=27 arm=A rebuilds=0 usec_r=0 evals=182 usec_e=615879 bsearch=499 usec_b=141417
+2026-11-30T08:23:40Z DAY_PROGRESS day=27 total=90
+2026-11-30T08:23:40Z TF_1799 day=28 arm=A rebuilds=0 usec_r=0 evals=185 usec_e=285391 bsearch=376 usec_b=46660
+2026-11-30T08:23:40Z DAY_PROGRESS day=28 total=90
+2026-11-30T08:23:41Z TF_1799 day=29 arm=A rebuilds=1 usec_r=51563 evals=157 usec_e=348571 bsearch=136 usec_b=39516
+2026-11-30T08:23:41Z DAY_PROGRESS day=29 total=90
+2026-11-30T08:23:41Z TF_1799 day=30 arm=A rebuilds=0 usec_r=0 evals=133 usec_e=129956 bsearch=204 usec_b=22321
+2026-11-30T08:23:41Z DAY_PROGRESS day=30 total=90
+2026-11-30T08:23:42Z TF_1799 day=31 arm=A rebuilds=0 usec_r=0 evals=150 usec_e=79026 bsearch=261 usec_b=22827
+2026-11-30T08:23:42Z DAY_PROGRESS day=31 total=90
+2026-11-30T08:23:42Z TF_1799 day=32 arm=A rebuilds=0 usec_r=0 evals=171 usec_e=114292 bsearch=369 usec_b=33740
+2026-11-30T08:23:42Z DAY_PROGRESS day=32 total=90
+2026-11-30T08:23:42Z TF_1799 day=33 arm=A rebuilds=0 usec_r=0 evals=168 usec_e=68410 bsearch=391 usec_b=29922
+2026-11-30T08:23:42Z DAY_PROGRESS day=33 total=90
+2026-11-30T08:23:42Z TF_1799 day=34 arm=A rebuilds=0 usec_r=0 evals=174 usec_e=75862 bsearch=409 usec_b=31901
+2026-11-30T08:23:42Z DAY_PROGRESS day=34 total=90
+2026-11-30T08:23:43Z TF_1799 day=35 arm=A rebuilds=0 usec_r=0 evals=182 usec_e=90027 bsearch=465 usec_b=39351
+2026-11-30T08:23:43Z DAY_PROGRESS day=35 total=90
+2026-11-30T08:23:43Z TF_1799 day=36 arm=A rebuilds=1 usec_r=63872 evals=185 usec_e=417951 bsearch=167 usec_b=48627
+2026-11-30T08:23:43Z DAY_PROGRESS day=36 total=90
+2026-11-30T08:23:44Z TF_1799 day=37 arm=A rebuilds=0 usec_r=0 evals=148 usec_e=125542 bsearch=203 usec_b=19423
+2026-11-30T08:23:44Z DAY_PROGRESS day=37 total=90
+2026-11-30T08:23:44Z TF_1799 day=38 arm=A rebuilds=0 usec_r=0 evals=159 usec_e=164347 bsearch=263 usec_b=28817
+2026-11-30T08:23:44Z DAY_PROGRESS day=38 total=90
+2026-11-30T08:23:44Z TF_1799 day=39 arm=A rebuilds=0 usec_r=0 evals=160 usec_e=138162 bsearch=301 usec_b=27926
+2026-11-30T08:23:45Z DAY_PROGRESS day=39 total=90
+2026-11-30T08:23:45Z TF_1799 day=40 arm=A rebuilds=0 usec_r=0 evals=173 usec_e=175206 bsearch=411 usec_b=39049
+2026-11-30T08:23:45Z DAY_PROGRESS day=40 total=90
+2026-11-30T08:23:45Z TF_1799 day=41 arm=A rebuilds=0 usec_r=0 evals=172 usec_e=144294 bsearch=452 usec_b=38552
+2026-11-30T08:23:45Z DAY_PROGRESS day=41 total=90
+2026-11-30T08:23:46Z TF_1799 day=42 arm=A rebuilds=0 usec_r=0 evals=175 usec_e=114428 bsearch=449 usec_b=39833
+2026-11-30T08:23:46Z DAY_PROGRESS day=42 total=90
+2026-11-30T08:23:46Z TF_1799 day=43 arm=A rebuilds=1 usec_r=64893 evals=178 usec_e=467483 bsearch=306 usec_b=50645
+2026-11-30T08:23:46Z DAY_PROGRESS day=43 total=90
+2026-11-30T08:23:47Z TF_1799 day=44 arm=A rebuilds=0 usec_r=0 evals=149 usec_e=221957 bsearch=330 usec_b=34193
+2026-11-30T08:23:47Z DAY_PROGRESS day=44 total=90
+2026-11-30T08:23:47Z TF_1799 day=45 arm=A rebuilds=0 usec_r=0 evals=156 usec_e=233699 bsearch=479 usec_b=45237
+2026-11-30T08:23:47Z DAY_PROGRESS day=45 total=90
+2026-11-30T08:23:47Z TF_1799 day=46 arm=A rebuilds=0 usec_r=0 evals=155 usec_e=149063 bsearch=488 usec_b=40356
+2026-11-30T08:23:48Z DAY_PROGRESS day=46 total=90
+2026-11-30T08:23:48Z TF_1799 day=47 arm=A rebuilds=0 usec_r=0 evals=162 usec_e=119314 bsearch=479 usec_b=40613
+2026-11-30T08:23:48Z DAY_PROGRESS day=47 total=90
+2026-11-30T08:23:48Z TF_1799 day=48 arm=A rebuilds=0 usec_r=0 evals=167 usec_e=115214 bsearch=433 usec_b=38719
+2026-11-30T08:23:48Z DAY_PROGRESS day=48 total=90
+2026-11-30T08:23:48Z TF_1799 day=49 arm=A rebuilds=0 usec_r=0 evals=170 usec_e=122162 bsearch=476 usec_b=41620
+2026-11-30T08:23:48Z DAY_PROGRESS day=49 total=90
+2026-11-30T08:23:49Z TF_1799 day=50 arm=A rebuilds=1 usec_r=66387 evals=177 usec_e=409326 bsearch=346 usec_b=49651
+2026-11-30T08:23:49Z DAY_PROGRESS day=50 total=90
+2026-11-30T08:23:50Z TF_1799 day=51 arm=A rebuilds=0 usec_r=0 evals=154 usec_e=166879 bsearch=330 usec_b=31085
+2026-11-30T08:23:50Z DAY_PROGRESS day=51 total=90
+2026-11-30T08:23:50Z TF_1799 day=52 arm=A rebuilds=0 usec_r=0 evals=160 usec_e=159308 bsearch=450 usec_b=41400
+2026-11-30T08:23:50Z DAY_PROGRESS day=52 total=90
+2026-11-30T08:23:50Z TF_1799 day=53 arm=A rebuilds=0 usec_r=0 evals=161 usec_e=112963 bsearch=449 usec_b=38007
+2026-11-30T08:23:50Z DAY_PROGRESS day=53 total=90
+2026-11-30T08:23:50Z TF_1799 day=54 arm=A rebuilds=0 usec_r=0 evals=166 usec_e=98737 bsearch=499 usec_b=40015
+2026-11-30T08:23:50Z DAY_PROGRESS day=54 total=90
+2026-11-30T08:23:51Z TF_1799 day=55 arm=A rebuilds=0 usec_r=0 evals=172 usec_e=94587 bsearch=481 usec_b=37912
+2026-11-30T08:23:51Z DAY_PROGRESS day=55 total=90
+2026-11-30T08:23:51Z TF_1799 day=56 arm=A rebuilds=0 usec_r=0 evals=177 usec_e=95990 bsearch=527 usec_b=41929
+2026-11-30T08:23:51Z DAY_PROGRESS day=56 total=90
+2026-11-30T08:23:52Z TF_1799 day=57 arm=A rebuilds=1 usec_r=77633 evals=182 usec_e=456652 bsearch=412 usec_b=54195
+2026-11-30T08:23:52Z DAY_PROGRESS day=57 total=90
+2026-11-30T08:23:52Z TF_1799 day=58 arm=A rebuilds=0 usec_r=0 evals=160 usec_e=202322 bsearch=475 usec_b=46450
+2026-11-30T08:23:52Z DAY_PROGRESS day=58 total=90
+2026-11-30T08:23:53Z TF_1799 day=59 arm=A rebuilds=0 usec_r=0 evals=159 usec_e=163888 bsearch=560 usec_b=47015
+2026-11-30T08:23:53Z DAY_PROGRESS day=59 total=90
+2026-11-30T08:23:53Z TF_1799 day=60 arm=A rebuilds=0 usec_r=0 evals=164 usec_e=149229 bsearch=572 usec_b=50117
+2026-11-30T08:23:53Z DAY_PROGRESS day=60 total=90
+2026-11-30T08:23:53Z TF_1799 day=61 arm=A rebuilds=0 usec_r=0 evals=170 usec_e=162819 bsearch=615 usec_b=52524
+2026-11-30T08:23:53Z DAY_PROGRESS day=61 total=90
+2026-11-30T08:23:54Z TF_1799 day=62 arm=A rebuilds=0 usec_r=0 evals=169 usec_e=126412 bsearch=616 usec_b=47452
+2026-11-30T08:23:54Z DAY_PROGRESS day=62 total=90
+2026-11-30T08:23:54Z TF_1799 day=63 arm=A rebuilds=0 usec_r=0 evals=176 usec_e=137961 bsearch=621 usec_b=48708
+2026-11-30T08:23:54Z DAY_PROGRESS day=63 total=90
+2026-11-30T08:23:54Z TF_1799 day=64 arm=A rebuilds=1 usec_r=70025 evals=184 usec_e=378708 bsearch=355 usec_b=45973
+2026-11-30T08:23:55Z DAY_PROGRESS day=64 total=90
+2026-11-30T08:23:55Z TF_1799 day=65 arm=A rebuilds=0 usec_r=0 evals=162 usec_e=145253 bsearch=294 usec_b=29237
+2026-11-30T08:23:55Z DAY_PROGRESS day=65 total=90
+2026-11-30T08:23:55Z TF_1799 day=66 arm=A rebuilds=0 usec_r=0 evals=158 usec_e=91070 bsearch=303 usec_b=24597
+2026-11-30T08:23:55Z DAY_PROGRESS day=66 total=90
+2026-11-30T08:23:55Z TF_1799 day=67 arm=A rebuilds=0 usec_r=0 evals=164 usec_e=111214 bsearch=389 usec_b=32700
+2026-11-30T08:23:55Z DAY_PROGRESS day=67 total=90
+2026-11-30T08:23:56Z TF_1799 day=68 arm=A rebuilds=0 usec_r=0 evals=175 usec_e=97876 bsearch=443 usec_b=33481
+2026-11-30T08:23:56Z DAY_PROGRESS day=68 total=90
+2026-11-30T08:23:56Z TF_1799 day=69 arm=A rebuilds=0 usec_r=0 evals=176 usec_e=96692 bsearch=427 usec_b=33912
+2026-11-30T08:23:56Z DAY_PROGRESS day=69 total=90
+2026-11-30T08:23:56Z TF_1799 day=70 arm=A rebuilds=0 usec_r=0 evals=175 usec_e=96298 bsearch=395 usec_b=33217
+2026-11-30T08:23:56Z DAY_PROGRESS day=70 total=90
+2026-11-30T08:23:57Z TF_1799 day=71 arm=A rebuilds=1 usec_r=67259 evals=179 usec_e=330299 bsearch=405 usec_b=46107
+2026-11-30T08:23:57Z DAY_PROGRESS day=71 total=90
+2026-11-30T08:23:57Z TF_1799 day=72 arm=A rebuilds=0 usec_r=0 evals=164 usec_e=224532 bsearch=500 usec_b=44103
+2026-11-30T08:23:57Z DAY_PROGRESS day=72 total=90
+2026-11-30T08:23:57Z TF_1799 day=73 arm=A rebuilds=0 usec_r=0 evals=166 usec_e=145966 bsearch=506 usec_b=46095
+2026-11-30T08:23:58Z DAY_PROGRESS day=73 total=90
+2026-11-30T08:23:58Z TF_1799 day=74 arm=A rebuilds=0 usec_r=0 evals=168 usec_e=143220 bsearch=538 usec_b=47410
+2026-11-30T08:23:58Z DAY_PROGRESS day=74 total=90
+2026-11-30T08:23:58Z TF_1799 day=75 arm=A rebuilds=0 usec_r=0 evals=171 usec_e=126442 bsearch=497 usec_b=43381
+2026-11-30T08:23:58Z DAY_PROGRESS day=75 total=90
+2026-11-30T08:23:58Z TF_1799 day=76 arm=A rebuilds=0 usec_r=0 evals=174 usec_e=122238 bsearch=529 usec_b=45086
+2026-11-30T08:23:58Z DAY_PROGRESS day=76 total=90
+2026-11-30T08:23:59Z TF_1799 day=77 arm=A rebuilds=0 usec_r=0 evals=177 usec_e=115230 bsearch=573 usec_b=47960
+2026-11-30T08:23:59Z DAY_PROGRESS day=77 total=90
+2026-11-30T08:23:59Z TF_1799 day=78 arm=A rebuilds=1 usec_r=81700 evals=179 usec_e=367015 bsearch=298 usec_b=44345
+2026-11-30T08:23:59Z DAY_PROGRESS day=78 total=90
+2026-11-30T08:24:00Z TF_1799 day=79 arm=A rebuilds=0 usec_r=0 evals=161 usec_e=135180 bsearch=274 usec_b=30313
+2026-11-30T08:24:00Z DAY_PROGRESS day=79 total=90
+2026-11-30T08:24:00Z TF_1799 day=80 arm=A rebuilds=0 usec_r=0 evals=164 usec_e=124887 bsearch=509 usec_b=43630
+2026-11-30T08:24:00Z DAY_PROGRESS day=80 total=90
+2026-11-30T08:24:00Z TF_1799 day=81 arm=A rebuilds=0 usec_r=0 evals=171 usec_e=128164 bsearch=602 usec_b=50282
+2026-11-30T08:24:00Z DAY_PROGRESS day=81 total=90
+2026-11-30T08:24:00Z TF_1799 day=82 arm=A rebuilds=0 usec_r=0 evals=177 usec_e=113279 bsearch=605 usec_b=47975
+2026-11-30T08:24:00Z DAY_PROGRESS day=82 total=90
+2026-11-30T08:24:01Z TF_1799 day=83 arm=A rebuilds=0 usec_r=0 evals=183 usec_e=110769 bsearch=665 usec_b=51704
+2026-11-30T08:24:01Z DAY_PROGRESS day=83 total=90
+2026-11-30T08:24:01Z TF_1799 day=84 arm=A rebuilds=0 usec_r=0 evals=184 usec_e=108261 bsearch=704 usec_b=54192
+2026-11-30T08:24:01Z DAY_PROGRESS day=84 total=90
+2026-11-30T08:24:02Z TF_1799 day=85 arm=A rebuilds=1 usec_r=73819 evals=188 usec_e=473767 bsearch=398 usec_b=53575
+2026-11-30T08:24:02Z DAY_PROGRESS day=85 total=90
+2026-11-30T08:24:02Z TF_1799 day=86 arm=A rebuilds=0 usec_r=0 evals=164 usec_e=213837 bsearch=347 usec_b=33701
+2026-11-30T08:24:02Z DAY_PROGRESS day=86 total=90
+2026-11-30T08:24:02Z TF_1799 day=87 arm=A rebuilds=0 usec_r=0 evals=163 usec_e=117887 bsearch=383 usec_b=35665
+2026-11-30T08:24:02Z DAY_PROGRESS day=87 total=90
+2026-11-30T08:24:03Z TF_1799 day=88 arm=A rebuilds=0 usec_r=0 evals=172 usec_e=120716 bsearch=480 usec_b=41064
+2026-11-30T08:24:03Z DAY_PROGRESS day=88 total=90
+2026-11-30T08:24:03Z TF_1799 day=89 arm=A rebuilds=0 usec_r=0 evals=174 usec_e=105583 bsearch=534 usec_b=44786
+2026-11-30T08:24:03Z DAY_PROGRESS day=89 total=90
+2026-11-30T08:24:03Z TF_1799 day=90 arm=A rebuilds=0 usec_r=0 evals=182 usec_e=119799 bsearch=532 usec_b=46196
+2026-11-30T08:24:04Z PROGRESS pct=100 all_pct=100 group=1/1 job y=1 q=1 elapsed=0:01 eta=0:00 pop=34450 sails_cum=924
+2026-11-30T08:24:04Z DAY_PROGRESS day=90 total=90
+2026-11-30T08:24:04Z PROGRESS pct=100 all_pct=100 group=1/1 job y=1 q=1 elapsed=0:01 eta=0:00 pop=34450 sails_cum=924
+2026-11-30T08:24:04Z TF_1799: no M1B_TF_1799_OUT; stdout only sc14_rows=90
+2026-11-30T08:24:04Z sim_runner: wrote outputs under user://sim_out/Za_G0_A0/
+2026-11-30T08:24:04Z sim_runner: copied outputs to /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_tm/arm-a/tf_r3

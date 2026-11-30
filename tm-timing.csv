@@ -1,0 +1,33 @@
+arm,label,round,commit,s_2_27,s_28_90,s_full,avg_2_27,avg_28_90,n_day_stamps,cpu_model,job
+C,int,1,ed088d1b1fe96e2c312a8b4ece9bbdc1b8268da7,217,279,541,8.346154,4.428571,90,AMD EPYC 9V45 96-Core Processor,arm-c
+C,tf,1,a9524fa563b2b4fd0de802085d5642fc717d2e38,11,15,63,0.423077,0.238095,90,AMD EPYC 9V45 96-Core Processor,arm-c
+C,int,2,ed088d1b1fe96e2c312a8b4ece9bbdc1b8268da7,215,290,550,8.269231,4.603175,90,AMD EPYC 9V45 96-Core Processor,arm-c
+C,tf,2,a9524fa563b2b4fd0de802085d5642fc717d2e38,12,14,62,0.461538,0.222222,90,AMD EPYC 9V45 96-Core Processor,arm-c
+C,int,3,ed088d1b1fe96e2c312a8b4ece9bbdc1b8268da7,213,269,526,8.192308,4.269841,90,AMD EPYC 9V45 96-Core Processor,arm-c
+C,tf,3,a9524fa563b2b4fd0de802085d5642fc717d2e38,12,14,64,0.461538,0.222222,90,AMD EPYC 9V45 96-Core Processor,arm-c
+A,int,1,ed088d1b1fe96e2c312a8b4ece9bbdc1b8268da7,357,459,900,13.730769,7.285714,90,AMD EPYC 7763 64-Core Processor,arm-a
+A,tf,1,a9524fa563b2b4fd0de802085d5642fc717d2e38,20,24,116,0.769231,0.380952,90,AMD EPYC 7763 64-Core Processor,arm-a
+A,int,2,ed088d1b1fe96e2c312a8b4ece9bbdc1b8268da7,355,449,888,13.653846,7.126984,90,AMD EPYC 7763 64-Core Processor,arm-a
+A,tf,2,a9524fa563b2b4fd0de802085d5642fc717d2e38,20,24,115,0.769231,0.380952,90,AMD EPYC 7763 64-Core Processor,arm-a
+A,int,3,ed088d1b1fe96e2c312a8b4ece9bbdc1b8268da7,352,442,879,13.538462,7.015873,90,AMD EPYC 7763 64-Core Processor,arm-a
+A,tf,3,a9524fa563b2b4fd0de802085d5642fc717d2e38,20,24,116,0.769231,0.380952,90,AMD EPYC 7763 64-Core Processor,arm-a
+
+# Job arm-c (same job; CPU=AMD EPYC 9V45 96-Core Processor; TF=a9524fa tree 186749c)
+mean_int_avg_2_27,8.269231
+mean_tf_avg_2_27,0.448718
+pct_change_tf_vs_int_avg_2_27,-94.573643
+mean_int_avg_28_90,4.433862
+mean_tf_avg_28_90,0.227513
+pct_change_tf_vs_int_avg_28_90,-94.868735
+
+# Job arm-a (same job; CPU=AMD EPYC 7763 64-Core Processor; TF=a9524fa tree 186749c)
+mean_int_avg_2_27,13.641026
+mean_tf_avg_2_27,0.769231
+pct_change_tf_vs_int_avg_2_27,-94.360902
+mean_int_avg_28_90,7.142857
+mean_tf_avg_28_90,0.380952
+pct_change_tf_vs_int_avg_28_90,-94.666667
+
+NOTE=do not cross-job/CPU compare (B-11). Arm C and arm A ran on different runners.
+TF_PIN=a9524fa563b2b4fd0de802085d5642fc717d2e38 tree=186749c2a1be73c596c1271514c4bdef7f1213e6 (fixed tip; same for both jobs).
+Lane P not required tip swap: fa927106..a9524fa is workflow-only (.github/workflows/tf-1799-2.yml).

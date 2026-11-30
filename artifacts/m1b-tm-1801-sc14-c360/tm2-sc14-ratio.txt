@@ -1,0 +1,16 @@
+metric,value
+tf_pin,a9524fa563b2b4fd0de802085d5642fc717d2e38
+arm,C
+days,360
+seed,1
+n_sc14_rows,360
+rebuild_usec,9853392
+eval_usec,65615571
+bsearch_usec,16613488
+decision_usec,92082451
+decision_s,92.082451
+wall_s,206
+decision_wall_ratio,0.447002
+total_sails,3023
+cpu_model,AMD EPYC 7763 64-Core Processor
+definition,decision_s=(sum rebuild_usec+eval_usec+bsearch_usec)/1e6; ratio=decision_s/wall_s

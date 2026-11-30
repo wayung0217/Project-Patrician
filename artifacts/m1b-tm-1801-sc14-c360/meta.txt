@@ -1,0 +1,8 @@
+label=tf
+arm=C
+days=360
+seed=1
+commit=a9524fa563b2b4fd0de802085d5642fc717d2e38
+cpu_model=AMD EPYC 7763 64-Core Processor
+M1B_TF_1799=C
+M1B_TF_1799_OUT=out/m1b_tm/tf-C-d360-s1-sc14/tf
