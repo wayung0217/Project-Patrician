@@ -1,0 +1,315 @@
+# 17-102 Lane RUN: five M1B_TF_1802 arms × seeds 1–3 × 360d Za_G0_A0.
+# Tip product ceb808de; this file only triggers. Probe ON. No secrets. No PR.
+# Arms: 甲=off 乙=F1 丙=F1+F2+F3+F4 丁=F1+F5+F6 戊=ALL. TF1799=C.
+# sails>0 gate → fail job (void for measure). Max-parallel 3.
+name: M1b-RUN-1802
+
+on:
+  push:
+    branches:
+      - exp-1802-tf2
+    paths:
+      - ".github/workflows/run-1802.yml"
+
+jobs:
+  run-360:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - job: jia-s1
+            arm_zh: "甲"
+            days: "360"
+            seed: "1"
+            tf1802: "OFF"
+            out_slug: run-jia-d360-s1
+            artifact: m1b-run-jia-d360-s1
+          - job: jia-s2
+            arm_zh: "甲"
+            days: "360"
+            seed: "2"
+            tf1802: "OFF"
+            out_slug: run-jia-d360-s2
+            artifact: m1b-run-jia-d360-s2
+          - job: jia-s3
+            arm_zh: "甲"
+            days: "360"
+            seed: "3"
+            tf1802: "OFF"
+            out_slug: run-jia-d360-s3
+            artifact: m1b-run-jia-d360-s3
+          - job: yi-s1
+            arm_zh: "乙"
+            days: "360"
+            seed: "1"
+            tf1802: "F1"
+            out_slug: run-yi-d360-s1
+            artifact: m1b-run-yi-d360-s1
+          - job: yi-s2
+            arm_zh: "乙"
+            days: "360"
+            seed: "2"
+            tf1802: "F1"
+            out_slug: run-yi-d360-s2
+            artifact: m1b-run-yi-d360-s2
+          - job: yi-s3
+            arm_zh: "乙"
+            days: "360"
+            seed: "3"
+            tf1802: "F1"
+            out_slug: run-yi-d360-s3
+            artifact: m1b-run-yi-d360-s3
+          - job: bing-s1
+            arm_zh: "丙"
+            days: "360"
+            seed: "1"
+            tf1802: "F1,F2,F3,F4"
+            out_slug: run-bing-d360-s1
+            artifact: m1b-run-bing-d360-s1
+          - job: bing-s2
+            arm_zh: "丙"
+            days: "360"
+            seed: "2"
+            tf1802: "F1,F2,F3,F4"
+            out_slug: run-bing-d360-s2
+            artifact: m1b-run-bing-d360-s2
+          - job: bing-s3
+            arm_zh: "丙"
+            days: "360"
+            seed: "3"
+            tf1802: "F1,F2,F3,F4"
+            out_slug: run-bing-d360-s3
+            artifact: m1b-run-bing-d360-s3
+          - job: ding-s1
+            arm_zh: "丁"
+            days: "360"
+            seed: "1"
+            tf1802: "F1,F5,F6"
+            out_slug: run-ding-d360-s1
+            artifact: m1b-run-ding-d360-s1
+          - job: ding-s2
+            arm_zh: "丁"
+            days: "360"
+            seed: "2"
+            tf1802: "F1,F5,F6"
+            out_slug: run-ding-d360-s2
+            artifact: m1b-run-ding-d360-s2
+          - job: ding-s3
+            arm_zh: "丁"
+            days: "360"
+            seed: "3"
+            tf1802: "F1,F5,F6"
+            out_slug: run-ding-d360-s3
+            artifact: m1b-run-ding-d360-s3
+          - job: wu-s1
+            arm_zh: "戊"
+            days: "360"
+            seed: "1"
+            tf1802: "ALL"
+            out_slug: run-wu-d360-s1
+            artifact: m1b-run-wu-d360-s1
+          - job: wu-s2
+            arm_zh: "戊"
+            days: "360"
+            seed: "2"
+            tf1802: "ALL"
+            out_slug: run-wu-d360-s2
+            artifact: m1b-run-wu-d360-s2
+          - job: wu-s3
+            arm_zh: "戊"
+            days: "360"
+            seed: "3"
+            tf1802: "ALL"
+            out_slug: run-wu-d360-s3
+            artifact: m1b-run-wu-d360-s3
+    env:
+      LANE: RUN
+      PRODUCT_TIP: ceb808dec5312837c941be7b2fcee13bb5554385
+      INT_TREE: ad2b684e9ab705f19c1670b68259dcfbd1196397
+      PRODUCT_BASE_SHA: 25a398492fa568a223fb4802adbb4f15bc40bcbb
+      M1B_DAYS: ${{ matrix.days }}
+      M1B_SEED: ${{ matrix.seed }}
+      M1B_TF_1799: "C"
+      M1B_TF_1802: ${{ matrix.tf1802 }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Record runner specs
+        run: |
+          set -euo pipefail
+          OUT="out/m1b_run/${{ matrix.out_slug }}"
+          mkdir -p "$OUT"
+          {
+            echo "=== runner specs START ==="
+            echo "cpu_model=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')"
+            echo "lane=${LANE}"
+            echo "job=${{ matrix.job }}"
+            echo "arm_zh=${{ matrix.arm_zh }}"
+            echo "tf1802=${{ matrix.tf1802 }}"
+            echo "m1b_tf_1799=C"
+            echo "product_tip=${PRODUCT_TIP}"
+            echo "workflow_head_sha=$(git rev-parse HEAD)"
+            echo "tree_sha=$(git rev-parse HEAD^{tree})"
+            echo "days=${M1B_DAYS}"
+            echo "seed=${M1B_SEED}"
+            lscpu || true
+          } | tee "$OUT/runner_specs.txt"
+
+      - name: Download Godot 4.7.2-stable
+        run: |
+          set -euo pipefail
+          curl -fsSL -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          chmod +x Godot_v4.7.2-stable_linux.x86_64
+          mv Godot_v4.7.2-stable_linux.x86_64 godot
+          ./godot --version
+
+      - name: Import project
+        run: ./godot --headless --path . --import
+
+      - name: Run ${{ matrix.job }} Za_G0_A0
+        timeout-minutes: 345
+        env:
+          M1B_TF_1799: "C"
+          M1B_TF_1799_OUT: out/m1b_run/${{ matrix.out_slug }}/tf
+          M1B_TF_1802: ${{ matrix.tf1802 }}
+          M1B_FLOW_1796: "1"
+          M1B_FLOW_1796_OUT: out/m1b_run/${{ matrix.out_slug }}/probe_y
+          M1B_PROBE_1801: "1"
+          M1B_PROBE_1801_OUT: out/m1b_run/${{ matrix.out_slug }}/probe_p
+        run: |
+          set -euo pipefail
+          G=Za_G0_A0
+          DAYS="${M1B_DAYS}"
+          SEED="${M1B_SEED}"
+          OUT="out/m1b_run/${{ matrix.out_slug }}"
+          mkdir -p "$OUT/probe_y" "$OUT/probe_p" "$OUT/tf" "out/m1b_run/_scenarios"
+          # 甲 = all off: unset / OFF → empty env for H3 path
+          if [[ "${{ matrix.tf1802 }}" == "OFF" || "${{ matrix.tf1802 }}" == "0" || "${{ matrix.tf1802 }}" == "NONE" ]]; then
+            unset M1B_TF_1802 || true
+            export M1B_TF_1802=""
+            echo "TF1802_EFFECTIVE=OFF (unset)"
+          else
+            export M1B_TF_1802="${{ matrix.tf1802 }}"
+            echo "TF1802_EFFECTIVE=${M1B_TF_1802}"
+          fi
+          python3 tools/m1b_prepare_scenario.py --group "$G" --out "out/m1b_run/_scenarios/${G}_d${DAYS}_s${SEED}.json"
+          python3 - <<PY
+          import json
+          from pathlib import Path
+          p = Path("out/m1b_run/_scenarios/${G}_d${DAYS}_s${SEED}.json")
+          obj = json.loads(p.read_text(encoding="utf-8"))
+          obj["seeds"] = [int("${SEED}")]
+          p.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          print("scenario_id", obj.get("scenario_id"), "seeds", obj["seeds"])
+          PY
+          START_EPOCH=$(date -u +%s)
+          START=$(date -u -d "@${START_EPOCH}" +%Y-%m-%dT%H:%M:%SZ)
+          SHA=$(git rev-parse HEAD)
+          TREE=$(git rev-parse HEAD^{tree})
+          echo "$SHA" > "$OUT/commit_sha.txt"
+          echo "$TREE" > "$OUT/product_tree_sha.txt"
+          echo "$PRODUCT_BASE_SHA" > "$OUT/product_base_sha.txt"
+          echo "$PRODUCT_TIP" > "$OUT/product_tip.txt"
+          echo "C" > "$OUT/tf_arm.txt"
+          echo "${{ matrix.tf1802 }}" > "$OUT/tf1802.txt"
+          echo "${{ matrix.arm_zh }}" > "$OUT/arm_zh.txt"
+          echo "${{ matrix.job }}" > "$OUT/job.txt"
+          {
+            echo "progress_timed.txt"
+            echo "START utc=$START epoch=$START_EPOCH days=$DAYS seed=$SEED commit=$SHA job=${{ matrix.job }} arm_zh=${{ matrix.arm_zh }} tf1802=${{ matrix.tf1802 }}"
+          } > "$OUT/progress_timed.txt"
+          set +e
+          ./godot --headless --path . -s res://sim/sim_runner.gd -- \
+            --scenario "$(pwd)/out/m1b_run/_scenarios/${G}_d${DAYS}_s${SEED}.json" \
+            --inline --season-progress --day-progress --days "$DAYS" \
+            --out-dir "$(pwd)/$OUT" \
+            2>&1 | tee "$OUT/sim_runner.log" | while IFS= read -r l; do
+              printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$l"
+            done >> "$OUT/progress_timed.txt"
+          RC=${PIPESTATUS[0]}
+          set -e
+          END_EPOCH=$(date -u +%s)
+          END=$(date -u -d "@${END_EPOCH}" +%Y-%m-%dT%H:%M:%SZ)
+          DUR_S=$((END_EPOCH - START_EPOCH))
+          STATUS=ok
+          if [[ "$RC" -ne 0 ]]; then STATUS=fail; fi
+          CPU=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')
+          {
+            echo "commit_sha=$SHA"
+            echo "tree_sha=$TREE"
+            echo "product_tip=${PRODUCT_TIP}"
+            echo "int_tree=${INT_TREE}"
+            echo "lane=${LANE}"
+            echo "job=${{ matrix.job }}"
+            echo "arm_zh=${{ matrix.arm_zh }}"
+            echo "tf1802=${{ matrix.tf1802 }}"
+            echo "m1b_tf_1799=C"
+            echo "start=$START"
+            echo "end=$END"
+            echo "duration_s=${DUR_S}"
+            echo "status=$STATUS"
+            echo "exit_code=$RC"
+            echo "days=$DAYS"
+            echo "seed=$SEED"
+            echo "m1b_probe_1801=1"
+            echo "cpu_model=$CPU"
+          } > "$OUT/timing.txt"
+          lscpu | tee "$OUT/lscpu_end.txt" || true
+          grep -E '^PROBE_1801|^TF_1799|^TF_1802|^FLOW_1796' "$OUT/sim_runner.log" | tee "$OUT/probe_lines.txt" || true
+          ls -la "$OUT" "$OUT/probe_p" || true
+          if [[ "$STATUS" != "ok" ]]; then
+            echo "::error::${{ matrix.job }} failed exit=$RC"
+            exit "$RC"
+          fi
+          test -f "$OUT/summary.csv"
+          test -f "$OUT/season_ports.csv"
+          test -f "$OUT/trader_summary.csv"
+          test -f "$OUT/probe_p/p-trips.csv"
+          # sails>0 gate
+          python3 - <<'PY'
+          import csv, pathlib, sys
+          out = pathlib.Path("out/m1b_run/${{ matrix.out_slug }}")
+          path = out / "trader_summary.csv"
+          total = 0
+          with path.open(encoding="utf-8", newline="") as f:
+              r = csv.DictReader(f)
+              for row in r:
+                  try:
+                      total += int(float(row.get("sail_count") or 0))
+                  except Exception:
+                      pass
+          gate = "PASS" if total > 0 else "FAIL"
+          void = "0" if total > 0 else "1"
+          text = (
+              f"job=${{ matrix.job }}\n"
+              f"arm_zh=${{ matrix.arm_zh }}\n"
+              f"tf1802=${{ matrix.tf1802 }}\n"
+              f"seed=${{ matrix.seed }}\n"
+              f"days=${{ matrix.days }}\n"
+              f"total_sails={total}\n"
+              f"sails_gate={gate}\n"
+              f"void={void}\n"
+              f"rule=sum(trader_summary.sail_count)>0\n"
+          )
+          (out / "sails_gate.txt").write_text(text, encoding="utf-8")
+          print(text)
+          if total <= 0:
+              print("::error::sails>0 gate FAIL — void for measure", file=sys.stderr)
+              sys.exit(42)
+          PY
+          echo "RUN_360_DONE job=${{ matrix.job }} duration_s=$DUR_S sails_gate=PASS cpu=$CPU"
+
+      - name: Upload ${{ matrix.job }} artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.artifact }}
+          path: out/m1b_run/
+          retention-days: 14
+          if-no-files-found: warn
