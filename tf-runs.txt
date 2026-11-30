@@ -1,0 +1,35 @@
+tf-runs.txt
+TIER1_RETRY_RUN=46355467194
+HEAD=fa927106a3cc6b997bc067e5682173cfbb4f3c10
+A,d360,s1,status=ok,duration_s=207,total_sails=3007,trader_alive=42,y_conserv=ok,cpu=AMD EPYC 7763 64-Core Processor
+A,d360,s2,status=ok,duration_s=200,total_sails=3007,trader_alive=42,y_conserv=ok,cpu=Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+A,d360,s3,status=ok,duration_s=202,total_sails=3007,trader_alive=42,y_conserv=ok,cpu=Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+A,d360,s4,status=ok,duration_s=208,total_sails=3007,trader_alive=42,y_conserv=ok,cpu=AMD EPYC 7763 64-Core Processor
+A,d360,s5,status=ok,duration_s=207,total_sails=3007,trader_alive=42,y_conserv=ok,cpu=AMD EPYC 7763 64-Core Processor
+A,d360,s6,status=ok,duration_s=205,total_sails=3007,trader_alive=42,y_conserv=ok,cpu=AMD EPYC 7763 64-Core Processor
+A,d360,s7,status=ok,duration_s=209,total_sails=3007,trader_alive=42,y_conserv=ok,cpu=AMD EPYC 7763 64-Core Processor
+A,d360,s8,status=ok,duration_s=147,total_sails=3007,trader_alive=42,y_conserv=ok,cpu=Intel(R) Xeon(R) 6975P-C
+B,d360,s1,status=ok,duration_s=148,total_sails=3023,trader_alive=34,y_conserv=ok,cpu=Intel(R) Xeon(R) 6975P-C
+B,d360,s2,status=ok,duration_s=190,total_sails=3023,trader_alive=34,y_conserv=ok,cpu=INTEL(R) XEON(R) PLATINUM 8573C
+B,d360,s3,status=ok,duration_s=156,total_sails=3023,trader_alive=34,y_conserv=ok,cpu=AMD EPYC 9V74 80-Core Processor
+B,d360,s4,status=ok,duration_s=133,total_sails=3023,trader_alive=34,y_conserv=ok,cpu=AMD EPYC 9V45 96-Core Processor
+B,d360,s5,status=ok,duration_s=140,total_sails=3023,trader_alive=34,y_conserv=ok,cpu=Intel(R) Xeon(R) 6975P-C
+B,d360,s6,status=ok,duration_s=155,total_sails=3023,trader_alive=34,y_conserv=ok,cpu=AMD EPYC 9V74 80-Core Processor
+B,d360,s7,status=ok,duration_s=205,total_sails=3023,trader_alive=34,y_conserv=ok,cpu=AMD EPYC 7763 64-Core Processor
+B,d360,s8,status=ok,duration_s=136,total_sails=3023,trader_alive=34,y_conserv=ok,cpu=AMD EPYC 9V45 96-Core Processor
+C,d360,s1,status=ok,duration_s=209,total_sails=3023,trader_alive=34,y_conserv=ok,cpu=AMD EPYC 7763 64-Core Processor
+C,d360,s2,status=ok,duration_s=144,total_sails=3023,trader_alive=34,y_conserv=ok,cpu=Intel(R) Xeon(R) 6975P-C
+C,d360,s3,status=ok,duration_s=128,total_sails=3023,trader_alive=34,y_conserv=ok,cpu=AMD EPYC 9V45 96-Core Processor
+C,d360,s4,status=ok,duration_s=148,total_sails=3023,trader_alive=34,y_conserv=ok,cpu=Intel(R) Xeon(R) 6975P-C
+C,d360,s5,status=ok,duration_s=121,total_sails=3023,trader_alive=34,y_conserv=ok,cpu=AMD EPYC 9V45 96-Core Processor
+C,d360,s6,status=ok,duration_s=134,total_sails=3023,trader_alive=34,y_conserv=ok,cpu=AMD EPYC 9V45 96-Core Processor
+C,d360,s7,status=ok,duration_s=210,total_sails=3023,trader_alive=34,y_conserv=ok,cpu=AMD EPYC 7763 64-Core Processor
+C,d360,s8,status=ok,duration_s=194,total_sails=3023,trader_alive=34,y_conserv=ok,cpu=INTEL(R) XEON(R) PLATINUM 8573C
+D,d360,s1,status=ok,duration_s=215,total_sails=3034,trader_alive=33,y_conserv=ok,cpu=AMD EPYC 7763 64-Core Processor
+D,d360,s2,status=ok,duration_s=157,total_sails=3034,trader_alive=33,y_conserv=ok,cpu=AMD EPYC 9V74 80-Core Processor
+D,d360,s3,status=ok,duration_s=118,total_sails=3034,trader_alive=33,y_conserv=ok,cpu=AMD EPYC 9V45 96-Core Processor
+D,d360,s4,status=ok,duration_s=183,total_sails=3034,trader_alive=33,y_conserv=ok,cpu=INTEL(R) XEON(R) PLATINUM 8573C
+D,d360,s5,status=ok,duration_s=124,total_sails=3034,trader_alive=33,y_conserv=ok,cpu=AMD EPYC 9V45 96-Core Processor
+D,d360,s6,status=ok,duration_s=143,total_sails=3034,trader_alive=33,y_conserv=ok,cpu=Intel(R) Xeon(R) 6975P-C
+D,d360,s7,status=ok,duration_s=158,total_sails=3034,trader_alive=33,y_conserv=ok,cpu=AMD EPYC 9V74 80-Core Processor
+D,d360,s8,status=ok,duration_s=204,total_sails=3034,trader_alive=33,y_conserv=ok,cpu=AMD EPYC 7763 64-Core Processor

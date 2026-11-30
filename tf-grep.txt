@@ -1,0 +1,64 @@
+tf-grep.txt
+T1 evidence: MarketPricer / GoodsLedger calls in sim/m1b_tf_1799.gd (port arg must be present/local)
+====
+402:	var q1: Dictionary = MarketPricer.quote(port, good, MarketPricer.SIDE_BUY, 1)
+403:	if q1.has(MarketPricer.KEY_ERROR):
+406:	var b1: int = int(q1.get(MarketPricer.KEY_BAND_AFTER, MarketPricer.BAND_EQUILIBRIUM))
+407:	if b1 >= MarketPricer.BAND_EQUILIBRIUM:
+414:		var qq: Dictionary = MarketPricer.quote(port, good, MarketPricer.SIDE_BUY, mid)
+415:		if qq.has(MarketPricer.KEY_ERROR):
+418:		var bb: int = int(qq.get(MarketPricer.KEY_BAND_AFTER, MarketPricer.BAND_EQUILIBRIUM))
+419:		if bb >= MarketPricer.BAND_EQUILIBRIUM:
+432:	if not GoodCatalog.is_loaded() or not MarketPricer.is_loaded():
+439:		var mid: float = MarketPricer.mid_price(port, g)
+442:		var band: int = MarketPricer.indicator_band(mid / float(gd.base_price_li))
+443:		if band != MarketPricer.BAND_VERY_LOW and band != MarketPricer.BAND_LOW:
+445:		var weeks_v: Variant = MarketPricer.stock_weeks(port, g)
+510:	if not PortRegistry.is_loaded() or not GoodCatalog.is_loaded() or not MarketPricer.is_loaded():
+531:			var mid_local: float = MarketPricer.mid_price(P, g)
+534:			var band_local: int = MarketPricer.indicator_band(mid_local / float(gd.base_price_li))
+535:			if band_local != MarketPricer.BAND_VERY_LOW and band_local != MarketPricer.BAND_LOW:
+556:				var band_d: int = MarketPricer.indicator_band(cmid / float(gd.base_price_li))
+557:				if band_d != MarketPricer.BAND_HIGH and band_d != MarketPricer.BAND_VERY_HIGH:
+====
+TraderRegistry TF path buy uses from_port only:
+158:	from_port: StringName, good_id: StringName, qty: int, daily_margin_li: int
+161:	var key := _season_port_key(si, from_port)
+755:	var quote: Dictionary = MarketPricer.quote(port, good, MarketPricer.SIDE_SELL, qty)
+777:	var from_port: StringName = StringName(info.get("port_id", &""))
+795:	var ranking: Array = M1bTf1799.ranking_for(from_port)
+809:		if not _can_trade_good(acct, from_port, good, MarketPricer.SIDE_BUY):
+813:		var market_qty: int = GoodsLedger.get_qty(GoodsLedger.make_market(String(from_port)), good)
+816:		var q: int = M1bTf1799.band_limited_qty(from_port, good, free_cap, market_qty)
+819:		var buy2: Dictionary = MarketPricer.quote(from_port, good, MarketPricer.SIDE_BUY, q)
+824:			acct, hold_id, from_port, good, MarketPricer.SIDE_BUY, q, preview2
+837:			"from_port": from_port,
+849:		_record_season_sail(from_port, good, q, 0)
+854:	if M1bTf1799.visit_remaining(from_port) >= 1:
+855:		var cargo: Dictionary = M1bTf1799.local_export_good(from_port)
+858:			var market_v: int = GoodsLedger.get_qty(GoodsLedger.make_market(String(from_port)), vg)
+859:			var qv: int = M1bTf1799.band_limited_qty(from_port, vg, free_cap, market_v)
+860:			if qv >= 1 and _can_trade_good(acct, from_port, vg, MarketPricer.SIDE_BUY):
+861:				for dest_v in M1bTf1799.stale_ports(from_port):
+869:					var buy_v: Dictionary = MarketPricer.quote(from_port, vg, MarketPricer.SIDE_BUY, qv)
+874:						acct, hold_id, from_port, vg, MarketPricer.SIDE_BUY, qv, prev_v
+887:						"from_port": from_port,
+897:					M1bTf1799.note_visit(from_port)
+899:					_record_season_sail(from_port, vg, qv, 0)
+914:	var from_port: StringName = StringName(info.get("port_id", &""))
+958:		if String(dest) == String(from_port):
+964:		var days: int = int(_voyage_days.get("%s|%s" % [String(from_port), String(dest)], 0))
+971:			if not _can_trade_good(acct, from_port, good, MarketPricer.SIDE_BUY):
+975:			var market_qty: int = GoodsLedger.get_qty(GoodsLedger.make_market(String(from_port)), good)
+978:			var intel: Dictionary = _dest_intel(acct, from_port, dest, good)
+991:						afford_by_good, acct, from_port, good
+1013:			var afford: int = _afford_qty_cached(afford_by_good, acct, from_port, good)
+1025:			var origin_mid: float = _mid_price_cached(mid_by_good, from_port, good)
+1059:		candidates = _precise_candidates_explore_by_gap(coarse, from_port, acct)
+1068:			var buy_q: Dictionary = MarketPricer.quote(from_port, good2, MarketPricer.SIDE_BUY, q2)
+1121:	var buy2: Dictionary = MarketPricer.quote(from_port, good_f, MarketPricer.SIDE_BUY, qty_f)
+1124:		acct, hold_id, from_port, good_f, MarketPricer.SIDE_BUY, qty_f, preview
+1139:		"from_port": from_port,
+1149:	_record_season_sail(from_port, good_f, qty_f, int(best["daily_profit_li"]))
+1154:func _filter_explore_candidates(candidates: Array, from_port: StringName) -> Array:
+1217:func _precise_candidates_explore_by_gap(coarse: Array, from_port: StringName, acct: StringName) -> Array:

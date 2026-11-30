@@ -1,0 +1,134 @@
+tf-design.txt
+# 17-99 Lane TF design (C5 — committed before runs; do not edit for looks after)
+
+PACK=17-99
+LANE=TF
+BRANCH=exp-1799-tf
+INT_PIN=ed088d1b1fe96e2c312a8b4ece9bbdc1b8268da7
+INT_TREE=ad2b684e9ab705f19c1670b68259dcfbd1196397
+SCENARIO=Za_G0_A0 (tools/m1b_prepare_scenario.py ← docs/spec/scenario_M1b_G0.json)
+COMMAND=./godot --headless --path . -s res://sim/sim_runner.gd -- --scenario <json> --inline --season-progress --day-progress --days <N> --out-dir <out>
+Y_PROBE=M1B_FLOW_1796=1 (from review/overnight-17-96-Y / ported sim/m1b_flow_1796.gd)
+ENV_SWITCH=M1B_TF_1799 (unset/empty/0 = off = INT behaviour for C6)
+ENV_OUT=M1B_TF_1799_OUT (probe SC10–SC14 + decision timing files)
+MEASURE_ONLY=yes
+NOT_A_RECOMMENDATION=arm A–D numeric params are experiment values only
+
+## C6
+M1B_TF_1799 unset → no TF rebuild, no alternate sail path, no CashLedger/IntelLedger TF exceptions.
+seed 1 --days 90, strip elapsed_ms from summary.csv, byte-identical to origin/int-1797 tree ad2b684e
+(standard CSVs: season_ports, trader_summary, season_cells, summary).
+Y probe required when arms on: y-replay must pass (conservation).
+
+## Arm encoding (env M1B_TF_1799)
+A or 1 = arm A
+B or 2 = arm B
+C or 3 = arm C
+D or 4 = arm D
+else 0 = off
+
+## Arm params (experiment values, not recommendations)
+A: T1–T5,T8,T9; K=5, CAP=1, STALE_DAYS=28, VISIT_CAP=2, AGE_MAX=28; T6=off, T7=off
+B: A + T7; AGE_MAX=56
+C: B + T6; N_VISIT=60
+D: C but K=3, CAP=2
+
+## T1 intelligence limit
+At present port P, TF path may only read:
+(i) local MarketPricer / GoodsLedger for port_id=P (stock, mid, band, stock_weeks, quote)
+(ii) IntelLedger board at P for other origins (PUBLIC_DELAY applied; no broker skip;
+     no kontor instant; no merge of other ports' boards; no real remote stock)
+Proof: tf-grep.txt — every MarketPricer/GoodsLedger call site in sim/m1b_tf_1799.gd
+uses only the ship's present port_id as the market port argument.
+
+## T2 weekly 牙行掛單 (day_in_week==1, ports by port_id ascending)
+day_in_week = ((Clock.day - 1) mod PRM-SYS04-DAYS_PER_WEEK) + 1
+For each origin P, each good g:
+  exportable iff local indicator_band(mid/base) ∈ {BAND_VERY_LOW=0, BAND_LOW=1}
+  For each dest d ≠ P with SeaLanes.path(P,d) nonempty:
+    board = IntelLedger.board_for(TF_PUBLIC_ACTOR_PRESENT_AT_P, P, d, g)
+      — actor: any docked ACT-TR ship owner present at P, else skip board read for that P
+        until a present actor exists; rebuild still iterates ports; if no actor present at P,
+        board samples use a TF-internal raw read that applies PUBLIC_DELAY only (same visibility
+        as non-broker actor) — see assumption A1.
+    deliverable iff consensus band ∈ {3,4} AND newest sample age ≤ AGE_MAX
+      consensus band = MarketPricer.indicator_band(consensus_mid_li / base_price_li) (FRM-SYS04-10)
+    severity = band (4 > 3); within same band prefer smaller consensus_weeks_x (null weeks → +inf)
+    score = severity / waypoints(P,d); compare via cross-multiply integers:
+      better(a,b) iff a.sev * b.wp > b.sev * a.wp; if equal sev*wp then smaller weeks_x;
+      tie-break dest port_id asc, good_id asc
+  Keep top K listings per origin P.
+
+## T3 claims
+Key (dest, good) weekly claim count; claim on accept; max CAP per week; drop from ranking when full.
+Release when ship sells at dest (qty sold > 0). Claims are experiment-local only.
+
+## T4 idle claim (daily; trader_id, ship_id ascending)
+Only read rankings for present port (already sorted). First feasible:
+  draft_ok / can_enter / can_trade / free_cap≥1 / claim remaining≥1
+Buy qty = min(free_cap, market_stock, band_cap) where band_cap = max q s.t.
+  MarketPricer.quote(BUY,q).band_after ∈ {0,1} (binary search; ≤1 search per accepted listing attempt;
+  SC14 counts each binary search).
+If qty < 1 → next listing. On accept: buy + sail + claim. No fallthrough to INT profit/explore path.
+If none: T5; if T5 none: idle wait (idle_days++); never call _evaluate_and_maybe_sail.
+
+## T5 visit orders
+Stale ports for P = ports d≠P where origin_report_stats(P,d).newest_age_days < 0
+  OR newest_age_days > STALE_DAYS; sort by waypoints(P,d) asc, port_id asc.
+Cargo good = among local band∈{0,1}, max stock_weeks (null weeks skip; tie good_id asc).
+Qty same as T4 band_cap rule. Visit cap: ≤ VISIT_CAP ships per origin P per week.
+On arrive: existing sell + ship-report path (IntelLedger on_departed/on_arrivals) unchanged.
+
+## T6 visit floor (arms C,D only) — SYSTEM rule, not trader intel
+Track last day any ACT-TR-* ship was DOCKED at each port (update on daily_step ship scan / arrival).
+Ports with (today - last_visit) > N_VISIT are prepended to every origin's T5 stale list
+(dedup; still sorted among themselves by waypoints then port_id, then remaining stale list).
+Documented here: this is a global scheduler, not information available to a player.
+
+## T7 retain stale board (arms B,C,D)
+When on: IntelLedger.daily_step skips WINDOW_DAYS purge; TF board reads allow age up to
+max(AGE_MAX, STALE_DAYS, observed) for T5 age queries via origin_report_stats / tf samples.
+T2 still filters age ≤ AGE_MAX. When off: WINDOW_DAYS=28 purge unchanged (C6).
+
+## T8 wallet accounting-only (ACT-TR-* while TF on)
+- CashLedger.post allows projected balance < 0 for ACT-TR-* (skip ERR-SYS05-01/03 gates).
+- TradeDesk BUY skips insufficient-funds revalidate for ACT-TR-*.
+- charge_mandatory for ACT-TR-*: post full due even if balance goes negative; unpaid=0; no arrears bump.
+- close_season: for ACT-TR-*, skip arrears_seasons++ / bankruptcy_referred; clear arrears_seasons to 0.
+- TraderRegistry: skip freeze for ACT-TR-* when TF on.
+- TF buy path does not call max_affordable_qty.
+- No freight subsidy (D-151 ⑦).
+
+## T9 no profit gates
+TF path does not read PROFIT_MIN_LI / LOSS_TOL_PPM / IDLE_DAYS_MAX / EXPLORE_RATE;
+explore lottery skipped when TF on (T5 replaces A1).
+
+## Insertion points
+- sim/sim_engine.gd: M1bFlow1796.begin/finish + M1bTf1799.begin/finish (mirror BOARD pattern).
+- autoload/trader_registry.gd: daily_step begin → M1bTf1799.on_daily_step_begin;
+  _process_ship_day: if TF on → _try_tf_sail only (no INT fallback); sell → release_claim + visit record.
+- autoload/cash_ledger.gd / trade_desk.gd / intel_ledger.gd: gated exceptions above.
+
+## Scorecard
+SC1–SC9: identical to BASE artifacts/_scorecard.py (SC3 blank stock_weeks: not counted in surplus numerator;
+  denominator = all 16×28 cells; W5 threshold=10; PRM-SYS04-CURVE_W5 key absent → 缺_key;threshold=10).
+SC10–SC14: tf-sc10-14.csv from probe files under each job (see M1bTf1799 finish writers).
+
+## Seeds / days
+Tier-1: arms A–D × seeds 1–8 × days 360; max-parallel 3.
+Tier-2: arm C × seeds 1–2 × days 1800 (or 1080 if single-job estimate >345 min); -2 filenames.
+Smoke 1d + budget 90d before batch; write tf-budget.txt.
+
+## Assumptions (minimal; experiment-only)
+A1: TF weekly rebuild uses IntelLedger samples visible under PUBLIC_DELAY without requiring a
+    specific actor when reading for listing construction: implement tf_visible_samples(port,origin,good)
+    that applies delay+optional AGE_MAX, not actor_present. Listing consumption (T4) still only
+    occurs for ships actually present at P (player-equivalent). Documented: board construction is
+    a port-local weekly service using the same public board the player would see if standing at P.
+A2: waypoints(P,d) = sum SeaLanes.waypoints along SeaLanes.path(P,d); unreachable → skip.
+A3: voyage_days = same SH-type TPW matrix as TraderRegistry (type of the claiming ship).
+A4: "sell完後釋放" = release_claim on successful dest sell (any qty>0 cleared for that plan's good).
+A5: Weekly claim counters and visit counters reset on each day_in_week==1 rebuild.
+A6: band_after binary search upper bound = min(free_cap, market_stock); lo=0.
+A7: SC12 "15 ports × 28 goods" = all ports except self at each board (16-1=15) × GoodCatalog size.
+A8: CPU model from runner lscpu; s_per_day from summary elapsed_ms/days (label CPU; no cross-CPU compare).

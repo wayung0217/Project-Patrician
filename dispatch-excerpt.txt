@@ -1,0 +1,65 @@
+【派工 17-99（2026-11-30 起草，同日由原 17-98 拆出；依 D-151 ①至⑩）輸血者 v1 原型包｜兩線：TF（輸血者原型，實驗分支不合併）、TM（同機交錯計時）｜優先級 P1】
+★ 本包：TF 為實驗分支（exp-1799-tf），不開 PR、不合併、不改規格與工作簿；本則列出的參數值只是實驗 arm，不是建議值。起點 int-1797，不等 17-98 的合併。
+★ Owner 2026-11-30 要旨（D-151）：散商是城市之間的輸血者，目標是平衡各港供需，不看利潤；規則與玩家相同、非全知——情報只靠所在港牙行，沒有商館、不看他港真實庫存；決策要省時省位，不得每船每日全掃；錢包只記帳，可為負、不破產、不擋買；散商不退場；不做運費補貼。允許幾乎整個散商系統推倒重做。
+
+【讀法】同 17-97：只量、不解讀；每個數字取自自己的輸出檔，取不到寫「缺」；意見只能放報告最後「執行者觀察（標為意見）」，不得含數字結論。耗時標 CPU 型號，不同 CPU 不互比。規格衝突或缺口列出、不自填（C-05）。
+
+【已查證】（出處：R9-124 至 R9-137 與本 AI 重算；SHA、CI 為執行者回報）
+1. INT＝25a3984 依序合併 #107 abcce0e0ad0e6bbe08236012226d5f8a7f8d4510、#109 de2ab9bc310a8f58bcc70db0e9c65ec35b78ad99、#108 e84ba7c3ca061f630ccce7eb14ab32a1731d28fb，無衝突，tree ad2b684e9ab705f19c1670b68259dcfbd1196397，分支 int-1797（保留中）；BASE 的 scorecard-INT（種子 1 至 8、360 日）與 scorecard-2（種子 1、2、1800 日）可作配對基準（review/overnight-17-97-BASE）。
+2. 散商決策占每日運算約 91%（PROF，同機 90 日）；安全優化只省 4% 至 6%（VER）；BOARD 照 17-97 的實作不加速（同型號 CPU 每遊戲日 7.34 對 INT 7.32 秒），原因是沒單時退回全掃。
+3. 17-97 的 BOARD 用全圖合併船報、LINER 用目的港真實庫存、ORAC 全知——三者情報都多於玩家，本包不得沿用。
+4. 六種貨（GD-008、009、012、017、023、026）全圖無消費者；即使無限搬運仍有約 41% 港貨格庫存為零（WORLD、ORAC O3u）。這不是本包要解決的。
+5. golden-30d-compare 在船隊改變（M）後仍 PASS、DIFF_CELLS＝0（R9-136、17-94 M）：golden 看不出船隊變更。
+【未查證（本包取數）】牙行掛單原型的行為、速度與平衡。
+
+══ Lane TF：輸血者 v1 原型（L-丙，實驗分支 exp-1799-tf；不開 PR、不合併；分支保留）══
+起點：int-1797（tree ad2b684e）。不等 17-98；不得改用 17-98 合併後的 main（避免中途換底座）。
+C5 設計先行：跑之前把規則、假設、參數寫進 tf-design.txt 並 commit；跑完不得為好看改設計；bug 修正寫 tf-fixlog.txt（修正前後差異與原因）。規格沒寫的細節採最小假設並逐項列入設計檔（本包授權實驗分支這樣做，不得進 PR）。
+C6 開關：環境變數 M1B_TF_1799（未設＝關）；關閉時種子 1、--days 90 的標準輸出對 int-1797 逐位元組相同（去 elapsed_ms，貼兩邊 sha256），這是跑批前置條件。守恆（17-96 Y 探針 y-replay）須成立。
+TF 規則（取代現行散商的選目的港與選貨；船、航道、吃水、成交入口 TradeDesk、MarketPricer、GoodsLedger、ShipRegistry 沿用）：
+T1 情報限制：散商在 P 港只可讀 (i) P 港本地市場的真實庫存、mid 與燈號（玩家站在 P 港也看得到）；(ii) P 港牙行的公開掛牌＝IntelLedger 對「無商館、無牙行資格的一般行為者」在 P 港可見的船報（PUBLIC_DELAY 照常，不跳過）。不得讀他港真實庫存、不得合併他港牙行、不得使用商館即時價。實作須能證明：TF 路徑中對 MarketPricer、GoodsLedger 的查詢一律只帶本港 port_id（貼 grep 與呼叫點）。
+T2 牙行掛單（每週一次，day_in_week＝1，按 port_id 升序）：對 P 港每貨 g：
+  可出口：P 港本地燈號 band ∈ {0, 1}（D-08g：0 過低、1 偏低）。
+  可送達：P 港牙行掛牌上，目的港 d 的該貨 band ∈ {3, 4}（由船報 consensus mid ÷ base_price_li 依 FRM-SYS04-10 算），且該筆船報日齡 ≤ AGE_MAX。
+  分數：嚴重度÷航點距離；嚴重度＝band（4 優先於 3），同 band 時 consensus 庫存週數小者優先；以整數交叉相乘比較；tie-break：dest port_id 升序、good_id 升序。每港留前 K 張單。
+T3 認領：每張單（d, g）每週最多 CAP 船次；接單即記認領，額滿下架；船到 d 賣完後釋放。認領只在本實驗內存在，不跨行為者共享任何市場狀態以外的資訊。
+T4 閒船接單（每日，trader_id、ship_id 升序）：只讀所在港的單（已排好序），依序檢查吃水、可進港與可交易（TradeDesk 既有資格判斷；Za_G0_A0 為 QUAL_OPEN，照現行）、艙位；接第一張可行的單。買量＝在本港燈號不升到 2（均衡）以上的最大量與空艙的較小者（以 MarketPricer.quote 的 band_after 二分搜尋，每次接單至多一次）；量＜1 則看下一張。沒有可行的單：走 T5；T5 也沒有：留港等到明日，不得退回現行全掃。
+T5 探訪單：P 港牙行另列「久無消息的港」＝P 港掛牌上最新船報日齡 > STALE_DAYS 或從無船報的港（自身除外），依距離升序、port_id 升序；閒船無正式單時，載本港燈號 0 或 1 中庫存週數最高的一貨（量同 T4）去名單第一個可進的港；每港每週探訪船數 ≤ VISIT_CAP。到港照常賣出、照常產生船報（現行機制），即把該港消息帶回。
+T6 最低到訪頻率（只在 arm C、D）：系統層級記錄每港最後一次有散商靠港的日子；超過 N_VISIT 日未有散商靠港的港，排在全圖所有港探訪名單的最前面（這是系統保底規則，不是散商的情報；設計檔須寫明）。
+T7 牙行保留舊價（只在 arm B、C、D）：P 港掛牌對每個（目的港, 貨）保留最後一筆船報並標日齡，不在 WINDOW_DAYS 後清除；T2 只用日齡 ≤ AGE_MAX 者；更舊者只用於 T5 判定。關閉時沿用現行 28 日窗口。實作只可改實驗分支的 IntelLedger，並保證 C6。
+T8 錢包只記帳：散商帳戶 ACT-TR-* 可為負；買貨不受現金限制（不呼叫 max_affordable_qty 作門檻）；不累計欠款、不移交破產、不凍結；船員薪資照扣入帳。實驗分支可擴充 CashLedger 對 ACT-TR-* 的例外（僅實驗，不得進 PR）。不做運費補貼（D-151 ⑦）。
+T9 不看利潤：不使用 PROFIT_MIN_LI、LOSS_TOL_PPM、IDLE_DAYS_MAX、EXPLORE_RATE 的現行判斷（X 的 A1 探索由 T5 取代）。
+Arms（Tier-1＝種子 1 至 8、--days 360；Tier-2＝arm C 種子 1、2、--days 1800）：
+  A：T1至T5、T8、T9；K＝5、CAP＝1、STALE_DAYS＝28、VISIT_CAP＝2、AGE_MAX＝28；T6、T7 關。
+  B：A＋T7（AGE_MAX＝56）。
+  C：B＋T6（N_VISIT＝60）。
+  D：C 但 K＝3、CAP＝2。
+  （以上數值只是實驗 arm，不是建議值；寫入設計檔。）
+記分卡：同 17-97 SC1 至 SC9（口徑與 BASE _scorecard.py 一致；SC3 對 stock_weeks 空白格的處理照 BASE 並寫明），另加：
+  SC10 錢包：每季 ACT-TR-* 帳戶餘額合計、最小值、為負的帳戶數、薪資合計。
+  SC11 貨幣量：每季 SOURCE 與 SINK 的累計變化（探針 y-cash-by-reason），以及全部帳戶餘額合計。
+  SC12 情報新鮮度：每季末，各港牙行掛牌上「全圖 15 港 x 28 貨」有日齡 ≤ 28 日船報的比例，與冷門五港（PT-04、05、08、09、11）在其他港掛牌上的最新日齡（中位數、最大）。
+  SC13 散商動作：每季接單數、探訪數、留港等待船日、各港靠港次數（含冷門五港）、每港最長未被造訪日數。
+  SC14 決策成本：每日掛單重建次數與耗時、閒船讀單次數與耗時、T4 二分搜尋次數（微秒，只寫探針檔）。
+配對：每個 arm 對 BASE scorecard-INT 同種子相減（arm 減 INT），輸出 paired.csv（逐種子）與 paired-agg.csv（平均、樣本標準差、最小、最大、同向種子數）；Tier-2 對 BASE scorecard-2（1800 日），不得與 360 日相比。
+必交付：report.md、lane.txt、tf-design.txt、tf-fixlog.txt（無則寫無）、tf-budget.txt、tf-runs.txt、tf-c6.txt、scorecard.csv、paired.csv、paired-agg.csv、tf-sc10-14.csv、tf-grep.txt（T1 證據）、artifacts 標準檔集（每 job 的 season_cells、season_ports、trader_summary、summary、探針檔）、orphan 三檔。
+
+══ Lane TM：同機交錯計時（L-甲；臨時分支 tm-1799，交付後刪除）══
+同一 job 內交錯跑 int-1797（關）與 exp-1799-tf arm C 各 3 次，種子 1、--days 90（沿用 17-97 VER 的交錯法，貼指令原文）；列第 2 至 27 日、第 28 至 90 日平均秒／日與變化百分比、CPU 型號。另一 job 以同法對 arm A。刪分支前貼完整 SHA 與 tree，刪後貼 ls-remote 為空，寫入 verify-branch-deleted.txt。
+必交付：report.md、lane.txt、tm-timing.csv、tm-method.txt、verify-branch-deleted.txt、orphan 三檔。
+
+【硬邊界】
+B-1 無合併動作；不開 PR；不改 main、參數、情境、規格、golden、工作簿。
+B-2 Tier-1 天數與種子不得縮短；Tier-2 若估計單 job 超過 345 分鐘改 1080 日並註明。
+B-3 執行在 GitHub Actions；公開 repo，不用 secrets。
+B-4 給審查 AI 看的檔一律 .txt、.md 或 .csv，檔頭第一行寫原檔名（S9d）。
+B-5 失敗最多重跑 1 次，用新檔名；失敗原因逐次列出（D-120(e)）。
+B-6 交付前 ls 列全部檔名並寫 FILES_TOTAL＝N（寫明是否含自己）；orphan SHA 以 orphan_sha.txt 為準，分支末端另存 orphan_tip.txt。
+B-7 exp-1799-tf 保留不刪；tm-1799 交付後刪除。
+B-8 不碰 17-97 的實驗分支（只讀）與 17-98 的合併；int-1797 保留。
+B-9 不解讀、不建議、不替 Owner 排優先序。
+B-10 並行上限：TF 3、TM 1。
+B-11 交付分兩批：Tier-1 完成即交（orphan 分支 review/overnight-17-99-<線>）；Tier-2 用新 commit 與「-2」檔名補交，不覆蓋第一批。
+B-12 任何非決定性（同種子兩次不同）要列出。
+B-13 交付前自讀輸出，核對報告數字與檔案一致。
+【並行計畫（S9c）】TF、TM 同時啟動，各一個 agent、一個 worktree。分級：TF＝實驗分支（審查依 S9h 全讀）；TM＝L-甲。交付依 S9d：GitHub orphan 分支 review/overnight-17-99-<線>，根目錄附 orphan_push.log、orphan_sha.txt、orphan_tip.txt；工作報告依 S9a 簡化（S9j）。
