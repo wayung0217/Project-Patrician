@@ -1,14 +1,14 @@
 orphan_push.log
-=== orphan push review/overnight-17-99-TF 2026-11-30 13:29 Asia/Hong_Kong (Tier-1) ===
-orphan_sha.txt=83b6d52c42f12abcbb96e2ea02fcdaa0b38c8dd3
-branch_tip=83b6d52c42f12abcbb96e2ea02fcdaa0b38c8dd3
+=== orphan push review/overnight-17-99-TF 2026-11-30 13:38 Asia/Hong_Kong (Tier-2 append) ===
+orphan_sha.txt=dd40e714e9f36ba6925771c87aedd5f2b9cecc6c
+branch_tip=dd40e714e9f36ba6925771c87aedd5f2b9cecc6c
 NO_PR_ON_ORPHAN=yes
 NO_MERGE=yes
 URL=https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-99-TF
-FILES_TOTAL=58
 TIER1_RETRY_RUN=46355467194
+TIER2_RUN=46359766283
 GATE_RUN=46347433622
 INT_TREE=ad2b684e9ab705f19c1670b68259dcfbd1196397
 KEEP_EXP_1799_TF=yes
+NOTE=Tier-2 append-only; T1 files not rewritten
 === ls-remote ===
-83b6d52c42f12abcbb96e2ea02fcdaa0b38c8dd3	refs/heads/review/overnight-17-99-TF
