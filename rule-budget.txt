@@ -21,3 +21,12 @@ Tier-1 jobs=16; all success. Wall longer than sum/2 due to Actions queue.
 ## Tier-2 estimate (not run this pack)
 From R1 90d ms_per_day≈10766 → 1800d≈19380s (~323 min) <345 → keep 1800 if/when opened.
 Cut rule: drop seed tail then Tier-2; never drop arm. Not cutting.
+
+## Tier-2 measured (seeds 1–2 × days 1800)
+RUN=46307758295 HEAD=8e217ea34b5391022acec3fde5ff6bfa72df2dcb
+CUT=no keep 1800
+R1 s1 duration_s=6262 ms_per_day=3478 cpu=AMD EPYC 9V74
+R1 s2 duration_s=9116 ms_per_day=5064 cpu=INTEL XEON PLATINUM 8573C
+R2 s1 duration_s=7556 ms_per_day=4197 cpu=AMD EPYC 9V45
+R2 s2 duration_s=8165 ms_per_day=4536 cpu=AMD EPYC 9V74
+All 4/4 success; conservation equal=no=0

@@ -1,0 +1,39 @@
+rule-r3-2.txt
+R3 eval counts from probe/rule-eval-summary.txt (Tier-2)
+
+## R1 s1
+arm=R1
+eval_calls=180766
+eval_usec=5989477248
+eval_candidates_sum=467986
+relief_picks=173248
+r2_gap_ships=0
+usec_per_eval=33133
+
+## R1 s2
+arm=R1
+eval_calls=198785
+eval_usec=8787895580
+eval_candidates_sum=517940
+relief_picks=190238
+r2_gap_ships=0
+usec_per_eval=44208
+
+## R2 s1
+arm=R2
+eval_calls=221576
+eval_usec=7317753167
+eval_candidates_sum=602881
+relief_picks=212311
+r2_gap_ships=1700715
+usec_per_eval=33025
+
+## R2 s2
+arm=R2
+eval_calls=225751
+eval_usec=7889608717
+eval_candidates_sum=611169
+relief_picks=216352
+r2_gap_ships=1762948
+usec_per_eval=34948
+

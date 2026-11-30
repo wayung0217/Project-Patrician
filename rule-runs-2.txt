@@ -1,0 +1,13 @@
+rule-runs-2.txt
+RUN=46307758295
+STATUS=ALL_SUCCESS 4/4
+TIER2=R1+R2 seeds1-2 days1800
+RETRIES=0
+FAILED=none
+CUT=no keep 1800 (max duration_s=9116 ~152min <345)
+
+arm,seed,days,status,duration_s,cpu_model,conservation_equal_no,artifact
+R1,1,1800,ok,6262,AMD EPYC 9V74 80-Core Processor,0,artifacts/tier2/R1-d1800-s1
+R1,2,1800,ok,9116,INTEL(R) XEON(R) PLATINUM 8573C,0,artifacts/tier2/R1-d1800-s2
+R2,1,1800,ok,7556,AMD EPYC 9V45 96-Core Processor,0,artifacts/tier2/R2-d1800-s1
+R2,2,1800,ok,8165,AMD EPYC 9V74 80-Core Processor,0,artifacts/tier2/R2-d1800-s2
