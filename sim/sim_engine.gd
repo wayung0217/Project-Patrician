@@ -162,6 +162,8 @@ func _run_one_job(
 	M1bFlow1796.begin_from_env()
 	## 17-99 TF: gated 輸血者 prototype (env M1B_TF_1799=A..D); off＝INT.
 	M1bTf1799.begin_from_env()
+	## 17-102 B: gated TF flags F1–F6 (env M1B_TF_1802); unset＝all off (H3).
+	M1bTf1802.begin_from_env()
 	## 17-101 P: gated record-only probe (env M1B_PROBE_1801=1); off＝no-op.
 	M1bProbe1801.begin_from_env()
 

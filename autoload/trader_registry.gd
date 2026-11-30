@@ -758,26 +758,130 @@ func _try_sell(tid: StringName, sid: StringName, t: Dictionary, plan: Dictionary
 				String(sid), int(Clock.day), "", "", 0, 0, 0, "hold_empty"
 			)
 		return
-	var quote: Dictionary = MarketPricer.quote(port, good, MarketPricer.SIDE_SELL, qty)
+	## 17-102 F4: publish carried outbound at arrival port (before sell).
+	if M1bTf1802.f4():
+		M1bTf1802.on_ship_arrive_publish(sid, port, int(Clock.day))
+	var sell_qty: int = qty
+	var tf_leg: int = int(plan.get("tf_leg", 1))
+	var tf_kind: String = String(plan.get("tf_kind", ""))
+	## 17-102 F5/F6: sell-to-eq unless 2nd-leg dump; F6 if already ≤2.
+	if M1bTf1799.is_on() and M1bTf1802.f5() and tf_leg < 2 and tf_kind != "reroute_dump":
+		sell_qty = M1bTf1802.sell_qty_to_equilibrium(port, good, qty)
+		if sell_qty < 1 and M1bTf1802.f6():
+			## Already ≤2 → F6 reroute remaining (no sell here).
+			if _tf_try_reroute(tid, sid, t, plan, info, qty):
+				return
+			## No reroute dest → dump all.
+			sell_qty = qty
+		elif sell_qty < 1:
+			sell_qty = qty
+		elif sell_qty < qty and not M1bTf1802.f6():
+			## F5 without F6: sell-to-eq then dump rest same day.
+			pass
+	if sell_qty < 1:
+		return
+	var quote: Dictionary = MarketPricer.quote(port, good, MarketPricer.SIDE_SELL, sell_qty)
 	var preview: int = int(quote.get(MarketPricer.KEY_TOTAL_LI, 0))
 	var sell_band: Variant = quote.get(MarketPricer.KEY_BAND_AFTER, "")
 	var sell_mid: Variant = quote.get(MarketPricer.KEY_MID_AFTER, "")
 	var seq: int = TradeDesk.execute_trade(
-		acct, hold_id, port, good, MarketPricer.SIDE_SELL, qty, preview
+		acct, hold_id, port, good, MarketPricer.SIDE_SELL, sell_qty, preview
 	)
 	if seq < 1:
 		## Stay; retry next day (FRM-SYS17-05). Trip stub stays open.
 		_day_errors.append(_wrap_trade_reject(tid, TradeDesk.last_error()))
 		return
 	if M1bTf1799.is_on():
-		M1bTf1799.release_claim(port, good)
+		var origin_claim: StringName = StringName(plan.get("from_port", &""))
+		M1bTf1802.release_local_claim(origin_claim, port, good)
+	var remain: int = qty - sell_qty
+	if (
+		remain > 0
+		and M1bTf1799.is_on()
+		and M1bTf1802.f5()
+		and M1bTf1802.f6()
+		and tf_leg < 2
+	):
+		## Partial sell-to-eq → F6 with remaining.
+		plan["qty"] = remain
+		(t["plans"] as Dictionary)[String(sid)] = plan
+		if _tf_try_reroute(tid, sid, t, plan, info, remain):
+			if M1bProbe1801.is_active():
+				M1bProbe1801.on_trip_arrive_sell(
+					String(sid), int(Clock.day), sell_mid, sell_band, sell_qty, preview, 0, "sold"
+				)
+			return
+		## No dest: dump remaining immediately.
+		var quote2: Dictionary = MarketPricer.quote(port, good, MarketPricer.SIDE_SELL, remain)
+		var preview2: int = int(quote2.get(MarketPricer.KEY_TOTAL_LI, 0))
+		var seq2: int = TradeDesk.execute_trade(
+			acct, hold_id, port, good, MarketPricer.SIDE_SELL, remain, preview2
+		)
+		if seq2 < 1:
+			_day_errors.append(_wrap_trade_reject(tid, TradeDesk.last_error()))
+			plan["qty"] = remain
+			(t["plans"] as Dictionary)[String(sid)] = plan
+			return
+	elif remain > 0 and M1bTf1799.is_on() and M1bTf1802.f5() and not M1bTf1802.f6():
+		## F5 alone: dump rest after eq sell.
+		var quote3: Dictionary = MarketPricer.quote(port, good, MarketPricer.SIDE_SELL, remain)
+		var preview3: int = int(quote3.get(MarketPricer.KEY_TOTAL_LI, 0))
+		var seq3: int = TradeDesk.execute_trade(
+			acct, hold_id, port, good, MarketPricer.SIDE_SELL, remain, preview3
+		)
+		if seq3 < 1:
+			_day_errors.append(_wrap_trade_reject(tid, TradeDesk.last_error()))
+			plan["qty"] = remain
+			(t["plans"] as Dictionary)[String(sid)] = plan
+			return
 	_clear_plan(t, sid)
 	t["mode"] = MODE_IDLE
 	(t["idle_days"] as Dictionary)[String(sid)] = 0
 	if M1bProbe1801.is_active():
 		M1bProbe1801.on_trip_arrive_sell(
-			String(sid), int(Clock.day), sell_mid, sell_band, qty, preview, 0, "sold"
+			String(sid), int(Clock.day), sell_mid, sell_band, sell_qty, preview, 0, "sold"
 		)
+
+
+func _tf_try_reroute(
+	tid: StringName, sid: StringName, t: Dictionary, plan: Dictionary, info: Dictionary, qty: int
+) -> bool:
+	## F6: sail remaining to max-need band3/4 on this port board; no buy; 2nd leg dumps all.
+	if not M1bTf1802.f6() or qty < 1:
+		return false
+	var here: StringName = StringName(info.get("port_id", &""))
+	var origin: StringName = StringName(plan.get("from_port", &""))
+	var good: StringName = plan.get("good_id", &"")
+	var dest: StringName = M1bTf1802.pick_reroute_dest(here, origin, good, M1bTf1799.age_max())
+	if dest == &"" or String(dest).is_empty():
+		return false
+	var acct: StringName = t["account_id"]
+	if not _can_enter(acct, dest):
+		return false
+	if not _draft_ok(sid, dest):
+		return false
+	if not _can_trade_good(acct, dest, good, MarketPricer.SIDE_SELL):
+		return false
+	var arrival: int = ShipRegistry.sail(acct, sid, dest)
+	if arrival < 1:
+		_day_errors.append(_err(ERR_SYS17_06, "sail", sid, "tf F6 reroute sail failed"))
+		return false
+	var new_plan := {
+		"phase": TradeEvaluator.PHASE_OUTBOUND,
+		"from_port": here,
+		"to_port": dest,
+		"good_id": good,
+		"qty": qty,
+		"expected_profit_li": 0,
+		"tf_kind": "reroute_dump",
+		"tf_leg": 2,
+		"tf_origin": String(origin),
+	}
+	(t["plans"] as Dictionary)[String(sid)] = new_plan
+	t["mode"] = MODE_SAILING
+	(t["idle_days"] as Dictionary)[String(sid)] = 0
+	_queue_signal("trader_plan_set", [tid, sid, new_plan])
+	return true
 
 
 func _try_tf_sail(
@@ -814,6 +918,9 @@ func _try_tf_sail(
 		M1bProbe1801.note_idle(String(tid), String(sid), M1bProbe1801.CAUSE_QTY)
 		return stats
 	var ranking: Array = M1bTf1799.ranking_for(from_port)
+	## 17-102 F3: weighted pick among top N by need (FRM-SYS23-10 TF1802_PICK).
+	if M1bTf1802.f3():
+		ranking = M1bTf1802.pick_weighted_listing(_rng_seed, day, from_port, sid, ranking)
 	stats["evaluable"] = ranking.size()
 	for item_v in ranking:
 		var item: Dictionary = item_v
@@ -822,7 +929,15 @@ func _try_tf_sail(
 		if String(dest).is_empty() or String(good).is_empty():
 			continue
 		saw_listing = true
-		if M1bTf1799.claim_remaining(dest, good) < 1:
+		var band_item: int = int(item.get("band", item.get("sev", 0)))
+		var claim_left: int = 0
+		if M1bTf1802.f2():
+			claim_left = M1bTf1802.local_claim_remaining(
+				from_port, dest, good, band_item, M1bTf1799.age_max()
+			)
+		else:
+			claim_left = M1bTf1799.claim_remaining(dest, good)
+		if claim_left < 1:
 			saw_full = true
 			M1bProbe1801.on_claim_full_skip(String(from_port), day)
 			continue
@@ -876,11 +991,16 @@ func _try_tf_sail(
 			"qty": q,
 			"expected_profit_li": 0,
 			"tf_kind": "claim",
+			"tf_leg": 1,
 		}
 		(t["plans"] as Dictionary)[String(sid)] = new_plan
 		t["mode"] = MODE_SAILING
 		idle_map[String(sid)] = 0
-		M1bTf1799.add_claim(dest, good)
+		## 17-102 F2: local per-origin claim (H1); else week-global.
+		M1bTf1802.add_local_claim(from_port, dest, good)
+		if M1bTf1802.f4():
+			var vdays: int = M1bTf1799.voyage_days_for_type(from_port, dest, type_s)
+			M1bTf1802.record_outbound(from_port, dest, good, q, day, vdays, sid)
 		if M1bProbe1801.is_active():
 			M1bProbe1801.on_claim(String(from_port), String(dest), String(good), day)
 			var board: Dictionary = M1bProbe1801.lookup_board(
@@ -963,11 +1083,15 @@ func _try_tf_sail(
 						"qty": qv,
 						"expected_profit_li": 0,
 						"tf_kind": "visit",
+						"tf_leg": 1,
 					}
 					(t["plans"] as Dictionary)[String(sid)] = plan_v
 					t["mode"] = MODE_SAILING
 					idle_map[String(sid)] = 0
 					M1bTf1799.note_visit(from_port)
+					if M1bTf1802.f4():
+						var vdays2: int = M1bTf1799.voyage_days_for_type(from_port, dest2, type_s)
+						M1bTf1802.record_outbound(from_port, dest2, vg, qv, day, vdays2, sid)
 					if M1bProbe1801.is_active():
 						M1bProbe1801.on_trip_depart(
 							String(tid),

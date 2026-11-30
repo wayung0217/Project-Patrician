@@ -1,0 +1,57 @@
+tf_1802_design.txt
+# 17-102 Lane B TF flags F1–F6 (exp-1802-tf2). Experiment values only — D-152.
+
+PACK=17-102
+LANE=B
+BRANCH=exp-1802-tf2
+BASE_PIN=exp-1801-probe@796e043 (TF tip a9524fa arm C + probe)
+ENV_SWITCH=M1B_TF_1802 (unset/empty/0/OFF/NONE = all off)
+ENCODING=comma list F1..F6 | ALL | bitmask 1..63 (bit0=F1 … bit5=F6)
+REQUIRES=M1B_TF_1799 arm (typically C) for TF path; 1802 flags only modify TF path
+H3=all-off byte-equal to a9524fa arm C product CSVs (strip elapsed_ms)
+H1=no omniscience (local board/intel only; F2 claims per origin)
+H2=no profit gates (TF path unchanged; F6 expected_profit_li=0)
+H4=C-08 RNG via FRM-SYS23-10 purpose=TF1802_PICK
+H5=C-03 trial values only in M1bTf1802.PARAM_TABLE; annotate D-152
+F0=NO-GO (Q1): do not implement MarketPricer floor fix
+
+## PARAM_TABLE (D-152 trial — not recommendations)
+NEED_BAND4=3  # ship-count need when dest board band=4
+NEED_BAND3=1  # ship-count need when dest board band=3
+TOP_N=5       # F3 weighted-pick pool
+OUTBOUND_AGE_MAX=28  # F4 carry/expire window (days)
+SHARE_CEIL=1  # F2 Q=ceil(need/k)
+
+## F1 buy relax
+Home exportable band ≤ EQUILIBRIUM (2).
+band_limited_qty max q with band_after ≤ 2; ≤ hold & stock.
+
+## F2 share claim
+need = NEED_BAND* (船數; Q2/A1).
+k = # ports visible on home intel board with good g band≤2 (incl home; ≥1).
+Q = ceil(need/k). Local claims key origin-local dest|good; full → unlist.
+Do not use week-global _claims as cross-port decision input (H1/Q4).
+When F4 on: need -= in-transit ship reports visible at origin.
+
+## F3 weighted pick
+Among top TOP_N listings by need, weighted lottery (weight=need).
+Rng.derive_seed(seed, day, port, ship_id, "TF1802_PICK") → Rng.next (C-08).
+
+## F4 outbound reports
+On claim depart: record (dest,good,qty,day,voyage_days,ship_id) at home board.
+Docked ships at origin carry last OUTBOUND_AGE_MAX outbound snapshot.
+On arrive: publish carry into arrival port board.
+Expire after depart+voyage or OUTBOUND_AGE_MAX days.
+Receiver subtracts in-transit ship count from need.
+
+## F5 sell to equilibrium
+On arrive: if band≤2 → sell 0 (→ F6). Else sell min q with band_after ≤ 2.
+If F6 off: dump remaining same port after eq sell.
+
+## F6 reroute (only if F5 on)
+Remaining → max need among band 3/4 on **this** port board (excl origin & here).
+Sail without buy; tf_leg=2; at 2nd port dump all.
+No buy while rerouting (OUTBOUND cargo path).
+
+## Insertion
+sim/m1b_tf_1802.gd; hooks in m1b_tf_1799.gd + trader_registry.gd + sim_engine.gd.

@@ -100,6 +100,10 @@ static func is_on() -> bool:
 	return arm() > 0
 
 
+static func age_max() -> int:
+	return int(_params_for_arm(arm()).get("AGE_MAX", 28))
+
+
 static func retain_stale() -> bool:
 	## T7
 	return is_on() and bool(_params_for_arm(arm()).get("T7", false))
@@ -239,12 +243,26 @@ static func on_season_end(season_index: int) -> void:
 	_season_port_docks.clear()
 
 
+static func raw_ranking_for(origin: StringName) -> Array:
+	## Unfiltered weekly listings for origin (17-102 F2 local-claim filter).
+	if not is_on():
+		return []
+	var v: Variant = _rank.get(String(origin), [])
+	if typeof(v) != TYPE_ARRAY:
+		return []
+	return (v as Array).duplicate()
+
+
 static func ranking_for(origin: StringName) -> Array:
 	if not is_on():
 		return []
 	var v: Variant = _rank.get(String(origin), [])
 	if typeof(v) != TYPE_ARRAY:
 		return []
+	## 17-102 F2: local per-origin claims only (H1); skip week-global CAP filter.
+	if M1bTf1802.f2():
+		var age_max: int = int(_params["AGE_MAX"])
+		return M1bTf1802.filter_ranking(origin, v as Array, age_max)
 	## Filter out claim-full listings.
 	var cap: int = int(_params["CAP"])
 	var out: Array = []
@@ -396,6 +414,9 @@ static func voyage_days_for_type(from_port: StringName, dest: StringName, ship_t
 
 static func band_limited_qty(port: StringName, good: StringName, free_cap: int, market_qty: int) -> int:
 	## Max q with band_after ∈ {0,1}; binary search; counts SC14 bsearch.
+	## 17-102 F1: relax to band_after ≤ EQUILIBRIUM (2).
+	if M1bTf1802.f1():
+		return M1bTf1802.band_limited_qty_f1(port, good, free_cap, market_qty)
 	var hi_cap: int = mini(free_cap, market_qty)
 	if hi_cap < 1:
 		return 0
@@ -428,7 +449,7 @@ static func band_limited_qty(port: StringName, good: StringName, free_cap: int, 
 
 static func local_export_good(port: StringName) -> Dictionary:
 	## Among band 0/1 at port, pick max stock_weeks; tie good_id asc.
-	## Returns {good, weeks} or empty.
+	## 17-102 F1: among band ≤2. Returns {good, weeks} or empty.
 	var best_g := &""
 	var best_w: float = -1.0
 	if not GoodCatalog.is_loaded() or not MarketPricer.is_loaded():
@@ -442,7 +463,7 @@ static func local_export_good(port: StringName) -> Dictionary:
 		if mid <= 0.0:
 			continue
 		var band: int = MarketPricer.indicator_band(mid / float(gd.base_price_li))
-		if band != MarketPricer.BAND_VERY_LOW and band != MarketPricer.BAND_LOW:
+		if not M1bTf1802.home_band_ok(band):
 			continue
 		var weeks_v: Variant = MarketPricer.stock_weeks(port, g)
 		if weeks_v == null:
@@ -509,6 +530,8 @@ static func _rebuild(day: int) -> void:
 	_claims.clear()
 	_visit_used.clear()
 	_rank.clear()
+	## 17-102: clear local claims / expire outbound when flags on (no-op if all off).
+	M1bTf1802.on_week_rebuild(day)
 	if not PortRegistry.is_loaded() or not GoodCatalog.is_loaded() or not MarketPricer.is_loaded():
 		return
 	var k: int = int(_params["K"])
@@ -536,7 +559,8 @@ static func _rebuild(day: int) -> void:
 			if mid_local <= 0.0:
 				continue
 			var band_local: int = MarketPricer.indicator_band(mid_local / float(gd.base_price_li))
-			if band_local != MarketPricer.BAND_VERY_LOW and band_local != MarketPricer.BAND_LOW:
+			## 17-102 F1: home band≤2 exportable; else {0,1} only.
+			if not M1bTf1802.home_band_ok(band_local):
 				continue
 			exportable_n += 1
 			for d_s in ports:
