@@ -1,6 +1,6 @@
 FILES_TOTAL.txt
-FILES_TOTAL=12
+FILES_TOTAL=18
 SELF_INCLUDED=yes
 INCLUDES_LS_TREE=yes
 INCLUDES_ORPHAN_TRIO=yes
-NOTE=authoritative content SHA in orphan_sha.txt; tip may include meta
+BATCHES=360d+1800d-2
