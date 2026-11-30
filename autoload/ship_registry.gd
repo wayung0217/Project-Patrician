@@ -68,10 +68,10 @@ const PLAYER_ACTOR := &"ACT-PLAYER"
 
 const SHIP_ID_FMT := "SHIP:%04d"
 
-## UNIT-DRAFT ints (fixtures use 0=淺; TST-SYS13-14 ladder).
-const DRAFT_SHALLOW := 0
-const DRAFT_MEDIUM := 1
-const DRAFT_DEEP := 2
+## UNIT-DRAFT ints（1 淺／2 中／3 深，D-149）。
+const DRAFT_SHALLOW := 1
+const DRAFT_MEDIUM := 2
+const DRAFT_DEEP := 3
 
 const SHIP_DRAFT := {
 	"SH-01": DRAFT_SHALLOW,
