@@ -1,0 +1,44 @@
+i-method.txt
+PACK=17-101
+LANE=I
+ASOF_HKT=2026-11-30 16:20 Asia/Hong_Kong
+BOUNDS=measure only / no PR / no merge / no sim / facts only
+INPUTS=overnight-17-101-P artifacts p-TF-A-d360-s1 + p-TF-C-d360-s1 probe_p/{p-trips,p-listings}.csv
+ROOT_P_NOTE=root p-trips/p-listings = TF-A s1 copy (probe_csv_source.txt); analysis uses per-arm artifacts/
+
+## Cold five ports
+IDs=PT-04,PT-05,PT-08,PT-09,PT-11
+SOURCE=17-99 SC12 / dispatch cold五港; also overnight-17-101-R/r-literals.txt cold5 := ["PT-04","PT-05","PT-08","PT-09","PT-11"]
+P_METHOD=缺（p-method.txt 未列冷門五港 ID）
+
+## Age bins (I1 grouping; same bins as Owner W2)
+0-7 | 8-14 | 15-28 | 29-56 | gt56(>56)
+ALL = all ages pooled
+
+## I1 confusion
+Universe=T4 trips only (board_band/board_age nonempty per p-method; T5 board fields blank → not in matrix).
+X=board_band at accept (牙行掛牌燈號 0–4)
+Y=sell_band at arrive (到港實際燈號 0–4)
+Cell n = trip count for (X,Y) within age_bin.
+arm C-A = cellwise n(C)−n(A).
+
+## I2 supply
+Per week_index: sum over 16 ports of deliverable_cands from p-listings.
+cold5_dest_cands=缺 — p-listings has no destination breakdown (only aggregate deliverable_cands).
+arm C-A = weekly numeric fields C−A.
+week_index=ALL = sum over weeks.
+
+## I3 cold message propagation
+METHOD: each p-trips row with from_port∈cold5 treated as carrying that cold port’s news to to_port
+(ship departs cold origin → arrive dest; matches T5/T4 ship-report path after leaving cold).
+Per (arm,cold_port,dest_port): n_trips; first/last arrive_day; mean/median gap of consecutive arrive_days (n<2 → 缺).
+cold_port=ALL_COLD5 aggregates all five origins to a dest; dest_port=ALL totals.
+arm C-A = n_trips C−A only (day/gap fields 缺).
+
+## I4
+Arm A vs C diffs embedded as arm=C-A rows in i-confusion.csv (I1) and i-supply.csv (I2).
+i-cold.csv also carries C-A n_trips for propagation counts (extra fact; Owner I4 text names I1+I2).
+
+## Spec gaps (C-05; listed only)
+- p-listings lacks per-dest deliverable candidate counts → I2 cold5_dest_cands 缺
+- p-method.txt lacks cold-five ID list → defined from 17-99 SC12 / R literals

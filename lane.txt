@@ -1,0 +1,17 @@
+lane.txt
+LANE=I
+PACK=17-101
+ROLE=情報準確度與傳播（I1–I4）
+NO_PR=yes
+NO_MERGE=yes
+NO_CODE_CHANGE=yes
+NO_SIM_RUN=yes
+READONLY=yes
+GRADE=L-甲
+INPUT=overnight-17-101-P (p-trips + p-listings; arms A+C seed1 360d)
+ORPHAN_BRANCH=review/overnight-17-101-I
+COLD5=PT-04|PT-05|PT-08|PT-09|PT-11
+COLD5_SOURCE=17-99 SC12 / overnight-17-101-R r-literals.txt
+P_ORPHAN_SHA=417212d9d839bf85eed4263d3fe2b1ceace3e388
+STATUS=pack_ready
+ASOF_HKT=2026-11-30 16:20 Asia/Hong_Kong
