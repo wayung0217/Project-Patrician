@@ -1,5 +1,6 @@
 FILES_TOTAL.txt
-FILES_TOTAL=85
+FILES_TOTAL=88
 SELF_INCLUDED=yes
 INCLUDES_LS_TREE=yes
-NOTE=before orphan trio
+INCLUDES_ORPHAN_TRIO=yes
+NOTE=+1 for orphan_tip.txt next

@@ -1,0 +1,12 @@
+orphan_push.log
+=== orphan push review/overnight-17-101-P 2026-11-30 16:05 Asia/Hong_Kong (360d) ===
+orphan_sha.txt=417212d9d839bf85eed4263d3fe2b1ceace3e388
+NO_PR_ON_ORPHAN=yes
+NO_MERGE=yes
+URL=https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-101-P
+RUN_360=46373621762
+C6_PASS=True
+EXP_BRANCH=exp-1801-probe
+EXP_HEAD=73e0dd764d0c9a55d977134870d355aa91b2284b
+KEEP=exp-1799-tf,int-1797,exp-1801-probe
+BATCH=360d
