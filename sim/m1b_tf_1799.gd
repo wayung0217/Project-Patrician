@@ -259,8 +259,8 @@ static func ranking_for(origin: StringName) -> Array:
 	var v: Variant = _rank.get(String(origin), [])
 	if typeof(v) != TYPE_ARRAY:
 		return []
-	## 17-102 F2: local per-origin claims only (H1); skip week-global CAP filter.
-	if M1bTf1802.f2():
+	## 17-102 L/F2: local per-origin claims (H1); skip week-global CAP filter.
+	if M1bTf1802.uses_local_claims():
 		var age_max: int = int(_params["AGE_MAX"])
 		return M1bTf1802.filter_ranking(origin, v as Array, age_max)
 	## Filter out claim-full listings.
@@ -273,6 +273,11 @@ static func ranking_for(origin: StringName) -> Array:
 			continue
 		out.append(item)
 	return out
+
+
+static func claim_cap() -> int:
+	## Arm CAP for L-only local book (D-152⑨); experiment value from arm params.
+	return int(_params_for_arm(arm()).get("CAP", 1))
 
 
 static func claim_remaining(dest: StringName, good: StringName) -> int:

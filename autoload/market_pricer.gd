@@ -374,7 +374,11 @@ func _stock_weeks_raw(stock: int, weekly_offtake: float) -> Variant:
 	## D-96(a)／FRM-SYS04-01（改）／09（改） single site (TST-SYS15-19／N-04):
 	## MARKET stock＝0 → w＝0（天花板）；stock>0 且 weekly_basis＝0 → null（地板）；
 	## else w＝stock÷weekly_basis.
+	## 17-102 D-152⑧ F0′ (M1B_TF_1802): stock＝0 ∧ weekly_basis＝0 → null（地板）gated.
+	## unset F0′ → identical D-96(a) (H3).
 	if stock == 0:
+		if weekly_offtake <= 0.0 and M1bTf1802.f0_prime():
+			return null
 		return 0.0
 	if weekly_offtake <= 0.0:
 		return null

@@ -1,9 +1,12 @@
 class_name M1bTf1802
 extends RefCounted
-## 17-102 Lane B TF flags F1–F6 on exp-1802-tf2. Gated by env M1B_TF_1802.
+## 17-102 Lane B TF flags on exp-1802-tf2. Gated by env M1B_TF_1802.
 ## unset/empty＝all off（H3: product CSVs must match a9524fa arm C）.
-## F0＝NO-GO (Q1); not implemented — empty no-consumer band3/4 is FRM-SYS04-09／D-96(a).
+## F0＝NO-GO (Q1); F0′＝D-152⑧ stock0+demand0 → floor mid (gated).
+## L＝D-152⑨ origin-local claims only (no F2 share formula).
 ## Trial values only (D-152／C-03) — live in PARAM_TABLE alone; not recommendations.
+## H1: no foreign real state / foreign claims as decision input.
+## H2: no spread / wallet / wage in TF1802 decisions.
 
 
 const ENV_FLAG := "M1B_TF_1802"
@@ -22,13 +25,15 @@ const PARAM_TABLE := {
 }
 
 static var _checked: bool = false
+static var _f0p: bool = false ## F0′ D-152⑧
+static var _fl: bool = false ## L D-152⑨ local claims
 static var _f1: bool = false
 static var _f2: bool = false
 static var _f3: bool = false
 static var _f4: bool = false
 static var _f5: bool = false
 static var _f6: bool = false
-## origin → {"dest|good" → used ship-claims this week}. Local only (H1／Q4).
+## origin → {"dest|good" → used ship-claims this week}. Local only (H1／Q4／L).
 static var _local_claims: Dictionary = {}
 ## port → Array[{dest,good,qty,day,voyage_days,ship_id}] outbound book (F4).
 static var _outbound_at: Dictionary = {}
@@ -44,6 +49,8 @@ static func begin_from_env() -> void:
 
 static func reset() -> void:
 	_checked = false
+	_f0p = false
+	_fl = false
 	_f1 = false
 	_f2 = false
 	_f3 = false
@@ -58,6 +65,8 @@ static func reset() -> void:
 static func _parse_flags() -> void:
 	_checked = true
 	var s: String = String(OS.get_environment(ENV_FLAG)).strip_edges().to_upper()
+	_f0p = false
+	_fl = false
 	_f1 = false
 	_f2 = false
 	_f3 = false
@@ -66,16 +75,8 @@ static func _parse_flags() -> void:
 	_f6 = false
 	if s.is_empty() or s == "0" or s == "OFF" or s == "NONE":
 		return
-	if s == "ALL" or s == "F1-F6" or s == "F1..F6":
-		_f1 = true
-		_f2 = true
-		_f3 = true
-		_f4 = true
-		_f5 = true
-		_f6 = true
-		print("TF_1802: enabled ALL F1–F6 (D-152 trial)")
-		return
-	## Bitmask 1..63 (bit0=F1 … bit5=F6) or comma list F1,F2,…
+	## Bitmask: bit0=F1 … bit5=F6, bit6=L, bit7=F0′ — or comma list.
+	## ALL / F1-F6 = F1…F6; F0′／L opt-in (rematrix 戊=ALL,F0').
 	var as_int: bool = true
 	for ch in s:
 		if ch < "0" or ch > "9":
@@ -89,10 +90,21 @@ static func _parse_flags() -> void:
 		_f4 = (mask & 8) != 0
 		_f5 = (mask & 16) != 0
 		_f6 = (mask & 32) != 0
+		_fl = (mask & 64) != 0
+		_f0p = (mask & 128) != 0
 	else:
 		for part_v in s.replace(";", ",").replace(" ", ",").split(","):
 			var p: String = String(part_v).strip_edges()
-			if p == "F1" or p == "1":
+			## Normalize unicode prime ′ (U+2032) to ASCII for F0′.
+			p = p.replace("′", "'").replace("＇", "'")
+			if p == "ALL" or p == "F1-F6" or p == "F1..F6":
+				_f1 = true
+				_f2 = true
+				_f3 = true
+				_f4 = true
+				_f5 = true
+				_f6 = true
+			elif p == "F1" or p == "1":
 				_f1 = true
 			elif p == "F2" or p == "2":
 				_f2 = true
@@ -104,14 +116,30 @@ static func _parse_flags() -> void:
 				_f5 = true
 			elif p == "F6" or p == "6":
 				_f6 = true
+			elif p == "L":
+				_fl = true
+			elif p == "F0'" or p == "F0P" or p == "F0PRIME":
+				_f0p = true
 	## F6 only if F5 on (brief).
 	if _f6 and not _f5:
 		_f6 = false
+	## F2 implies local claims (share formula + L book).
+	if _f2:
+		_fl = true
 	if is_any_on():
 		print(
 			(
-				"TF_1802: enabled F1=%s F2=%s F3=%s F4=%s F5=%s F6=%s (D-152 trial)"
-				% [str(_f1), str(_f2), str(_f3), str(_f4), str(_f5), str(_f6)]
+				"TF_1802: enabled F0'=%s L=%s F1=%s F2=%s F3=%s F4=%s F5=%s F6=%s (D-152 trial)"
+				% [
+					str(_f0p),
+					str(_fl),
+					str(_f1),
+					str(_f2),
+					str(_f3),
+					str(_f4),
+					str(_f5),
+					str(_f6),
+				]
 			)
 		)
 
@@ -123,7 +151,31 @@ static func _ensure() -> void:
 
 static func is_any_on() -> bool:
 	_ensure()
-	return _f1 or _f2 or _f3 or _f4 or _f5 or _f6
+	return _f0p or _fl or _f1 or _f2 or _f3 or _f4 or _f5 or _f6
+
+
+static func f0_prime() -> bool:
+	## D-152⑧ F0′: stock0∧demand0 → floor mid (gated).
+	_ensure()
+	return _f0p
+
+
+static func f_l() -> bool:
+	## D-152⑨ L: origin-local claims book (no share formula unless F2).
+	_ensure()
+	return _fl
+
+
+static func uses_local_claims() -> bool:
+	## L and/or F2 — never week-global CAP as cross-port decision (H1).
+	_ensure()
+	return _fl or _f2
+
+
+static func uses_share_formula() -> bool:
+	## F2 only: Q=need/k. L alone uses arm CAP.
+	_ensure()
+	return _f2
 
 
 static func f1() -> bool:
@@ -161,10 +213,11 @@ static func param(key: String) -> int:
 
 
 static func on_week_rebuild(day: int) -> void:
-	## Called from M1bTf1799._rebuild when F2/F4 on. Clears local weekly claims.
+	## Called from M1bTf1799._rebuild. Clears local weekly claims when L/F2.
 	if not is_any_on():
 		return
-	_local_claims.clear()
+	if uses_local_claims():
+		_local_claims.clear()
 	if f4():
 		_expire_outbound(day)
 
@@ -231,9 +284,21 @@ static func share_cap(origin: StringName, dest: StringName, good: StringName, ba
 static func local_claim_remaining(
 	origin: StringName, dest: StringName, good: StringName, band: int, age_max: int
 ) -> int:
-	if not f2():
+	## L/F2: per-origin remaining. Else week-global CAP (legacy TF).
+	if not uses_local_claims():
 		return M1bTf1799.claim_remaining(dest, good)
-	var cap: int = share_cap(origin, dest, good, band, age_max)
+	var cap: int = 0
+	if uses_share_formula():
+		cap = share_cap(origin, dest, good, band, age_max)
+	else:
+		## L only: arm CAP (no need/k). H1: still origin-local book.
+		cap = M1bTf1799.claim_cap()
+		if f4():
+			## In-transit still subtracts from effective remaining under L+F4.
+			var transit: int = in_transit_ships(origin, dest, good)
+			cap = cap - transit
+			if cap < 0:
+				cap = 0
 	var used: int = int((_local_claims.get(String(origin), {}) as Dictionary).get(_pg(dest, good), 0))
 	var n: int = cap - used
 	if n < 0:
@@ -242,7 +307,7 @@ static func local_claim_remaining(
 
 
 static func add_local_claim(origin: StringName, dest: StringName, good: StringName) -> void:
-	if not f2():
+	if not uses_local_claims():
 		M1bTf1799.add_claim(dest, good)
 		return
 	var o := String(origin)
@@ -251,14 +316,14 @@ static func add_local_claim(origin: StringName, dest: StringName, good: StringNa
 	var key := _pg(dest, good)
 	var bucket: Dictionary = _local_claims[o]
 	bucket[key] = int(bucket.get(key, 0)) + 1
-	## H1: do not feed global _claims as cross-port decision input; SC13 still counts via season.
+	## H1: global _claims is SC13 counter only — never decision input across ports.
 	M1bTf1799.add_claim(dest, good)
 
 
 static func release_local_claim(origin: StringName, dest: StringName, good: StringName) -> void:
 	## Release at sell dest; origin may be unknown — release global always; local best-effort.
 	M1bTf1799.release_claim(dest, good)
-	if not f2():
+	if not uses_local_claims():
 		return
 	var key := _pg(dest, good)
 	for o_v in _local_claims.keys():
@@ -273,8 +338,8 @@ static func release_local_claim(origin: StringName, dest: StringName, good: Stri
 
 
 static func filter_ranking(origin: StringName, items: Array, age_max: int) -> Array:
-	## F2: unlist when local share full. When F2 off, caller uses M1bTf1799.ranking_for.
-	if not f2():
+	## L/F2: unlist when local remaining < 1. Else caller uses global CAP filter.
+	if not uses_local_claims():
 		return items
 	var out: Array = []
 	for item_v in items:
@@ -568,7 +633,7 @@ static func pick_reroute_dest(
 	if not f6():
 		return &""
 	var ranking: Array = M1bTf1799.raw_ranking_for(here)
-	if f2():
+	if uses_local_claims():
 		ranking = filter_ranking(here, ranking, age_max)
 	var here_s := String(here)
 	var origin_s := String(origin)

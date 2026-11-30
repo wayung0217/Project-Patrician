@@ -975,7 +975,8 @@ func _try_tf_sail(
 		saw_listing = true
 		var band_item: int = int(item.get("band", item.get("sev", 0)))
 		var claim_left: int = 0
-		if M1bTf1802.f2():
+		## L/F2: origin-local remaining (H1). Else week-global CAP.
+		if M1bTf1802.uses_local_claims():
 			claim_left = M1bTf1802.local_claim_remaining(
 				from_port, dest, good, band_item, M1bTf1799.age_max()
 			)

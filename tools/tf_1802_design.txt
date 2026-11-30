@@ -6,14 +6,16 @@ LANE=B
 BRANCH=exp-1802-tf2
 BASE_PIN=exp-1801-probe@796e043 (TF tip a9524fa arm C + probe)
 ENV_SWITCH=M1B_TF_1802 (unset/empty/0/OFF/NONE = all off)
-ENCODING=comma list F1..F6 | ALL | bitmask 1..63 (bit0=F1 … bit5=F6)
+ENCODING=comma list F1..F6,L,F0' | ALL | ALL,F0' | bitmask (bit0=F1…bit5=F6,bit6=L,bit7=F0′)
 REQUIRES=M1B_TF_1799 arm (typically C) for TF path; 1802 flags only modify TF path
 H3=all-off byte-equal to a9524fa arm C product CSVs (strip elapsed_ms)
-H1=no omniscience (local board/intel only; F2 claims per origin)
-H2=no profit gates (TF path unchanged; F6 expected_profit_li=0)
+H1=no omniscience (local board/intel only; L/F2 claims per origin; no foreign claims)
+H2=no profit/spread/wallet/wage in TF1802 decisions; F6 expected_profit_li=0
 H4=C-08 RNG via FRM-SYS23-10 purpose=TF1802_PICK
 H5=C-03 trial values only in M1bTf1802.PARAM_TABLE; annotate D-152
-F0=NO-GO (Q1): do not implement MarketPricer floor fix
+F0=NO-GO (Q1): do not treat D-96(a) ceiling as bug
+F0′=D-152⑧ gated: stock0∧weekly_basis0 → floor mid (null w → M_n)
+L=D-152⑨ origin-local claims only (arm CAP); no F2 share formula; F2 implies L
 
 ## PARAM_TABLE (D-152 trial — not recommendations)
 NEED_BAND4=3  # ship-count need when dest board band=4
@@ -21,6 +23,15 @@ NEED_BAND3=1  # ship-count need when dest board band=3
 TOP_N=5       # F3 weighted-pick pool
 OUTBOUND_AGE_MAX=28  # F4 carry/expire window (days)
 SHARE_CEIL=1  # F2 Q=ceil(need/k)
+
+## F0′ (D-152⑧)
+MarketPricer._stock_weeks_raw: if stock＝0 ∧ weekly_basis＝0 ∧ F0′ → return null (floor M_n)
+else stock＝0 → w＝0 ceiling (D-96(a) unchanged when F0′ off).
+
+## L (D-152⑨)
+Origin-port-local claim book only; cap = arm CAP (no need/k).
+F2 implies L + share formula Q=ceil(need/k).
+Decision never reads other origins' claim counts (H1).
 
 ## F1 buy relax
 Home exportable band ≤ EQUILIBRIUM (2).
@@ -32,6 +43,7 @@ k = # ports visible on home intel board with good g band≤2 (incl home; ≥1).
 Q = ceil(need/k). Local claims key origin-local dest|good; full → unlist.
 Do not use week-global _claims as cross-port decision input (H1/Q4).
 When F4 on: need -= in-transit ship reports visible at origin.
+Implies L.
 
 ## F3 weighted pick
 Among top TOP_N listings by need, weighted lottery (weight=need).
