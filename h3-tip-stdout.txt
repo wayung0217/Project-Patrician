@@ -1,0 +1,100 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+sim_runner: scenario_id=Za_G0_A0 jobs=1 inline=true
+sim_runner_inline_job: user://sim_jobs/job_0.json
+TF_1799: enabled arm=C K=5 CAP=1 STALE=28 VISIT_CAP=2 AGE_MAX=56 T6=true T7=true out=/tmp/h3-1802/tf
+TF_1799 day=1 arm=C rebuilds=1 usec_r=82076 evals=191 usec_e=580183 bsearch=373 usec_b=121789
+TF_1799 day=2 arm=C rebuilds=0 usec_r=0 evals=175 usec_e=544259 bsearch=390 usec_b=128355
+TF_1799 day=3 arm=C rebuilds=0 usec_r=0 evals=177 usec_e=587545 bsearch=420 usec_b=139700
+TF_1799 day=4 arm=C rebuilds=0 usec_r=0 evals=183 usec_e=579338 bsearch=522 usec_b=142079
+TF_1799 day=5 arm=C rebuilds=0 usec_r=0 evals=184 usec_e=560044 bsearch=551 usec_b=137898
+TF_1799 day=6 arm=C rebuilds=0 usec_r=0 evals=185 usec_e=906729 bsearch=575 usec_b=222794
+TF_1799 day=7 arm=C rebuilds=0 usec_r=0 evals=185 usec_e=667741 bsearch=599 usec_b=168518
+TF_1799 day=8 arm=C rebuilds=1 usec_r=82068 evals=190 usec_e=608382 bsearch=307 usec_b=127635
+TF_1799 day=9 arm=C rebuilds=0 usec_r=0 evals=179 usec_e=546285 bsearch=401 usec_b=126692
+TF_1799 day=10 arm=C rebuilds=0 usec_r=0 evals=182 usec_e=574951 bsearch=446 usec_b=135355
+TF_1799 day=11 arm=C rebuilds=0 usec_r=0 evals=187 usec_e=646747 bsearch=550 usec_b=155886
+TF_1799 day=12 arm=C rebuilds=0 usec_r=0 evals=187 usec_e=613326 bsearch=533 usec_b=146350
+TF_1799 day=13 arm=C rebuilds=0 usec_r=0 evals=188 usec_e=690380 bsearch=578 usec_b=163570
+TF_1799 day=14 arm=C rebuilds=0 usec_r=0 evals=190 usec_e=588381 bsearch=610 usec_b=139229
+TF_1799 day=15 arm=C rebuilds=1 usec_r=78906 evals=190 usec_e=632604 bsearch=363 usec_b=132619
+TF_1799 day=16 arm=C rebuilds=0 usec_r=0 evals=180 usec_e=602058 bsearch=477 usec_b=144506
+TF_1799 day=17 arm=C rebuilds=0 usec_r=0 evals=185 usec_e=587530 bsearch=568 usec_b=141940
+TF_1799 day=18 arm=C rebuilds=0 usec_r=0 evals=183 usec_e=556609 bsearch=555 usec_b=133631
+TF_1799 day=19 arm=C rebuilds=0 usec_r=0 evals=186 usec_e=618149 bsearch=535 usec_b=147377
+TF_1799 day=20 arm=C rebuilds=0 usec_r=0 evals=185 usec_e=627513 bsearch=511 usec_b=145861
+TF_1799 day=21 arm=C rebuilds=0 usec_r=0 evals=185 usec_e=610239 bsearch=526 usec_b=144423
+TF_1799 day=22 arm=C rebuilds=1 usec_r=90071 evals=187 usec_e=638491 bsearch=322 usec_b=128691
+TF_1799 day=23 arm=C rebuilds=0 usec_r=0 evals=169 usec_e=550187 bsearch=375 usec_b=119167
+TF_1799 day=24 arm=C rebuilds=0 usec_r=0 evals=179 usec_e=576704 bsearch=440 usec_b=126919
+TF_1799 day=25 arm=C rebuilds=0 usec_r=0 evals=180 usec_e=545989 bsearch=496 usec_b=119220
+TF_1799 day=26 arm=C rebuilds=0 usec_r=0 evals=180 usec_e=588459 bsearch=497 usec_b=128922
+TF_1799 day=27 arm=C rebuilds=0 usec_r=0 evals=182 usec_e=620824 bsearch=499 usec_b=138702
+TF_1799 day=28 arm=C rebuilds=0 usec_r=0 evals=185 usec_e=609874 bsearch=518 usec_b=137352
+TF_1799 day=29 arm=C rebuilds=1 usec_r=72812 evals=183 usec_e=366179 bsearch=170 usec_b=43896
+TF_1799 day=30 arm=C rebuilds=0 usec_r=0 evals=147 usec_e=126637 bsearch=254 usec_b=23599
+TF_1799 day=31 arm=C rebuilds=0 usec_r=0 evals=156 usec_e=102251 bsearch=316 usec_b=23632
+TF_1799 day=32 arm=C rebuilds=0 usec_r=0 evals=169 usec_e=110137 bsearch=409 usec_b=33351
+TF_1799 day=33 arm=C rebuilds=0 usec_r=0 evals=174 usec_e=70841 bsearch=454 usec_b=29928
+TF_1799 day=34 arm=C rebuilds=0 usec_r=0 evals=177 usec_e=76909 bsearch=473 usec_b=31921
+TF_1799 day=35 arm=C rebuilds=0 usec_r=0 evals=185 usec_e=92131 bsearch=540 usec_b=38071
+TF_1799 day=36 arm=C rebuilds=1 usec_r=102809 evals=185 usec_e=423316 bsearch=174 usec_b=47338
+TF_1799 day=37 arm=C rebuilds=0 usec_r=0 evals=144 usec_e=101015 bsearch=215 usec_b=22069
+TF_1799 day=38 arm=C rebuilds=0 usec_r=0 evals=162 usec_e=122337 bsearch=334 usec_b=31206
+TF_1799 day=39 arm=C rebuilds=0 usec_r=0 evals=160 usec_e=96024 bsearch=367 usec_b=30017
+TF_1799 day=40 arm=C rebuilds=0 usec_r=0 evals=167 usec_e=113699 bsearch=433 usec_b=36502
+TF_1799 day=41 arm=C rebuilds=0 usec_r=0 evals=172 usec_e=116243 bsearch=455 usec_b=37110
+TF_1799 day=42 arm=C rebuilds=0 usec_r=0 evals=178 usec_e=101316 bsearch=485 usec_b=36842
+TF_1799 day=43 arm=C rebuilds=1 usec_r=83009 evals=184 usec_e=435815 bsearch=268 usec_b=50322
+TF_1799 day=44 arm=C rebuilds=0 usec_r=0 evals=147 usec_e=117903 bsearch=323 usec_b=30526
+TF_1799 day=45 arm=C rebuilds=0 usec_r=0 evals=154 usec_e=110269 bsearch=457 usec_b=36297
+TF_1799 day=46 arm=C rebuilds=0 usec_r=0 evals=158 usec_e=100560 bsearch=495 usec_b=39081
+TF_1799 day=47 arm=C rebuilds=0 usec_r=0 evals=167 usec_e=159272 bsearch=533 usec_b=64407
+TF_1799 day=48 arm=C rebuilds=0 usec_r=0 evals=169 usec_e=163309 bsearch=563 usec_b=67392
+TF_1799 day=49 arm=C rebuilds=0 usec_r=0 evals=172 usec_e=95146 bsearch=557 usec_b=40242
+TF_1799 day=50 arm=C rebuilds=1 usec_r=84509 evals=182 usec_e=328573 bsearch=275 usec_b=37932
+TF_1799 day=51 arm=C rebuilds=0 usec_r=0 evals=157 usec_e=139113 bsearch=309 usec_b=24271
+TF_1799 day=52 arm=C rebuilds=0 usec_r=0 evals=161 usec_e=149033 bsearch=317 usec_b=28746
+TF_1799 day=53 arm=C rebuilds=0 usec_r=0 evals=167 usec_e=130670 bsearch=357 usec_b=25660
+TF_1799 day=54 arm=C rebuilds=0 usec_r=0 evals=167 usec_e=116306 bsearch=346 usec_b=23824
+TF_1799 day=55 arm=C rebuilds=0 usec_r=0 evals=174 usec_e=120622 bsearch=346 usec_b=23960
+TF_1799 day=56 arm=C rebuilds=0 usec_r=0 evals=177 usec_e=114315 bsearch=363 usec_b=24103
+TF_1799 day=57 arm=C rebuilds=1 usec_r=90156 evals=182 usec_e=372789 bsearch=275 usec_b=40198
+TF_1799 day=58 arm=C rebuilds=0 usec_r=0 evals=160 usec_e=123552 bsearch=303 usec_b=26432
+TF_1799 day=59 arm=C rebuilds=0 usec_r=0 evals=157 usec_e=84286 bsearch=369 usec_b=27607
+TF_1799 day=60 arm=C rebuilds=0 usec_r=0 evals=162 usec_e=97251 bsearch=387 usec_b=28884
+TF_1799 day=61 arm=C rebuilds=0 usec_r=0 evals=162 usec_e=74183 bsearch=421 usec_b=29371
+TF_1799 day=62 arm=C rebuilds=0 usec_r=0 evals=169 usec_e=76789 bsearch=434 usec_b=29584
+TF_1799 day=63 arm=C rebuilds=0 usec_r=0 evals=179 usec_e=103125 bsearch=536 usec_b=40579
+TF_1799 day=64 arm=C rebuilds=1 usec_r=106008 evals=178 usec_e=417714 bsearch=301 usec_b=45381
+TF_1799 day=65 arm=C rebuilds=0 usec_r=0 evals=152 usec_e=151327 bsearch=316 usec_b=31459
+TF_1799 day=66 arm=C rebuilds=0 usec_r=0 evals=151 usec_e=130449 bsearch=490 usec_b=41124
+TF_1799 day=67 arm=C rebuilds=0 usec_r=0 evals=152 usec_e=112927 bsearch=553 usec_b=42184
+TF_1799 day=68 arm=C rebuilds=0 usec_r=0 evals=160 usec_e=115853 bsearch=563 usec_b=41613
+TF_1799 day=69 arm=C rebuilds=0 usec_r=0 evals=169 usec_e=113798 bsearch=629 usec_b=45423
+TF_1799 day=70 arm=C rebuilds=0 usec_r=0 evals=175 usec_e=129898 bsearch=647 usec_b=49450
+TF_1799 day=71 arm=C rebuilds=1 usec_r=98398 evals=178 usec_e=312177 bsearch=152 usec_b=24996
+TF_1799 day=72 arm=C rebuilds=0 usec_r=0 evals=151 usec_e=138652 bsearch=69 usec_b=9098
+TF_1799 day=73 arm=C rebuilds=0 usec_r=0 evals=149 usec_e=73638 bsearch=69 usec_b=8686
+TF_1799 day=74 arm=C rebuilds=0 usec_r=0 evals=155 usec_e=75042 bsearch=113 usec_b=11966
+TF_1799 day=75 arm=C rebuilds=0 usec_r=0 evals=168 usec_e=59330 bsearch=183 usec_b=14763
+TF_1799 day=76 arm=C rebuilds=0 usec_r=0 evals=172 usec_e=68593 bsearch=184 usec_b=17471
+TF_1799 day=77 arm=C rebuilds=0 usec_r=0 evals=175 usec_e=53242 bsearch=189 usec_b=14887
+TF_1799 day=78 arm=C rebuilds=1 usec_r=97099 evals=180 usec_e=358100 bsearch=278 usec_b=41894
+TF_1799 day=79 arm=C rebuilds=0 usec_r=0 evals=154 usec_e=121716 bsearch=311 usec_b=25784
+TF_1799 day=80 arm=C rebuilds=0 usec_r=0 evals=152 usec_e=76087 bsearch=274 usec_b=19703
+TF_1799 day=81 arm=C rebuilds=0 usec_r=0 evals=158 usec_e=91028 bsearch=360 usec_b=25892
+TF_1799 day=82 arm=C rebuilds=0 usec_r=0 evals=168 usec_e=98916 bsearch=495 usec_b=32765
+TF_1799 day=83 arm=C rebuilds=0 usec_r=0 evals=168 usec_e=79811 bsearch=500 usec_b=34339
+TF_1799 day=84 arm=C rebuilds=0 usec_r=0 evals=175 usec_e=82922 bsearch=539 usec_b=35687
+TF_1799 day=85 arm=C rebuilds=1 usec_r=86937 evals=177 usec_e=425799 bsearch=378 usec_b=50514
+TF_1799 day=86 arm=C rebuilds=0 usec_r=0 evals=155 usec_e=137119 bsearch=337 usec_b=29677
+TF_1799 day=87 arm=C rebuilds=0 usec_r=0 evals=148 usec_e=63993 bsearch=305 usec_b=22511
+TF_1799 day=88 arm=C rebuilds=0 usec_r=0 evals=159 usec_e=82887 bsearch=353 usec_b=26702
+TF_1799 day=89 arm=C rebuilds=0 usec_r=0 evals=161 usec_e=62362 bsearch=367 usec_b=24556
+TF_1799 day=90 arm=C rebuilds=0 usec_r=0 evals=169 usec_e=69974 bsearch=426 usec_b=27739
+PROGRESS pct=100 all_pct=100 group=1/1 job y=1 q=1 elapsed=0:01 eta=0:00 pop=34450 sails_cum=866
+PROGRESS pct=100 all_pct=100 group=1/1 job y=1 q=1 elapsed=0:01 eta=0:00 pop=34450 sails_cum=866
+TF_1799: wrote probes under /tmp/h3-1802/tf
+sim_runner: wrote outputs under user://sim_out/Za_G0_A0/
+sim_runner: copied outputs to /tmp/h3-1802

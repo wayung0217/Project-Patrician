@@ -1,0 +1,8 @@
+flags-2.txt
+ENV=M1B_TF_1802
+UNSET=all off (H3)
+NEW=F0' (F0P) D-152⑧; L D-152⑨
+ENCODING=comma F1..F6,L,F0' | ALL | ALL,F0' | bitmask bit6=L bit7=F0'
+F2_IMPLIES_L=yes
+F6_REQUIRES_F5=yes
+REMATRIX=甲=off 甲′=L 乙=L+F0'+F1 丙=乙+F2+F3+F4 丁=乙+F5+F6 戊=ALL,F0'

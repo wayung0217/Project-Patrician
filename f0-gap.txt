@@ -1,0 +1,8 @@
+f0-gap.txt
+F0=NO-GO (Q1／overnight-17-102-Q)
+
+Empty no-consumer dests showing board band 3/4 match amended FRM-SYS04-09／D-96(a)
+(stock＝0 → ceiling M1 → band 4), not a MarketPricer floor bug.
+
+Lane B does not implement an F0 floor fix. Gap documented only.
+Opinion (Q): press false-shortage via listing/claim/need rules (F1–F6), not _stock_weeks_raw.

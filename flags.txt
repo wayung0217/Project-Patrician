@@ -1,0 +1,12 @@
+flags.txt
+ENV=M1B_TF_1802
+UNSET=all off (H3)
+ENCODING=comma F1..F6 | ALL | bitmask 1..63 (bit0=F1 … bit5=F6)
+F6_REQUIRES_F5=yes
+
+F1=home band≤2 exportable; band_limited_qty band_after≤2
+F2=share claim Q=ceil(need/k); local per-origin claims; need=船數 band4=3 band3=1
+F3=weighted pick top N=5 by need; purpose TF1802_PICK keys seed,day,port,ship_id
+F4=outbound reports at home; carry 28d; subtract in-transit from need; expire depart+voyage|28d
+F5=sell to band_after≤2; if already≤2 → F6
+F6=reroute remaining to max need band3/4 on this board; 2nd port dump all; no buy while rerouting

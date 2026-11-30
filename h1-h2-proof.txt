@@ -1,0 +1,102 @@
+h1-h2-proof.txt
+TIP=6597ed60f9897eb760ff60f98ad1f0715a6af152
+BASE_PRE_SUPP1=a035617
+
+## H1 — no foreign real state / foreign claims as decision input
+Claim decision APIs (uses_local_claims / local_claim_remaining / filter_ranking / add_local_claim):
+autoload/trader_registry.gd:964:	var ranking: Array = M1bTf1799.ranking_for(from_port)
+autoload/trader_registry.gd:979:		if M1bTf1802.uses_local_claims():
+autoload/trader_registry.gd:980:			claim_left = M1bTf1802.local_claim_remaining(
+autoload/trader_registry.gd:984:			claim_left = M1bTf1799.claim_remaining(dest, good)
+autoload/trader_registry.gd:1045:		M1bTf1802.add_local_claim(from_port, dest, good)
+sim/m1b_tf_1799.gd:246:static func raw_ranking_for(origin: StringName) -> Array:
+sim/m1b_tf_1799.gd:256:static func ranking_for(origin: StringName) -> Array:
+sim/m1b_tf_1799.gd:263:	if M1bTf1802.uses_local_claims():
+sim/m1b_tf_1799.gd:265:		return M1bTf1802.filter_ranking(origin, v as Array, age_max)
+sim/m1b_tf_1799.gd:283:static func claim_remaining(dest: StringName, good: StringName) -> int:
+sim/m1b_tf_1802.gd:37:static var _local_claims: Dictionary = {}
+sim/m1b_tf_1802.gd:60:	_local_claims.clear()
+sim/m1b_tf_1802.gd:169:static func uses_local_claims() -> bool:
+sim/m1b_tf_1802.gd:219:	if uses_local_claims():
+sim/m1b_tf_1802.gd:220:		_local_claims.clear()
+sim/m1b_tf_1802.gd:284:static func local_claim_remaining(
+sim/m1b_tf_1802.gd:288:	if not uses_local_claims():
+sim/m1b_tf_1802.gd:289:		return M1bTf1799.claim_remaining(dest, good)
+sim/m1b_tf_1802.gd:302:	var used: int = int((_local_claims.get(String(origin), {}) as Dictionary).get(_pg(dest, good), 0))
+sim/m1b_tf_1802.gd:309:static func add_local_claim(origin: StringName, dest: StringName, good: StringName) -> void:
+sim/m1b_tf_1802.gd:310:	if not uses_local_claims():
+sim/m1b_tf_1802.gd:314:	if not _local_claims.has(o):
+sim/m1b_tf_1802.gd:315:		_local_claims[o] = {}
+sim/m1b_tf_1802.gd:317:	var bucket: Dictionary = _local_claims[o]
+sim/m1b_tf_1802.gd:326:	if not uses_local_claims():
+sim/m1b_tf_1802.gd:329:	for o_v in _local_claims.keys():
+sim/m1b_tf_1802.gd:330:		var bucket: Dictionary = _local_claims[o_v]
+sim/m1b_tf_1802.gd:340:static func filter_ranking(origin: StringName, items: Array, age_max: int) -> Array:
+sim/m1b_tf_1802.gd:342:	if not uses_local_claims():
+sim/m1b_tf_1802.gd:350:		if local_claim_remaining(origin, dest, good, band, age_max) < 1:
+sim/m1b_tf_1802.gd:635:	var ranking: Array = M1bTf1799.raw_ranking_for(here)
+sim/m1b_tf_1802.gd:636:	if uses_local_claims():
+sim/m1b_tf_1802.gd:637:		ranking = filter_ranking(here, ranking, age_max)
+
+Foreign-port MarketPricer/GoodsLedger in 1802 decision paths (should be origin-only or intel board):
+227:	if band == MarketPricer.BAND_VERY_HIGH:
+229:	if band == MarketPricer.BAND_HIGH:
+237:	if not PortRegistry.is_loaded() or not MarketPricer.is_loaded() or not GoodCatalog.is_loaded():
+242:	var mid_home: float = MarketPricer.mid_price(origin, good)
+244:		var band_h: int = MarketPricer.indicator_band(mid_home / float(gd.base_price_li))
+245:		if band_h <= MarketPricer.BAND_EQUILIBRIUM:
+252:		var board: Dictionary = IntelLedger.tf_public_board(
+255:		if board.is_empty() or int(board.get(IntelLedger.KEY_N, 0)) < 1:
+257:		var cmid_v: Variant = board.get(IntelLedger.KEY_CONSENSUS_MID, null)
+260:		var band_d: int = MarketPricer.indicator_band(float(cmid_v) / float(gd.base_price_li))
+261:		if band_d <= MarketPricer.BAND_EQUILIBRIUM:
+362:	var q1: Dictionary = MarketPricer.quote(port, good, MarketPricer.SIDE_BUY, 1)
+363:	if q1.has(MarketPricer.KEY_ERROR):
+366:	var b1: int = int(q1.get(MarketPricer.KEY_BAND_AFTER, MarketPricer.BAND_EQUILIBRIUM))
+367:	if b1 > MarketPricer.BAND_EQUILIBRIUM:
+374:		var qq: Dictionary = MarketPricer.quote(port, good, MarketPricer.SIDE_BUY, mid)
+375:		if qq.has(MarketPricer.KEY_ERROR):
+378:		var bb: int = int(qq.get(MarketPricer.KEY_BAND_AFTER, MarketPricer.BAND_EQUILIBRIUM))
+379:		if bb > MarketPricer.BAND_EQUILIBRIUM:
+390:		return band_local <= MarketPricer.BAND_EQUILIBRIUM
+392:		band_local == MarketPricer.BAND_VERY_LOW or band_local == MarketPricer.BAND_LOW
+595:	if not GoodCatalog.is_loaded() or not MarketPricer.is_loaded():
+600:	var mid: float = MarketPricer.mid_price(port, good)
+603:	var band_now: int = MarketPricer.indicator_band(mid / float(gd.base_price_li))
+604:	if band_now <= MarketPricer.BAND_EQUILIBRIUM:
+612:		var qq: Dictionary = MarketPricer.quote(port, good, MarketPricer.SIDE_SELL, mid_q)
+613:		if qq.has(MarketPricer.KEY_ERROR):
+616:		var bb: int = int(qq.get(MarketPricer.KEY_BAND_AFTER, MarketPricer.BAND_VERY_HIGH))
+617:		if bb <= MarketPricer.BAND_EQUILIBRIUM:
+652:		if band != MarketPricer.BAND_HIGH and band != MarketPricer.BAND_VERY_HIGH:
+
+## H2 — no spread / wallet / wage in TF1802 decisions
+Forbidden decision reads in m1b_tf_1802.gd (expect no matches):
+9:## H2: no spread / wallet / wage in TF1802 decisions.
+
+expected_profit_li sites in trader_registry TF/F6 plans:
+901:		"expected_profit_li": 0,
+1037:			"expected_profit_li": 0,
+1133:						"expected_profit_li": 0,
+1447:		"expected_profit_li": int(best["daily_profit_li"]),
+
+## F0′ gate (market_pricer)
+sim/m1b_tf_1802.gd:5:## F0＝NO-GO (Q1); F0′＝D-152⑧ stock0+demand0 → floor mid (gated).
+sim/m1b_tf_1802.gd:28:static var _f0p: bool = false ## F0′ D-152⑧
+sim/m1b_tf_1802.gd:78:	## Bitmask: bit0=F1 … bit5=F6, bit6=L, bit7=F0′ — or comma list.
+sim/m1b_tf_1802.gd:79:	## ALL / F1-F6 = F1…F6; F0′／L opt-in (rematrix 戊=ALL,F0').
+sim/m1b_tf_1802.gd:98:			## Normalize unicode prime ′ (U+2032) to ASCII for F0′.
+sim/m1b_tf_1802.gd:121:			elif p == "F0'" or p == "F0P" or p == "F0PRIME":
+sim/m1b_tf_1802.gd:132:				"TF_1802: enabled F0'=%s L=%s F1=%s F2=%s F3=%s F4=%s F5=%s F6=%s (D-152 trial)"
+sim/m1b_tf_1802.gd:157:static func f0_prime() -> bool:
+sim/m1b_tf_1802.gd:158:	## D-152⑧ F0′: stock0∧demand0 → floor mid (gated).
+autoload/market_pricer.gd:170:	var w: Variant = _stock_weeks_raw(stock_mid, weekly_mid)
+autoload/market_pricer.gd:223:	var w_after: Variant = _stock_weeks_raw(stock_after, weekly_offtake)
+autoload/market_pricer.gd:245:	return _stock_weeks_raw(stock_sw, weekly_sw)
+autoload/market_pricer.gd:373:func _stock_weeks_raw(stock: int, weekly_offtake: float) -> Variant:
+autoload/market_pricer.gd:377:	## 17-102 D-152⑧ F0′ (M1B_TF_1802): stock＝0 ∧ weekly_basis＝0 → null（地板）gated.
+autoload/market_pricer.gd:378:	## unset F0′ → identical D-96(a) (H3).
+autoload/market_pricer.gd:380:		if weekly_offtake <= 0.0 and M1bTf1802.f0_prime():
+autoload/market_pricer.gd:413:	## FRM-SYS04-04／09（改）: Area uses weekly_offtake; weeks via _stock_weeks_raw (N-04).
+autoload/market_pricer.gd:418:	var w_before: Variant = _stock_weeks_raw(stock_before, weekly_offtake)
+autoload/market_pricer.gd:419:	var w_after: Variant = _stock_weeks_raw(stock_after, weekly_offtake)

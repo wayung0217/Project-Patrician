@@ -1,0 +1,11 @@
+h3-c6-2.txt
+H3 all-off after supp1; M1B_TF_1799=C M1B_TF_1802 unset; days=90 seed=1 Za_G0_A0
+TIP_BRANCH=exp-1802-tf2
+TIP_HEAD=6597ed60f9897eb760ff60f98ad1f0715a6af152
+BASE=a9524fa563b2b4fd0de802085d5642fc717d2e38
+STRIP=elapsed_ms from summary.csv
+season_ports.csv: equal=True tip=d8ecaf5a5ba46f5868f8be28475684f6dea603b2292e7f796f669314e915c6f7 base=d8ecaf5a5ba46f5868f8be28475684f6dea603b2292e7f796f669314e915c6f7 bytes=4757
+season_cells.csv: equal=True tip=57cd8c38fe6e23730eab5ec67a59a8968d2d4f3c6bf6d128e0467fc38b0d1630 base=57cd8c38fe6e23730eab5ec67a59a8968d2d4f3c6bf6d128e0467fc38b0d1630 bytes=22919
+trader_summary.csv: equal=True tip=4ade4c61102b61ec518bff2824a626e73a53a2e36b2ac4b62a0e803879ab1f10 base=4ade4c61102b61ec518bff2824a626e73a53a2e36b2ac4b62a0e803879ab1f10 bytes=3208
+summary.csv: equal=True tip=362928bd48c1036e6833f9bb18ecbc27d754c47cbe226704498c6d4c5e61b0f2 base=362928bd48c1036e6833f9bb18ecbc27d754c47cbe226704498c6d4c5e61b0f2 bytes=308
+H3_PASS=True

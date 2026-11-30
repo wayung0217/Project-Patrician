@@ -1,0 +1,14 @@
+param-table.txt
+# 17-102 B D-152／C-03 single trial param table (M1bTf1802.PARAM_TABLE)
+# Experiment values only — not recommendations. F0 not in table (NO-GO).
+
+NEED_BAND4=3
+NEED_BAND3=1
+TOP_N=5
+OUTBOUND_AGE_MAX=28
+SHARE_CEIL=1
+
+NEED_UNIT=船數
+SHARE_FORMULA=Q=ceil(need/k) when SHARE_CEIL=1
+F3_PURPOSE=TF1802_PICK
+ENV=M1B_TF_1802
