@@ -1,0 +1,12 @@
+lane.txt
+PACK=17-101
+LANE=L
+TITLE=運力與閒置 / capacity-idle
+GRADE=L-甲
+BOUNDS=measure-only; no PR; no merge; no sim; readonly on overnight-17-101-P
+INPUT=overnight-17-101-P artifacts/*/probe_p/{p-shipdays,p-trips,p-listings}.csv
+P_ORPHAN_SHA=417212d9d839bf85eed4263d3fe2b1ceace3e388
+RUN_360=46373621762
+BATCH=360d
+ORPHAN=review/overnight-17-101-L
+ASOF_HKT=2026-11-30 16:23:32 Asia/Hong_Kong
