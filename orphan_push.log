@@ -2,7 +2,7 @@ orphan_push.log
 === orphan push review/overnight-17-97-BOARD 2026-11-30 09:26 Asia/Hong_Kong (Tier-2 append) ===
 orphan_sha.txt=646df91318a303e49bc20b05e921d1478a34f87a
 tier2_commit=8886ee99a1771c27191b309039cef829d991a134
-branch_tip=8886ee99a1771c27191b309039cef829d991a134
+branch_tip=b9a48d58c6db23a14d5beb7374d999aad932d787
 NO_PR_ON_ORPHAN=yes
 NO_MERGE=yes
 URL=https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-97-BOARD
@@ -12,3 +12,5 @@ TIER2_RUN=46307519903
 INT_TREE=ad2b684e9ab705f19c1670b68259dcfbd1196397
 KEEP_EXP_1797_BOARD=yes
 BASE_ORPHAN_TIP=73a8c89fe8f45fc4110a855063518f60617210dd
+=== ls-remote ===
+b9a48d58c6db23a14d5beb7374d999aad932d787	refs/heads/review/overnight-17-97-BOARD
