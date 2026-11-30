@@ -739,10 +739,14 @@ static func _collect_wp17_zone_errors(
 		row_index += 1
 		var row: Dictionary = row_variant
 		var port_id: String = String(row["port_id"])
-		var zone: int = int(row["zone"])
-		var rings: int = int(row["rings"])
-		var slots: int = int(row["slots"])
-		var open_at_start: int = int(row["open_at_start"])
+		var zone_as: Dictionary = _row_int(row, "zone", FILE_ZONES, row_index, errors)
+		var rings_as: Dictionary = _row_int(row, "rings", FILE_ZONES, row_index, errors)
+		var slots_as: Dictionary = _row_int(row, "slots", FILE_ZONES, row_index, errors)
+		var open_as: Dictionary = _row_int(row, "open_at_start", FILE_ZONES, row_index, errors)
+		var zone: int = zone_as["value"] as int
+		var rings: int = rings_as["value"] as int
+		var slots: int = slots_as["value"] as int
+		var open_at_start: int = open_as["value"] as int
 		## 10-06 ① port_id ∈ ports
 		if not port_ids.has(port_id):
 			errors.append(
@@ -750,41 +754,42 @@ static func _collect_wp17_zone_errors(
 				% [FILE_ZONES, str(row_index), port_id]
 			)
 		## 10-06 ⑤ int ≥ 0
-		if zone < 0:
+		if bool(zone_as["ok"]) and zone < 0:
 			errors.append(
 				"%s: 10-06 ⑤ int below zero row %s field zone value %s"
 				% [FILE_ZONES, str(row_index), str(zone)]
 			)
-		if rings < 0:
+		if bool(rings_as["ok"]) and rings < 0:
 			errors.append(
 				"%s: 10-06 ⑤ int below zero row %s field rings value %s"
 				% [FILE_ZONES, str(row_index), str(rings)]
 			)
-		if slots < 0:
+		if bool(slots_as["ok"]) and slots < 0:
 			errors.append(
 				"%s: 10-06 ⑤ int below zero row %s field slots value %s"
 				% [FILE_ZONES, str(row_index), str(slots)]
 			)
-		if open_at_start < 0:
+		if bool(open_as["ok"]) and open_at_start < 0:
 			errors.append(
 				"%s: 10-06 ⑤ int below zero row %s field open_at_start value %s"
 				% [FILE_ZONES, str(row_index), str(open_at_start)]
 			)
 		## 10-06 ④ open_at_start ∈ {0, 1}
-		if open_at_start != 0 and open_at_start != 1:
+		if bool(open_as["ok"]) and open_at_start != 0 and open_at_start != 1:
 			errors.append(
 				"%s: 10-06 ④ open_at_start row %s value %s (expect 0／1)"
 				% [FILE_ZONES, str(row_index), str(open_at_start)]
 			)
 		## 10-06 ⑥ unique (port_id, zone)
-		var key: String = "%s%s%s" % [port_id, COMPOSITE_TRES_JOINER, str(zone)]
-		if seen.has(key):
-			errors.append(
-				"%s: 10-06 ⑥ duplicate key row %s (port_id, zone)=(%s, %s)"
-				% [FILE_ZONES, str(row_index), port_id, str(zone)]
-			)
-		else:
-			seen[key] = true
+		if bool(zone_as["ok"]):
+			var key: String = "%s%s%s" % [port_id, COMPOSITE_TRES_JOINER, str(zone)]
+			if seen.has(key):
+				errors.append(
+					"%s: 10-06 ⑥ duplicate key row %s (port_id, zone)=(%s, %s)"
+					% [FILE_ZONES, str(row_index), port_id, str(zone)]
+				)
+			else:
+				seen[key] = true
 
 
 static func _collect_wp17_building_errors(
@@ -801,8 +806,10 @@ static func _collect_wp17_building_errors(
 		row_index += 1
 		var row: Dictionary = row_variant
 		var type_id: String = String(row["type"])
-		var tier: int = int(row["tier"])
-		var max_workers: int = int(row["max_workers"])
+		var tier_as: Dictionary = _row_int(row, "tier", FILE_BUILDINGS, row_index, errors)
+		var max_as: Dictionary = _row_int(row, "max_workers", FILE_BUILDINGS, row_index, errors)
+		var tier: int = tier_as["value"] as int
+		var max_workers: int = max_as["value"] as int
 		var input1_qty: float = float(row["input1_qty"])
 		var input2_qty: float = float(row["input2_qty"])
 		var build_class: String = String(row["build_class"])
@@ -823,12 +830,12 @@ static func _collect_wp17_building_errors(
 				% [FILE_BUILDINGS, str(row_index), build_class]
 			)
 		## 10-06 ⑤ int ≥ 0；D-18a input*_qty float ≥ 0
-		if tier < 0:
+		if bool(tier_as["ok"]) and tier < 0:
 			errors.append(
 				"%s: 10-06 ⑤ int below zero row %s field tier value %s"
 				% [FILE_BUILDINGS, str(row_index), str(tier)]
 			)
-		if max_workers < 0:
+		if bool(max_as["ok"]) and max_workers < 0:
 			errors.append(
 				"%s: 10-06 ⑤ int below zero row %s field max_workers value %s"
 				% [FILE_BUILDINGS, str(row_index), str(max_workers)]
@@ -866,7 +873,8 @@ static func _collect_wp17_opening_errors(
 		var row: Dictionary = row_variant
 		var port_id: String = String(row["port_id"])
 		var good_id: String = String(row["good_id"])
-		var count: int = int(row["count"])
+		var count_as: Dictionary = _row_int(row, "count", FILE_OPENING_WORKSHOPS, row_index, errors)
+		var count: int = count_as["value"] as int
 		## 10-06 ①
 		if not port_ids.has(port_id):
 			errors.append(
@@ -879,7 +887,7 @@ static func _collect_wp17_opening_errors(
 				% [FILE_OPENING_WORKSHOPS, str(row_index), good_id]
 			)
 		## 10-06 ⑤
-		if count < 0:
+		if bool(count_as["ok"]) and count < 0:
 			errors.append(
 				"%s: 10-06 ⑤ int below zero row %s field count value %s"
 				% [FILE_OPENING_WORKSHOPS, str(row_index), str(count)]
@@ -909,9 +917,11 @@ static func _collect_wp17_queue_errors(
 		row_index += 1
 		var row: Dictionary = row_variant
 		var port_id: String = String(row["port_id"])
-		var step: int = int(row["step"])
+		var step_as: Dictionary = _row_int(row, "step", FILE_BUILD_QUEUE, row_index, errors)
+		var step: int = step_as["value"] as int
 		var cb_id: String = String(row["cb_id"])
-		var target_level: int = int(row["target_level"])
+		var target_as: Dictionary = _row_int(row, "target_level", FILE_BUILD_QUEUE, row_index, errors)
+		var target_level: int = target_as["value"] as int
 		## 10-06 ①
 		if not port_ids.has(port_id):
 			errors.append(
@@ -927,25 +937,26 @@ static func _collect_wp17_queue_errors(
 				% [FILE_BUILD_QUEUE, str(row_index), cb_id, CB_ID_FORMAT_PATTERN]
 			)
 		## 10-06 ⑤
-		if step < 0:
+		if bool(step_as["ok"]) and step < 0:
 			errors.append(
 				"%s: 10-06 ⑤ int below zero row %s field step value %s"
 				% [FILE_BUILD_QUEUE, str(row_index), str(step)]
 			)
-		if target_level < 0:
+		if bool(target_as["ok"]) and target_level < 0:
 			errors.append(
 				"%s: 10-06 ⑤ int below zero row %s field target_level value %s"
 				% [FILE_BUILD_QUEUE, str(row_index), str(target_level)]
 			)
 		## 10-06 ⑥ unique (port_id, step)
-		var key: String = "%s%s%s" % [port_id, COMPOSITE_TRES_JOINER, str(step)]
-		if seen.has(key):
-			errors.append(
-				"%s: 10-06 ⑥ duplicate key row %s (port_id, step)=(%s, %s)"
-				% [FILE_BUILD_QUEUE, str(row_index), port_id, str(step)]
-			)
-		else:
-			seen[key] = true
+		if bool(step_as["ok"]):
+			var key: String = "%s%s%s" % [port_id, COMPOSITE_TRES_JOINER, str(step)]
+			if seen.has(key):
+				errors.append(
+					"%s: 10-06 ⑥ duplicate key row %s (port_id, step)=(%s, %s)"
+					% [FILE_BUILD_QUEUE, str(row_index), port_id, str(step)]
+				)
+			else:
+				seen[key] = true
 
 
 static func _check_optional_good_id(
@@ -975,11 +986,22 @@ static func _write_zone_tres(
 		var row: Dictionary = row_variant
 		var def := ZoneDef.new()
 		def.port_id = String(row["port_id"])
-		def.zone = int(row["zone"])
+		var zone_as: Dictionary = _row_int_write(row, "zone", errors, "WP-17 zone")
+		var rings_as: Dictionary = _row_int_write(row, "rings", errors, "WP-17 zone")
+		var slots_as: Dictionary = _row_int_write(row, "slots", errors, "WP-17 zone")
+		var open_as: Dictionary = _row_int_write(row, "open_at_start", errors, "WP-17 zone")
+		if (
+			not bool(zone_as["ok"])
+			or not bool(rings_as["ok"])
+			or not bool(slots_as["ok"])
+			or not bool(open_as["ok"])
+		):
+			continue
+		def.zone = zone_as["value"] as int
 		def.slot_share = float(row["slot_share"])
-		def.rings = int(row["rings"])
-		def.slots = int(row["slots"])
-		def.open_at_start = int(row["open_at_start"])
+		def.rings = rings_as["value"] as int
+		def.slots = slots_as["value"] as int
+		def.open_at_start = open_as["value"] as int
 		var file_name: String = "%s%s%s%s" % [
 			def.port_id, COMPOSITE_TRES_JOINER, str(def.zone), TRES_SUFFIX
 		]
@@ -1113,10 +1135,18 @@ static func _collect_opening_population_errors(
 	for i in range(rows.size()):
 		var row: Dictionary = rows[i]
 		var pid: String = String(row.get("port_id", ""))
-		var poor: int = int(row.get("poor", -1))
-		var citizen: int = int(row.get("citizen", -1))
-		var rich: int = int(row.get("rich", -1))
-		if poor < 0 or citizen < 0 or rich < 0:
+		var poor_as: Dictionary = _row_int(row, "poor", FILE_OPENING_POPULATION, i + 1, errors)
+		var cit_as: Dictionary = _row_int(row, "citizen", FILE_OPENING_POPULATION, i + 1, errors)
+		var rich_as: Dictionary = _row_int(row, "rich", FILE_OPENING_POPULATION, i + 1, errors)
+		var poor: int = poor_as["value"] as int
+		var citizen: int = cit_as["value"] as int
+		var rich: int = rich_as["value"] as int
+		if (
+			bool(poor_as["ok"])
+			and bool(cit_as["ok"])
+			and bool(rich_as["ok"])
+			and (poor < 0 or citizen < 0 or rich < 0)
+		):
 			errors.append(
 				"%s: row %s population ints must be >= 0" % [FILE_OPENING_POPULATION, str(i + 1)]
 			)
@@ -1142,9 +1172,14 @@ static func _write_opening_population_tres(
 		var row: Dictionary = row_variant
 		var def := OpeningPopulation.new()
 		def.port_id = String(row["port_id"])
-		def.poor = int(row["poor"])
-		def.citizen = int(row["citizen"])
-		def.rich = int(row["rich"])
+		var poor_as: Dictionary = _row_int_write(row, "poor", errors, "opening_population")
+		var cit_as: Dictionary = _row_int_write(row, "citizen", errors, "opening_population")
+		var rich_as: Dictionary = _row_int_write(row, "rich", errors, "opening_population")
+		if not bool(poor_as["ok"]) or not bool(cit_as["ok"]) or not bool(rich_as["ok"]):
+			continue
+		def.poor = poor_as["value"] as int
+		def.citizen = cit_as["value"] as int
+		def.rich = rich_as["value"] as int
 		var path: String = opening_population_dir.path_join("%s%s" % [def.port_id, TRES_SUFFIX])
 		var err: Error = ResourceSaver.save(def, path)
 		if err != OK:
@@ -1340,6 +1375,47 @@ static func _expect_int(value: Variant, label: String) -> Dictionary:
 	out["ok"] = true
 	out["value"] = value as int
 	out["error"] = ""
+	return out
+
+
+## TD-04／D-43b: COL_TYPE_INT row field via _expect_int (no int(Variant); no get default).
+static func _row_int(
+	row: Dictionary,
+	field: String,
+	file_label: String,
+	row_index: int,
+	errors: PackedStringArray
+) -> Dictionary:
+	var out: Dictionary = {"ok": false, "value": 0}
+	if not row.has(field):
+		errors.append("%s: row %s missing field %s" % [file_label, str(row_index), field])
+		return out
+	var as_i: Dictionary = _expect_int(row[field], field)
+	if not bool(as_i["ok"]):
+		errors.append(
+			"%s: row %s field %s: %s"
+			% [file_label, str(row_index), field, String(as_i["error"])]
+		)
+		return out
+	out["ok"] = true
+	out["value"] = as_i["value"] as int
+	return out
+
+
+## TD-04／D-43b: write-path COL_TYPE_INT via _expect_int (no int(Variant)).
+static func _row_int_write(
+	row: Dictionary, field: String, errors: PackedStringArray, context: String
+) -> Dictionary:
+	var out: Dictionary = {"ok": false, "value": 0}
+	if not row.has(field):
+		errors.append("%s: missing field %s" % [context, field])
+		return out
+	var as_i: Dictionary = _expect_int(row[field], field)
+	if not bool(as_i["ok"]):
+		errors.append("%s: %s" % [context, String(as_i["error"])])
+		return out
+	out["ok"] = true
+	out["value"] = as_i["value"] as int
 	return out
 
 
@@ -1828,7 +1904,8 @@ static func _collect_wp29_rule_errors(
 		var node_a: String = String(row["node_a"])
 		var node_b: String = String(row["node_b"])
 		var region_id: String = String(row["region_id"])
-		var waypoints: int = int(row["waypoints"])
+		var wp_as: Dictionary = _row_int(row, "waypoints", FILE_LANES, row_index, errors)
+		var waypoints: int = wp_as["value"] as int
 		var lane_type: String = String(row["lane_type"])
 		if lane_ids.has(lane_id):
 			errors.append(
@@ -1860,7 +1937,7 @@ static func _collect_wp29_rule_errors(
 				"%s: D-14e region_id unknown row %s value '%s'"
 				% [FILE_LANES, str(row_index), region_id]
 			)
-		if waypoints < 1:
+		if bool(wp_as["ok"]) and waypoints < 1:
 			errors.append(
 				"%s: D-14e waypoints must be ≥ 1 row %s value '%s'"
 				% [FILE_LANES, str(row_index), str(waypoints)]
@@ -1884,8 +1961,12 @@ static func _write_sea_node_tres(
 		def.node_id = String(row["node_id"])
 		def.kind = String(row["kind"])
 		def.name_zh = String(row["name_zh"])
-		def.x = int(row["x"])
-		def.y = int(row["y"])
+		var x_as: Dictionary = _row_int_write(row, "x", errors, "WP-29 node")
+		var y_as: Dictionary = _row_int_write(row, "y", errors, "WP-29 node")
+		if not bool(x_as["ok"]) or not bool(y_as["ok"]):
+			continue
+		def.x = x_as["value"] as int
+		def.y = y_as["value"] as int
 		var path: String = nodes_dir.path_join("%s%s" % [def.node_id, TRES_SUFFIX])
 		var err: Error = ResourceSaver.save(def, path)
 		if err != OK:
@@ -1928,7 +2009,10 @@ static func _write_sea_lane_tres(
 		def.node_b = String(row["node_b"])
 		def.region_id = String(row["region_id"])
 		def.length = float(row["length"])
-		def.waypoints = int(row["waypoints"])
+		var wp_as: Dictionary = _row_int_write(row, "waypoints", errors, "WP-29 lane")
+		if not bool(wp_as["ok"]):
+			continue
+		def.waypoints = wp_as["value"] as int
 		def.lane_type = String(row["lane_type"])
 		var path: String = lanes_dir.path_join("%s%s" % [def.lane_id, TRES_SUFFIX])
 		var err: Error = ResourceSaver.save(def, path)
@@ -1967,13 +2051,14 @@ static func _collect_wp18_city_center_errors(
 		row_index += 1
 		var row: Dictionary = row_variant
 		var port_id: String = String(row["port_id"])
-		var public_slots: int = int(row["public_slots"])
+		var slots_as: Dictionary = _row_int(row, "public_slots", FILE_CITY_CENTER, row_index, errors)
+		var public_slots: int = slots_as["value"] as int
 		if not port_ids.has(port_id):
 			errors.append(
 				"%s: 10-06 ① unknown port_id row %s value '%s'"
 				% [FILE_CITY_CENTER, str(row_index), port_id]
 			)
-		if public_slots < 0:
+		if bool(slots_as["ok"]) and public_slots < 0:
 			errors.append(
 				"%s: 10-06 ⑤ int below zero row %s field public_slots value %s"
 				% [FILE_CITY_CENTER, str(row_index), str(public_slots)]
@@ -2000,7 +2085,8 @@ static func _collect_wp18_opening_public_errors(
 		var row: Dictionary = row_variant
 		var port_id: String = String(row["port_id"])
 		var cb_id: String = String(row["cb_id"])
-		var level: int = int(row["level"])
+		var level_as: Dictionary = _row_int(row, "level", FILE_OPENING_PUBLIC, row_index, errors)
+		var level: int = level_as["value"] as int
 		if not port_ids.has(port_id):
 			errors.append(
 				"%s: 10-06 ① unknown port_id row %s value '%s'"
@@ -2013,7 +2099,7 @@ static func _collect_wp18_opening_public_errors(
 				"%s: 10-06 ③ cb_id format row %s value '%s' (expect %s)"
 				% [FILE_OPENING_PUBLIC, str(row_index), cb_id, CB_ID_FORMAT_PATTERN]
 			)
-		if level < 0:
+		if bool(level_as["ok"]) and level < 0:
 			errors.append(
 				"%s: 10-06 ⑤ int below zero row %s field level value %s"
 				% [FILE_OPENING_PUBLIC, str(row_index), str(level)]
@@ -2038,7 +2124,10 @@ static func _write_city_center_tres(
 		var row: Dictionary = row_variant
 		var def := CityCenterDef.new()
 		def.port_id = String(row["port_id"])
-		def.public_slots = int(row["public_slots"])
+		var slots_as: Dictionary = _row_int_write(row, "public_slots", errors, "WP-18 city_center")
+		if not bool(slots_as["ok"]):
+			continue
+		def.public_slots = slots_as["value"] as int
 		var path: String = city_center_dir.path_join("%s%s" % [def.port_id, TRES_SUFFIX])
 		var err: Error = ResourceSaver.save(def, path)
 		if err != OK:
@@ -2058,7 +2147,10 @@ static func _write_opening_public_tres(
 		var def := OpeningPublic.new()
 		def.port_id = String(row["port_id"])
 		def.cb_id = String(row["cb_id"])
-		def.level = int(row["level"])
+		var level_as: Dictionary = _row_int_write(row, "level", errors, "WP-18 opening_public")
+		if not bool(level_as["ok"]):
+			continue
+		def.level = level_as["value"] as int
 		var file_name: String = "%s%s%s%s" % [
 			def.port_id, COMPOSITE_TRES_JOINER, def.cb_id, TRES_SUFFIX
 		]
@@ -2080,8 +2172,12 @@ static func _write_building_tres(
 		var row: Dictionary = row_variant
 		var def := BuildingDef.new()
 		def.type = String(row["type"])
-		def.tier = int(row["tier"])
-		def.max_workers = int(row["max_workers"])
+		var tier_as: Dictionary = _row_int_write(row, "tier", errors, "WP-17 building")
+		var max_as: Dictionary = _row_int_write(row, "max_workers", errors, "WP-17 building")
+		if not bool(tier_as["ok"]) or not bool(max_as["ok"]):
+			continue
+		def.tier = tier_as["value"] as int
+		def.max_workers = max_as["value"] as int
 		def.base_output_per_worker = float(row["base_output_per_worker"])
 		def.output_good_id = String(row["output_good_id"])
 		def.input1_good_id = String(row["input1_good_id"])
@@ -2108,7 +2204,10 @@ static func _write_opening_workshop_tres(
 		var def := OpeningWorkshop.new()
 		def.port_id = String(row["port_id"])
 		def.good_id = String(row["good_id"])
-		def.count = int(row["count"])
+		var count_as: Dictionary = _row_int_write(row, "count", errors, "WP-17 opening")
+		if not bool(count_as["ok"]):
+			continue
+		def.count = count_as["value"] as int
 		var file_name: String = "%s%s%s%s" % [
 			def.port_id, COMPOSITE_TRES_JOINER, def.good_id, TRES_SUFFIX
 		]
@@ -2130,9 +2229,13 @@ static func _write_build_step_tres(
 		var row: Dictionary = row_variant
 		var def := BuildStep.new()
 		def.port_id = String(row["port_id"])
-		def.step = int(row["step"])
+		var step_as: Dictionary = _row_int_write(row, "step", errors, "WP-17 build_queue")
+		var target_as: Dictionary = _row_int_write(row, "target_level", errors, "WP-17 build_queue")
+		if not bool(step_as["ok"]) or not bool(target_as["ok"]):
+			continue
+		def.step = step_as["value"] as int
 		def.cb_id = String(row["cb_id"])
-		def.target_level = int(row["target_level"])
+		def.target_level = target_as["value"] as int
 		var file_name: String = "%s%s%s%s" % [
 			def.port_id, COMPOSITE_TRES_JOINER, str(def.step), TRES_SUFFIX
 		]
@@ -2236,12 +2339,17 @@ static func _write_good_tres(
 		var def := GoodDef.new()
 		def.good_id = String(row["good_id"])
 		def.name_zh = String(row["name_zh"])
-		def.tier = int(row["tier"])
+		var tier_as: Dictionary = _row_int_write(row, "tier", errors, "D-08i good")
+		var price_as: Dictionary = _row_int_write(row, "base_price_li", errors, "D-08i good")
+		var mask_as: Dictionary = _row_int_write(row, "season_mask", errors, "D-08i good")
+		if not bool(tier_as["ok"]) or not bool(price_as["ok"]) or not bool(mask_as["ok"]):
+			continue
+		def.tier = tier_as["value"] as int
 		def.is_staple = bool(row["is_staple"])
 		def.is_build_material = bool(row["is_build_material"])
 		def.is_strategic = bool(row["is_strategic"])
-		def.base_price_li = int(row["base_price_li"])
-		def.season_mask = int(row["season_mask"])
+		def.base_price_li = price_as["value"] as int
+		def.season_mask = mask_as["value"] as int
 		var path: String = goods_dir.path_join("%s%s" % [def.good_id, TRES_SUFFIX])
 		var err: Error = ResourceSaver.save(def, path)
 		if err != OK:
@@ -2265,7 +2373,12 @@ static func _write_port_tres(
 		var cell := RoleCell.new()
 		cell.role = _role_name_to_value(String(row["role"]))
 		cell.downstream_terminals = row["downstream_terminals"] as PackedStringArray
-		cell.base_output_per_season = int(row["base_output_per_season"])
+		var out_as: Dictionary = _row_int_write(
+			row, "base_output_per_season", errors, "D-08i role_cell"
+		)
+		if not bool(out_as["ok"]):
+			continue
+		cell.base_output_per_season = out_as["value"] as int
 		if not cells_by_port.has(port_id):
 			cells_by_port[port_id] = {}
 		var port_map: Dictionary = cells_by_port[port_id]
@@ -2278,7 +2391,12 @@ static func _write_port_tres(
 		def.port_id = String(row["port_id"])
 		def.name_zh = String(row["name_zh"])
 		def.is_free_port = bool(row["is_free_port"])
-		def.draft_limit_class = int(row["draft_limit_class"])
+		var draft_as: Dictionary = _row_int_write(
+			row, "draft_limit_class", errors, "D-08i port"
+		)
+		if not bool(draft_as["ok"]):
+			continue
+		def.draft_limit_class = draft_as["value"] as int
 		def.regime_id = String(row["regime_id"])
 		if cells_by_port.has(def.port_id):
 			def.role_cells = cells_by_port[def.port_id]
