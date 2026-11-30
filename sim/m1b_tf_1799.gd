@@ -524,6 +524,8 @@ static func _rebuild(day: int) -> void:
 	for p_s in ports:
 		var P: StringName = StringName(p_s)
 		var cands: Array = []
+		var exportable_n: int = 0
+		var board_by_key: Dictionary = {}
 		for g_s in goods:
 			var g: StringName = StringName(g_s)
 			var gd: GoodDef = GoodCatalog.get_good(g)
@@ -536,6 +538,7 @@ static func _rebuild(day: int) -> void:
 			var band_local: int = MarketPricer.indicator_band(mid_local / float(gd.base_price_li))
 			if band_local != MarketPricer.BAND_VERY_LOW and band_local != MarketPricer.BAND_LOW:
 				continue
+			exportable_n += 1
 			for d_s in ports:
 				if d_s == p_s:
 					continue
@@ -570,6 +573,13 @@ static func _rebuild(day: int) -> void:
 					"weeks_x": weeks_x,
 					"band": band_d,
 				})
+				board_by_key["%s|%s" % [d_s, g_s]] = {
+					"dest": d_s,
+					"good": g_s,
+					"mid": cmid,
+					"band": band_d,
+					"age": newest,
+				}
 		cands.sort_custom(func(a, b):
 			## severity/wp via cross-multiply; higher better
 			var ascore: int = int(a["sev"]) * int(b["wp"])
@@ -586,6 +596,17 @@ static func _rebuild(day: int) -> void:
 		for i in range(mini(k, cands.size())):
 			keep.append(cands[i])
 		_rank[p_s] = keep
+		if M1bProbe1801.is_active():
+			var board_rows: Array = []
+			for it in keep:
+				var bk := "%s|%s" % [String(it.get("dest", "")), String(it.get("good", ""))]
+				if board_by_key.has(bk):
+					board_rows.append(board_by_key[bk])
+			## stale_ports is read-only sort of ages; length only for probe.
+			var visit_len: int = stale_ports(P).size()
+			M1bProbe1801.on_week_listings(
+				day, p_s, exportable_n, cands.size(), keep.size(), visit_len, board_rows
+			)
 
 
 static func _note_docks(day: int) -> void:

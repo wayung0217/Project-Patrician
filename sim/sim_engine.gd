@@ -162,6 +162,8 @@ func _run_one_job(
 	M1bFlow1796.begin_from_env()
 	## 17-99 TF: gated 輸血者 prototype (env M1B_TF_1799=A..D); off＝INT.
 	M1bTf1799.begin_from_env()
+	## 17-101 P: gated record-only probe (env M1B_PROBE_1801=1); off＝no-op.
+	M1bProbe1801.begin_from_env()
 
 	# D-60f／D-63b: sim expects successful boot → inject fixtures（not formal always-allow）.
 	# D-120(f): QUAL_OPEN＝1 → SimQualificationOpenFixture (sim/ only); else deny-all.
@@ -199,6 +201,7 @@ func _run_one_job(
 		diag_z.finish()
 		M1bFlow1796.finish()
 		M1bTf1799.finish()
+		M1bProbe1801.finish()
 		TraderRegistry.set_diag_z(null)
 		acc.disconnect_ledger()
 		sampler.disconnect_unmet()
@@ -224,6 +227,7 @@ func _run_one_job(
 			diag_z.finish()
 			M1bFlow1796.finish()
 			M1bTf1799.finish()
+			M1bProbe1801.finish()
 			TraderRegistry.set_diag_z(null)
 			acc.disconnect_ledger()
 			sampler.disconnect_unmet()
@@ -257,6 +261,7 @@ func _run_one_job(
 	var on_cutoff := func(season_index: int) -> void:
 		sampler.sample_season(run_id, seed, season_index)
 		M1bTf1799.on_season_end(season_index)
+		M1bProbe1801.on_season_end(season_index)
 		if print_season_progress:
 			_emit_season_progress(season_index, total_days, days_per_season, seasons_y, sampler)
 	if not Clock.season_cutoff.is_connected(on_cutoff):
@@ -305,6 +310,7 @@ func _run_one_job(
 	diag_z.finish()
 	M1bFlow1796.finish()
 	M1bTf1799.finish()
+	M1bProbe1801.finish()
 	TraderRegistry.set_diag_z(null)
 	acc.disconnect_ledger()
 	sampler.disconnect_unmet()
