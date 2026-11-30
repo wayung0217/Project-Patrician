@@ -1,0 +1,56 @@
+mg-precheck.txt
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+ORIGIN_MAIN=e3f84aa7597bf7f7335ef7cdd587f0c76bfae320
+
+=== MG0 (1) git diff 25a3984..origin/main --stat ===
+ docs/spec/00_Overview.csv        |   31 +-
+ docs/spec/03_Systems.csv         |   17 +-
+ docs/spec/05_TechSpec.csv        | 2553 ++++++++++++++++++++++++++++++++------
+ docs/spec/AI_README.csv          |  187 ++-
+ docs/spec/Project Patrician.xlsx |  Bin 2200576 -> 2522624 bytes
+ 5 files changed, 2360 insertions(+), 428 deletions(-)
+COMMITS: e3f84aa 20261129 - 09:21 - docs
+NAME-STATUS: M docs/spec/{00_Overview,03_Systems,05_TechSpec,AI_README}.csv + Project Patrician.xlsx
+=== MG0 (1) git diff 25a3984..origin/main --stat -- '*.json' ===
+(empty — no *.json in range)
+PRODUCT_CODE_TOUCHED=no
+SCENARIO_JSON_TOUCHED=no
+E3F84AA_SCOPE=docs/spec CSVs + xlsx only
+MG0_1_PASS=yes
+
+=== MG0 (2) golden-30d compare scope (ci.yml line quotes) ===
+L395:  golden-30d-compare:
+L459:      - name: 30d golden gated
+L463:          tools/run_golden_gated.sh --godot ./godot --out "$(pwd)/out/golden/30d.csv" --days 30 --seed 1 \
+L466:          wc -l out/golden/30d.csv
+L468:          sha256sum out/golden/30d.csv | tee out/golden/30d.sha256
+L472:          p = Path("out/golden/30d.csv")
+L518:      - name: Compare PR golden to main baseline
+L533:          python3 tools/golden_compare.py out/golden-main/30d.csv out/golden/30d.csv | tee out/golden-main/compare.out
+L549:          rb, cb = grid("out/golden/30d.csv")
+L568:          print(f"DIFF_CELLS={diff}")
+L579:          echo "DIFF_CELLS=${DIFF_CELLS}"
+L596:          echo "GOLDEN_CELLS_IDENTICAL=1"
+L598:      - name: Upload golden artifact
+L608:  golden-30d-baseline:
+L667:      - name: 30d golden gated
+L671:          tools/run_golden_gated.sh --godot ./godot --out "$(pwd)/out/golden/30d.csv" --days 30 --seed 1 \
+L674:          wc -l out/golden/30d.csv
+L675:          sha256sum out/golden/30d.csv | tee out/golden/30d.sha256
+L679:          p = Path("out/golden/30d.csv")
+L685:      - name: Upload golden artifact
+
+COMPARE_FILES=out/golden/30d.csv (PR run) vs downloaded main artifact golden-30d/30d.csv
+COMPARE_TOOL=tools/golden_compare.py (byte-identical CSV grid; all columns)
+HEADER_COLS=row_kind,day,seed,port_id,poor,citizen,rich,beggar,city_balance_li,player_balance_li,goods_mid_json,goods_stock_weeks_json,goods_window_qty_json,buildings_json,residences_json,land_rent_li,vacancy_tax_li,city_spend_json,note (+ hash rows from golden_harness)
+FLEET_OR_TRADER_BEHAVIOR_CAUGHT=no_guarantee — 【已查證】5 + R9-136/17-94 M: golden-30d-compare PASS DIFF_CELLS=0 after ship-mix change; harness tracks pop/cash/goods/buildings/rent not fleet/trader sail metrics
+MG0_2_RECORDED=yes
+
+=== MG0 (3) PR head SHA vs 17-97 record ===
+PR107=abcce0e0ad0e6bbe08236012226d5f8a7f8d4510 MATCH=yes (abcce0e)
+PR109=de2ab9bc310a8f58bcc70db0e9c65ec35b78ad99 MATCH=yes (de2ab9b)
+PR108=e84ba7c3ca061f630ccce7eb14ab32a1731d28fb MATCH=yes (e84ba7c)
+PR110=df93b8c58aa23821a2d8e626287ce487f0f958a1 MATCH=yes (df93b8c)
+MG0_3_PASS=yes
+
+MG0_ALL_PASS=yes

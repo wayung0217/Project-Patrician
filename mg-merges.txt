@@ -1,0 +1,70 @@
+mg-merges.txt
+ORDER=#107 → #109 (same batch, no golden refresh between) → #108 → #110 (after MG1 F4 pass)
+MG0_PASS=yes
+MG1_F4_EQUAL=yes
+
+=== #107 ===
+PR=107
+HEAD_SHA=abcce0e0ad0e6bbe08236012226d5f8a7f8d4510
+MERGE_SHA=f951f67cdb235e97c066e7b2756b885dec9c44d5
+MERGED_AT=2026-11-30T03:19:26Z
+METHOD=merge-commit
+BRANCH_DELETED=fix-draft-1794-d
+CI_RUN=46346343796
+CI_URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46346343796
+CI_CONCLUSION=success
+CI_CHECKS=10 success (incl skipped counted separately later)
+CI_JOBS_SUCCESS=7
+CI_JOBS_SKIPPED=3
+CI_JOBS_FAILED=0
+
+=== #109 ===
+PR=109
+HEAD_SHA=de2ab9bc310a8f58bcc70db0e9c65ec35b78ad99
+MERGE_SHA=211cee0438f1ee45fba4f7d959361a0091489639
+MERGED_AT=2026-11-30T03:41:25Z
+METHOD=merge-commit
+BRANCH_DELETED=ship-mix-1794-m
+GOLDEN_REFRESH_BETWEEN_107_109=no
+CI_RUN=46348636284
+CI_URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46348636284
+CI_CONCLUSION=success
+CI_JOBS_SUCCESS=7
+CI_JOBS_SKIPPED=3
+CI_JOBS_FAILED=0
+
+=== #108 ===
+PR=108
+HEAD_SHA=e84ba7c3ca061f630ccce7eb14ab32a1731d28fb
+MERGE_SHA=a9e4bba047d3f570f0d775b7ef66e9e591b8ffce
+MERGED_AT=2026-11-30T03:55:32Z
+METHOD=merge-commit
+BRANCH_DELETED=a1-explore-1794-x
+CI_RUN=46350041591
+CI_URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46350041591
+CI_CONCLUSION=success
+CI_JOBS_SUCCESS=7
+CI_JOBS_SKIPPED=3
+CI_JOBS_FAILED=0
+
+=== #110 ===
+PR=110
+HEAD_SHA=df93b8c58aa23821a2d8e626287ce487f0f958a1
+MERGE_SHA=090ae5e7c210f9d27de64772bcdc54a330a6410c
+MERGED_AT=2026-11-30T04:18:11Z
+METHOD=merge-commit
+BRANCH_DELETED=fix-td04-1796-f
+MG1_F4_BEFORE_MERGE=EQUAL=yes
+
+=== MG3 #111 ===
+MERGE=no
+COMMENT_ATTEMPTED=yes
+COMMENT_BODY=依 D-151 ⑪ 不合併，待散商重做後再議
+COMMENT_RESULT=403 Resource not accessible by integration (gh + Github MCP + REST)
+PR_LEFT_OPEN=yes
+CI_RUN=46352389157
+CI_URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46352389157
+CI_CONCLUSION=success
+CI_JOBS_SUCCESS=7
+CI_JOBS_SKIPPED=3
+CI_JOBS_FAILED=0

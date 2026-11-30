@@ -1,0 +1,8 @@
+mg-golden.txt
+GOLDEN_REFRESH=no (B-1 / MG2: refresh needs Owner)
+NOTE=main push runs golden-30d-baseline (upload only); golden-30d-compare is PR-only (skipped on main)
+AFTER_#107_CI=46346343796 golden-30d-baseline=success
+AFTER_#109_CI=46348636284 golden-30d-baseline=success
+AFTER_#108_CI=46350041591 golden-30d-baseline=success
+AFTER_#110_CI=46352389157 golden-30d-baseline=success CI_CONCLUSION=success success=7 skipped=3 failed=0
+NO_BASELINE_REFRESH_PERFORMED=yes

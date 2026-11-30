@@ -1,0 +1,14 @@
+mg-f4.txt
+PIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+PR110_HEAD=df93b8c58aa23821a2d8e626287ce487f0f958a1
+GODOT=4.7.2.stable.official.ed1daf0bf
+METHOD=worktree_copy_docs_spec_CSV_to_data_import_+_godot_step0_csv_import_all.gd
+STRIP_METHOD=none — sha256 of raw .tres bytes as written under data/ (exclude data/import staging CSVs); no elapsed_ms/timing strip because .tres resources have none
+BATCHES=D-08i,WP-17,WP-18,opening_population,WP-29,WP-34
+PIN_IMPORT=CSV_IMPORT_ALL ok=true written totals 45+550+132+16+91+63
+H110_IMPORT=CSV_IMPORT_ALL ok=true written totals 45+550+132+16+91+63
+PIN_TRES_COUNT=897
+H110_TRES_COUNT=897
+TRES_CONTENT_DIFF_COUNT=0
+SHA256_LIST_DIFF_BYTES=0
+EQUAL=yes

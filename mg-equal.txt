@@ -1,0 +1,41 @@
+mg-equal.txt
+MAIN_SHA=090ae5e7c210f9d27de64772bcdc54a330a6410c
+MAIN_TREE=8fd2fd89860a483ad6fdcb878d68c1567abdff35
+INT_SHA=ed088d1b1fe96e2c312a8b4ece9bbdc1b8268da7
+INT_TREE=ad2b684e9ab705f19c1670b68259dcfbd1196397
+=== git diff int-1797..origin/main --stat ===
+ docs/spec/00_Overview.csv              |   31 +-
+ docs/spec/03_Systems.csv               |   17 +-
+ docs/spec/05_TechSpec.csv              | 2553 +++++++++++++++++++++++++++-----
+ docs/spec/AI_README.csv                |  187 ++-
+ docs/spec/Project Patrician.xlsx       |  Bin 2200576 -> 2522624 bytes
+ tests/unit/test_csv_import_td04.gd     |  187 +++
+ tests/unit/test_csv_import_td04.gd.uid |    1 +
+ tools/csv_import.gd                    |  252 +++-
+ 8 files changed, 2733 insertions(+), 495 deletions(-)
+=== git diff int-1797..origin/main --name-status ===
+M	docs/spec/00_Overview.csv
+M	docs/spec/03_Systems.csv
+M	docs/spec/05_TechSpec.csv
+M	docs/spec/AI_README.csv
+M	docs/spec/Project Patrician.xlsx
+A	tests/unit/test_csv_import_td04.gd
+A	tests/unit/test_csv_import_td04.gd.uid
+M	tools/csv_import.gd
+
+=== MG4 90d seed=1 Za_G0_A0 byte-equal (strip elapsed_ms) ===
+SCENARIO=Za_G0_A0 (from overnight-17-97-BASE smoke-d90-s1/scenario.json)
+CMD=godot --headless --path . -s res://sim/sim_runner.gd -- --scenario mg90_scenario.json --inline --season-progress --day-progress --days 90 --out-dir <out>
+STRIP_METHOD=identify header index of column named elapsed_ms; drop that index from every CSV row (header+data). Files without elapsed_ms column compared raw.
+CPU=Intel(R) Xeon(R) Processor (see cpu.txt)
+MAIN_ELAPSED_SEC=646 MAIN_RC=0
+INT_ELAPSED_SEC=646 INT_RC=0
+MAIN_SHA=090ae5e7c210f9d27de64772bcdc54a330a6410c
+INT_SHA=ed088d1b1fe96e2c312a8b4ece9bbdc1b8268da7
+season_ports.csv: raw_equal=True strip_equal=True main_sha256=6f1ec8a62a9fcad27cde8288a593369eb36d20d8f9167ef0709f711cef026b15 int_sha256=6f1ec8a62a9fcad27cde8288a593369eb36d20d8f9167ef0709f711cef026b15
+trader_summary.csv: raw_equal=True strip_equal=True main_sha256=d032570be1e088b4f5728947fbaa01182bb7ba80e48d974fc65cbdd83bbb0d56 int_sha256=d032570be1e088b4f5728947fbaa01182bb7ba80e48d974fc65cbdd83bbb0d56
+season_cells.csv: raw_equal=True strip_equal=True main_sha256=8b87e8ba6ad71a8e26863e41ef81e7d5c9dd91c39a5abdd831780df8930729ae int_sha256=8b87e8ba6ad71a8e26863e41ef81e7d5c9dd91c39a5abdd831780df8930729ae
+summary.csv: raw_equal=False strip_equal=True main_sha256=bebd1f131b50825583384b320f08c9111e419911f7be17a359a5dffb00189617 int_sha256=bebd1f131b50825583384b320f08c9111e419911f7be17a359a5dffb00189617
+obs_ext.csv: raw_equal=True strip_equal=True main_sha256=03fe2f27fc38c62c16911064754a47774bddf80b5e1d1321c392e5a339ab852b int_sha256=03fe2f27fc38c62c16911064754a47774bddf80b5e1d1321c392e5a339ab852b
+combos.csv: raw_equal=True strip_equal=True main_sha256=af25e1bb118e2ba8379fd0caa1519d53d41733110086081e63ea1f6d12e8bd1e int_sha256=af25e1bb118e2ba8379fd0caa1519d53d41733110086081e63ea1f6d12e8bd1e
+ALL_STRIP_EQUAL=True
