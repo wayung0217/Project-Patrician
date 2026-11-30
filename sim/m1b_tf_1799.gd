@@ -115,7 +115,8 @@ static func begin_from_env() -> void:
 	_checked = false
 	if not is_on():
 		return
-	_ensure_wp()
+	## Waypoints require SeaLanes loaded (after SimLoop.boot). Lazy-fill on first daily_step.
+	## Fix (tf-fixlog): early _ensure_wp here left _wp empty → zero sails Tier-1.
 
 
 static func reset() -> void:
@@ -177,6 +178,7 @@ static func finish() -> void:
 static func on_daily_step_begin(day: int) -> void:
 	if not is_on():
 		return
+	_ensure_wp()
 	_day_rebuild_calls = 0
 	_day_rebuild_usec = 0
 	_day_eval_calls = 0

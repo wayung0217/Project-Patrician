@@ -1,0 +1,13 @@
+tf-fixlog.txt
+# 17-99 TF fixlog (bugs only; design unchanged)
+
+## Fix-1 — empty SeaLanes waypoint cache → zero sails (Tier-1)
+BEFORE: M1bTf1799.begin_from_env() called _ensure_wp() during sim_engine setup,
+before SimLoop.boot / SeaLanes.load. _ensure_wp returned early; _wp stayed empty.
+T2 skipped all dests (waypoints<1); T5 stale_ports likewise empty. Every idle ship
+did one T5 band_limited_qty then waited. Tier-1 Actions run 46349563613: sail_count=0
+all arms/seeds; claims=0; visits=0; C6 still passed (TF off).
+AFTER: begin_from_env no longer calls _ensure_wp; on_daily_step_begin calls
+_ensure_wp() after SeaLanes is loaded (idempotent once _wp filled).
+REASON: boot-order bug, not a design change. Re-run Tier-1 after fix (new workflow
+filename tf-1799-b.yml per B-5 / paths-filter).
