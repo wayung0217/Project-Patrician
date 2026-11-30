@@ -1,0 +1,240 @@
+# 17-97 Lane FLEET F2 Tier-2: SHIP_MIX x4 × seeds 1–2 × 360d (seed 3 cut; timeout 345).
+# Paths filter → this file only. No secrets. No PR. No force-push.
+# Max 1 retry → new filename (e.g. fleet-1797-f2-b.yml). Never edit this file to re-trigger.
+# Max-parallel 2. Timeout 345.
+name: M1b-Fleet-1797-F2
+
+on:
+  push:
+    branches:
+      - exp-1797-fleet
+    paths:
+      - ".github/workflows/fleet-1797-f2.yml"
+
+jobs:
+  fleet-f2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - job: F2-s1
+            days: "360"
+            seed: "1"
+            arm: "x4"
+            probe: "1"
+            ref: "HEAD"
+            out_slug: f2-x4-d360-s1
+            artifact: m1b-fleet-f2-x4-d360-s1
+          - job: F2-s2
+            days: "360"
+            seed: "2"
+            arm: "x4"
+            probe: "1"
+            ref: "HEAD"
+            out_slug: f2-x4-d360-s2
+            artifact: m1b-fleet-f2-x4-d360-s2
+    env:
+      LANE: FLEET
+      PRODUCT_BASE_SHA: 25a398492fa568a223fb4802adbb4f15bc40bcbb
+      INT_TREE_SHA: ad2b684e9ab705f19c1670b68259dcfbd1196397
+      INT_COMMIT: ed088d1b1fe96e2c312a8b4ece9bbdc1b8268da7
+      M1B_DAYS: ${{ matrix.days }}
+      M1B_SEED: ${{ matrix.seed }}
+      M1B_FLEET_1797: ${{ matrix.arm }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Record runner specs (start lscpu)
+        run: |
+          set -euo pipefail
+          OUT="out/m1b_fleet/${{ matrix.out_slug }}"
+          mkdir -p "$OUT"
+          {
+            echo "=== runner specs START ==="
+            echo "os=$(uname -s) $(uname -r) $(uname -m)"
+            echo "pretty=$(. /etc/os-release 2>/dev/null && echo "$PRETTY_NAME" || true)"
+            echo "nproc=$(nproc)"
+            echo "cpu_model=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')"
+            echo "mem_total_kb=$(awk '/MemTotal/ {print $2}' /proc/meminfo)"
+            echo "lane=${LANE}"
+            echo "job=${{ matrix.job }}"
+            echo "product_base_sha=${PRODUCT_BASE_SHA}"
+            echo "int_tree_sha=${INT_TREE_SHA}"
+            echo "int_commit=${INT_COMMIT}"
+            echo "workflow_head_sha=$(git rev-parse HEAD)"
+            echo "sim_engine_blob=$(git rev-parse HEAD:sim/sim_engine.gd)"
+            echo "days=${M1B_DAYS}"
+            echo "seed=${M1B_SEED}"
+            echo "arm=${M1B_FLEET_1797}"
+            echo "probe=${{ matrix.probe }}"
+            echo "checkout_ref=${{ matrix.ref }}"
+            free -h || true
+            echo "=== lscpu START ==="
+            lscpu || true
+          } | tee "$OUT/runner_specs.txt"
+
+      - name: Download Godot 4.7.2-stable
+        run: |
+          set -euo pipefail
+          curl -fsSL -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          chmod +x Godot_v4.7.2-stable_linux.x86_64
+          mv Godot_v4.7.2-stable_linux.x86_64 godot
+          ./godot --version
+
+      - name: Import project
+        run: ./godot --headless --path . --import
+
+      - name: Run ${{ matrix.job }} Za_G0_A0
+        timeout-minutes: 345
+        env:
+          M1B_GROUP_NAME: Za_G0_A0
+          M1B_GROUP_I: "1"
+          M1B_GROUP_N: "1"
+          M1B_FLOW_1796: ${{ matrix.probe == '1' && '1' || '' }}
+          M1B_FLOW_1796_OUT: out/m1b_fleet/${{ matrix.out_slug }}/probe
+          M1B_FLEET_1797: ${{ matrix.arm }}
+        run: |
+          set -euo pipefail
+          G=Za_G0_A0
+          DAYS="${M1B_DAYS}"
+          SEED="${M1B_SEED}"
+          ARM="${M1B_FLEET_1797}"
+          OUT="out/m1b_fleet/${{ matrix.out_slug }}"
+          mkdir -p "$OUT/probe" "out/m1b_fleet/_scenarios"
+          python3 tools/m1b_prepare_scenario.py --group "$G" --out "out/m1b_fleet/_scenarios/${G}_d${DAYS}_s${SEED}_${ARM}.json"
+          python3 - <<PY
+          import json
+          from pathlib import Path
+          p = Path("out/m1b_fleet/_scenarios/${G}_d${DAYS}_s${SEED}_${ARM}.json")
+          obj = json.loads(p.read_text(encoding="utf-8"))
+          obj["seeds"] = [int("${SEED}")]
+          ov = obj.setdefault("overrides", {})
+          mix = list(ov.get("PRM-SYS17-SHIP_MIX") or [])
+          arm = "${ARM}"
+          before = list(mix)
+          if arm == "x2":
+              mix = [int(n) * 2 for n in mix]
+          elif arm == "x4":
+              mix = [int(n) * 4 for n in mix]
+          ov["PRM-SYS17-SHIP_MIX"] = mix
+          obj["overrides"] = ov
+          p.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          print("scenario_id", obj.get("scenario_id"), "seeds", obj["seeds"], "arm", arm)
+          print("SHIP_MIX_INT", before)
+          print("SHIP_MIX_NEW", mix)
+          print("SHIP_MIX_SUM", sum(int(n) for n in mix))
+          PY
+          START_EPOCH=$(date -u +%s)
+          START=$(date -u -d "@${START_EPOCH}" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -r "${START_EPOCH}" +%Y-%m-%dT%H:%M:%SZ)
+          SHA=$(git rev-parse HEAD)
+          echo "$SHA" > "$OUT/commit_sha.txt"
+          echo "$PRODUCT_BASE_SHA" > "$OUT/product_base_sha.txt"
+          echo "$INT_TREE_SHA" > "$OUT/int_tree_sha.txt"
+          git rev-parse HEAD:sim/sim_engine.gd > "$OUT/sim_engine_blob.txt"
+          if git cat-file -e HEAD:sim/m1b_flow_1796.gd 2>/dev/null; then
+            git rev-parse HEAD:sim/m1b_flow_1796.gd > "$OUT/flow_1796_blob.txt"
+          else
+            echo "absent" > "$OUT/flow_1796_blob.txt"
+          fi
+          cp "out/m1b_fleet/_scenarios/${G}_d${DAYS}_s${SEED}_${ARM}.json" "$OUT/scenario.json"
+          {
+            echo "progress_timed.txt"
+            echo "START utc=$START epoch=$START_EPOCH days=$DAYS seed=$SEED arm=$ARM commit=$SHA job=${{ matrix.job }}"
+          } > "$OUT/progress_timed.txt"
+          set +e
+          ./godot --headless --path . -s res://sim/sim_runner.gd -- \
+            --scenario "$(pwd)/out/m1b_fleet/_scenarios/${G}_d${DAYS}_s${SEED}_${ARM}.json" \
+            --inline --season-progress --day-progress --days "$DAYS" \
+            --out-dir "$(pwd)/$OUT" \
+            2>&1 | tee "$OUT/sim_runner.log" | while IFS= read -r l; do
+              printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$l"
+            done >> "$OUT/progress_timed.txt"
+          RC=${PIPESTATUS[0]}
+          set -e
+          END_EPOCH=$(date -u +%s)
+          END=$(date -u -d "@${END_EPOCH}" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -r "${END_EPOCH}" +%Y-%m-%dT%H:%M:%SZ)
+          DUR_S=$((END_EPOCH - START_EPOCH))
+          STATUS=ok
+          if [[ "$RC" -ne 0 ]]; then STATUS=fail; fi
+          CPU=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')
+          {
+            echo "commit_sha=$SHA"
+            echo "product_base_sha=${PRODUCT_BASE_SHA}"
+            echo "int_tree_sha=${INT_TREE_SHA}"
+            echo "sim_engine_blob=$(cat "$OUT/sim_engine_blob.txt")"
+            echo "flow_1796_blob=$(cat "$OUT/flow_1796_blob.txt")"
+            echo "lane=${LANE}"
+            echo "job=${{ matrix.job }}"
+            echo "start=$START"
+            echo "end=$END"
+            echo "duration_s=${DUR_S}"
+            echo "status=$STATUS"
+            echo "exit_code=$RC"
+            echo "days=$DAYS"
+            echo "seed=$SEED"
+            echo "arm=$ARM"
+            echo "probe=${{ matrix.probe }}"
+            echo "group=$G"
+            echo "m1b_flow_1796=${{ matrix.probe }}"
+            echo "m1b_fleet_1797=$ARM"
+            echo "cpu_model=$CPU"
+            echo "s_per_day=$(python3 -c "print($DUR_S / float($DAYS) if int('$DAYS') else '缺')")"
+          } > "$OUT/timing.txt"
+          {
+            echo "=== lscpu END ==="
+            echo "end_utc=$END"
+            echo "duration_s=${DUR_S}"
+            echo "cpu_model=$CPU"
+            lscpu || true
+          } | tee "$OUT/lscpu_end.txt"
+          grep -E '^FLOW_1796' "$OUT/sim_runner.log" | tee "$OUT/flow_1796_lines.txt" || true
+          grep -E '^PROGRESS ' "$OUT/sim_runner.log" | tee "$OUT/progress_snip.log" || true
+          grep -E '^DAY_PROGRESS ' "$OUT/sim_runner.log" | tail -n 5 | tee "$OUT/day_progress_tail.log" || true
+          python3 tools/m1b/fleet_1797/scorecard.py --dir "$OUT" --repo . --out "$OUT/scorecard.csv" --arm "$ARM" --days "$DAYS" --seed "$SEED" --cpu "$CPU" || true
+          ls -la "$OUT" "$OUT/probe" || true
+          if [[ "$STATUS" != "ok" ]]; then
+            echo "::error::${{ matrix.job }} days=$DAYS seed=$SEED arm=$ARM failed exit=$RC"
+            exit "$RC"
+          fi
+          test -f "$OUT/summary.csv"
+          test -f "$OUT/season_ports.csv"
+          test -f "$OUT/trader_summary.csv"
+          if [[ "${{ matrix.probe }}" == "1" ]]; then
+            test -f "$OUT/probe/y-replay.csv"
+            test -f "$OUT/probe/y-balances.csv"
+            python3 - <<PY
+          import re
+          from pathlib import Path
+          p = Path("out/m1b_fleet/${{ matrix.out_slug }}/probe/y-replay.csv")
+          text = p.read_text(encoding="utf-8")
+          bad = []
+          cons = []
+          for line in text.splitlines():
+              if "equal=no" in line:
+                  bad.append(line)
+              if "check_conservation" in line:
+                  cons.append(line)
+          print("Y_REPLAY_UNEQUAL", len(bad))
+          print("Y_REPLAY_CONS", cons[:8])
+          if bad:
+              raise SystemExit("y-replay conservation/equal failed")
+          if cons and any(re.search(r"rc=0\b", c) is None for c in cons):
+              raise SystemExit("y-replay check_conservation rc!=0")
+          PY
+          fi
+          echo "FLEET_F2_DONE job=${{ matrix.job }} days=$DAYS seed=$SEED arm=$ARM duration_s=$DUR_S cpu_model=$CPU"
+
+      - name: Upload ${{ matrix.job }} artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.artifact }}
+          path: out/m1b_fleet/
+          retention-days: 14
+          if-no-files-found: warn
