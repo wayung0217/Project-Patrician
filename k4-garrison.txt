@@ -1,0 +1,35 @@
+k4-garrison.txt
+K4 營房專查｜17-100 CONS｜pin int-1797 tree ad2b684e9ab705f19c1670b68259dcfbd1196397
+ASOF_HKT=2026-11-30 11:59:58 Asia/Hong_Kong
+
+1) 04_Content 第 1 節開局港清單（CB-09）
+- 權威 Sheet 04_Content 原文：缺（xlsx CDFV2 Encrypted）
+- 匯出鏡像 docs/spec/opening_public.csv（AI_README：取 04_Content 7.6）CB-09 level=1 港：
+  PT-01 月港、PT-02 安海、PT-03 福州、PT-08 雞籠、PT-09 淡水、PT-12 長崎、PT-15 鹿兒島、PT-16 釜山倭館
+- 無 CB-09：其餘港（含火藥產地 PT-13 平戶）
+- build_queue.csv 另有上述港 CB-09 升 2／3 級步驟（未在本查核重跑）
+
+2) 03_Systems 公式與 PRM
+- OQ-12h：MVP 由城市城防每日採購（FRM-SYS08-14，營房 CB-09 駐軍）｜L759
+- OQ-14q 裁 A：駐軍數 × 每人消耗率；不設城防預算｜L1341
+- PRM-SYS08-GARRISON[級]=50／150／400（來源註 04A CB-09）｜L1406
+- PRM-SYS08-ARMS_PER_SOLDIER_WK 無值｜L1407
+- PRM-SYS08-POWDER_PER_SOLDIER_WK 無值｜L1408
+- FRM-SYS08-14：GARRISON×RATE 累加 → TRADE 後 CONSUME｜L1439（含 D-81／D-92a／D-97d 修訂）
+- FRM-SYS06-04 仍寫「城防預算÷市價」｜L885 — 與 OQ-14q 裁 A 並存於規格；實作走 FRM-SYS08-14
+- 04A CB-09「兵員消耗武器與火藥」原文：缺（加密）
+
+3) 程式（int-1797）
+- autoload/building_economy.gd CB_BARRACKS=&"CB-09"；GOOD_ARMS=GD-026；GOOD_POWDER=GD-023
+- _step_garrison_procure / _try_garrison_buy：已實作且生效（日步）
+- data/params/params.json：無 ARMS／POWDER／GARRISON 鍵（須情境覆寫）
+
+4) 情境 Za_G0_A0（17-93-L d3600-s1 JSON）
+- PRM-SYS08-ARMS_PER_SOLDIER_WK=0.01
+- PRM-SYS08-POWDER_PER_SOLDIER_WK=0.01
+- PRM-SYS08-GARRISON=[50,150,400]
+- opening_public CB-09 八港 level=1 → 駐軍 50
+- 結論列：規格有（03_Systems＋PRM）；04A 原文缺；程式已實作；Za 參數已啟用
+
+5) 對照 K5（不新跑）
+- d3600-s1：GD-023 全圖 consumed 合計=0；GD-026 僅 PT-12 有 consumed（見 k5-consumed.csv）

@@ -1,0 +1,36 @@
+k2-code.csv
+good_id,消耗類別,規格 ID,狀態,檔案行函式,GoodsLedger或DemandModel,weekly_potential_demand會否≥1,備註
+GD-008,居民消費（demand_rates）,demand_rates.csv/GD-008,已實作且生效,core/demand_model.gd:120-124 weekly_demand；:149-161 weekly_potential_demand；:242-246 consume_qty；blob e5124dc5c253,DemandModel 載入 rates=0 → consume_qty/weekly_demand=0；不產生 GoodsLedger 轉出（量為 0）,否（rates 全 0 → weekly_demand=0；無 queue shortfall 時 potential=0）,規格亦寫無市民消費
+GD-009,居民消費（demand_rates）,demand_rates.csv/GD-009,已實作且生效,core/demand_model.gd:120-124 weekly_demand；:149-161 weekly_potential_demand；:242-246 consume_qty；blob e5124dc5c253,DemandModel 載入 rates=0 → consume_qty/weekly_demand=0；不產生 GoodsLedger 轉出（量為 0）,否（rates 全 0 → weekly_demand=0；無 queue shortfall 時 potential=0）,規格亦寫無市民消費
+GD-012,居民消費（demand_rates）,demand_rates.csv/GD-012,已實作且生效,core/demand_model.gd:120-124 weekly_demand；:149-161 weekly_potential_demand；:242-246 consume_qty；blob e5124dc5c253,DemandModel 載入 rates=0 → consume_qty/weekly_demand=0；不產生 GoodsLedger 轉出（量為 0）,否（rates 全 0 → weekly_demand=0；無 queue shortfall 時 potential=0）,規格亦寫無市民消費
+GD-017,居民消費（demand_rates）,demand_rates.csv/GD-017,已實作且生效,core/demand_model.gd:120-124 weekly_demand；:149-161 weekly_potential_demand；:242-246 consume_qty；blob e5124dc5c253,DemandModel 載入 rates=0 → consume_qty/weekly_demand=0；不產生 GoodsLedger 轉出（量為 0）,否（rates 全 0 → weekly_demand=0；無 queue shortfall 時 potential=0）,規格亦寫無市民消費
+GD-023,居民消費（demand_rates）,demand_rates.csv/GD-023,已實作且生效,core/demand_model.gd:120-124 weekly_demand；:149-161 weekly_potential_demand；:242-246 consume_qty；blob e5124dc5c253,DemandModel 載入 rates=0 → consume_qty/weekly_demand=0；不產生 GoodsLedger 轉出（量為 0）,否（rates 全 0 → weekly_demand=0；無 queue shortfall 時 potential=0）,規格亦寫無市民消費
+GD-026,居民消費（demand_rates）,demand_rates.csv/GD-026,已實作且生效,core/demand_model.gd:120-124 weekly_demand；:149-161 weekly_potential_demand；:242-246 consume_qty；blob e5124dc5c253,DemandModel 載入 rates=0 → consume_qty/weekly_demand=0；不產生 GoodsLedger 轉出（量為 0）,否（rates 全 0 → weekly_demand=0；無 queue shortfall 時 potential=0）,規格亦寫無市民消費
+GD-008,工坊配方 CONSUME,buildings.csv/IB-21,已實作且生效,autoload/building_economy.gd:953-967 produce 迴圈 transfer REASON_CONSUME；:1006-1012 _recipe_inputs；blob fcefc53057f3,GoodsLedger REASON_CONSUME（工坊產出時扣 input）；不寫入 DemandModel weekly_demand,否（workshop 投入不進 weekly_potential_demand；僅居民＋queue_mat addon）,FRM-SYS06-06：生產投入由 SYS-08 執行
+GD-009,工坊配方 CONSUME,buildings.csv/IB-23,已實作且生效,autoload/building_economy.gd:953-967；:1006-1012,GoodsLedger REASON_CONSUME（IB-23 產 GD-023 時）,否,同 GD-008
+GD-012,工坊配方 CONSUME,buildings.csv/IB-25,已實作且生效,autoload/building_economy.gd:953-967；:1006-1012,GoodsLedger REASON_CONSUME（IB-25 產 GD-025 時）,否,同 GD-008
+GD-008,生產投入需求進 DemandModel,FRM-SYS06-03,已實作但未接上,core/demand_model.gd:120-161（weekly_* 僅居民 rates＋queue_mat）；無工坊投入加總,DemandModel 不加配方需求；實際扣庫在 BuildingEconomy,否（不因工坊投入使 potential≥1）,FRM-SYS06-06 界定 WP-22 只做居民；工坊歸 SYS-08——潛在需求口徑未含工坊
+GD-009,生產投入需求進 DemandModel,FRM-SYS06-03,已實作但未接上,core/demand_model.gd:120-161（weekly_* 僅居民 rates＋queue_mat）；無工坊投入加總,DemandModel 不加配方需求；實際扣庫在 BuildingEconomy,否（不因工坊投入使 potential≥1）,FRM-SYS06-06 界定 WP-22 只做居民；工坊歸 SYS-08——潛在需求口徑未含工坊
+GD-012,生產投入需求進 DemandModel,FRM-SYS06-03,已實作但未接上,core/demand_model.gd:120-161（weekly_* 僅居民 rates＋queue_mat）；無工坊投入加總,DemandModel 不加配方需求；實際扣庫在 BuildingEconomy,否（不因工坊投入使 potential≥1）,FRM-SYS06-06 界定 WP-22 只做居民；工坊歸 SYS-08——潛在需求口徑未含工坊
+GD-012,中轉載走 TRANSIT,Q-08b,未實作,缺（role_cells 無 TRANSIT；DemandModel／BuildingEconomy 無 TRANSIT 載走路徑）,無,否,Q-08b 裁決全圖暫不設 TRANSIT
+GD-017,造船建材消耗,PRM-SYS13-BUILD_MATERIALS／OQ-12g,未實作,autoload/ship_registry.gd:37 PRM_BUILD_MATERIALS；:55 NOVALUE_PRMS；:646-656 _validate_params 僅檢查鍵存在；blob 3ad2d795f700——無 transfer/CONSTRUCT_USE,無 GoodsLedger 消耗路徑（修船 cutoff_step 僅現金 REPAIR_RATE）,否,參數在情境 overrides 有值，但無下單／取料函式消耗 GD-017
+GD-017,船體維修吃實物,03_Systems 1.2.3 修船,未實作,autoload/ship_registry.gd:568-604 cutoff_step 現金維修,無貨物 CONSUME,否,1.2.3 修船列為木材＋鐵器；繩索表寫造船與維修 100%——程式皆未吃貨
+GD-023,營房駐軍採購,FRM-SYS08-14／OQ-12h／OQ-14q,已實作且生效,autoload/building_economy.gd:55-56 GOOD_POWDER=GD-023；:2459-2564 _step_garrison_procure／_try_garrison_buy；sim_loop 日步呼叫,CashLedger TRADE 後 GoodsLedger REASON_CONSUME（MARKET→EXTERNAL）,否（營房採購不加入 DemandModel.weekly_potential_demand）,params 由情境覆寫 PRM-SYS08-POWDER_PER_SOLDIER_WK；data/params/params.json 無此鍵
+GD-026,營房駐軍採購,FRM-SYS08-14／OQ-12h／OQ-14q,已實作且生效,autoload/building_economy.gd:55-56 GOOD_ARMS=GD-026；:2459-2564 _step_garrison_procure／_try_garrison_buy；sim_loop 日步呼叫,CashLedger TRADE 後 GoodsLedger REASON_CONSUME（MARKET→EXTERNAL）,否（營房採購不加入 DemandModel.weekly_potential_demand）,params 由情境覆寫 PRM-SYS08-ARMS_PER_SOLDIER_WK；data/params/params.json 無此鍵
+GD-023,城防預算換算（FRM-SYS06-04 原文）,FRM-SYS06-04,未實作,缺（無 城防預算÷市價 實作）；實際走 FRM-SYS08-14 駐軍累加,無（由 FRM-SYS08-14 取代）,否,OQ-14q 裁 A 不設城防預算
+GD-026,城防預算換算（FRM-SYS06-04 原文）,FRM-SYS06-04,未實作,缺（無 城防預算÷市價 實作）；實際走 FRM-SYS08-14 駐軍累加,無（由 FRM-SYS08-14 取代）,否,OQ-14q 裁 A 不設城防預算
+GD-023,04A CB-09 兵員消耗原文,04A_Buildings/CB-09,規格沒寫,缺（xlsx 加密無法核對 04A 原文；程式以 03_Systems PRM／FRM 為準）,—,—,buildings.csv CB-09 列無消耗欄（PUBLIC 空配方）
+GD-026,04A CB-09 兵員消耗原文,04A_Buildings/CB-09,規格沒寫,缺（xlsx 加密無法核對 04A 原文；程式以 03_Systems PRM／FRM 為準）,—,—,buildings.csv CB-09 列無消耗欄（PUBLIC 空配方）
+GD-017,建造 CONSTRUCT_USE,PRM-SYS08-BUILD_MAT,已實作但未接上,autoload/building_economy.gd CONSTRUCT_USE 路徑存在；Za BUILD_MAT 不含 GD-017,CONSTRUCT_USE 可扣建材，但六貨鍵未進 BUILD_MAT,否（除非 queue shortfall 含該貨——Za BUILD_MAT 無 GD-017）,goods.is_build_material=true 但參數表未列
+GD-008,事件消耗,event_defs,規格沒寫,缺（event_defs／event_script 無六貨 ID）,無,否,
+GD-009,事件消耗,event_defs,規格沒寫,缺（event_defs／event_script 無六貨 ID）,無,否,
+GD-012,事件消耗,event_defs,規格沒寫,缺（event_defs／event_script 無六貨 ID）,無,否,
+GD-017,事件消耗,event_defs,規格沒寫,缺（event_defs／event_script 無六貨 ID）,無,否,
+GD-023,事件消耗,event_defs,規格沒寫,缺（event_defs／event_script 無六貨 ID）,無,否,
+GD-026,事件消耗,event_defs,規格沒寫,缺（event_defs／event_script 無六貨 ID）,無,否,
+GD-008,散商選貨門檻（非消耗，對照）,D-110(g),已實作且生效,"autoload/trader_registry.gd:854-857 weekly_potential_demand(dest,good)<1 → continue；blob 78c6b4e8959e",不消耗；阻擋載運,條件本身要求 ≥1,六貨 potential 皆 0 → 散商不選為利潤貨
+GD-009,散商選貨門檻（非消耗，對照）,D-110(g),已實作且生效,autoload/trader_registry.gd:854-857,不消耗；阻擋載運,條件本身要求 ≥1,同 GD-008
+GD-012,散商選貨門檻（非消耗，對照）,D-110(g),已實作且生效,autoload/trader_registry.gd:854-857,不消耗；阻擋載運,條件本身要求 ≥1,同 GD-008
+GD-017,散商選貨門檻（非消耗，對照）,D-110(g),已實作且生效,autoload/trader_registry.gd:854-857,不消耗；阻擋載運,條件本身要求 ≥1,同 GD-008
+GD-023,散商選貨門檻（非消耗，對照）,D-110(g),已實作且生效,autoload/trader_registry.gd:854-857,不消耗；阻擋載運,條件本身要求 ≥1,同 GD-008
+GD-026,散商選貨門檻（非消耗，對照）,D-110(g),已實作且生效,autoload/trader_registry.gd:854-857,不消耗；阻擋載運,條件本身要求 ≥1,同 GD-008

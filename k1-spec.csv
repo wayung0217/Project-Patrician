@@ -1,0 +1,44 @@
+k1-spec.csv
+good_id,消耗類別,規格 ID,原文,來源
+GD-008,居民消費（demand_rates）,demand_rates.csv/GD-008,"GD-008,鐵,0.00,0.00,0.00（poor/citizen/rich_jin_per_week）",docs/spec/demand_rates.csv（03A／SYS-06 匯出鏡像；xlsx 03A_Goods 加密＝缺）
+GD-009,居民消費（demand_rates）,demand_rates.csv/GD-009,"GD-009,硫磺,0.00,0.00,0.00（poor/citizen/rich_jin_per_week）",docs/spec/demand_rates.csv（03A／SYS-06 匯出鏡像；xlsx 03A_Goods 加密＝缺）
+GD-012,居民消費（demand_rates）,demand_rates.csv/GD-012,"GD-012,生絲,0.00,0.00,0.00（poor/citizen/rich_jin_per_week）",docs/spec/demand_rates.csv（03A／SYS-06 匯出鏡像；xlsx 03A_Goods 加密＝缺）
+GD-017,居民消費（demand_rates）,demand_rates.csv/GD-017,"GD-017,繩索,0.00,0.00,0.00（poor/citizen/rich_jin_per_week）",docs/spec/demand_rates.csv（03A／SYS-06 匯出鏡像；xlsx 03A_Goods 加密＝缺）
+GD-023,居民消費（demand_rates）,demand_rates.csv/GD-023,"GD-023,火藥,0.00,0.00,0.00（poor/citizen/rich_jin_per_week）",docs/spec/demand_rates.csv（03A／SYS-06 匯出鏡像；xlsx 03A_Goods 加密＝缺）
+GD-026,居民消費（demand_rates）,demand_rates.csv/GD-026,"GD-026,武器,0.00,0.00,0.00（poor/citizen/rich_jin_per_week）",docs/spec/demand_rates.csv（03A／SYS-06 匯出鏡像；xlsx 03A_Goods 加密＝缺）
+GD-008,工坊原料／其餘需求來源,03_Systems L824／6.3,GD-008｜鐵｜其餘需求來源＝鐵器工坊 100%｜備註＝無市民消費,docs/spec/03_Systems.csv L824（int-1797）
+GD-009,工坊原料／其餘需求來源,03_Systems L825／6.3,GD-009｜硫磺｜其餘需求來源＝火藥工坊 100%｜備註＝無市民消費。OQ-12p 維持單一原料,docs/spec/03_Systems.csv L825（int-1797）
+GD-012,工坊原料／其餘需求來源,03_Systems L828／6.3,GD-012｜生絲｜其餘需求來源＝絲織品工坊 40%、★ 中轉載走 60%｜備註＝★ 無市民消費。它的需求主要來自日本終端與轉口，這正是 Q-13 的落點,docs/spec/03_Systems.csv L828（int-1797）
+GD-017,造船與維修／其餘需求來源,03_Systems L833／6.3,GD-017｜繩索｜其餘需求來源＝造船與維修 100%｜備註＝無市民消費,docs/spec/03_Systems.csv L833（int-1797）
+GD-023,城市採購／其餘需求來源,03_Systems L839／6.3,GD-023｜火藥｜其餘需求來源＝★ 城市城防採購 100%｜備註＝無市民消費。需求由 C-79 城防預算驅動（OQ-12h）,docs/spec/03_Systems.csv L839（int-1797）
+GD-026,城市採購／其餘需求來源,03_Systems L842／6.3,GD-026｜武器｜其餘需求來源＝★ 城市城防採購 100%｜備註＝無市民消費。同上,docs/spec/03_Systems.csv L842（int-1797）
+GD-008,工坊配方（buildings）,buildings.csv/IB-21,IB-21｜output GD-021｜input1 GD-008 qty 1.2｜input2 GD-013 qty 1｜IND2,docs/spec/buildings.csv（04_Content 7.2／04A 匯出鏡像；xlsx 加密＝缺）
+GD-009,工坊配方（buildings）,buildings.csv/IB-23,IB-23｜output GD-023｜input1 GD-009 qty 1.5｜input2 GD-013 qty 1｜IND2,docs/spec/buildings.csv
+GD-012,工坊配方（buildings）,buildings.csv/IB-25,IB-25｜output GD-025｜input1 GD-012 qty 1.3｜IND2,docs/spec/buildings.csv
+GD-008,生產投入公式,FRM-SYS06-03,生產投入需求 ＝ Σ_工坊 [ 配方用量 × 該工坊當日產能利用率 ],docs/spec/03_Systems.csv L884
+GD-009,生產投入公式,FRM-SYS06-03,生產投入需求 ＝ Σ_工坊 [ 配方用量 × 該工坊當日產能利用率 ],docs/spec/03_Systems.csv L884
+GD-012,生產投入公式,FRM-SYS06-03,生產投入需求 ＝ Σ_工坊 [ 配方用量 × 該工坊當日產能利用率 ],docs/spec/03_Systems.csv L884
+GD-023,城市採購公式（舊文）,FRM-SYS06-04,城市採購需求 ＝ 城防預算 ÷（武器與火藥的當前市價加權）＋ 市政工程進度 × 建材配方,docs/spec/03_Systems.csv L885
+GD-026,城市採購公式（舊文）,FRM-SYS06-04,城市採購需求 ＝ 城防預算 ÷（武器與火藥的當前市價加權）＋ 市政工程進度 × 建材配方,docs/spec/03_Systems.csv L885
+GD-017,造船投入,03_Systems 1.2.3／OQ-12g,造船（在設有船廠的港口下單）｜木材 ＋ 鐵器 ＋ 繩索 ＋ 棉布（帆）；OQ-12g：造船吃現金＋木材、繩索、鐵器＋工期（PRM-SYS13-BUILD_MATERIALS、BUILD_DAYS，§10）；船廠 CB-08 歸城市,docs/spec/03_Systems.csv L723／L758
+GD-017,造船建材參數,PRM-SYS13-BUILD_MATERIALS,"造船建材｜物件 {SH-01..04: {GD-003, GD-017, GD-021: int}}｜來源 04A CB-08（木材、繩索、鐵器）｜[待審] 無值",docs/spec/03_Systems.csv L1820（PRM 列）
+GD-023,城防／營房,OQ-12h／OQ-14q／FRM-SYS08-14,OQ-12h：MVP 由城市城防每日採購（FRM-SYS08-14，營房 CB-09 駐軍）。OQ-14q 裁 A：城市採購武器、火藥 ＝ 駐軍數 × 每人消耗率（[待審]），照市價買，買不起即缺、不欠帳；不設城防預算。FRM-SYS08-14：每日需求累加 GARRISON[級] × ARMS（或 POWDER）_PER_SOLDIER_WK… q>0 時 TRADE 買入後 CONSUME,docs/spec/03_Systems.csv L759／L1341／L1439
+GD-026,城防／營房,OQ-12h／OQ-14q／FRM-SYS08-14,同 GD-023；GOOD 對應武器 GD-026、ARMS_PER_SOLDIER_WK,docs/spec/03_Systems.csv L759／L1341／L1439
+GD-023,營房參數,PRM-SYS08-GARRISON／POWDER_PER_SOLDIER_WK,GARRISON[級]=50／150／400（來源 04A CB-09）；POWDER_PER_SOLDIER_WK 無值（OQ-14q）,docs/spec/03_Systems.csv L1406／L1408
+GD-026,營房參數,PRM-SYS08-GARRISON／ARMS_PER_SOLDIER_WK,GARRISON[級]=50／150／400（來源 04A CB-09）；ARMS_PER_SOLDIER_WK 無值（OQ-14q）,docs/spec/03_Systems.csv L1406／L1407
+GD-023,04A CB-09 原文,04A_Buildings/CB-09,缺（Project Patrician.xlsx 為 CDFV2 Encrypted，無法讀 04A「兵員消耗武器與火藥」原文；僅見 03_Systems／buildings.csv／opening_public 引用）,docs/spec/Project Patrician.xlsx（加密）＋ docs/spec/buildings.csv CB-09 列
+GD-026,04A CB-09 原文,04A_Buildings/CB-09,缺（同上）,docs/spec/Project Patrician.xlsx（加密）＋ docs/spec/buildings.csv CB-09 列
+GD-012,中轉載走,Q-08b／03_Systems,Q-08b：全圖暫不設 TRANSIT 格；未指定前全圖無中轉。生絲其餘需求含中轉載走 60%,docs/spec/03_Systems.csv L1552／L828
+GD-008,開局工坊（產／下游）,opening_workshops,產地 PT-02×12；下游鐵器工坊 PT-02×4（消費 GD-008）,docs/spec/opening_workshops.csv（04_Content 7.3 匯出）
+GD-009,開局工坊（產／下游）,opening_workshops,產地 PT-15×1；下游火藥工坊 PT-13×1（消費 GD-009）,docs/spec/opening_workshops.csv
+GD-012,開局工坊（產／下游）,opening_workshops,產地 PT-04×3、PT-05×4；下游絲織品工坊 PT-04×3、PT-05×3（消費 GD-012）,docs/spec/opening_workshops.csv
+GD-017,開局工坊（產）,opening_workshops,產地 PT-13×1；無下游工坊配方消費 GD-017,docs/spec/opening_workshops.csv
+GD-023,開局工坊／營房港,opening_workshops＋opening_public,產地 PT-13×1；CB-09 開局港 PT-01/02/03/08/09/12/15/16（無 PT-13）,docs/spec/opening_workshops.csv；opening_public.csv
+GD-026,開局工坊／營房港,opening_workshops＋opening_public,產地 PT-12×1；CB-09 含 PT-12,docs/spec/opening_workshops.csv；opening_public.csv
+GD-017,建造建材 CONSTRUCT_USE,PRM-SYS08-BUILD_MAT,BUILD_MAT 類別鍵為木材／磚石／（IND3 含鐵器 GD-021）；六貨中僅 GD-017 在 goods.csv is_build_material=true，但 BUILD_MAT 物件不含 GD-017,docs/spec/03_Systems.csv PRM-SYS08-BUILD_MAT；goods.csv；Za overrides
+GD-008,事件或其他,event_defs.csv,rg 六貨 ID 於 event_defs.csv／event_script.csv＝無命中,docs/spec/event_defs.csv；event_script.csv
+GD-009,事件或其他,event_defs.csv,rg 六貨 ID 於 event_defs.csv／event_script.csv＝無命中,docs/spec/event_defs.csv；event_script.csv
+GD-012,事件或其他,event_defs.csv,rg 六貨 ID 於 event_defs.csv／event_script.csv＝無命中,docs/spec/event_defs.csv；event_script.csv
+GD-017,事件或其他,event_defs.csv,rg 六貨 ID 於 event_defs.csv／event_script.csv＝無命中,docs/spec/event_defs.csv；event_script.csv
+GD-023,事件或其他,event_defs.csv,rg 六貨 ID 於 event_defs.csv／event_script.csv＝無命中,docs/spec/event_defs.csv；event_script.csv
+GD-026,事件或其他,event_defs.csv,rg 六貨 ID 於 event_defs.csv／event_script.csv＝無命中,docs/spec/event_defs.csv；event_script.csv

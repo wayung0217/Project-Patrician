@@ -1,0 +1,18 @@
+k3-scenario.csv
+good_id,消耗類別,規格 ID,K2狀態,Za_G0_A0啟用,證據
+GD-008,居民消費,demand_rates,已實作且生效,是（rates 檔生效；值為 0）,"Za 未覆寫 demand_rates；沿用 data／CSV rates=0；layers={'RELOCATE': False, 'TRADERS': True, 'QUAL_OPEN': True, 'CITY_HOUSING': False}"
+GD-009,居民消費,demand_rates,已實作且生效,是（rates 檔生效；值為 0）,"Za 未覆寫 demand_rates；沿用 data／CSV rates=0；layers={'RELOCATE': False, 'TRADERS': True, 'QUAL_OPEN': True, 'CITY_HOUSING': False}"
+GD-012,居民消費,demand_rates,已實作且生效,是（rates 檔生效；值為 0）,"Za 未覆寫 demand_rates；沿用 data／CSV rates=0；layers={'RELOCATE': False, 'TRADERS': True, 'QUAL_OPEN': True, 'CITY_HOUSING': False}"
+GD-017,居民消費,demand_rates,已實作且生效,是（rates 檔生效；值為 0）,"Za 未覆寫 demand_rates；沿用 data／CSV rates=0；layers={'RELOCATE': False, 'TRADERS': True, 'QUAL_OPEN': True, 'CITY_HOUSING': False}"
+GD-023,居民消費,demand_rates,已實作且生效,是（rates 檔生效；值為 0）,"Za 未覆寫 demand_rates；沿用 data／CSV rates=0；layers={'RELOCATE': False, 'TRADERS': True, 'QUAL_OPEN': True, 'CITY_HOUSING': False}"
+GD-026,居民消費,demand_rates,已實作且生效,是（rates 檔生效；值為 0）,"Za 未覆寫 demand_rates；沿用 data／CSV rates=0；layers={'RELOCATE': False, 'TRADERS': True, 'QUAL_OPEN': True, 'CITY_HOUSING': False}"
+GD-008,工坊 CONSUME,IB-21,已實作且生效,是,opening_workshops PT-02 GD-021×4 與 GD-008×12 並存；工坊層無關閉開關
+GD-009,工坊 CONSUME,IB-23,已實作且生效,是（工坊在 PT-13；原料產地 PT-15）,opening_workshops PT-13 GD-023×1；PT-15 GD-009×1；RELOCATE=false
+GD-012,工坊 CONSUME,IB-25,已實作且生效,是,opening_workshops PT-04/05 同時有 GD-012 與 GD-025
+GD-012,中轉 TRANSIT,Q-08b,未實作,否,role_cells 無 TRANSIT；Za 無 TRANSIT 層
+GD-017,造船建材,PRM-SYS13-BUILD_MATERIALS,未實作,參數有、路徑無,overrides PRM-SYS13-BUILD_MATERIALS 含 GD-017（例 SH-01:10）；ShipRegistry 無取料；CB-08 開局港 PT-03/08/12/15；情境無自動下單船
+GD-017,建造 BUILD_MAT,PRM-SYS08-BUILD_MAT,已實作但未接上,否（鍵未列）,Za BUILD_MAT keys 無 GD-017；CITY_HOUSING=False
+GD-023,營房採購,FRM-SYS08-14,已實作且生效,是,"ARMS/POWDER=0.01/0.01 GARRISON=[50, 150, 400]；CB-09 開局 8 港；TRADERS=True"
+GD-026,營房採購,FRM-SYS08-14,已實作且生效,是,同火藥；產地 PT-12 亦有 CB-09 level=1
+GD-023,城防預算 FRM-SYS06-04,FRM-SYS06-04,未實作,否,Za 無城防預算參數
+GD-026,城防預算 FRM-SYS06-04,FRM-SYS06-04,未實作,否,Za 無城防預算參數
