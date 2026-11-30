@@ -1,0 +1,70 @@
+fleet-budget.txt
+17-97 Lane FLEET budget (C3). Wave0 timings fill MEASURED_*; until then Owner estimates.
+ASOF_HKT=2026-11-29 22:50 Asia/Hong_Kong
+LANE=FLEET
+MAX_PARALLEL=2
+TIMEOUT_MIN=345
+OWNER_EST_X2_S_PER_DAY=15
+OWNER_EST_X4_S_PER_DAY=30
+MEASURED_X2_S_PER_DAY=19.42222222222222
+MEASURED_X4_S_PER_DAY=74.95555555555555
+MEASURED_INT_S_PER_DAY=7.011111111111111
+MEASURED_CPU=see MEASURED section
+
+## Wave0 jobs (this workflow fleet-1797.yml)
+C6-int  seed1 d90 arm=off probe=0 checkout=INT
+C6-off  seed1 d90 arm=off probe=1 checkout=HEAD
+smoke-x2 seed1 d1 arm=x2 probe=1
+smoke-x4 seed1 d1 arm=x4 probe=1
+t90-x2  seed1 d90 arm=x2 probe=1
+t90-x4  seed1 d90 arm=x4 probe=1
+WAVE0_JOBS=6
+
+## Batch estimates (Owner s/day until measured)
+F1_JOBS=8  (x2 × seeds 1-8 × 360d)
+F1_EST_SEC_EACH=5400
+F1_EST_WALL_H_AT_P2=6.0
+F2_JOBS=3  (x4 × seeds 1-3 × 360d)
+F2_EST_SEC_EACH=10800
+F2_EST_WALL_H_AT_P2=4.5
+C6_EST_SEC_EACH=540
+SMOKE_EST_SEC_EACH=30
+WAVE0_EST_WALL_H_AT_P2=1.5
+
+TOTAL_EST_H_SERIAL=F1 12.0 + F2 9.0 + wave0 ~2 = ~23
+TOTAL_EST_H_P2=~12
+CUT_POLICY=only tail seeds and Tier-2; never cut an arm
+TIER2_OVER_345MIN=not_applicable (F2 is 360d not 1800d)
+
+NOTE=update MEASURED_* from wave0 timing.txt after Actions; then open F1 workflow fleet-1797-f1.yml
+
+## MEASURED wave0 run 46275020845 (2026-11-30 Asia/Hong_Kong)
+MEASURED_X2_S_PER_DAY=19.42222222222222
+MEASURED_X2_CPU=AMD EPYC 9V74 80-Core Processor
+MEASURED_X2_SOURCE=t90-x2-d90-s1 duration_s=1748
+MEASURED_X4_S_PER_DAY=74.95555555555555
+MEASURED_X4_CPU=AMD EPYC 9V74 80-Core Processor
+MEASURED_X4_SOURCE=t90-x4-d90-s1 duration_s=6746
+MEASURED_INT_S_PER_DAY=7.011111111111111
+MEASURED_INT_CPU=Intel(R) Xeon(R) 6975P-C
+MEASURED_OFF_PROBE_S_PER_DAY=9.722222222222221
+MEASURED_OFF_PROBE_CPU=AMD EPYC 7763 64-Core Processor
+SMOKE_X2_S=61 CPU=AMD EPYC 9V45 96-Core Processor
+SMOKE_X4_S=160 CPU=INTEL(R) XEON(R) PLATINUM 8573C
+NOTE_B11=do not cross-CPU compare
+F1_EST_SEC_EACH=19.42222222222222*360=6982
+F1_EST_MIN_EACH=116.4
+F1_EST_WALL_H_AT_P2=8*116.4/60/2=7.76
+F2_EST_SEC_EACH=74.95555555555555*360=26984
+F2_EST_MIN_EACH=449.7
+F2_TIMEOUT_MIN=345
+F2_TIMEOUT_RAISE=forbidden
+F2_CUT_POLICY=keep --days 360; cut seeds from end when est exceeds 345; never raise timeout; never cut arm
+F2_PLANNED_SEEDS=1,2
+F2_CUT_SEEDS=3
+F2_CUT_REASON=est_min_each=449.7>TIMEOUT_MIN=345 (measured t90-x4 s/day=74.955… ×360)
+F2_NOTE=even seeds 1–2 each still est 449.7>345; will run under timeout-minutes=345; timeout failures → failed-runs.txt; no 500m timeout
+C6_EQUAL=True
+WAVE0_STATUS=success
+F1_RUN=46287694518 STATUS=queued_continue
+ASOF_POLICY_FIX_HKT=2026-11-30 01:07 Asia/Hong_Kong

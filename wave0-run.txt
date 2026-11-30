@@ -1,0 +1,13 @@
+wave0-run.txt
+ASOF_HKT=2026-11-30 00:59 Asia/Hong_Kong
+RUN=46275020845
+URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46275020845
+STATUS=success
+CONCLUSION=success
+HEAD=e1223c7d8b40e320d2a091b236caf6aae438ef92
+BRANCH=exp-1797-fleet
+WORKFLOW=.github/workflows/fleet-1797.yml
+JOBS=C6-int,C6-off,smoke-x2,smoke-x4,t90-x2,t90-x4
+MAX_PARALLEL=2
+C6_EQUAL=True
+NO_PR=yes

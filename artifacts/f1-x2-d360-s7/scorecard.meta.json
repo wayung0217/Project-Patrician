@@ -1,0 +1,13 @@
+{
+  "arm": "x2",
+  "seed": 7,
+  "days": 360,
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "SC3_curve_w5": 10.0,
+  "SC9_unmet": "缺",
+  "SC9_unmet_def": "sampler._unmet_season from DemandModel.demand_unmet; not in standard CSVs",
+  "SC6_frozen_unit": "待定義",
+  "elapsed_ms": "6500903",
+  "SC8_s_per_day": 18.05806388888889,
+  "n_base_prices": 28
+}

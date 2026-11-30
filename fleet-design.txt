@@ -1,0 +1,85 @@
+fleet-design.txt
+17-97 Lane FLEET design (C5). Committed before any sim batch.
+ASOF_HKT=2026-11-29 22:50 Asia/Hong_Kong
+PACK=17-97
+LANE=FLEET
+BRANCH=exp-1797-fleet
+INT_COMMIT=ed088d1b1fe96e2c312a8b4ece9bbdc1b8268da7
+INT_TREE=ad2b684e9ab705f19c1670b68259dcfbd1196397
+X_SHA=#108 e84ba7c3ca061f630ccce7eb14ab32a1731d28fb
+PIN_MAIN=25a398492fa568a223fb4802adbb4f15bc40bcbb
+SCENARIO=Za_G0_A0 via tools/m1b_prepare_scenario.py then copy-only SHIP_MIX override
+COMMAND=./godot --headless --path . -s res://sim/sim_runner.gd -- --scenario <json> --inline --season-progress --day-progress --days <N> --out-dir <out>
+NO_DECISION_RULE_CHANGE=yes
+NO_DOCS_SPEC_SCENARIO_EDIT=yes
+NO_PR=yes
+NO_MERGE=yes
+
+## Purpose
+Measure capacity bottleneck by doubling (F1) / quadrupling (F2) every merchant's ship count. Decision rules, intel, wages, cash, explore unchanged.
+
+## Switch (C6)
+Env M1B_FLEET_1797:
+  off or unset → do not touch SHIP_MIX (INT values)
+  x2 → each SHIP_MIX[i] *= 2
+  x4 → each SHIP_MIX[i] *= 4
+Applied only on the prepared scenario JSON copy under out/ (not docs/spec).
+When off: seed 1 --days 90, strip elapsed_ms, sha256 vs INT (origin/int-1797 tree, no fleet env).
+
+Probe: M1B_FLOW_1796=1 (review/overnight-17-96-Y y-probe-diff; sim/m1b_flow_1796.gd + sim_engine begin/finish only). Conflict at sim_engine hook: none (patch applied clean).
+
+## SHIP_MIX INT vs new (paste)
+
+INT (origin/int-1797 docs/spec/scenario_M1b_G0.json overrides):
+PRM-SYS17-SHIP_MIX=[4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3]
+SHIP_MIX_traders=48 SHIP_MIX_sum=191
+PRM-SYS17-SHALLOW_SHARE_PPM=600000 (unchanged)
+PRM-SYS13-CAPACITY SH-01=150 SH-03=250 (unchanged)
+M ceili: SH-01=ceili(191×600000÷1000000)=115  SH-03=76
+capacity_dan=115×150+76×250=36250
+
+F1 x2 (each trader count ×2; types follow M ceili on new N):
+PRM-SYS17-SHIP_MIX=[8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 6]
+SHIP_MIX_sum=382
+M ceili: SH-01=ceili(382×600000÷1000000)=230  SH-03=152
+capacity_dan=230×150+152×250=72500
+
+F2 x4:
+PRM-SYS17-SHIP_MIX=[16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 12]
+SHIP_MIX_sum=764
+M ceili: SH-01=ceili(764×600000÷1000000)=459  SH-03=305
+capacity_dan=459×150+305×250=145100
+
+TIER_MIX / MERCHANT_COUNT_MAX unchanged (length 48). Schema SHIP_MIX min=1, no max.
+
+## Type rule (M / D-150④) — not reimplemented
+TraderRegistry._ship_type_for_index(k): SH-01 iff ceili((k+1)×S÷ppm)−ceili(k×S÷ppm)=1 else SH-03.
+S=PRM-SYS17-SHALLOW_SHARE_PPM=600000; ppm=PRM PPM_SCALE. Global k trader-id asc, ship seq asc.
+Doubling counts only; assignment stays M.
+
+## Arms
+F1 (Tier-1): arm=x2; seeds 1–8; --days 360; max-parallel 2.
+F2 (Tier-2, FLEET-specific): arm=x4; seeds 1–3; --days 360; after Tier-1 orphan; -2 filenames.
+Wave0 (before batch): C6-int, C6-off, smoke-x2 d1, smoke-x4 d1, t90-x2, t90-x4.
+
+## Scorecard (SC1–SC9 Owner)
+Source: season_cells.csv, season_ports.csv, trader_summary.csv, summary.csv, probe/y-balances.csv, probe/y-replay.csv.
+Per season + ALL row. See tools/m1b/fleet_1797/scorecard.py.
+SC3 threshold: PRM-SYS04-CURVE_W5 default 10 (not in Za_G0_A0 overrides; spec 05_TechSpec.csv value 10).
+SC6 frozen_sum: sum of trader_summary.frozen_traders (單位待定義).
+SC6 trader_alive: count ACT-TR-* rows in y-balances with closing>0 that season; 缺 if no probe file.
+SC9 unmet: sampler._unmet_season (DemandModel.demand_unmet shortfall accum per port|good per season) is NOT written to standard CSVs; only unmet_*_top3 strings on season_ports. Numeric total = 缺. Definition pasted here.
+
+## Conservation
+Experiment jobs with probe: y-replay frm_sys03_01 equal=yes for sampled goods; check_conservation rc=0; else stop.
+
+## Assumptions (minimal; C5)
+A1 Override is integer multiply of existing SHIP_MIX slots; no re-run of D-127丙 add-to-smallest-fleet (counts already INT's M result).
+A2 SHALLOW_SHARE_PPM / CAPACITY / TIER_MIX / START_CASH unchanged.
+A3 Switch is env + copy JSON; no trader_registry.gd edit.
+A4 C6-int checks out INT commit (no probe files); C6-off is this branch HEAD + probe + arm=off.
+A5 Wave0 90d timings feed fleet-budget.txt; Owner pre-estimate x2≈15s/day x4≈30s/day until then.
+A6 docs/spec scenario JSON on this branch remains INT bytes.
+
+## Out of scope
+No decision-rule edits. No PR. No merge. No change to 03_Systems / workbook. Do not interpret results.

@@ -1,0 +1,4 @@
+gap
+缺 API: CashLedger.all_account_ids() — needed for live balance census without season report; mitigated via season_ledger_closed.report.accounts
+缺 API: CashLedger.posting stream — needed for FRM-SYS05-01 entry list; mitigated via cash_changed + last_posting_seq()
+forbidden by lane brief: quote / mid_price / max_affordable_qty — not called

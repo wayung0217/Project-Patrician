@@ -1,0 +1,13 @@
+{
+  "arm": "x2",
+  "seed": 2,
+  "days": 360,
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "SC3_curve_w5": 10.0,
+  "SC9_unmet": "缺",
+  "SC9_unmet_def": "sampler._unmet_season from DemandModel.demand_unmet; not in standard CSVs",
+  "SC6_frozen_unit": "待定義",
+  "elapsed_ms": "8149490",
+  "SC8_s_per_day": 22.63747222222222,
+  "n_base_prices": 28
+}

@@ -1,0 +1,13 @@
+{
+  "arm": "x2",
+  "seed": 1,
+  "days": 360,
+  "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+  "SC3_curve_w5": 10.0,
+  "SC9_unmet": "缺",
+  "SC9_unmet_def": "sampler._unmet_season from DemandModel.demand_unmet; not in standard CSVs",
+  "SC6_frozen_unit": "待定義",
+  "elapsed_ms": "5962144",
+  "SC8_s_per_day": 16.561511111111113,
+  "n_base_prices": 28
+}

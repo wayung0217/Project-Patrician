@@ -1,0 +1,13 @@
+progress_timed.txt
+START utc=2026-11-29T15:01:22Z epoch=1795964482 days=1 seed=1 arm=x2 commit=e1223c7d8b40e320d2a091b236caf6aae438ef92 job=smoke-x2
+2026-11-29T15:01:22Z Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+2026-11-29T15:01:22Z 
+2026-11-29T15:01:23Z sim_runner: scenario_id=Za_G0_A0 jobs=1 inline=true
+2026-11-29T15:01:23Z sim_runner_inline_job: user://sim_jobs/job_0.json
+2026-11-29T15:01:23Z FLOW_1796: enabled out=out/m1b_fleet/smoke-x2-d1-s1/probe
+2026-11-29T15:02:22Z DAY_PROGRESS day=1 total=1
+2026-11-29T15:02:22Z PROGRESS pct=100 all_pct=100 group=1/1 Za_G0_A0 y=1 q=1 elapsed=0:00 eta=0:00 pop=0 sails_cum=0
+2026-11-29T15:02:22Z FLOW_1796: writing probe files seasons=0 cash_reasons=2 goods_reasons=110 post_ok=159 post_fail=0
+2026-11-29T15:02:22Z FLOW_1796: wrote under /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_fleet/smoke-x2-d1-s1/probe
+2026-11-29T15:02:22Z sim_runner: wrote outputs under user://sim_out/Za_G0_A0/
+2026-11-29T15:02:22Z sim_runner: copied outputs to /home/runner/work/Project-Patrician/Project-Patrician/out/m1b_fleet/smoke-x2-d1-s1
