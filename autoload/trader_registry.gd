@@ -755,12 +755,14 @@ func _try_sell(tid: StringName, sid: StringName, t: Dictionary, plan: Dictionary
 		t["mode"] = MODE_IDLE
 		if M1bProbe1801.is_active():
 			M1bProbe1801.on_trip_arrive_sell(
-				String(sid), int(Clock.day), "", "", 0, 0, 0, "hold_empty"
+				String(sid), int(Clock.day), "", "", 0, 0, 0, "hold_empty", "", ""
 			)
 		return
 	## 17-102 F4: publish carried outbound at arrival port (before sell).
 	if M1bTf1802.f4():
-		M1bTf1802.on_ship_arrive_publish(sid, port, int(Clock.day))
+		var pub_n: int = M1bTf1802.on_ship_arrive_publish(sid, port, int(Clock.day))
+		if M1bProbe1801.is_active() and pub_n > 0:
+			M1bProbe1801.note_f4_publish(pub_n)
 	var sell_qty: int = qty
 	var tf_leg: int = int(plan.get("tf_leg", 1))
 	var tf_kind: String = String(plan.get("tf_kind", ""))
@@ -780,9 +782,14 @@ func _try_sell(tid: StringName, sid: StringName, t: Dictionary, plan: Dictionary
 			pass
 	if sell_qty < 1:
 		return
+	var sell_band_pre: Variant = ""
+	var sell_stock: Variant = ""
+	if M1bProbe1801.is_active():
+		sell_band_pre = M1bProbe1801.band_from_mid(String(port), String(good))
+		sell_stock = M1bProbe1801.market_stock(String(port), String(good))
 	var quote: Dictionary = MarketPricer.quote(port, good, MarketPricer.SIDE_SELL, sell_qty)
 	var preview: int = int(quote.get(MarketPricer.KEY_TOTAL_LI, 0))
-	var sell_band: Variant = quote.get(MarketPricer.KEY_BAND_AFTER, "")
+	var sell_band_post: Variant = quote.get(MarketPricer.KEY_BAND_AFTER, "")
 	var sell_mid: Variant = quote.get(MarketPricer.KEY_MID_AFTER, "")
 	var seq: int = TradeDesk.execute_trade(
 		acct, hold_id, port, good, MarketPricer.SIDE_SELL, sell_qty, preview
@@ -803,13 +810,23 @@ func _try_sell(tid: StringName, sid: StringName, t: Dictionary, plan: Dictionary
 		and tf_leg < 2
 	):
 		## Partial sell-to-eq → F6 with remaining.
+		## Probe: close sold leg first (original dest), then open F6 leg.
+		if M1bProbe1801.is_active():
+			M1bProbe1801.on_trip_arrive_sell(
+				String(sid),
+				int(Clock.day),
+				sell_mid,
+				sell_band_post,
+				sell_qty,
+				preview,
+				0,
+				"sold",
+				sell_band_pre,
+				sell_stock
+			)
 		plan["qty"] = remain
 		(t["plans"] as Dictionary)[String(sid)] = plan
 		if _tf_try_reroute(tid, sid, t, plan, info, remain):
-			if M1bProbe1801.is_active():
-				M1bProbe1801.on_trip_arrive_sell(
-					String(sid), int(Clock.day), sell_mid, sell_band, sell_qty, preview, 0, "sold"
-				)
 			return
 		## No dest: dump remaining immediately.
 		var quote2: Dictionary = MarketPricer.quote(port, good, MarketPricer.SIDE_SELL, remain)
@@ -839,7 +856,16 @@ func _try_sell(tid: StringName, sid: StringName, t: Dictionary, plan: Dictionary
 	(t["idle_days"] as Dictionary)[String(sid)] = 0
 	if M1bProbe1801.is_active():
 		M1bProbe1801.on_trip_arrive_sell(
-			String(sid), int(Clock.day), sell_mid, sell_band, sell_qty, preview, 0, "sold"
+			String(sid),
+			int(Clock.day),
+			sell_mid,
+			sell_band_post,
+			sell_qty,
+			preview,
+			0,
+			"sold",
+			sell_band_pre,
+			sell_stock
 		)
 
 
@@ -880,6 +906,24 @@ func _tf_try_reroute(
 	(t["plans"] as Dictionary)[String(sid)] = new_plan
 	t["mode"] = MODE_SAILING
 	(t["idle_days"] as Dictionary)[String(sid)] = 0
+	if M1bProbe1801.is_active():
+		M1bProbe1801.note_reroute(String(tid), String(sid), String(acct))
+		var type_rr: String = String(info.get("type", ""))
+		var cap_rr: int = 0
+		var cap_map_rr: Dictionary = Params.get_value(StringName(PRM_CAPACITY))
+		cap_rr = int(cap_map_rr.get(type_rr, 0))
+		M1bProbe1801.on_reroute_leg(
+			String(sid),
+			String(here),
+			String(dest),
+			int(Clock.day),
+			qty,
+			String(tid),
+			String(good),
+			String(acct),
+			type_rr,
+			cap_rr
+		)
 	_queue_signal("trader_plan_set", [tid, sid, new_plan])
 	return true
 
@@ -1001,6 +1045,8 @@ func _try_tf_sail(
 		if M1bTf1802.f4():
 			var vdays: int = M1bTf1799.voyage_days_for_type(from_port, dest, type_s)
 			M1bTf1802.record_outbound(from_port, dest, good, q, day, vdays, sid)
+			if M1bProbe1801.is_active():
+				M1bProbe1801.note_f4_outbound_msg()
 		if M1bProbe1801.is_active():
 			M1bProbe1801.on_claim(String(from_port), String(dest), String(good), day)
 			var board: Dictionary = M1bProbe1801.lookup_board(
@@ -1024,7 +1070,9 @@ func _try_tf_sail(
 				board.get("mid", ""),
 				board.get("band", ""),
 				board.get("age", ""),
-				String(acct)
+				String(acct),
+				market_qty,
+				"claim"
 			)
 		_queue_signal("trader_plan_set", [tid, sid, new_plan])
 		_record_season_sail(from_port, good, q, 0)
@@ -1092,6 +1140,8 @@ func _try_tf_sail(
 					if M1bTf1802.f4():
 						var vdays2: int = M1bTf1799.voyage_days_for_type(from_port, dest2, type_s)
 						M1bTf1802.record_outbound(from_port, dest2, vg, qv, day, vdays2, sid)
+						if M1bProbe1801.is_active():
+							M1bProbe1801.note_f4_outbound_msg()
 					if M1bProbe1801.is_active():
 						M1bProbe1801.on_trip_depart(
 							String(tid),
@@ -1111,7 +1161,9 @@ func _try_tf_sail(
 							"",
 							"",
 							"",
-							String(acct)
+							String(acct),
+							market_v,
+							"visit"
 						)
 					_queue_signal("trader_plan_set", [tid, sid, plan_v])
 					_record_season_sail(from_port, vg, qv, 0)
@@ -1398,6 +1450,10 @@ func _evaluate_and_maybe_sail(
 	idle_map[String(sid)] = 0
 	if M1bProbe1801.is_active():
 		var src: String = "INT_EXPLORE" if explore else "INT_PROFIT"
+		var buy_stock_i: Variant = M1bProbe1801.market_stock(String(from_port), String(good_f))
+		## Stock after buy already moved — re-read pre-buy via qty_f + current.
+		if typeof(buy_stock_i) == TYPE_INT:
+			buy_stock_i = int(buy_stock_i) + qty_f
 		M1bProbe1801.on_trip_depart(
 			String(tid),
 			String(sid),
@@ -1416,7 +1472,9 @@ func _evaluate_and_maybe_sail(
 			"",
 			"",
 			"",
-			String(acct)
+			String(acct),
+			buy_stock_i,
+			"int"
 		)
 	_queue_signal("trader_plan_set", [tid, sid, new_plan])
 	_record_season_sail(from_port, good_f, qty_f, int(best["daily_profit_li"]))

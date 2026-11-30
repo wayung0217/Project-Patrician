@@ -631,6 +631,26 @@ static func _rebuild(day: int) -> void:
 			M1bProbe1801.on_week_listings(
 				day, p_s, exportable_n, cands.size(), keep.size(), visit_len, board_rows
 			)
+			## 17-102 P2: F2 per-listing Q/k/claimed (+ F4 in-transit) — record-only.
+			for it2 in keep:
+				var d2: String = String(it2.get("dest", ""))
+				var g2: String = String(it2.get("good", ""))
+				var band2: int = int(it2.get("band", it2.get("sev", 0)))
+				if M1bTf1802.f2():
+					var need0: int = M1bTf1802.need_ships(band2)
+					var itin: int = M1bTf1802.in_transit_ships(P, StringName(d2), StringName(g2))
+					if itin > 0:
+						M1bProbe1801.note_f4_need_sub(itin)
+					var need1: int = need0 - itin
+					var k2: int = M1bTf1802.supplier_k(P, StringName(g2), age_max())
+					var q2: int = M1bTf1802.share_cap(P, StringName(d2), StringName(g2), band2, age_max())
+					M1bProbe1801.on_f2_listing(
+						day, p_s, d2, g2, band2, need0, k2, q2, itin, need1
+					)
+				else:
+					M1bProbe1801.on_f2_listing(
+						day, p_s, d2, g2, band2, "缺", "缺", "缺", "缺", "缺"
+					)
 
 
 static func _note_docks(day: int) -> void:

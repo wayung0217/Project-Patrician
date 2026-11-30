@@ -1,8 +1,8 @@
 class_name M1bProbe1801
 extends RefCounted
-## 17-101 Lane P record-only probe. Gated by env M1B_PROBE_1801=1.
-## unset/0＝off — early return only; must not change decisions／RNG／product CSVs (P0).
-## Outputs under M1B_PROBE_1801_OUT: p-trips／p-shipdays／p-cash／p-listings／p-arrivals／p-pop.
+## 17-101／17-102 P2 record-only probe. Gated by env M1B_PROBE_1801=1.
+## unset/0＝off — early return only; must not change decisions／RNG／product CSVs (H3).
+## Outputs under M1B_PROBE_1801_OUT: p-trips／p-shipdays／p-cash／p-listings／p-arrivals／p-pop／p-f2／p-f4.
 
 
 const ENV_FLAG := "M1B_PROBE_1801"
@@ -62,6 +62,16 @@ static var _shipday_lines: Array = []
 static var _cash_lines: Array = []
 static var _arrival_lines: Array = []
 
+## 17-102 P2: F2 per-listing (week|origin|dest|good → meta)
+static var _f2_meta: Dictionary = {}
+## week|origin|dest|good → claimed ship count this week
+static var _f2_claims: Dictionary = {}
+static var _f2_lines: Array = []
+
+## 17-102 P2: F4 counters (season → {msgs, need_sub, publish})
+static var _f4_season: Dictionary = {}
+static var _f4_lines: Array = []
+
 static var _cur_week: int = -1
 static var _gaps: Array = []
 
@@ -101,6 +111,11 @@ static func reset() -> void:
 	_shipday_lines.clear()
 	_cash_lines.clear()
 	_arrival_lines.clear()
+	_f2_meta.clear()
+	_f2_claims.clear()
+	_f2_lines.clear()
+	_f4_season.clear()
+	_f4_lines.clear()
 	_cur_week = -1
 	_gaps.clear()
 
@@ -115,7 +130,10 @@ static func begin_from_env() -> void:
 		"p-arrivals shortfall_poor/citizen/rich: DemandModel.demand_unmet is aggregate only — class columns=缺"
 	)
 	_gaps.append(
-		"p-pop class_up/class_down: no dedicated counter; pf2–pf5 are PF flows — columns=缺"
+		"p-pop class_up/class_down: no dedicated counter beyond PF — columns=缺"
+	)
+	_gaps.append(
+		"p-pop pf2–pf5: PopulationModel.season_flow_counts actual class mobility (up1/up2/dn2/dn1)"
 	)
 
 
@@ -129,11 +147,13 @@ static func finish() -> void:
 	_seal_shipdays(_season_now())
 	_seal_cash(_season_now())
 	_seal_arrivals(_season_now())
+	_seal_f4(_season_now())
 	_flush_listings()
+	_flush_f2()
 	_disconnect_signals()
 	print(
 		(
-			"PROBE_1801: writing trips=%d shipdays=%d cash=%d listings=%d arrivals=%d pop=%d"
+			"PROBE_1801: writing trips=%d shipdays=%d cash=%d listings=%d arrivals=%d pop=%d f2=%d f4=%d"
 			% [
 				_trip_lines.size(),
 				_shipday_lines.size(),
@@ -141,6 +161,8 @@ static func finish() -> void:
 				_listing_lines.size(),
 				_arrival_lines.size(),
 				_pop_lines.size(),
+				_f2_lines.size(),
+				_f4_lines.size(),
 			]
 		)
 	)
@@ -157,6 +179,8 @@ static func finish() -> void:
 	_write_text(abs_dir.path_join("p-listings.csv"), _fmt_listings())
 	_write_text(abs_dir.path_join("p-arrivals.csv"), _fmt_arrivals())
 	_write_text(abs_dir.path_join("p-pop.csv"), _fmt_pop())
+	_write_text(abs_dir.path_join("p-f2.csv"), _fmt_f2())
+	_write_text(abs_dir.path_join("p-f4.csv"), _fmt_f4())
 	_write_text(abs_dir.path_join("p-gaps.txt"), "p-gaps.txt\n" + "\n".join(_gaps) + "\n")
 	print("PROBE_1801: wrote under %s" % abs_dir)
 
@@ -190,6 +214,9 @@ static func on_daily_step_begin(day: int) -> void:
 				row["sail_days"] = int(row["sail_days"]) + 1
 			elif st == Ship.STATE_DOCKED:
 				row["dock_days"] = int(row["dock_days"]) + 1
+			## Cargo-days: open trip or any hold qty > 0.
+			if _open_trips.has(sid) or _hold_has_cargo(sid, acct):
+				row["cargo_days"] = int(row.get("cargo_days", 0)) + 1
 
 
 static func on_daily_step_end(_day: int) -> void:
@@ -212,6 +239,7 @@ static func on_season_end(season_index: int) -> void:
 	_seal_shipdays(season_index)
 	_seal_cash(season_index)
 	_seal_arrivals(season_index)
+	_seal_f4(season_index)
 	_record_pop(season_index)
 	## Prepare next season cash open from current balances.
 	_cash_open_snap.clear()
@@ -242,6 +270,7 @@ static func on_week_listings(
 	## New week → flush prior week listing rows (claims finalized).
 	if _cur_week >= 0 and week != _cur_week:
 		_flush_listings()
+		_flush_f2()
 	_cur_week = week
 	for br in board_rows:
 		var d: Dictionary = br
@@ -263,12 +292,14 @@ static func on_week_listings(
 	}
 
 
-static func on_claim(origin: String, _dest: String, _good: String, day: int) -> void:
+static func on_claim(origin: String, dest: String, good: String, day: int) -> void:
 	if not is_active():
 		return
 	var week: int = _week_of(day)
 	var key := "%d|%s" % [week, origin]
 	_week_claims[key] = int(_week_claims.get(key, 0)) + 1
+	var fk := "%d|%s|%s|%s" % [week, origin, dest, good]
+	_f2_claims[fk] = int(_f2_claims.get(fk, 0)) + 1
 
 
 static func on_claim_full_skip(origin: String, day: int) -> void:
@@ -277,6 +308,64 @@ static func on_claim_full_skip(origin: String, day: int) -> void:
 	var week: int = _week_of(day)
 	var key := "%d|%s" % [week, origin]
 	_week_full_skips[key] = int(_week_full_skips.get(key, 0)) + 1
+
+
+static func on_f2_listing(
+	day: int,
+	origin: String,
+	dest: String,
+	good: String,
+	band: Variant,
+	need: Variant,
+	k: Variant,
+	q_share: Variant,
+	in_transit: Variant,
+	need_after: Variant
+) -> void:
+	## 17-102 P2: per kept listing at rebuild (F2 fields; 缺 when F2 off).
+	if not is_active():
+		return
+	var week: int = _week_of(day)
+	if _cur_week >= 0 and week != _cur_week:
+		_flush_f2()
+	var fk := "%d|%s|%s|%s" % [week, origin, dest, good]
+	_f2_meta[fk] = {
+		"week": week,
+		"day": day,
+		"origin": origin,
+		"dest": dest,
+		"good": good,
+		"band": band,
+		"need": need,
+		"k": k,
+		"Q": q_share,
+		"in_transit": in_transit,
+		"need_after": need_after,
+	}
+
+
+static func note_f4_outbound_msg() -> void:
+	## One F4 outbound record at depart (message count).
+	if not is_active():
+		return
+	var row: Dictionary = _f4_row(_season_now())
+	row["msgs"] = int(row["msgs"]) + 1
+
+
+static func note_f4_need_sub(n: int) -> void:
+	## Ships subtracted from need via in_transit at listing rebuild／share.
+	if not is_active() or n <= 0:
+		return
+	var row: Dictionary = _f4_row(_season_now())
+	row["need_sub"] = int(row["need_sub"]) + n
+
+
+static func note_f4_publish(n: int) -> void:
+	## Carried outbound records published at arrival port.
+	if not is_active() or n <= 0:
+		return
+	var row: Dictionary = _f4_row(_season_now())
+	row["publish"] = int(row["publish"]) + n
 
 
 static func note_idle(tid: String, sid: String, cause: String) -> void:
@@ -291,6 +380,73 @@ static func note_sailed(sid: String) -> void:
 	if not is_active():
 		return
 	_sailed_today[sid] = true
+
+
+static func note_reroute(tid: String, sid: String, acct: String) -> void:
+	## F6 reroute event — bump ship×season counter.
+	if not is_active():
+		return
+	var row: Dictionary = _shipday_row(sid, tid, acct)
+	row["reroute_count"] = int(row.get("reroute_count", 0)) + 1
+
+
+static func on_reroute_leg(
+	sid: String,
+	from_port: String,
+	to_port: String,
+	day: int,
+	qty: int,
+	tid: String = "",
+	good_id: String = "",
+	acct: String = "",
+	ship_type: String = "",
+	hold_cap: int = 0
+) -> void:
+	## F6: retarget open trip without closing (no sell) OR after partial already closed.
+	if not is_active():
+		return
+	if _open_trips.has(sid):
+		var t: Dictionary = _open_trips[sid]
+		t["to_port"] = to_port
+		t["from_port"] = from_port
+		t["depart_day"] = day
+		t["qty"] = qty
+		if good_id != "":
+			t["good_id"] = good_id
+		t["source"] = "F6"
+		t["tf_kind"] = "reroute_dump"
+		t["reroute_legs"] = int(t.get("reroute_legs", 0)) + 1
+		t["board_mid"] = ""
+		t["board_band"] = ""
+		t["board_age"] = ""
+		return
+	## Partial-sell path already closed stub — open a cargo-only leg.
+	_open_trips[sid] = {
+		"trader_id": tid,
+		"ship_id": sid,
+		"ship_type": ship_type,
+		"hold_cap": hold_cap,
+		"depart_day": day,
+		"from_port": from_port,
+		"to_port": to_port,
+		"good_id": good_id,
+		"qty": qty,
+		"buy_total_li": 0,
+		"buy_avg_li": 0.0,
+		"band_before": "",
+		"band_after": "",
+		"source": "F6",
+		"board_mid": "",
+		"board_band": "",
+		"board_age": "",
+		"acct": acct,
+		"buy_stock": "",
+		"tf_kind": "reroute_dump",
+		"reroute_legs": 1,
+		"wage_li": 0,
+		"repair_li": 0,
+		"other_fee_li": 0,
+	}
 
 
 static func on_trip_depart(
@@ -311,7 +467,9 @@ static func on_trip_depart(
 	board_mid: Variant,
 	board_band: Variant,
 	board_age: Variant,
-	acct: String
+	acct: String,
+	buy_stock: Variant = "",
+	tf_kind: String = ""
 ) -> void:
 	if not is_active():
 		return
@@ -335,6 +493,9 @@ static func on_trip_depart(
 		"board_band": board_band,
 		"board_age": board_age,
 		"acct": acct,
+		"buy_stock": buy_stock,
+		"tf_kind": tf_kind,
+		"reroute_legs": 0,
 		"wage_li": 0,
 		"repair_li": 0,
 		"other_fee_li": 0,
@@ -345,11 +506,13 @@ static func on_trip_arrive_sell(
 	sid: String,
 	arrive_day: int,
 	sell_mid: Variant,
-	sell_band: Variant,
+	sell_band_post: Variant,
 	sell_qty: int,
 	sell_total_li: int,
 	unsold_qty: int,
-	unsold_disp: String
+	unsold_disp: String,
+	sell_band_pre: Variant = "",
+	sell_stock: Variant = ""
 ) -> void:
 	if not is_active():
 		return
@@ -357,6 +520,9 @@ static func on_trip_arrive_sell(
 		return
 	var t: Dictionary = _open_trips[sid]
 	_open_trips.erase(sid)
+	var cargo_days: int = int(arrive_day) - int(t.get("depart_day", arrive_day))
+	if cargo_days < 0:
+		cargo_days = 0
 	_trip_lines.append(
 		_csv_join(
 			[
@@ -379,7 +545,8 @@ static func on_trip_arrive_sell(
 				t["board_age"],
 				arrive_day,
 				sell_mid,
-				sell_band,
+				sell_band_pre,
+				sell_band_post,
 				sell_qty,
 				sell_total_li,
 				unsold_qty,
@@ -387,9 +554,23 @@ static func on_trip_arrive_sell(
 				t["wage_li"],
 				t["repair_li"],
 				t["other_fee_li"],
+				t.get("buy_stock", ""),
+				sell_stock,
+				cargo_days,
+				t.get("tf_kind", ""),
+				t.get("reroute_legs", 0),
 			]
 		)
 	)
+
+
+static func market_stock(port: String, good: String) -> Variant:
+	## Read-only MARKET qty; probe ON only.
+	if not is_active():
+		return ""
+	if not GoodsLedger.is_loaded():
+		return ""
+	return GoodsLedger.get_qty(GoodsLedger.make_market(port), StringName(good))
 
 
 static func lookup_board(origin: String, dest: String, good: String) -> Dictionary:
@@ -561,6 +742,8 @@ static func _shipday_row(sid: String, tid: String, acct: String) -> Dictionary:
 			"acct": acct,
 			"sail_days": 0,
 			"dock_days": 0,
+			"cargo_days": 0,
+			"reroute_count": 0,
 			"idle_无掛單": 0,
 			"idle_掛單皆額滿": 0,
 			"idle_本港無可出口貨": 0,
@@ -577,6 +760,24 @@ static func _shipday_row(sid: String, tid: String, acct: String) -> Dictionary:
 		if acct != "" and String(r.get("acct", "")) == "":
 			r["acct"] = acct
 	return _shipday[sid]
+
+
+static func _hold_has_cargo(sid: String, acct: String) -> bool:
+	if not GoodsLedger.is_loaded() or not GoodCatalog.is_loaded():
+		return false
+	if acct.is_empty():
+		return false
+	var hold_dict: Dictionary = GoodsLedger.make_hold(sid, acct)
+	for g in GoodCatalog.all_ids():
+		if GoodsLedger.get_qty(hold_dict, g) > 0:
+			return true
+	return false
+
+
+static func _f4_row(season: int) -> Dictionary:
+	if not _f4_season.has(season):
+		_f4_season[season] = {"season": season, "msgs": 0, "need_sub": 0, "publish": 0}
+	return _f4_season[season]
 
 
 static func _bump_cause(row: Dictionary, cause: String) -> void:
@@ -663,6 +864,8 @@ static func _seal_shipdays(season_index: int) -> void:
 					r.get("ship_id", ""),
 					r.get("sail_days", 0),
 					r.get("dock_days", 0),
+					r.get("cargo_days", 0),
+					r.get("reroute_count", 0),
 					r.get("idle_无掛單", 0),
 					r.get("idle_掛單皆額滿", 0),
 					r.get("idle_本港無可出口貨", 0),
@@ -675,6 +878,17 @@ static func _seal_shipdays(season_index: int) -> void:
 			)
 		)
 	_shipday.clear()
+
+
+static func _seal_f4(season_index: int) -> void:
+	if not _f4_season.has(season_index):
+		_f4_lines.append(_csv_join([season_index, 0, 0, 0]))
+		return
+	var r: Dictionary = _f4_season[season_index]
+	_f4_lines.append(
+		_csv_join([season_index, r.get("msgs", 0), r.get("need_sub", 0), r.get("publish", 0)])
+	)
+	_f4_season.erase(season_index)
 
 
 static func _seal_cash(season_index: int) -> void:
@@ -808,8 +1022,10 @@ static func _fmt_trips() -> String:
 		"p-trips.csv\n"
 		+ "trader_id,ship_id,ship_type,hold_cap,depart_day,from_port,to_port,good_id,qty,"
 		+ "buy_total_li,buy_avg_li,band_before,band_after,source,"
-		+ "board_mid,board_band,board_age,arrive_day,sell_mid,sell_band,sell_qty,sell_total_li,"
-		+ "unsold_qty,unsold_disposition,wage_li,repair_li,other_fee_li\n"
+		+ "board_mid,board_band,board_age,arrive_day,sell_mid,sell_band_pre,sell_band_post,"
+		+ "sell_qty,sell_total_li,"
+		+ "unsold_qty,unsold_disposition,wage_li,repair_li,other_fee_li,"
+		+ "buy_stock,sell_stock,cargo_days,tf_kind,reroute_legs\n"
 	)
 	return h + "\n".join(_trip_lines) + ("\n" if not _trip_lines.is_empty() else "")
 
@@ -817,7 +1033,7 @@ static func _fmt_trips() -> String:
 static func _fmt_shipdays() -> String:
 	var h := (
 		"p-shipdays.csv\n"
-		+ "season_index,trader_id,ship_id,sail_days,dock_days,"
+		+ "season_index,trader_id,ship_id,sail_days,dock_days,cargo_days,reroute_count,"
 		+ "idle_无掛單,idle_掛單皆額滿,idle_本港無可出口貨,idle_量<1,"
 		+ "idle_吃水或進港不可,idle_可交易不可,idle_探訪上限,idle_其他\n"
 	)
@@ -888,6 +1104,49 @@ static func _fmt_pop() -> String:
 		+ "pf1,pf2,pf3,pf4,pf5,pf6,class_up,class_down\n"
 	)
 	return h + "\n".join(_pop_lines) + ("\n" if not _pop_lines.is_empty() else "")
+
+
+static func _flush_f2() -> void:
+	var keys: Array = _f2_meta.keys()
+	keys.sort()
+	for fk in keys:
+		var m: Dictionary = _f2_meta[fk]
+		var claimed: int = int(_f2_claims.get(fk, 0))
+		_f2_lines.append(
+			_csv_join(
+				[
+					m.get("week", ""),
+					m.get("day", ""),
+					m.get("origin", ""),
+					m.get("dest", ""),
+					m.get("good", ""),
+					m.get("band", ""),
+					m.get("need", ""),
+					m.get("k", ""),
+					m.get("Q", ""),
+					claimed,
+					m.get("in_transit", ""),
+					m.get("need_after", ""),
+				]
+			)
+		)
+	_f2_meta.clear()
+	_f2_claims.clear()
+
+
+static func _fmt_f2() -> String:
+	var h := (
+		"p-f2.csv\n"
+		+ "week_index,day,origin,dest,good,band,need,k,Q,claimed,in_transit,need_after\n"
+	)
+	if _f2_lines.is_empty():
+		return h + "缺,,,,,,,,,,,F2 off或無掛單\n"
+	return h + "\n".join(_f2_lines) + "\n"
+
+
+static func _fmt_f4() -> String:
+	var h := "p-f4.csv\n" + "season_index,outbound_msgs,need_subtracted,publish_msgs\n"
+	return h + "\n".join(_f4_lines) + ("\n" if not _f4_lines.is_empty() else "")
 
 
 static func _write_text(path: String, body: String) -> void:

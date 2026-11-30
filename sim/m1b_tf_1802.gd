@@ -455,13 +455,14 @@ static func _hand_carry_to_docked(origin: StringName, day: int) -> void:
 			_carry[String(sid_v)] = snap.duplicate(true)
 
 
-static func on_ship_arrive_publish(ship_id: StringName, port: StringName, day: int) -> void:
+static func on_ship_arrive_publish(ship_id: StringName, port: StringName, day: int) -> int:
 	## F4: deliver carried outbound into arrival port board (receiver view).
+	## Returns published record count (0 if none) — probe may record; no decision change.
 	if not f4():
-		return
+		return 0
 	var sid := String(ship_id)
 	if not _carry.has(sid):
-		return
+		return 0
 	var bag: Array = _carry[sid]
 	_carry.erase(sid)
 	var p := String(port)
@@ -474,6 +475,7 @@ static func on_ship_arrive_publish(ship_id: StringName, port: StringName, day: i
 		rec["published_day"] = day
 		bucket.append(rec)
 	_expire_outbound(day)
+	return bag.size()
 
 
 static func in_transit_ships(at_port: StringName, dest: StringName, good: StringName) -> int:
