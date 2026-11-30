@@ -14,3 +14,6 @@ INT_TREE=ad2b684e9ab705f19c1670b68259dcfbd1196397
 KEEP_exp-1797-rule=yes
 BASE_PAIRED_TIP_T2=b04930fd7ff06c5b28c4ad7be314f82e6480ec0e
 NOTE=append -2 files; T1 preserved; orphan_sha=first content; tip=HEAD
+
+=== ls-remote after T2 ===
+66d11431c05faa3b8a09a4404438e2bebc8eae59	refs/heads/review/overnight-17-97-RULE
