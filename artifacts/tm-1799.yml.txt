@@ -1,0 +1,298 @@
+tm-1799.yml
+# 17-99 Lane TM: same-job interleaved timing INT(off) vs TF arm C / arm A.
+# Branch tm-1799 (temp; no PR; delete after pack). max-parallel 1.
+# Paths filter → this file only. No secrets. No force-push.
+# Product pins: INT=origin/int-1797 tree ad2b684e; TF=origin/exp-1799-tf.
+# Job1: M1B_TF_1799 unset (int) vs M1B_TF_1799=C (tf) ×3
+# Job2: M1B_TF_1799 unset (int) vs M1B_TF_1799=A (tf) ×3
+name: M1b-Tm-1799
+
+on:
+  push:
+    branches:
+      - tm-1799
+    paths:
+      - ".github/workflows/tm-1799.yml"
+
+concurrency:
+  group: tm-1799-single
+  cancel-in-progress: false
+
+jobs:
+  tm-timing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - arm: C
+            out_slug: arm-c
+            artifact: m1b-tm-1799-arm-c
+          - arm: A
+            out_slug: arm-a
+            artifact: m1b-tm-1799-arm-a
+    env:
+      LANE: TM
+      INT_TREE_SHA: ad2b684e9ab705f19c1670b68259dcfbd1196397
+      TF_ARM: ${{ matrix.arm }}
+    steps:
+      - name: Checkout tm-1799 (full history)
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Fetch product refs
+        run: |
+          set -euo pipefail
+          git fetch origin int-1797 exp-1799-tf
+          INT_TREE=$(git rev-parse origin/int-1797^{tree})
+          echo "origin_int_tree=$INT_TREE"
+          test "$INT_TREE" = "$INT_TREE_SHA"
+          echo "tf_tip=$(git rev-parse origin/exp-1799-tf)"
+          echo "tf_tree=$(git rev-parse origin/exp-1799-tf^{tree})"
+
+      - name: Download Godot 4.7.2-stable
+        run: |
+          set -euo pipefail
+          curl -fsSL -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          chmod +x Godot_v4.7.2-stable_linux.x86_64
+          mv Godot_v4.7.2-stable_linux.x86_64 godot
+          ./godot --version
+
+      - name: Interleaved INT(off) vs TF arm ${{ matrix.arm }}
+        run: |
+          set -euo pipefail
+          GODOT="$(pwd)/godot"
+          OUT="out/m1b_tm/${{ matrix.out_slug }}"
+          mkdir -p "$OUT"
+          {
+            echo "=== lscpu START ==="
+            echo "utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "os=$(uname -s) $(uname -r) $(uname -m)"
+            echo "nproc=$(nproc)"
+            echo "cpu_model=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')"
+            echo "tf_arm=$TF_ARM"
+            free -h || true
+            lscpu || true
+          } | tee "$OUT/lscpu_start.txt"
+          INT_SHA=$(git rev-parse origin/int-1797)
+          TF_SHA=$(git rev-parse origin/exp-1799-tf)
+          echo "INT_SHA=$INT_SHA" | tee "$OUT/shas.txt"
+          echo "TF_SHA=$TF_SHA" | tee -a "$OUT/shas.txt"
+          echo "INT_TREE=$(git rev-parse origin/int-1797^{tree})" | tee -a "$OUT/shas.txt"
+          echo "TF_TREE=$(git rev-parse origin/exp-1799-tf^{tree})" | tee -a "$OUT/shas.txt"
+          echo "TF_ARM=$TF_ARM" | tee -a "$OUT/shas.txt"
+          git worktree add --detach "$RUNNER_TEMP/wt-int" "$INT_SHA"
+          git worktree add --detach "$RUNNER_TEMP/wt-tf" "$TF_SHA"
+          "$GODOT" --headless --path "$RUNNER_TEMP/wt-int" --import
+          "$GODOT" --headless --path "$RUNNER_TEMP/wt-tf" --import
+          mkdir -p "$OUT/_scenarios"
+          python3 "$RUNNER_TEMP/wt-int/tools/m1b_prepare_scenario.py" \
+            --group Za_G0_A0 --repo "$RUNNER_TEMP/wt-int" \
+            --out "$OUT/_scenarios/Za_G0_A0_d90_s1.json"
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("out/m1b_tm/${{ matrix.out_slug }}/_scenarios/Za_G0_A0_d90_s1.json")
+          obj = json.loads(p.read_text(encoding="utf-8"))
+          obj["seeds"] = [1]
+          p.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          assert obj.get("scenario_id") == "Za_G0_A0"
+          print("scenario_ok", obj["seeds"])
+          PY
+          cp "$OUT/_scenarios/Za_G0_A0_d90_s1.json" "$OUT/scenario.json"
+          SCEN="$(pwd)/$OUT/_scenarios/Za_G0_A0_d90_s1.json"
+          CPU=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')
+          : > "$OUT/run_index.txt"
+          # COMMAND原文（沿用 17-97 VER / 17-93 T 交錯法）:
+          # for r in 1 2 3; do run_one int; run_one tf; done
+          # each: godot --headless --path <wt> -s res://sim/sim_runner.gd -- \
+          #   --scenario <Za_G0_A0_d90_s1.json> --inline --season-progress --day-progress --days 90 --out-dir <outdir>
+          # INT: M1B_TF_1799 unset; TF: M1B_TF_1799=$TF_ARM
+          run_one() {
+            local label="$1"
+            local wtdir="$2"
+            local round="$3"
+            local outdir="$OUT/${label}_r${round}"
+            mkdir -p "$outdir"
+            local commit
+            commit=$(git -C "$wtdir" rev-parse HEAD)
+            echo "$commit" > "$outdir/commit_sha.txt"
+            {
+              echo "label=$label"
+              echo "round=$round"
+              echo "commit=$commit"
+              echo "cpu_model=$CPU"
+              echo "days=90"
+              echo "seed=1"
+              echo "tf_arm=$TF_ARM"
+              if [[ "$label" == "int" ]]; then
+                echo "M1B_TF_1799=unset"
+              else
+                echo "M1B_TF_1799=$TF_ARM"
+              fi
+            } > "$outdir/meta.txt"
+            cp "$SCEN" "$outdir/scenario.json"
+            local start_epoch end_epoch
+            start_epoch=$(date -u +%s)
+            echo "START utc=$(date -u -d "@${start_epoch}" +%Y-%m-%dT%H:%M:%SZ) epoch=${start_epoch} label=${label} round=${round} commit=${commit}" \
+              | tee "$outdir/progress_timed.txt"
+            set +e
+            if [[ "$label" == "int" ]]; then
+              env -u M1B_TF_1799 \
+                "$GODOT" --headless --path "$wtdir" -s res://sim/sim_runner.gd -- \
+                  --scenario "$SCEN" --inline --season-progress --day-progress --days 90 \
+                  --out-dir "$(pwd)/$outdir" \
+                  2>&1 | while IFS= read -r l; do
+                      printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$l"
+                    done | tee -a "$outdir/progress_timed.txt"
+            else
+              M1B_TF_1799="$TF_ARM" \
+                "$GODOT" --headless --path "$wtdir" -s res://sim/sim_runner.gd -- \
+                  --scenario "$SCEN" --inline --season-progress --day-progress --days 90 \
+                  --out-dir "$(pwd)/$outdir" \
+                  2>&1 | while IFS= read -r l; do
+                      printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$l"
+                    done | tee -a "$outdir/progress_timed.txt"
+            fi
+            local rc=${PIPESTATUS[0]}
+            set -e
+            end_epoch=$(date -u +%s)
+            {
+              echo "exit_code=$rc"
+              echo "start_epoch=$start_epoch"
+              echo "end_epoch=$end_epoch"
+              echo "wall_s=$((end_epoch - start_epoch))"
+              echo "cpu_model=$CPU"
+              echo "commit=$commit"
+              echo "label=$label"
+              echo "round=$round"
+              echo "tf_arm=$TF_ARM"
+            } | tee "$outdir/timing.txt"
+            echo "${label}_r${round} exit=$rc wall_s=$((end_epoch - start_epoch)) commit=$commit" \
+              | tee -a "$OUT/run_index.txt"
+            test "$rc" -eq 0
+            test -f "$outdir/summary.csv"
+          }
+          for r in 1 2 3; do
+            run_one int "$RUNNER_TEMP/wt-int" "$r"
+            run_one tf  "$RUNNER_TEMP/wt-tf"  "$r"
+          done
+          {
+            echo "=== lscpu END ==="
+            echo "utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            lscpu || true
+          } | tee "$OUT/lscpu_end.txt"
+          python3 - <<'PY'
+          from __future__ import annotations
+          import csv, re
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          ROOT = Path("out/m1b_tm/${{ matrix.out_slug }}")
+          ARM = "${{ matrix.arm }}"
+          DAY_RE = re.compile(
+              r"^(?P<ts>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)\s+DAY_PROGRESS day=(?P<day>\d+) total=(?P<total>\d+)\s*$"
+          )
+          START_RE = re.compile(
+              r"^START utc=(?P<ts>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z) epoch=(?P<epoch>\d+)"
+          )
+
+          def parse_ts(ts: str) -> int:
+              return int(datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp())
+
+          def strip_elapsed_ms(summary_path: Path) -> bytes:
+              text = summary_path.read_text(encoding="utf-8")
+              rows = list(csv.reader(text.splitlines()))
+              if not rows:
+                  return b""
+              header = rows[0]
+              if "elapsed_ms" in header:
+                  idx = header.index("elapsed_ms")
+                  header = [c for i, c in enumerate(header) if i != idx]
+                  body = [[c for i, c in enumerate(row) if i != idx] for row in rows[1:]]
+              else:
+                  body = rows[1:]
+              out_lines = [",".join(header)] + [",".join(r) for r in body]
+              return ("\n".join(out_lines) + "\n").encode("utf-8")
+
+          rows_out = []
+          for r in (1, 2, 3):
+              for label in ("int", "tf"):
+                  d = ROOT / f"{label}_r{r}"
+                  pt = (d / "progress_timed.txt").read_text(encoding="utf-8", errors="replace").splitlines()
+                  start_epoch = None
+                  day_epoch = {}
+                  for line in pt:
+                      m = START_RE.match(line)
+                      if m:
+                          start_epoch = int(m.group("epoch"))
+                          continue
+                      m = DAY_RE.match(line)
+                      if m:
+                          day_epoch[int(m.group("day"))] = parse_ts(m.group("ts"))
+                  if start_epoch is None or 1 not in day_epoch or 27 not in day_epoch or 90 not in day_epoch:
+                      raise SystemExit(f"missing stamps {d} have={sorted(day_epoch)[:5]}")
+                  s_2_27 = day_epoch[27] - day_epoch[1]
+                  s_28_90 = day_epoch[90] - day_epoch[27]
+                  avg_2_27 = s_2_27 / 26
+                  avg_28_90 = s_28_90 / 63
+                  s_full = day_epoch[90] - start_epoch
+                  commit = (d / "commit_sha.txt").read_text().strip()
+                  stripped = strip_elapsed_ms(d / "summary.csv")
+                  (d / "summary_no_elapsed.csv").write_bytes(stripped)
+                  rows_out.append({
+                      "arm": ARM, "label": label, "round": r, "commit": commit,
+                      "s_2_27": s_2_27, "s_28_90": s_28_90, "s_full": s_full,
+                      "avg_2_27": avg_2_27, "avg_28_90": avg_28_90,
+                      "n_day_stamps": len(day_epoch),
+                  })
+                  day_lines = ["day\tepoch\tcum_s_from_start\n"]
+                  for day in sorted(day_epoch):
+                      day_lines.append(f"{day}\t{day_epoch[day]}\t{day_epoch[day]-start_epoch}\n")
+                  (d / "day_epochs.txt").write_text("".join(day_lines), encoding="utf-8")
+
+          lines = [
+              "arm,label,round,commit,s_2_27,s_28_90,s_full,avg_2_27,avg_28_90,n_day_stamps\n"
+          ]
+          for row in rows_out:
+              lines.append(
+                  f"{row['arm']},{row['label']},{row['round']},{row['commit']},"
+                  f"{row['s_2_27']},{row['s_28_90']},{row['s_full']},"
+                  f"{row['avg_2_27']:.6f},{row['avg_28_90']:.6f},{row['n_day_stamps']}\n"
+              )
+
+          def mean(label, key):
+              vals = [x[key] for x in rows_out if x["label"] == label]
+              return sum(vals) / len(vals)
+          mi27, mt27 = mean("int", "avg_2_27"), mean("tf", "avg_2_27")
+          mi28, mt28 = mean("int", "avg_28_90"), mean("tf", "avg_28_90")
+          pct27 = (mt27 - mi27) / mi27 * 100.0 if mi27 else float("nan")
+          pct28 = (mt28 - mi28) / mi28 * 100.0 if mi28 else float("nan")
+          lines.append("\n")
+          lines.append(f"arm,{ARM}\n")
+          lines.append(f"mean_int_avg_2_27,{mi27:.6f}\n")
+          lines.append(f"mean_tf_avg_2_27,{mt27:.6f}\n")
+          lines.append(f"pct_change_tf_vs_int_avg_2_27,{pct27:.6f}\n")
+          lines.append(f"mean_int_avg_28_90,{mi28:.6f}\n")
+          lines.append(f"mean_tf_avg_28_90,{mt28:.6f}\n")
+          lines.append(f"pct_change_tf_vs_int_avg_28_90,{pct28:.6f}\n")
+          (ROOT / "tm-timing-job.csv").write_text("".join(lines), encoding="utf-8")
+          print("TM_ANALYZE_OK", ARM)
+          print("".join(lines))
+          PY
+          echo "TM_DONE arm=$TF_ARM"
+          cat "$OUT/run_index.txt"
+          cat "$OUT/tm-timing-job.csv"
+
+      - name: Upload artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.artifact }}
+          path: out/m1b_tm/${{ matrix.out_slug }}
+          if-no-files-found: warn

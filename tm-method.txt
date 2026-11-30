@@ -1,0 +1,57 @@
+tm-method.txt
+LANE=TM
+ASOF_NOTE=method fixed before CI results; numbers filled from own artifacts only
+PACK=17-99
+BRANCH=tm-1799
+MAX_PARALLEL=1
+INT_PIN=ed088d1b1fe96e2c312a8b4ece9bbdc1b8268da7
+INT_TREE=ad2b684e9ab705f19c1670b68259dcfbd1196397
+TF_BRANCH=exp-1799-tf
+ENV_OFF=M1B_TF_1799 unset (int-1797 worktree)
+ENV_ARM=M1B_TF_1799=C|A on exp-1799-tf worktree
+SCENARIO=Za_G0_A0 seed=1 --days 90
+
+=== strip elapsed_ms (verbatim; compare-only, not used for timing) ===
+METHOD_NAME=summary_csv_sans_elapsed_ms
+STEPS=
+1. Read summary.csv as UTF-8 text.
+2. Parse with Python csv.reader (splitlines).
+3. If header contains column name "elapsed_ms", let idx = that column index.
+4. Drop column idx from header and from every data row.
+5. Re-join rows with comma; write bytes = ("\n".join(lines) + "\n").encode("utf-8").
+6. sha256 = hashlib.sha256(those_bytes).hexdigest()
+7. Timing / progress / lscpu / sim_runner.log / runner_specs.txt are excluded from compare set.
+
+=== Same-job interleaved (17-97 VER / 17-93 T method), COMMAND原文 ===
+  for r in 1 2 3; do
+    run_one int "$WT_INT" "$r"
+    run_one tf  "$WT_TF"  "$r"
+  done
+  # each run_one:
+  # INT: M1B_TF_1799 unset
+  # TF:  M1B_TF_1799=<ARM>  (job1 C, job2 A)
+  godot --headless --path <wt> -s res://sim/sim_runner.gd -- \
+    --scenario <Za_G0_A0_d90_s1.json> --inline --season-progress --day-progress --days 90 \
+    --out-dir <outdir>
+SEG_2_27 = epoch(DAY_PROGRESS day=27) - epoch(DAY_PROGRESS day=1)
+SEG_28_90 = epoch(DAY_PROGRESS day=90) - epoch(DAY_PROGRESS day=27)
+avg_2_27 = SEG_2_27 / 26
+avg_28_90 = SEG_28_90 / 63
+pct_change = (mean_tf - mean_int) / mean_int * 100
+NOTE=do not cross-job/CPU compare
+
+=== Jobs ===
+JOB1=arm C: int-1797 (off) vs exp-1799-tf M1B_TF_1799=C ×3 interleaved
+JOB2=arm A: int-1797 (off) vs exp-1799-tf M1B_TF_1799=A ×3 interleaved
+WORKFLOW=.github/workflows/tm-1799.yml
+WORKFLOW_SHA=04877bbb01e370f3f6ddc0d059e8d341fd31eefa
+TF_C6_GATE_RUN=46347433622
+TF_C6=PASS
+TM_CI_RUN=46349051399
+URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46349051399
+CI_CONCLUSION=success
+CI_CHECKS=2/2
+CPU_ARM_C=AMD EPYC 7763 64-Core Processor
+CPU_ARM_A=AMD EPYC 9V74 80-Core Processor
+TF_SHA_ARM_C=6be4d6dd3ba133c75adae9c8d545591028f4209f
+TF_SHA_ARM_A=a51fcf38c9decedb804e913665c744eeb5ee8be4
