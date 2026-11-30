@@ -1,0 +1,38 @@
+p2-method.txt
+PACK=17-102
+LANE=P2
+BRANCH=exp-1802-tf2
+ENV=M1B_PROBE_1801=1 (unset=off; record-only)
+OUT=M1B_PROBE_1801_OUT
+H3=all-off vs a9524fa arm C + probe ON vs OFF (strip seed/elapsed)
+
+## New / extended fields (17-102 P2)
+p-trips.csv additions:
+  sell_band_pre — MarketPricer.mid_price+indicator_band immediately before SELL quote (probe ON)
+  sell_band_post — quote KEY_BAND_AFTER (post-qty); replaces prior sell_band column name
+  buy_stock — MARKET qty at buy moment (pre-execute for T4/T5; reconstructed for INT)
+  sell_stock — MARKET qty at sell moment (pre-execute)
+  cargo_days — arrive_day − depart_day for that trip leg
+  tf_kind — claim|visit|int|reroute_dump
+  reroute_legs — F6 retarget count on open stub
+
+p-shipdays.csv additions:
+  cargo_days — days with open trip or hold qty>0
+  reroute_count — F6 _tf_try_reroute successes this season
+
+p-f2.csv (new): per kept listing at weekly rebuild
+  need/k/Q/in_transit/need_after — live when M1B_TF_1802 F2 on; else 缺
+  claimed — on_claim count for origin|dest|good that week (even if F2 off)
+
+p-f4.csv (new): per season
+  outbound_msgs — record_outbound calls
+  need_subtracted — Σ in_transit_ships at F2 listing rebuild
+  publish_msgs — records delivered by on_ship_arrive_publish
+
+## Unchanged / clarified
+p-pop pf2–pf5 = actual class mobility (PF-2 up1, PF-3 up2, PF-4 dn2, PF-5 dn1)
+class_up/class_down = 缺 (no dedicated counter beyond PF)
+shortfall_poor/citizen/rich = 缺 (DemandModel.demand_unmet aggregate only)
+
+## Idle primary-cause order
+Unchanged from 17-101 P p-method.txt.

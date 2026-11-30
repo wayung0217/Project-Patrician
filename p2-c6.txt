@@ -1,0 +1,21 @@
+p2-c6.txt
+H3 tip all-off vs a9524fa + probe ON vs OFF; days=90 seed=1 Za_G0_A0; M1B_TF_1799=C; M1B_TF_1802 unset
+TIP_BRANCH=exp-1802-tf2
+TIP_HEAD=ceb808dec5312837c941be7b2fcee13bb5554385
+BASE=a9524fa563b2b4fd0de802085d5642fc717d2e38
+B_TIP_VERIFIED=52aac137e48cae643086c8a64c71eff54c3e5b91
+
+## H3(1) all-off tip vs a9524fa (strip elapsed_ms on summary.csv)
+season_ports.csv: equal=True tip=d8ecaf5a5ba46f5868f8be28475684f6dea603b2292e7f796f669314e915c6f7 base=d8ecaf5a5ba46f5868f8be28475684f6dea603b2292e7f796f669314e915c6f7 bytes=4757
+season_cells.csv: equal=True tip=57cd8c38fe6e23730eab5ec67a59a8968d2d4f3c6bf6d128e0467fc38b0d1630 base=57cd8c38fe6e23730eab5ec67a59a8968d2d4f3c6bf6d128e0467fc38b0d1630 bytes=22919
+trader_summary.csv: equal=True tip=4ade4c61102b61ec518bff2824a626e73a53a2e36b2ac4b62a0e803879ab1f10 base=4ade4c61102b61ec518bff2824a626e73a53a2e36b2ac4b62a0e803879ab1f10 bytes=3208
+summary.csv: equal=True tip=bebd1f131b50825583384b320f08c9111e419911f7be17a359a5dffb00189617 base=bebd1f131b50825583384b320f08c9111e419911f7be17a359a5dffb00189617 bytes=297
+
+## H3(2) tip probe ON vs OFF (strip seed + elapsed_ms)
+season_ports.csv: equal=True on=2c81cb9a85c0ec72d5b9c90a26e78cbff032c78296bfd2eb22b91f3852e557c3 off=2c81cb9a85c0ec72d5b9c90a26e78cbff032c78296bfd2eb22b91f3852e557c3 bytes=3646
+season_cells.csv: equal=True on=45884266e5a8dcb0c09994ae909757442050cde31d06e89cfce93b4334f69bcb off=45884266e5a8dcb0c09994ae909757442050cde31d06e89cfce93b4334f69bcb bytes=22018
+trader_summary.csv: equal=True on=fdcecb4cad30043d0e673ef8436f0ca3ecd932518af9ef609f7996516fecc2e0 off=fdcecb4cad30043d0e673ef8436f0ca3ecd932518af9ef609f7996516fecc2e0 bytes=903
+summary.csv: equal=True on=4cb0050564f1b4f0c7f92a201b8903cef3c65ebc23bf8ca047a8e1dfe54b2370 off=4cb0050564f1b4f0c7f92a201b8903cef3c65ebc23bf8ca047a8e1dfe54b2370 bytes=290
+
+SMOKE_ALL_PROBE_D1=ok (M1B_TF_1802=ALL M1B_PROBE_1801=1 days=1; no SCRIPT ERROR; F2 Q/k live)
+H3_PASS=True
