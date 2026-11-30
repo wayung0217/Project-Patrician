@@ -1,4 +1,29 @@
 orphan_push.log
 === orphan push review/overnight-17-101-W 2026-11-30 17:53:42 Asia/Hong_Kong (360d+1800d-2) ===
 orphan_sha.txt ORPHAN_SHA=07ec84d480e63daf81fb8e74bcf145be3c8baf6d
-PENDING
+content_commit=07ec84d480e63daf81fb8e74bcf145be3c8baf6d
+content_tree=7b6b3a119fed2efec36382e920b62844cb8aaf84
+branch_tip=7f6ab2a0ab0de00ca389518671ef34f54a10036c
+URL=https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-101-W
+=== git ls-tree -r -l content ===
+100644 blob e1e65fa978719148e467cc1ea2a404d3093ce0b0     162	FILES_TOTAL.txt
+100644 blob dc5b8c70b197887c2fa18b0517b182281689458e     491	lane.txt
+100644 blob 78f4008aef960905856d2d4f76916c6fe63aaa2c    1118	ls-tree.txt
+100644 blob f1a30799ee9da2522abf49d5e366b09180a891e4    4274	report-2.md
+100644 blob a43f9495ade59a86b4be1c97305f45235ef187fe    5522	report.md
+100644 blob cd2b6abc5c4b27f83946e0c4fa2f5ae1a023f382     700	w-class-2.txt
+100644 blob 744bab0762bbe55b79ed67a1c04220d7e4a35789    1573	w-class.txt
+100644 blob 1f21a8aa71ec552b0c7dbdb6a8fdccb01e9e00d2    1232	w-int-2.csv
+100644 blob b1c5910b9d90a3aeabdc98800d9943fbb35da586    1698	w-int.csv
+100644 blob 9c5694df86b694bcdde80a3b024c364c882612c3    3305	w-method.txt
+100644 blob 513606ddccb061068c425403f7fce863dc3df138   15856	w-recompute.py
+100644 blob f2fd80c720746013216a18dea0518ce1aa5ea8aa   20665	w-traders-2.csv
+100644 blob 8d5a089541b02802d346295ad475ed64e2221e68   46837	w-traders.csv
+100644 blob 7203850712b4b6d49a49f1a96d8eac70e5dd2870    2027	w-trips-2.csv
+100644 blob 4791af42206584b827d7491ebce833b80f8027e2    4486	w-trips.csv
+NO_PR=yes
+NO_MERGE=yes
+NOTE=B-4: orphan_sha.txt=07ec84d480e63daf81fb8e74bcf145be3c8baf6d authoritative content commit. FILES_TOTAL=18. branch_tip=7f6ab2a0ab0de00ca389518671ef34f54a10036c
+BATCH=360d+1800d-2
+P_ORPHAN_SHA=08b3d84941f40208c71a08aedb6e44b1e48dba9d
+P_RUN_1800=46378879558
