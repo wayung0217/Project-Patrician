@@ -1,0 +1,54 @@
+s-method.txt
+PACK=17-101
+LANE=S
+GRADE=L-甲
+BATCH=360d
+READONLY=yes
+NO_PR=yes
+NO_SIM=yes
+P_ORPHAN=review/overnight-17-101-P
+P_ORPHAN_SHA=417212d9d839bf85eed4263d3fe2b1ceace3e388
+P_RUN=46373621762
+TF_PRIMARY=p-TF-A-d360-s1
+TF_SECONDARY=p-TF-C-d360-s1
+INT_SEEDS=p-INT-d360-s1|p-INT-d360-s2|p-INT-d360-s3
+G3_REF=overnight-17-101-G/g-gap.csv
+SPEC=docs/spec/03_Systems.csv（U-02；FRM-SYS07-05…10）
+
+## Inputs
+p-pop.csv per job under overnight-17-101-P/artifacts/<slug>/probe_p/
+p-arrivals.csv same（S4 shortfall_total；class-split 欄皆「缺」）
+G3 correspondence: overnight-17-101-G/g-gap.csv（TF-A−INT mean shortfall_total top 20）
+
+## Metric
+sat_* = p-pop sat_poor|sat_citizen|sat_rich（PopulationModel.satisfaction）
+pf1–pf6 = p-pop season_flow_counts（同 season_ports）
+INT mean/min/max = three INT seed values
+delta = tf_a − int_mean（主比較；另錄 tf_c − int_mean）
+
+## S1 s-sat.csv
+Unit = (season_index, port_id, class∈{poor,citizen,rich})
+Universe = 4 seasons × 16 ports × 3 classes = 192
+Rank by delta_tf_a_minus_int_mean ascending（降幅最大＝最負）；tie-break season, port, class
+Top 10 rows. S4 columns appended on same rows（見下）
+
+## S2 s-pf.csv
+Same top-10 keys as S1.
+pf values are port×season（not class-specific）；class column retained as S1 key.
+delta_pfN = pfN_tf_a − pfN_int_mean
+spec_id = 03_Systems FRM-SYS07-05…10；U-02 flow labels
+
+## S3 s-pop.csv
+class_up / class_down = 缺（五 job p-pop 皆「缺」；P p-method：無專用升降計數器）
+Population snapshot TF-A vs INT mean for context only（not a substitute for class_up/down）
+
+## S4（columns on s-sat + report）
+Per top-10 (season,port): goods at that port×season ranked by
+  shortfall_total_tf_a − mean(INT shortfall_total)；top 5 with delta>0
+in_g3=yes iff (port,good) ∈ G3 top-20 keys（G3 為四季合計）
+g3_same_port = all G3 rows for that port
+shortfall_poor/citizen/rich = 缺（P 探針無階級分列）
+
+## Spec gaps（C-05；只列）
+- Dedicated class_up/class_down counters absent
+- DemandModel class-split shortfall absent → S4 無法按階級對缺口

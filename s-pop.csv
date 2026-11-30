@@ -1,0 +1,12 @@
+s-pop.csv
+rank,season_index,port_id,class,class_up,class_down,class_up_down_reason,poor_tf_a,citizen_tf_a,rich_tf_a,poor_int_mean,citizen_int_mean,rich_int_mean,delta_poor,delta_citizen,delta_rich
+1,3,PT-01,poor,缺,缺,p-pop 無專用階級升降計數；五 job 之 class_up/class_down 皆為「缺」（P p-method）,1753,311,130,1175.3333,862.6667,156,577.6667,-551.6667,-26
+2,2,PT-12,citizen,缺,缺,p-pop 無專用階級升降計數；五 job 之 class_up/class_down 皆為「缺」（P p-method）,1785,952,323,1375,1132,553,410,-180,-230
+3,2,PT-01,citizen,缺,缺,p-pop 無專用階級升降計數；五 job 之 class_up/class_down 皆為「缺」（P p-method）,1662,402,130,1250.3333,787.6667,156,411.6667,-385.6667,-26
+4,2,PT-12,poor,缺,缺,p-pop 無專用階級升降計數；五 job 之 class_up/class_down 皆為「缺」（P p-method）,1785,952,323,1375,1132,553,410,-180,-230
+5,3,PT-01,citizen,缺,缺,p-pop 無專用階級升降計數；五 job 之 class_up/class_down 皆為「缺」（P p-method）,1753,311,130,1175.3333,862.6667,156,577.6667,-551.6667,-26
+6,2,PT-01,poor,缺,缺,p-pop 無專用階級升降計數；五 job 之 class_up/class_down 皆為「缺」（P p-method）,1662,402,130,1250.3333,787.6667,156,411.6667,-385.6667,-26
+7,1,PT-12,citizen,缺,缺,p-pop 無專用階級升降計數；五 job 之 class_up/class_down 皆為「缺」（P p-method）,1611,1066,383,1563,1013,484,48,53,-101
+8,0,PT-01,citizen,缺,缺,p-pop 無專用階級升降計數；五 job 之 class_up/class_down 皆為「缺」（P p-method）,1408,656,130,1348,700,146,60,-44,-16
+9,1,PT-12,poor,缺,缺,p-pop 無專用階級升降計數；五 job 之 class_up/class_down 皆為「缺」（P p-method）,1611,1066,383,1563,1013,484,48,53,-101
+10,1,PT-01,citizen,缺,缺,p-pop 無專用階級升降計數；五 job 之 class_up/class_down 皆為「缺」（P p-method）,1544,520,130,1275.6667,762.3333,156,268.3333,-242.3333,-26

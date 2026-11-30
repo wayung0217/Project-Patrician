@@ -1,0 +1,12 @@
+lane.txt
+PACK=17-101
+LANE=S
+TITLE=城市滿意度與人口
+GRADE=L-甲
+BATCH=360d
+BOUNDS=measure-only; readonly P; no PR; no merge; no sim
+OUT=overnight-17-101-S
+ORPHAN=review/overnight-17-101-S
+P_ORPHAN=review/overnight-17-101-P
+P_ORPHAN_SHA=417212d9d839bf85eed4263d3fe2b1ceace3e388
+DELIVER=s-sat.csv|s-pf.csv|s-pop.csv|report.md|s-method.txt|s-recompute.py|lane.txt|orphan trio|FILES_TOTAL.txt|ls-tree.txt

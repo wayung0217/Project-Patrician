@@ -1,0 +1,6 @@
+FILES_TOTAL.txt
+FILES_TOTAL=8
+SELF_INCLUDED=yes
+INCLUDES_LS_TREE=no
+INCLUDES_ORPHAN_TRIO=no
+NOTE=content commit count; store pack may add orphan trio + ls-tree
