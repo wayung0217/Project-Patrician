@@ -1,16 +1,19 @@
 orphan_push.log
-=== orphan push review/overnight-17-98-MG 2026-11-30 12:38:53 Asia/Hong_Kong ===
+=== orphan push review/overnight-17-98-MG 2026-11-30 12:39:39 Asia/Hong_Kong ===
 orphan_sha.txt=dd5a74c051cd023a027692a71fc2125653e8028b
-branch_tip=7a3b18e0b12e68d44181d83558d11020c91965a5
+branch_tip=96453347709e7b04e7ec3cd131e09c79b4e12b14
 NO_PR_ON_ORPHAN=yes
 NO_MERGE=yes
 KEEP_INT_1797=yes
 URL=https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-98-MG
 MAIN_SHA=090ae5e7c210f9d27de64772bcdc54a330a6410c
+MAIN_TREE=8fd2fd89860a483ad6fdcb878d68c1567abdff35
+INT_TREE=ad2b684e9ab705f19c1670b68259dcfbd1196397
 MERGES=#107 f951f67 → #109 211cee0 → #108 a9e4bba → #110 090ae5e
-CI_#107=https://github.com/wayung0217/Project-Patrician/actions/runs/46346343796
-CI_#109=https://github.com/wayung0217/Project-Patrician/actions/runs/46348636284
-CI_#108=https://github.com/wayung0217/Project-Patrician/actions/runs/46350041591
-CI_#110=https://github.com/wayung0217/Project-Patrician/actions/runs/46352389157
-MG3_COMMENT=403 blocked — body「依 D-151 ⑪ 不合併，待散商重做後再議」not posted
+CI_#107=https://github.com/wayung0217/Project-Patrician/actions/runs/46346343796 (7 success + 3 skipped + 0 failed)
+CI_#109=https://github.com/wayung0217/Project-Patrician/actions/runs/46348636284 (7 success + 3 skipped + 0 failed)
+CI_#108=https://github.com/wayung0217/Project-Patrician/actions/runs/46350041591 (7 success + 3 skipped + 0 failed)
+CI_#110=https://github.com/wayung0217/Project-Patrician/actions/runs/46352389157 (7 success + 3 skipped + 0 failed)
+MG3_COMMENT=403 blocked — required body not posted; PR #111 left OPEN
+MG4_90D_ALL_STRIP_EQUAL=True
 FILES_TOTAL=15

@@ -1,7 +1,7 @@
 report.md
 # 17-98 Lane MG report (PR merge pack)
 
-ASOF_HKT=2026-11-30 12:38 Asia/Hong_Kong  
+ASOF_HKT=2026-11-30 12:39 Asia/Hong_Kong  
 Bounds: measure only / merge #107→#109→#108→#110 per D-151 ⑪; never #111; no golden refresh; no param/scenario/spec edits.  
 Pin `25a398492fa568a223fb4802adbb4f15bc40bcbb`. INT tree `ad2b684e9ab705f19c1670b68259dcfbd1196397` (branch int-1797 kept).
 
@@ -48,6 +48,8 @@ See mg-equal.txt / mg-golden.txt / mg-merges.txt.
 
 - Lane: MG (L-丙)
 - Orphan: review/overnight-17-98-MG
+- orphan_sha=`dd5a74c051cd023a027692a71fc2125653e8028b`
+- orphan tip: see orphan_tip.txt
 - int-1797: kept
 - 17-97 / 17-99 branches: not touched
 
