@@ -40,7 +40,7 @@ SC10–SC14: `tf-sc10-14.csv`. T1 evidence: `tf-grep.txt`.
 Per-job zips under `artifacts/tf-*-d360-s*.zip` (sim_runner.log omitted).
 
 ## S9a
-Tier-1 deliverable batch. Tier-2 pending (`tf-1799-2.yml`).
+Tier-1 deliverable batch. Tier-2 complete: see `report-2.md` / run 46359766283.
 
 ## 執行者觀察（標為意見）
 意見：第一批 Tier-1 因 boot 序 bug 航次為零，已修後重跑；本節不含數字結論。
