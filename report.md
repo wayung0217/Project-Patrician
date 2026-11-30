@@ -30,7 +30,7 @@ Jobs: TF A s1 360; TF C s1 360; INT s1/s2/s3 360. See `p-runs.txt`.
 Per-job zips + unpacked dirs under `artifacts/`.
 
 ## 1800d
-Pending as `-2` files on same orphan after this batch.
+Complete as `-2` files. See `report-2.md` / `p-runs-2.txt` / run 46378879558.
 
 ## 執行者觀察（標為意見）
 意見：P0 通過後才組 orphan；本節不含數字結論。
