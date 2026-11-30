@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+# g-recompute.txt — B-10 recompute for overnight-17-101-G (run: python3 g-recompute.txt)
+import csv
+from pathlib import Path
+from collections import defaultdict
+from statistics import mean
+
+STORE = Path(__file__).resolve().parent.parent
+if STORE.name != 'bc-384468d1-b190-4297-a5ea-281d48ea7ac0':
+    STORE = Path('/cursor/stores/bc-384468d1-b190-4297-a5ea-281d48ea7ac0')
+P = STORE / 'overnight-17-101-P/artifacts'
+OUT = Path(__file__).resolve().parent
+JOBS = {
+    'tf_a': P / 'p-TF-A-d360-s1' / 'probe_p',
+    'tf_c': P / 'p-TF-C-d360-s1' / 'probe_p',
+    'int_s1': P / 'p-INT-d360-s1' / 'probe_p',
+    'int_s2': P / 'p-INT-d360-s2' / 'probe_p',
+    'int_s3': P / 'p-INT-d360-s3' / 'probe_p',
+}
+STAPLES = {'GD-001', 'GD-002', 'GD-003', 'GD-014'}
+NO_CONS = {'GD-008', 'GD-009', 'GD-012', 'GD-017', 'GD-023', 'GD-026'}
+NAMES = {}
+goods_path = Path('/agent/repos/Project-Patrician/docs/spec/goods.csv')
+if goods_path.exists():
+    with goods_path.open(encoding='utf-8-sig') as f:
+        for row in csv.DictReader(f):
+            NAMES[row['good_id']] = row['name_zh']
+
+def read_probe(path: Path):
+    lines = path.read_text().splitlines()
+    if lines and lines[0].strip().endswith('.csv'):
+        lines = lines[1:]
+    return list(csv.DictReader(lines))
+
+def num(x, default=0):
+    if x is None or x == '' or x == '缺':
+        return default
+    return int(float(x))
+
+def fmt_mean(x):
+    if abs(x - round(x)) < 1e-9:
+        return int(round(x))
+    return round(x, 4)
+
+arrivals = {}
+for key, folder in JOBS.items():
+    m = {}
+    for r in read_probe(folder / 'p-arrivals.csv'):
+        k = (int(r['season_index']), r['port_id'], r['good_id'])
+        m[k] = {'trader_in': num(r['trader_in']), 'trader_out': num(r['trader_out']), 'shortfall_total': num(r['shortfall_total'])}
+    arrivals[key] = m
+all_keys = set().union(*[set(m) for m in arrivals.values()])
+seasons = sorted({k[0] for k in all_keys})
+goods = sorted({k[2] for k in all_keys})
+ports = sorted({k[1] for k in all_keys})
+
+def get(job, key, field):
+    return arrivals[job].get(key, {}).get(field, 0)
+
+def int_stats(fn):
+    vals = [fn(j) for j in ('int_s1', 'int_s2', 'int_s3')]
+    return mean(vals), min(vals), max(vals), vals[0], vals[1], vals[2]
+
+g1_rows = []
+for season in seasons:
+    for good in goods:
+        def sum_in(job, _s=season, _g=good):
+            return sum(get(job, (_s, p, _g), 'trader_in') for p in ports)
+        tf_a, tf_c = sum_in('tf_a'), sum_in('tf_c')
+        imean, imin, imax, s1, s2, s3 = int_stats(sum_in)
+        tag = 'staple' if good in STAPLES else ('no_consumer' if good in NO_CONS else 'other')
+        g1_rows.append({'good_id': good, 'name_zh': NAMES.get(good, ''), 'tag': tag, 'season_index': season,
+            'tf_a_trader_in': tf_a, 'tf_c_trader_in': tf_c, 'int_mean_trader_in': fmt_mean(imean),
+            'int_min_trader_in': imin, 'int_max_trader_in': imax, 'int_s1_trader_in': s1, 'int_s2_trader_in': s2,
+            'int_s3_trader_in': s3, 'tf_a_minus_int_mean': fmt_mean(tf_a - imean), 'tf_c_minus_int_mean': fmt_mean(tf_c - imean)})
+
+portgood = []
+for port in ports:
+    for good in goods:
+        def sum_in(job, _p=port, _g=good):
+            return sum(get(job, (s, _p, _g), 'trader_in') for s in seasons)
+        tf_a, tf_c = sum_in('tf_a'), sum_in('tf_c')
+        imean, imin, imax, s1, s2, s3 = int_stats(sum_in)
+        portgood.append({'port_id': port, 'good_id': good, 'name_zh': NAMES.get(good, ''),
+            'tf_a_trader_in': tf_a, 'tf_c_trader_in': tf_c, 'int_mean_trader_in': fmt_mean(imean),
+            'int_min_trader_in': imin, 'int_max_trader_in': imax,
+            'delta_tf_a_minus_int_mean': fmt_mean(tf_a - imean), 'delta_tf_c_minus_int_mean': fmt_mean(tf_c - imean)})
+less20 = sorted(portgood, key=lambda r: r['delta_tf_a_minus_int_mean'])[:20]
+more20 = sorted(portgood, key=lambda r: r['delta_tf_a_minus_int_mean'], reverse=True)[:20]
+
+trips_a = read_probe(JOBS['tf_a'] / 'p-trips.csv')
+listings_a = read_probe(JOBS['tf_a'] / 'p-listings.csv')
+listed = {(t['to_port'], t['good_id']) for t in trips_a if t.get('source') == 'T4' and t.get('board_band') in ('3', '4')}
+exported = {t['good_id'] for t in trips_a if t.get('good_id')}
+for key, m in arrivals['tf_a'].items():
+    if m['trader_out'] > 0:
+        exported.add(key[2])
+sell_bands = defaultdict(list)
+for t in trips_a:
+    sb = t.get('sell_band', '')
+    if sb not in ('', '缺'):
+        sell_bands[(t['to_port'], t['good_id'])].append(int(float(sb)))
+ports_exp = {r['port_id'] for r in listings_a if r.get('port_id') and r.get('exportable_goods', '') not in ('', '缺') and num(r['exportable_goods']) > 0}
+gap_cands = []
+for port in ports:
+    for good in goods:
+        def sum_sf(job, _p=port, _g=good):
+            return sum(get(job, (s, _p, _g), 'shortfall_total') for s in seasons)
+        tf_a = sum_sf('tf_a')
+        imean, imin, imax, s1, s2, s3 = int_stats(sum_sf)
+        gap_cands.append({'port_id': port, 'good_id': good, 'name_zh': NAMES.get(good, ''),
+            'tf_a_shortfall_total': tf_a, 'int_mean_shortfall_total': fmt_mean(imean),
+            'int_min_shortfall_total': imin, 'int_max_shortfall_total': imax,
+            'delta_tf_a_minus_int_mean': fmt_mean(tf_a - imean)})
+top20 = sorted(gap_cands, key=lambda r: r['delta_tf_a_minus_int_mean'], reverse=True)[:20]
+
+def reason(port, good):
+    if (port, good) in listed:
+        return '', 'yes'
+    if good not in exported or not ports_exp:
+        return '起港無可出口', 'no'
+    bands = sell_bands.get((port, good), [])
+    if bands and max(bands) <= 2:
+        return '目的港掛牌非偏高', 'no'
+    return '無船報', 'no'
+
+# write
+g1_fields = list(g1_rows[0].keys())
+with (OUT / 'g-goods.csv').open('w', newline='') as f:
+    f.write('g-goods.csv\n'); w = csv.DictWriter(f, fieldnames=g1_fields); w.writeheader()
+    w.writerows(sorted(g1_rows, key=lambda x: (x['season_index'], x['good_id'])))
+g2_fields = ['direction', 'rank', 'port_id', 'good_id', 'name_zh', 'tf_a_trader_in', 'tf_c_trader_in', 'int_mean_trader_in', 'int_min_trader_in', 'int_max_trader_in', 'delta_tf_a_minus_int_mean', 'delta_tf_c_minus_int_mean']
+g2_rows = [{**r, 'rank': i, 'direction': 'tf_less_than_int'} for i, r in enumerate(less20, 1)] + [{**r, 'rank': i, 'direction': 'tf_more_than_int'} for i, r in enumerate(more20, 1)]
+with (OUT / 'g-portgood.csv').open('w', newline='') as f:
+    f.write('g-portgood.csv\n'); w = csv.DictWriter(f, fieldnames=g2_fields); w.writeheader()
+    for r in g2_rows:
+        w.writerow({k: r[k] for k in g2_fields})
+g3_fields = ['rank', 'port_id', 'good_id', 'name_zh', 'tf_a_shortfall_total', 'int_mean_shortfall_total', 'int_min_shortfall_total', 'int_max_shortfall_total', 'delta_tf_a_minus_int_mean', 'shortfall_poor_delta', 'shortfall_citizen_delta', 'shortfall_rich_delta', 'on_tf_listing', 'no_listing_reason']
+g3_rows = []
+for i, r in enumerate(top20, 1):
+    rs, on = reason(r['port_id'], r['good_id'])
+    g3_rows.append({'rank': i, 'port_id': r['port_id'], 'good_id': r['good_id'], 'name_zh': r['name_zh'],
+        'tf_a_shortfall_total': r['tf_a_shortfall_total'], 'int_mean_shortfall_total': r['int_mean_shortfall_total'],
+        'int_min_shortfall_total': r['int_min_shortfall_total'], 'int_max_shortfall_total': r['int_max_shortfall_total'],
+        'delta_tf_a_minus_int_mean': r['delta_tf_a_minus_int_mean'], 'shortfall_poor_delta': '缺', 'shortfall_citizen_delta': '缺',
+        'shortfall_rich_delta': '缺', 'on_tf_listing': on, 'no_listing_reason': rs if on == 'no' else ''})
+with (OUT / 'g-gap.csv').open('w', newline='') as f:
+    f.write('g-gap.csv\n'); w = csv.DictWriter(f, fieldnames=g3_fields); w.writeheader(); w.writerows(g3_rows)
+
+# B-11
+manual = sum(get('tf_a', (0, p, 'GD-001'), 'trader_in') for p in ports)
+row = next(r for r in g1_rows if r['good_id'] == 'GD-001' and r['season_index'] == 0)
+assert row['tf_a_trader_in'] == manual == 8120
+assert less20[0]['delta_tf_a_minus_int_mean'] == min(r['delta_tf_a_minus_int_mean'] for r in portgood)
+assert more20[0]['delta_tf_a_minus_int_mean'] == max(r['delta_tf_a_minus_int_mean'] for r in portgood)
+assert top20[0]['delta_tf_a_minus_int_mean'] == max(r['delta_tf_a_minus_int_mean'] for r in gap_cands)
+print('RECOMPUTE_OK', 'g1', len(g1_rows), 'g2', len(g2_rows), 'g3', len(g3_rows))

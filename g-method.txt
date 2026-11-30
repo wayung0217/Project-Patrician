@@ -1,0 +1,58 @@
+g-method.txt
+PACK=17-101
+LANE=G
+GRADE=L-甲
+BATCH=360d+1800d-2
+READONLY=yes
+NO_PR=yes
+NO_SIM=yes
+P_ORPHAN=review/overnight-17-101-P
+P_ORPHAN_SHA=417212d9d839bf85eed4263d3fe2b1ceace3e388
+P_RUN=46373621762
+CONS_SIX=GD-008|GD-009|GD-012|GD-017|GD-023|GD-026
+STAPLES=GD-001米|GD-002鹽|GD-003木材|GD-014魚乾
+TF_PRIMARY=p-TF-A-d360-s1
+TF_SECONDARY=p-TF-C-d360-s1
+INT_SEEDS=p-INT-d360-s1|p-INT-d360-s2|p-INT-d360-s3
+
+## Metric
+trader_in = p-arrivals.csv trader_in（散商運入；HOLD→MARKET）。
+Missing (season,port,good) row in a job → 0.
+
+## G1 g-goods.csv
+Per good × season_index∈{0,1,2,3}: sum trader_in over 16 ports.
+tf_a / tf_c = that sum for each TF arm.
+int_mean / int_min / int_max = mean/min/max of the three INT seed sums; int_s1..s3 raw.
+tag: staple|no_consumer|other（name_zh from docs/spec/goods.csv utf-8-sig）.
+
+## G2 g-portgood.csv
+Unit = (port_id, good_id) summed over seasons 0–3.
+delta = tf_a_trader_in − int_mean_trader_in.
+direction=tf_less_than_int: 20 smallest delta; tf_more_than_int: 20 largest delta.
+Ranking uses TF-A as primary TF（root probe source）; TF-C deltas also recorded.
+
+## G3 g-gap.csv
+Unit = (port_id, good_id) summed shortfall_total over seasons.
+delta = tf_a_shortfall_total − int_mean_shortfall_total; top 20 by largest delta.
+shortfall_poor/citizen/rich: p-arrivals 值皆「缺」→ columns 缺（C-05 / p-method）.
+
+### on_tf_listing / no_listing_reason（判定順序）
+on_tf_listing=yes iff ∃ TF-A p-trips row: source=T4 ∧ to_port=P ∧ good_id=G ∧ board_band∈{3,4}
+  （T2 deliverable 條件 band∈{3,4}；掛單接受證據＝T4 趟次 board 欄）。
+if no:
+  1. 起港無可出口 — good G 在 TF-A 無任何趟次 good_id=G 且全港 trader_out(G)=0；或 p-listings 全港 exportable_goods 永為 0。
+  2. 目的港掛牌非偏高 — 否則若存在 to_port=P∧good_id=G 的 sell_band 且 max(sell_band)≤2。
+  3. 無船報 — 其餘（有他港出口 G，但無 T4 board 樣本到 (P,G)，且無「到港賣燈≤2」證據）。
+p-listings 僅港週彙總（無 per-good 掛單列）；per-(dest,good) 以 p-trips board_* 為準，exportable_goods>0 作起港有無可出口貨的港級佐證。
+
+
+## -2 / 1800d append
+P_ORPHAN_SHA_2=08b3d84941f40208c71a08aedb6e44b1e48dba9d
+P_RUN_1800=46378879558
+TF_PRIMARY_2=p-TF-C-d1800-s1
+TF_A_2=缺
+INT_2=p-INT-d1800-s1 only（int_mean=int_s1；s2/s3=缺）
+SEASONS_2=0..19
+Deliverables: g-goods-2.csv g-portgood-2.csv g-gap-2.csv report-2.md g-recompute-2.txt
+G2/G3 ranking delta = tf_c − int_s1（not tf_a）.
+G3 on_tf_listing from TF-C trips.
