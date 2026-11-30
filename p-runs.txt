@@ -1,0 +1,20 @@
+p-runs.txt
+RUN=46373621762
+URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46373621762
+BRANCH=exp-1801-probe
+TIP=73e0dd764d0c9a55d977134870d355aa91b2284b
+TREE=7add2f4a59ac2fbfc6ebeb2422f5e67ebc2c260a
+INT_TREE=ad2b684e9ab705f19c1670b68259dcfbd1196397
+M1B_PROBE_1801=1
+M1B_FLOW_1796=1
+C6_PASS=True
+BATCH=360d
+MAX_PARALLEL=3
+FAILED=0
+
+job,arm,seed,days,duration_s,status,cpu_model,artifact
+TF-A-s1,A,1,360,156,ok,AMD EPYC 9V74 80-Core Processor,artifacts/p-TF-A-d360-s1.zip
+TF-C-s1,C,1,360,212,ok,AMD EPYC 7763 64-Core Processor,artifacts/p-TF-C-d360-s1.zip
+INT-s1,0,1,360,1943,ok,AMD EPYC 9V74 80-Core Processor,artifacts/p-INT-d360-s1.zip
+INT-s2,0,2,360,1770,ok,AMD EPYC 9V45 96-Core Processor,artifacts/p-INT-d360-s2.zip
+INT-s3,0,3,360,1672,ok,AMD EPYC 9V45 96-Core Processor,artifacts/p-INT-d360-s3.zip

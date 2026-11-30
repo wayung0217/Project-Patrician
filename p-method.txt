@@ -1,0 +1,58 @@
+p-method.txt
+PACK=17-101
+LANE=P
+BRANCH=exp-1801-probe
+BRANCH_BASE=a9524fa563b2b4fd0de802085d5642fc717d2e38
+ENV=M1B_PROBE_1801=1 (unset=off; record-only)
+OUT=M1B_PROBE_1801_OUT
+
+## Idle primary-cause adjudication (TF _try_tf_sail order; one cause per docked idle day)
+Order (first match wins at final wait; free_cap<1 short-circuits before ranking):
+1. 量<1 — free_cap<1 before ranking; or market_qty/band_limited_qty/quote error on remaining listings; or T5 qv<1
+2. 无掛單 — ranking_for empty (no kept listings after claim-full filter path never entered)
+3. 掛單皆額滿 — ranking non-empty but every item claim_remaining<1
+4. 吃水或進港不可 — claim-ok items remain but all fail _can_enter or _draft_ok (T4 and/or T5)
+5. 可交易不可 — remaining fail _can_trade_good buy/sell
+6. 探訪上限 — T4 exhausted and visit_remaining<1
+7. 本港無可出口貨 — visit ok but local_export_good empty
+8. 其他 — buy execute_trade failed; T5 exhausted without sail; INT profit_gate / empty candidates / buy fail
+
+INT mapping: free_cap<1→量<1; else idle→其他 (no TF listings/visit caps).
+
+## Field provenance
+p-trips.csv: one row per completed trip (depart stub + sell finalize).
+  trader_id/ship_id/ship_type/hold_cap/depart_day/from/to/good/qty — sail plan
+  buy_total_li/buy_avg_li/band_after — MarketPricer.quote BUY at accept
+  band_before — MarketPricer.mid_price+indicator_band immediately before that quote (probe ON only)
+  source — T4|T5|INT_PROFIT|INT_EXPLORE
+  board_mid/band/age — TF rebuild board snapshot for (origin,dest,good); INT/T5 visit blank
+  arrive/sell_* — SELL quote + execute at arrival; unsold_disposition sold|hold_empty
+  wage_li/repair_li/other_fee_li — CashLedger.cash_changed on ACT-TR-* while trip open
+
+p-shipdays.csv: per ship × season at season_cutoff.
+  sail_days/dock_days — ShipRegistry state at daily_step begin
+  idle_* — primary cause from note_idle when docked and no sail that day
+
+p-cash.csv: per ACT-TR-* × season.
+  open — balance at season open; in/out by reason TRADE(buy/sell), CREW_WAGE, SHIP_REPAIR, other
+  close — last cash_changed new_balance / sealed balance; check = (close==open+Σ)
+
+p-listings.csv: per port × week (TF only; INT→缺 row if none).
+  exportable_goods — local band∈{0,1} count during _rebuild
+  deliverable_cands/kept_listings — cands.size / keep.size
+  claims — add_claim count that week; claim_full_skips — claim_remaining<1 continues
+  visit_list_len — stale_ports(P).size() at rebuild (probe ON)
+
+p-arrivals.csv: per port × good × season.
+  trader_in — TRADE HOLD→MARKET (ACT-TR owner); trader_out — MARKET→HOLD
+  local_consume — REASON_CONSUME; shortfall_total — DemandModel.demand_unmet aggregate
+  shortfall_poor/citizen/rich — 缺 (DemandModel signal not class-split)
+
+p-pop.csv: per port × season at season_cutoff.
+  poor/citizen/rich + sat_* — PopulationModel.population/satisfaction
+  pf1–pf6 — season_flow_counts PF-1…PF-6 (same as season_ports)
+  class_up/class_down — 缺 (no dedicated counter; pf2–pf5 are PF flows)
+
+## Spec gaps (C-05; listed, not filled)
+- DemandModel class-split shortfall API absent
+- Dedicated class up/down counter absent beyond PF-2…PF-5
