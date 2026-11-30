@@ -1,5 +1,5 @@
 FILES_TOTAL.txt
-FILES_TOTAL=58
+FILES_TOTAL=66
 FILES_TOTAL.txt
 artifacts/_scorecard.py
 artifacts/budget-d90-s1-A.zip
@@ -22,6 +22,8 @@ artifacts/tf-B-d360-s5.zip
 artifacts/tf-B-d360-s6.zip
 artifacts/tf-B-d360-s7.zip
 artifacts/tf-B-d360-s8.zip
+artifacts/tf-C-d1800-s1.zip
+artifacts/tf-C-d1800-s2.zip
 artifacts/tf-C-d360-s1.zip
 artifacts/tf-C-d360-s2.zip
 artifacts/tf-C-d360-s3.zip
@@ -47,14 +49,20 @@ orphan_push.log
 orphan_push_raw.log
 orphan_sha.txt
 orphan_tip.txt
+paired-2.csv
+paired-agg-2.csv
 paired-agg.csv
 paired.csv
+report-2.md
 report.md
+scorecard-2.csv
 scorecard.csv
 tf-budget.txt
 tf-c6.txt
 tf-design.txt
 tf-fixlog.txt
 tf-grep.txt
+tf-runs-2.txt
 tf-runs.txt
+tf-sc10-14-2.csv
 tf-sc10-14.csv
