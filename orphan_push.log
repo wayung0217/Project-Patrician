@@ -1,10 +1,23 @@
 orphan_push.log
-=== orphan push review/overnight-17-101-L 2026-11-30 16:25:15 Asia/Hong_Kong ===
+=== orphan push review/overnight-17-101-L 2026-11-30 16:25:19 Asia/Hong_Kong ===
 orphan_sha.txt ORPHAN_SHA=481ef6a10f04abdada5786fa1f590f431bc90e4e
 content_commit=481ef6a10f04abdada5786fa1f590f431bc90e4e
 content_tree=bed7b8d6775eac41d14d5b2c01b41551b305ca9e
-branch_tip=PENDING
+branch_tip=478928de5997dca17e2d8e8f2c6e2cfed9b4024d
 URL=https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-101-L
+=== git ls-tree -r -l content ===
+100644 blob 49094566eda3a8b380e9fa048ab635c1f3add7d3      49	FILES_TOTAL.txt
+100644 blob 90c16c7fb9382436b018c9aeebcaeb1905cdb4ba    4494	l-idle.csv
+100644 blob 43b4d934d258d356f7930426107bbdf21cdb562f   11147	l-load.csv
+100644 blob cc8077c7a2a2893e4f7d49e839793c0b3e9066b4    3426	l-recompute.py
+100644 blob 9d066dd7851912d37d65e9525f6fec350a1c3ddd  258062	l-supply.csv
+100644 blob c590ab660a7ed00e6e92521443069f81391bcd2d     398	lane.txt
+100644 blob 11205aa8be211145c8448500860501d3e1dec9b1    5384	report.md
+=== ls-remote ===
+478928de5997dca17e2d8e8f2c6e2cfed9b4024d	refs/heads/review/overnight-17-101-L
 NO_PR=yes
 NO_MERGE=yes
+NOTE=B-4: orphan_sha.txt=481ef6a10f04abdada5786fa1f590f431bc90e4e authoritative content commit. FILES_TOTAL=11. branch_tip=478928de5997dca17e2d8e8f2c6e2cfed9b4024d
 BATCH=360d
+P_ORPHAN_SHA=417212d9d839bf85eed4263d3fe2b1ceace3e388
+RUN_360=46373621762
