@@ -659,5 +659,10 @@
   "PRM-SYS17-TOP_N_PRECISE": {
     "type": "int",
     "min": 1
+  },
+  "PRM-SYS17-SHALLOW_SHARE_PPM": {
+    "type": "int",
+    "min": 600000,
+    "max": 1000000
   }
 }
