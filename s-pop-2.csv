@@ -1,0 +1,12 @@
+s-pop-2.csv
+rank,season_index,port_id,class,class_up,class_down,class_up_down_reason,poor_tf_c,citizen_tf_c,rich_tf_c,poor_int_s1,citizen_int_s1,rich_int_s1,delta_poor_tf_c_minus_int_s1,delta_citizen_tf_c_minus_int_s1,delta_rich_tf_c_minus_int_s1
+1,9,PT-12,poor,缺,缺,p-pop 1800d 兩 job class_up/class_down 皆「缺」（P p-method）,2478,270,312,558,1639,863,1920,-1369,-551
+2,9,PT-12,citizen,缺,缺,p-pop 1800d 兩 job class_up/class_down 皆「缺」（P p-method）,2478,270,312,558,1639,863,1920,-1369,-551
+3,12,PT-12,poor,缺,缺,p-pop 1800d 兩 job class_up/class_down 皆「缺」（P p-method）,2623,125,312,380,1859,821,2243,-1734,-509
+4,11,PT-01,poor,缺,缺,p-pop 1800d 兩 job class_up/class_down 皆「缺」（P p-method）,1405,51,130,628,1396,170,777,-1345,-40
+5,13,PT-12,poor,缺,缺,p-pop 1800d 兩 job class_up/class_down 皆「缺」（P p-method）,2652,96,312,334,1888,838,2318,-1792,-526
+6,14,PT-12,poor,缺,缺,p-pop 1800d 兩 job class_up/class_down 皆「缺」（P p-method）,2674,74,312,294,1922,844,2380,-1848,-532
+7,15,PT-12,poor,缺,缺,p-pop 1800d 兩 job class_up/class_down 皆「缺」（P p-method）,2690,58,312,258,2023,779,2432,-1965,-467
+8,8,PT-12,poor,缺,缺,p-pop 1800d 兩 job class_up/class_down 皆「缺」（P p-method）,2399,349,312,635,1475,950,1764,-1126,-638
+9,10,PT-12,poor,缺,缺,p-pop 1800d 兩 job class_up/class_down 皆「缺」（P p-method）,2539,209,312,491,1721,848,2048,-1512,-536
+10,19,PT-12,poor,缺,缺,p-pop 1800d 兩 job class_up/class_down 皆「缺」（P p-method）,2725,23,312,154,1888,1018,2571,-1865,-706

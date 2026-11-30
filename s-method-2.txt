@@ -1,0 +1,25 @@
+s-method-2.txt
+PACK=17-101
+LANE=S
+BATCH=1800d
+SUFFIX=-2
+READONLY=yes
+NO_PR=yes
+NO_SIM=yes
+P_ORPHAN=review/overnight-17-101-P
+P_ORPHAN_SHA=08b3d84941f40208c71a08aedb6e44b1e48dba9d
+P_RUN=46378879558
+TF=p-TF-C-d1800-s1
+INT=p-INT-d1800-s1
+TF_A=缺
+INT_SEEDS=s1 only（s2/s3=缺）
+
+## Diff vs 360d s-method.txt
+Primary TF = arm C（P 1800 無 A）。
+INT mean = single seed s1.
+Universe = 20 seasons × 16 ports × 3 classes = 960.
+G3 correspondence: G lane 無 -2 → g3_same_port=缺.
+gap20_self_same_port: same G3 formula on this batch’s p-arrivals (TF-C − INT-s1 shortfall_total summed over seasons 0–19); labeled self; not G orphan.
+
+## Files
+s-sat-2.csv s-pf-2.csv s-pop-2.csv report-2.md s-recompute-2.py
