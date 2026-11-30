@@ -101,7 +101,7 @@ Recomputed from P probe CSVs: I1 A ALL n=2174 diag=464; I2 A Σ=6491 C Σ=5248 C
 ## S9a
 
 - Lane I; orphan `review/overnight-17-101-I`; no product PR.
-- 360d batch only; 1800d `-2` not present → not analyzed.
+- 360d batch (this file). 1800d append: see `report-2.md` / `*-2` files.
 
 ## 執行者觀察（標為意見）
 

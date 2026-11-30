@@ -42,3 +42,9 @@ i-cold.csv also carries C-A n_trips for propagation counts (extra fact; Owner I4
 ## Spec gaps (C-05; listed only)
 - p-listings lacks per-dest deliverable candidate counts → I2 cold5_dest_cands 缺
 - p-method.txt lacks cold-five ID list → defined from 17-99 SC12 / R literals
+
+## Batch -2 / 1800d
+Inputs: artifacts/p-TF-C-d1800-s1/probe_p (root p-*-2.csv aliases).
+ARM_A=缺 — P 1800d jobs = TF-C + INT only (p-runs-2.txt); I4 C−A = 缺.
+Outputs: i-confusion-2.csv i-supply-2.csv i-cold-2.csv report-2.md recompute-2.sh
+360d files not rewritten.
