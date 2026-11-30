@@ -1,0 +1,20 @@
+w-class-2.txt
+PACK=17-101 LANE=W Classification counts (rules in w-method.txt) BATCH=-2 SUFFIX=-2
+
+run=p-TF-C-d1800-s1 family=TF arm=C seed=1 days=1800 traders_n=48
+  幾乎沒出航=0
+  毛利為負=2
+  毛利為正但被薪資等費用吃掉=40
+  淨利為正=6
+  其他=0
+  neg_close_li=40
+  rules=見 w-method.txt Classification（first-match；trips_n<=5 OR sail_days==0 → 幾乎沒出航）
+
+run=p-INT-d1800-s1 family=INT arm=0 seed=1 days=1800 traders_n=48
+  幾乎沒出航=0
+  毛利為負=0
+  毛利為正但被薪資等費用吃掉=37
+  淨利為正=11
+  其他=0
+  neg_close_li=0
+  rules=見 w-method.txt Classification（first-match；trips_n<=5 OR sail_days==0 → 幾乎沒出航）

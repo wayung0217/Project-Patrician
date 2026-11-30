@@ -1,0 +1,47 @@
+w-class.txt
+PACK=17-101 LANE=W Classification counts (rules in w-method.txt)
+
+run=p-TF-A-d360-s1 family=TF arm=A seed=1 days=360 traders_n=48
+  幾乎沒出航=2
+  毛利為負=1
+  毛利為正但被薪資等費用吃掉=30
+  淨利為正=15
+  其他=0
+  neg_close_li=6
+  rules=見 w-method.txt Classification（first-match；trips_n<=5 OR sail_days==0 → 幾乎沒出航）
+
+run=p-TF-C-d360-s1 family=TF arm=C seed=1 days=360 traders_n=48
+  幾乎沒出航=2
+  毛利為負=1
+  毛利為正但被薪資等費用吃掉=29
+  淨利為正=16
+  其他=0
+  neg_close_li=14
+  rules=見 w-method.txt Classification（first-match；trips_n<=5 OR sail_days==0 → 幾乎沒出航）
+
+run=p-INT-d360-s1 family=INT arm=0 seed=1 days=360 traders_n=48
+  幾乎沒出航=0
+  毛利為負=1
+  毛利為正但被薪資等費用吃掉=35
+  淨利為正=12
+  其他=0
+  neg_close_li=0
+  rules=見 w-method.txt Classification（first-match；trips_n<=5 OR sail_days==0 → 幾乎沒出航）
+
+run=p-INT-d360-s2 family=INT arm=0 seed=2 days=360 traders_n=48
+  幾乎沒出航=0
+  毛利為負=10
+  毛利為正但被薪資等費用吃掉=34
+  淨利為正=4
+  其他=0
+  neg_close_li=0
+  rules=見 w-method.txt Classification（first-match；trips_n<=5 OR sail_days==0 → 幾乎沒出航）
+
+run=p-INT-d360-s3 family=INT arm=0 seed=3 days=360 traders_n=48
+  幾乎沒出航=0
+  毛利為負=10
+  毛利為正但被薪資等費用吃掉=34
+  淨利為正=4
+  其他=0
+  neg_close_li=0
+  rules=見 w-method.txt Classification（first-match；trips_n<=5 OR sail_days==0 → 幾乎沒出航）

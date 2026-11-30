@@ -1,0 +1,14 @@
+lane.txt
+PACK=17-101
+LANE=W
+TITLE=錢包 / wallet
+GRADE=L-甲
+BOUNDS=measure-only; no PR; no merge; no sim; readonly on overnight-17-101-P
+INPUT=overnight-17-101-P artifacts/*/probe_p/{p-cash,p-trips,p-shipdays}.csv + trader_summary.csv
+P_ORPHAN_SHA_360=417212d9d839bf85eed4263d3fe2b1ceace3e388
+P_ORPHAN_SHA_1800=08b3d84941f40208c71a08aedb6e44b1e48dba9d
+RUN_360=46373621762
+RUN_1800=46378879558
+BATCH=360d+1800d-2
+ORPHAN=review/overnight-17-101-W
+ASOF_HKT=2026-11-30 17:53:42 Asia/Hong_Kong

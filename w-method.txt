@@ -1,0 +1,63 @@
+w-method.txt
+PACK=17-101
+LANE=W
+TITLE=錢包 / wallet
+GRADE=L-甲
+BOUNDS=measure-only; no PR; no merge; no sim; readonly on overnight-17-101-P
+INPUT=overnight-17-101-P/artifacts/<slug>/probe_p/{p-cash,p-trips,p-shipdays}.csv + artifacts/<slug>/trader_summary.csv
+P_ORPHAN_SHA=417212d9d839bf85eed4263d3fe2b1ceace3e388
+RUN_360=46373621762
+BATCH=360d
+RUNS=p-TF-A-d360-s1,p-TF-C-d360-s1,p-INT-d360-s1,p-INT-d360-s2,p-INT-d360-s3
+CSV_HEADER=filename_line_then_DictReader (S9d/B-4)
+
+## Field definitions (W1 trader row)
+account_id = ACT-TR-NNN; trader_id = TR-NNN (strip ACT-).
+n_ships = distinct ship_id in p-shipdays for trader (all seasons).
+ship_types = sorted unique ship_type from p-trips for trader; if no trips → 缺.
+close_li = p-cash.close at max season_index (期末餘額).
+trips_n = count p-trips rows for trader.
+gross_cash_li = Σ(in_sell − out_buy) over all p-cash seasons (錢包口徑 Σ賣−買).
+gross_trip_li = Σ(sell_total_li − buy_total_li) over p-trips (趟口徑；可因未賣出持貨與 cash 不同).
+wage_li = Σ out_wage; repair_li = Σ out_repair; other_out_li = Σ out_other; fee_li = wage+repair+other_out.
+net_after_fee_li = gross_cash_li − fee_li.
+idle_days = Σ all idle_* columns in p-shipdays; sail_days/dock_days = Σ same.
+in_other_li = Σ in_other (season0 often equals opening capital credit in probe; recorded as-is).
+open0_li = p-cash.open at season_index=0.
+
+## Classification (W1; mutually exclusive; first match wins; written before apply)
+1. 幾乎沒出航: trips_n <= 5 OR sail_days == 0
+2. 毛利為負: gross_cash_li < 0
+3. 毛利為正但被薪資等費用吃掉: gross_cash_li > 0 AND net_after_fee_li <= 0
+4. 淨利為正: net_after_fee_li > 0
+5. 其他: residual (e.g. gross_cash_li == 0 and not caught above)
+
+## Trip aggregates (W2)
+trip_margin_li = sell_total_li − buy_total_li.
+lose_trip = trip_margin_li < 0.
+board_age bins (接單時船報日齡): 0-7, 8-14, 15-28, 29-56, >56, 缺
+  缺 = board_age blank (T5 / INT_PROFIT / INT_EXPLORE per p-method).
+source groups: T4, T5, INT_PROFIT, INT_EXPLORE (as present).
+
+## Band gap (W3)
+eligible = board_band and sell_band both non-blank numeric.
+hit = board_band ∈ {3,4} AND sell_band <= 2.
+report hit_n / trips_n and hit_n / eligible_n.
+
+## INT bankruptcy (W4)
+frozen_traders_max = max(frozen_traders) over trader_summary rows for run.
+bankrupt_stop_n / bankrupt_stop_day = 缺 if no day-level bankruptcy event in P products (only season×port frozen_traders snapshot).
+
+## Concentration (W5)
+top5_close_sum / all_close_sum using final-season close_li ranked descending (negatives included in denominator).
+When many closes are negative, top5_share may exceed 1 (fact of the formula).
+
+## Batch -2 / 1800d (append-only)
+RUNS: p-TF-C-d1800-s1, p-INT-d1800-s1 (P jobs; root p-*-2.csv aliases TF-C).
+Outputs: w-traders-2.csv, w-trips-2.csv, w-class-2.txt, w-int-2.csv, report-2.md.
+Same classification / age bins / W3 / W5 rules as 360d.
+Extra trader fields: last_season_index, cash_seasons_n (last p-cash row per account).
+bankrupt_stop_n = count accounts with last_season_index < run_max_season AND close_li == 0
+  (INT drop-outs; TF typically 0). bankrupt_stop_day = 缺 (no day clock).
+frozen_traders_max from trader_summary (season×port).
+Recompute: `python3 w-recompute.py <P> <W> -2`
