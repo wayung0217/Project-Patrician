@@ -1,16 +1,19 @@
 orphan_push.log
-=== orphan push review/overnight-17-97-BUREAU 2026-11-30 05:19 Asia/Hong_Kong ===
+=== orphan push review/overnight-17-97-BUREAU 2026-11-30 09:00 Asia/Hong_Kong ===
 orphan_sha.txt=bdc732e66c1641635326f82980128a6edc95a019
-branch_tip=474dd2cfc61454d18807e15b5130026c637ec198
+branch_tip=ee7ab95f29e723c207553687570786fdd97c25a0
+PRIOR_T1_TIP=986a33692d89927727b72d629857359464ba8997
+NOTE=Tier-2 append-only new commit; T1 files not rewritten except report/budget note + meta
 NO_PR_ON_ORPHAN=yes
 NO_MERGE=yes
 URL=https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-97-BUREAU
-FILES_TOTAL=399
+FILES_TOTAL=472
 TIER1_RUN=46278546643
-TIER1_CONCLUSION=success 12/12
+TIER2_RUN=46311567648
+TIER2_CONCLUSION=success 2/2
 INT_TREE=ad2b684e9ab705f19c1670b68259dcfbd1196397
 KEEP_EXP_1797_BUREAU=yes
 BASE_ORPHAN_TIP=73a8c89fe8f45fc4110a855063518f60617210dd
-HEAD_PRODUCT=a934ece7299b40d00e9924e9e03293d377373a2e
+HEAD_PRODUCT=f044ceec172fe3cf6b9314e2f44ffd52f04a7574
 === ls-remote ===
 (pending)
