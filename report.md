@@ -102,7 +102,7 @@ INT s1/s2/s3: idle causes available; observed mass in `其他` (s1 share 100.000
 ## S9a
 
 - Lane L; orphan `review/overnight-17-101-L`; no product PR.
-- 360d first; 1800d `-2` when P publishes.
+- 360d first; 1800d `-2` complete — see `report-2.md` / `l-*-2.csv`.
 
 ## 執行者觀察（標為意見）
 

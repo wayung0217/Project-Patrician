@@ -5,16 +5,26 @@ from pathlib import Path
 from collections import Counter, defaultdict
 from statistics import mean
 
-P = Path(sys.argv[1] if len(sys.argv) > 1 else
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+P = Path(args[0] if args else
          '/cursor/stores/bc-384468d1-b190-4297-a5ea-281d48ea7ac0/overnight-17-101-P')
 ART = P / 'artifacts'
-RUNS = [
+batch = '360'
+if '--batch' in sys.argv:
+    i = sys.argv.index('--batch')
+    batch = sys.argv[i + 1]
+RUNS_360 = [
     ('p-TF-A-d360-s1', 'TF', 'A', 1),
     ('p-TF-C-d360-s1', 'TF', 'C', 1),
     ('p-INT-d360-s1', 'INT', '0', 1),
     ('p-INT-d360-s2', 'INT', '0', 2),
     ('p-INT-d360-s3', 'INT', '0', 3),
 ]
+RUNS_1800 = [
+    ('p-TF-C-d1800-s1', 'TF', 'C', 1),
+    ('p-INT-d1800-s1', 'INT', '0', 1),
+]
+RUNS = RUNS_1800 if batch in ('1800', '2', '-2') else RUNS_360
 CAUSES = ['idle_无掛單','idle_掛單皆額滿','idle_本港無可出口貨','idle_量<1',
           'idle_吃水或進港不可','idle_可交易不可','idle_探訪上限','idle_其他']
 
