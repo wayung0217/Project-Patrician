@@ -1,0 +1,21 @@
+q-method.txt
+PACK=17-102
+LANE=Q
+ROLE=readonly code audit (feeds B)
+NO_PR=yes
+NO_MERGE=yes
+NO_CODE_CHANGE=yes
+NO_SIM_RUN=yes
+PIN_BRANCH=exp-1801-probe
+PIN_HEAD=796e043a04a180cde6e5f7c70dbe7aa58b850c0a
+PIN_BASE=a9524fa563b2b4fd0de802085d5642fc717d2e38
+PROBE_REF=overnight-17-101-P (p-method + p-trips TF-A d360 s1)
+GOODS_NO_CONSUMER=GD-008|GD-009|GD-012|GD-017|GD-023|GD-026
+SPEC=FRM-SYS04-09（改）／D-96(a)；EX-04-09-04／05；docs/spec/demand_rates.csv zero rates
+
+## Method
+1. Checkout read-only pin exp-1801-probe@796e043 (base a9524fa).
+2. Trace MarketPricer mid/band weeks path; M1bTf1799._rebuild listing filter; IntelLedger.tf_public_board; TraderRegistry._try_sell probe hooks; M1bTf1799._claims.
+3. Contrast FRM-SYS04-09（改）+ EX-04-09-04 vs naive「零需求＝地板」.
+4. Cross-check p-trips board_mid/band for no-consumer goods (probe evidence only; no new sim).
+5. Facts only; F0 go/no-go and A1 need unit stated for B line.

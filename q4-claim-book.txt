@@ -1,0 +1,23 @@
+q4-claim-book.txt
+Q4: Claim book location + key — per origin-port board only?
+
+## Location
+sim/m1b_tf_1799.gd static var `_claims: Dictionary = {}` — comment: `"dest|good" → ship-claim count this week`.
+
+## Key
+`_pg(dest, good)` → `"%s|%s" % [String(dest), String(good)]` (lines 682–683).
+APIs: claim_remaining(dest, good), add_claim(dest, good), release_claim(dest, good) — no origin argument.
+
+## Lifecycle
+- Cleared globally at weekly `_rebuild` (`_claims.clear()` line 509) together with `_rank` / `_visit_used`.
+- add_claim on successful TF sail (trader_registry after buy+sail).
+- release_claim(port, good) on successful sell at arrival port (=dest).
+
+## Per origin-port board only?
+NO.
+- Ranking/board (`_rank[origin]`) IS per origin-port.
+- Claim book is SHARED across all origins for the same dest|good pair within the week.
+- One origin's claim counts against CAP for every origin's ranking_for filter (`if int(_claims.get(key,0)) >= cap: continue`).
+
+## Confirm
+Claim book ≠ per-origin board. Key＝dest|good only; unit＝船數 (CAP).

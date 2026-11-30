@@ -1,0 +1,46 @@
+q3-sell-timing.txt
+Q3: p-trips sell_band / sell_mid — pre- or post-sell?
+
+## Answer
+Semantically POST-sell (quote mid_after / band_after after applying sell qty to stock).
+Temporally captured from quote BEFORE execute_trade; written to probe AFTER successful execute.
+
+## Site + order (autoload/trader_registry.gd:_try_sell)
+```
+761:	var quote: Dictionary = MarketPricer.quote(port, good, MarketPricer.SIDE_SELL, qty)
+762:	var preview: int = int(quote.get(MarketPricer.KEY_TOTAL_LI, 0))
+763:	var sell_band: Variant = quote.get(MarketPricer.KEY_BAND_AFTER, "")
+764:	var sell_mid: Variant = quote.get(MarketPricer.KEY_MID_AFTER, "")
+765:	var seq: int = TradeDesk.execute_trade(
+766:		acct, hold_id, port, good, MarketPricer.SIDE_SELL, qty, preview
+767:	)
+768:	if seq < 1:
+769:		## Stay; retry next day (FRM-SYS17-05). Trip stub stays open.
+770:		_day_errors.append(_wrap_trade_reject(tid, TradeDesk.last_error()))
+771:		return
+...
+777:	if M1bProbe1801.is_active():
+778:		M1bProbe1801.on_trip_arrive_sell(
+779:			String(sid), int(Clock.day), sell_mid, sell_band, qty, preview, 0, "sold"
+780:		)
+```
+
+## Quote semantics (autoload/market_pricer.gd:quote)
+```
+212:	var stock_after: int = stock - qty if side == SIDE_BUY else stock + qty
+...
+223:	var w_after: Variant = _stock_weeks_raw(stock_after, weekly_offtake)
+224:	var mid_after: float = (
+225:		float(anchor) * _floor_mult() if w_after == null else float(anchor) * _m_of_w(float(w_after))
+226:	)
+227:	var ratio: float = mid_after / float(anchor) if anchor > 0 else 0.0
+...
+230:	out[KEY_MID_AFTER] = mid_after
+231:	out[KEY_BAND_AFTER] = indicator_band(ratio)
+```
+SELL: stock_after＝stock+qty → KEY_MID_AFTER/KEY_BAND_AFTER are after-delivery values.
+Failed execute (seq<1): on_trip_arrive_sell not called (trip stub stays open).
+hold_empty path: sell_mid/sell_band recorded as "".
+
+## Probe ref
+overnight-17-101-P p-method: arrive/sell_* — SELL quote + execute at arrival.

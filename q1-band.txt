@@ -1,0 +1,63 @@
+q1-band.txt
+Q1: Why no-consumer goods show band 3/4 on board
+
+## Verdict
+規格本身如此（D-96(a)／FRM-SYS04-09（改）），非實作偏離。
+Empty MARKET stock → w＝0 → ceiling M1＝2.0 → ratio≥IND_HI2(1.5) → BAND_VERY_HIGH＝4.
+Floor (M5＝0.6 → band 0) only when stock>0 AND weekly_basis＝0.
+
+## Band code path (paste)
+autoload/market_pricer.gd:_resolve_context → weekly_basis＝MAX(週去化, weekly_potential_demand)
+autoload/market_pricer.gd:_stock_weeks_raw
+```
+373:func _stock_weeks_raw(stock: int, weekly_offtake: float) -> Variant:
+374:	## D-96(a)／FRM-SYS04-01（改）／09（改） single site (TST-SYS15-19／N-04):
+375:	## MARKET stock＝0 → w＝0（天花板）；stock>0 且 weekly_basis＝0 → null（地板）；
+376:	## else w＝stock÷weekly_basis.
+377:	if stock == 0:
+378:		return 0.0
+379:	if weekly_offtake <= 0.0:
+380:		return null
+381:	return float(stock) / weekly_offtake
+```
+autoload/market_pricer.gd:mid_price
+```
+170:	var w: Variant = _stock_weeks_raw(stock_mid, weekly_mid)
+171:	var m: float = _floor_mult() if w == null else _m_of_w(float(w))
+172:	return float(anchor) * m
+```
+autoload/market_pricer.gd:indicator_band (0過低…4過高)
+```
+255:	if ratio >= hi2:
+256:		return BAND_VERY_HIGH
+257:	if ratio > hi1:
+258:		return BAND_HIGH
+```
+Curve: data/market/price_curve.tres mults＝[2, 1.4, 1, 1, 0.6]; IND_HI2＝1.5 → m＝2 → band 4.
+
+## Board filter conditions (dest must be 3/4)
+sim/m1b_tf_1799.gd:_rebuild
+```
+561:				var band_d: int = MarketPricer.indicator_band(cmid / float(gd.base_price_li))
+562:				if band_d != MarketPricer.BAND_HIGH and band_d != MarketPricer.BAND_VERY_HIGH:
+563:					continue
+```
+Origin export filter requires local band 0/1 (lines 538–540). Dest listing requires board consensus mid band ∈ {3,4}.
+
+## No-consumer → weekly_basis often 0
+docs/spec/demand_rates.csv: GD-008/009/012/017/023/026 all poor/citizen/rich＝0.00.
+DemandModel.weekly_potential_demand＝weekly_demand(+queue addon). Residents add 0; CONS: workshop/garrison offtake not in DemandModel → D-110(g) weekly<1 for INT; pricing still uses offtake snapshot when window_qty>0.
+When dest MARKET stock＝0 and weekly_basis＝0: EX-04-09-04 → ceiling, not floor.
+
+## FRM contrast
+Old FRM-SYS04-09 draft text: weekly_consumption＝0 → m＝M_n（地板）.
+Amended FRM-SYS04-09（改）／D-96(a): floor ONLY if MARKET stock>0 AND weekly_basis＝0; stock＝0 → w＝0 ceiling.
+EX-04-09-04: stock0 + demand0 → mid＝anchor×2.
+EX-04-09-05: stock>0 + demand0 → mid＝anchor×0.6（地板）.
+
+## Probe cross-check (P TF-A d360 s1; not new run)
+no-consumer trips n＝451; board_band 4＝186, 3＝110, blank＝155.
+Example GD-008: board_mid＝8000＝2×base_price_li(4000) band4; sell_mid＝2400＝0.6×4000 band0.
+
+## F0 (for B line)
+F0=NO-GO — do not treat band 3/4 on empty no-consumer dests as MarketPricer bug / FRM-SYS04-09 floor regression. Code matches D-96(a). B must design around empty-stock ceiling signal, not assume zero-demand⇒floor/band0.

@@ -1,0 +1,33 @@
+q2-listing-fields.txt
+Q2: Board listing fields for dest×good — name + source; A1 need unit
+
+## Ranking listing item (kept in M1bTf1799._rank[origin])
+Built in sim/m1b_tf_1799.gd:_rebuild cands.append / keep.
+
+| field | present | source |
+|-------|---------|--------|
+| dest | yes | loop d_s |
+| good | yes | loop g_s |
+| band / sev | yes | indicator_band(consensus_mid / base_price_li); sev＝band_d |
+| mid | yes (probe board_by_key only) | IntelLedger.KEY_CONSENSUS_MID via tf_board_summary |
+| weeks_x | yes | IntelLedger.KEY_CONSENSUS_WEEKS (null→999999999 for sort) |
+| wp | yes | waypoints_between(origin, dest) |
+| age / newest_age_days | yes (board_by_key / probe) | IntelLedger.KEY_NEWEST_AGE |
+| stock | NO | 缺 on board/listing; live MARKET only via GoodsLedger.get_qty at sail time |
+| weekly demand | NO | 缺 on TF board/listing; DemandModel.weekly_potential_demand used by INT path only (trader_registry D-110(g)), not _rebuild |
+
+## IntelLedger.tf_public_board / _summarize_board keys
+n, consensus_mid_li, band, consensus_weeks_x, mean_age_days, newest_age_days, divergence_ppm, divergence_band, direction.
+Sample goods fields from ship reports: mid_li, band, weeks_x (no stock qty).
+
+## Probe p-listings / p-trips board columns
+p-listings: week/port aggregates only (exportable_goods, deliverable_cands, kept_listings, claims, …) — not per dest×good.
+p-trips board_mid/board_band/board_age: from M1bProbe1801._board_snap filled at rebuild from board_by_key mid/band/age.
+
+## A1 need unit (for B line)
+A1_NEED_UNIT=船數
+Reasons (facts):
+1. Claim book unit is ship-claim count: `_claims["dest|good"]` vs CAP (default 1; arm D CAP＝2) — sim/m1b_tf_1799.gd:29,260–272.
+2. Board/listing exposes no stock and no weekly-demand 擔 field.
+3. DemandModel weekly APIs return 擔／週, but TF listing path never reads them; no-consumer resident rates＝0.
+B may still *consult* 擔 via DemandModel separately; listing/claim「need／cap」as implemented＝船數.
