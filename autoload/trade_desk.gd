@@ -245,17 +245,23 @@ func execute_trade(
 	var mid_after: float = float(quote[MarketPricer.KEY_MID_AFTER])
 
 	# --- (3) FRM-SYS05-11 revalidate (BUY only) ---
+	# 17-99 TF T8: ACT-TR-* skip cash gate while M1bTf1799 on.
 	if side == MarketPricer.SIDE_BUY:
-		var bal: int = CashLedger.balance(actor_id)
-		if total_li > bal:
-			if preview_total_li > 0:
-				return _fail(
-					ERR_SYS05_07,
-					"preview_total_li",
-					preview_total_li,
-					"new quote exceeds balance (stale preview)"
-				)
-			return _fail(ERR_SYS05_01, "balance", bal, "insufficient funds (no preview)")
+		var tf_skip_cash: bool = (
+			M1bTf1799.allow_negative_trader_cash()
+			and String(actor_id).begins_with("ACT-TR-")
+		)
+		if not tf_skip_cash:
+			var bal: int = CashLedger.balance(actor_id)
+			if total_li > bal:
+				if preview_total_li > 0:
+					return _fail(
+						ERR_SYS05_07,
+						"preview_total_li",
+						preview_total_li,
+						"new quote exceeds balance (stale preview)"
+					)
+				return _fail(ERR_SYS05_01, "balance", bal, "insufficient funds (no preview)")
 
 	# --- (4) Build entries + FRM-SYS05-01 sum-zero ---
 	var entries: Array = []

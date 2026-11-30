@@ -391,12 +391,19 @@ func daily_step(day: int) -> Array:
 	_day_errors.clear()
 	if not _enabled or not _loaded:
 		return _day_errors
-	_refresh_freeze_from_arrears()
+	## 17-99 TF T8: skip freeze while TF on (no bankruptcy).
+	if not M1bTf1799.is_on():
+		_refresh_freeze_from_arrears()
 	_build_board_cache_day()
+	M1bTf1799.on_daily_step_begin(day)
 	## FRM-SYS17-04（D-150）：gap(D) 於當日散商處理前快取一次。
-	_cache_explore_gaps(day)
-	## Explore lottery once per day (FRM-SYS17-04).
-	var explore_set: Dictionary = _pick_explore_traders(day)
+	## TF on → T9: skip explore lottery (T5 replaces A1).
+	var explore_set: Dictionary = {}
+	if M1bTf1799.is_on():
+		pass
+	else:
+		_cache_explore_gaps(day)
+		explore_set = _pick_explore_traders(day)
 	## Process (trader_id, ship_id) ascending (D-109 plan-per-ship).
 	var pairs: Array = []
 	for tid in all_trader_ids():
@@ -439,6 +446,7 @@ func daily_step(day: int) -> Array:
 			explore_set.size(),
 			diag_sails
 		)
+	M1bTf1799.on_daily_step_end(day)
 	return _day_errors
 
 
@@ -717,12 +725,17 @@ func _process_ship_day(tid: StringName, sid: StringName, day: int, explore: bool
 		plan = plans.get(String(sid), TradeEvaluator.empty_plan())
 		info = ShipRegistry.ship_info(sid)
 		state = StringName(info.get("state", &""))
+		if M1bTf1799.is_on() and state == Ship.STATE_DOCKED:
+			M1bTf1799.note_arrival_port(StringName(info.get("port_id", &"")), day)
 	if state != Ship.STATE_DOCKED:
 		return empty
 	if StringName(plan.get("phase", &"")) != TradeEvaluator.PHASE_NONE:
 		## Still holding outbound goods that failed to sell — wait.
 		if StringName(plan.get("phase", &"")) == TradeEvaluator.PHASE_OUTBOUND:
 			return empty
+	## 17-99 TF: replace INT dest/cargo path entirely when on (no fallthrough).
+	if M1bTf1799.is_on():
+		return _try_tf_sail(tid, sid, t, info, day)
 	## Idle docked → evaluate.
 	return _evaluate_and_maybe_sail(tid, sid, t, info, explore)
 
@@ -748,9 +761,150 @@ func _try_sell(tid: StringName, sid: StringName, t: Dictionary, plan: Dictionary
 		## Stay; retry next day (FRM-SYS17-05).
 		_day_errors.append(_wrap_trade_reject(tid, TradeDesk.last_error()))
 		return
+	if M1bTf1799.is_on():
+		M1bTf1799.release_claim(port, good)
 	_clear_plan(t, sid)
 	t["mode"] = MODE_IDLE
 	(t["idle_days"] as Dictionary)[String(sid)] = 0
+
+
+func _try_tf_sail(
+	tid: StringName, sid: StringName, t: Dictionary, info: Dictionary, day: int
+) -> Dictionary:
+	## 17-99 TF T4/T5: present-port listings then visit; never fall back to INT full scan.
+	var stats := {"evaluable": 0, "excl_dests": {}, "sailed": 0}
+	var t0: int = M1bTf1799.now_usec()
+	var from_port: StringName = StringName(info.get("port_id", &""))
+	var acct: StringName = t["account_id"]
+	var idle_map: Dictionary = t["idle_days"]
+	var cap_map: Dictionary = Params.get_value(StringName(PRM_CAPACITY))
+	var type_s: String = String(info.get("type", String(SHIP_TYPE)))
+	var hold_cap: int = int(cap_map.get(type_s, 0))
+	var hold_id: StringName = StringName(GoodsLedger.CONTAINER_ID_FMT_HOLD % String(sid))
+	var hold_dict: Dictionary = GoodsLedger.make_hold(String(sid), String(acct))
+	var used: int = 0
+	if GoodCatalog.is_loaded():
+		for g in GoodCatalog.all_ids():
+			used += GoodsLedger.get_qty(hold_dict, g)
+	var free_cap: int = hold_cap - used
+	if free_cap < 1:
+		idle_map[String(sid)] = int(idle_map.get(String(sid), 0)) + 1
+		M1bTf1799.note_wait()
+		M1bTf1799.note_eval_usec(M1bTf1799.now_usec() - t0)
+		return stats
+	var ranking: Array = M1bTf1799.ranking_for(from_port)
+	stats["evaluable"] = ranking.size()
+	for item_v in ranking:
+		var item: Dictionary = item_v
+		var dest: StringName = StringName(item.get("dest", ""))
+		var good: StringName = StringName(item.get("good", ""))
+		if String(dest).is_empty() or String(good).is_empty():
+			continue
+		if M1bTf1799.claim_remaining(dest, good) < 1:
+			continue
+		if not _can_enter(acct, dest):
+			continue
+		if not _draft_ok(sid, dest):
+			continue
+		if not _can_trade_good(acct, from_port, good, MarketPricer.SIDE_BUY):
+			continue
+		if not _can_trade_good(acct, dest, good, MarketPricer.SIDE_SELL):
+			continue
+		var market_qty: int = GoodsLedger.get_qty(GoodsLedger.make_market(String(from_port)), good)
+		if market_qty < 1:
+			continue
+		var q: int = M1bTf1799.band_limited_qty(from_port, good, free_cap, market_qty)
+		if q < 1:
+			continue
+		var buy2: Dictionary = MarketPricer.quote(from_port, good, MarketPricer.SIDE_BUY, q)
+		if buy2.has(MarketPricer.KEY_ERROR):
+			continue
+		var preview2: int = int(buy2.get(MarketPricer.KEY_TOTAL_LI, 0))
+		var seq: int = TradeDesk.execute_trade(
+			acct, hold_id, from_port, good, MarketPricer.SIDE_BUY, q, preview2
+		)
+		if seq < 1:
+			_day_errors.append(_wrap_trade_reject(tid, TradeDesk.last_error()))
+			continue
+		var arrival: int = ShipRegistry.sail(acct, sid, dest)
+		if arrival < 1:
+			_day_errors.append(_err(ERR_SYS17_06, "sail", sid, "tf sail failed after buy"))
+			_clear_plan(t, sid)
+			M1bTf1799.note_eval_usec(M1bTf1799.now_usec() - t0)
+			return stats
+		var new_plan := {
+			"phase": TradeEvaluator.PHASE_OUTBOUND,
+			"from_port": from_port,
+			"to_port": dest,
+			"good_id": good,
+			"qty": q,
+			"expected_profit_li": 0,
+			"tf_kind": "claim",
+		}
+		(t["plans"] as Dictionary)[String(sid)] = new_plan
+		t["mode"] = MODE_SAILING
+		idle_map[String(sid)] = 0
+		M1bTf1799.add_claim(dest, good)
+		_queue_signal("trader_plan_set", [tid, sid, new_plan])
+		_record_season_sail(from_port, good, q, 0)
+		stats["sailed"] = 1
+		M1bTf1799.note_eval_usec(M1bTf1799.now_usec() - t0)
+		return stats
+	## T5 visit
+	if M1bTf1799.visit_remaining(from_port) >= 1:
+		var cargo: Dictionary = M1bTf1799.local_export_good(from_port)
+		if not cargo.is_empty():
+			var vg: StringName = StringName(cargo.get("good", &""))
+			var market_v: int = GoodsLedger.get_qty(GoodsLedger.make_market(String(from_port)), vg)
+			var qv: int = M1bTf1799.band_limited_qty(from_port, vg, free_cap, market_v)
+			if qv >= 1 and _can_trade_good(acct, from_port, vg, MarketPricer.SIDE_BUY):
+				for dest_v in M1bTf1799.stale_ports(from_port):
+					var dest2: StringName = dest_v
+					if not _can_enter(acct, dest2):
+						continue
+					if not _draft_ok(sid, dest2):
+						continue
+					if not _can_trade_good(acct, dest2, vg, MarketPricer.SIDE_SELL):
+						continue
+					var buy_v: Dictionary = MarketPricer.quote(from_port, vg, MarketPricer.SIDE_BUY, qv)
+					if buy_v.has(MarketPricer.KEY_ERROR):
+						continue
+					var prev_v: int = int(buy_v.get(MarketPricer.KEY_TOTAL_LI, 0))
+					var seq_v: int = TradeDesk.execute_trade(
+						acct, hold_id, from_port, vg, MarketPricer.SIDE_BUY, qv, prev_v
+					)
+					if seq_v < 1:
+						_day_errors.append(_wrap_trade_reject(tid, TradeDesk.last_error()))
+						continue
+					var arr_v: int = ShipRegistry.sail(acct, sid, dest2)
+					if arr_v < 1:
+						_day_errors.append(_err(ERR_SYS17_06, "sail", sid, "tf visit sail failed"))
+						_clear_plan(t, sid)
+						M1bTf1799.note_eval_usec(M1bTf1799.now_usec() - t0)
+						return stats
+					var plan_v := {
+						"phase": TradeEvaluator.PHASE_OUTBOUND,
+						"from_port": from_port,
+						"to_port": dest2,
+						"good_id": vg,
+						"qty": qv,
+						"expected_profit_li": 0,
+						"tf_kind": "visit",
+					}
+					(t["plans"] as Dictionary)[String(sid)] = plan_v
+					t["mode"] = MODE_SAILING
+					idle_map[String(sid)] = 0
+					M1bTf1799.note_visit(from_port)
+					_queue_signal("trader_plan_set", [tid, sid, plan_v])
+					_record_season_sail(from_port, vg, qv, 0)
+					stats["sailed"] = 1
+					M1bTf1799.note_eval_usec(M1bTf1799.now_usec() - t0)
+					return stats
+	## Wait until tomorrow — never INT full scan.
+	idle_map[String(sid)] = int(idle_map.get(String(sid), 0)) + 1
+	M1bTf1799.note_wait()
+	M1bTf1799.note_eval_usec(M1bTf1799.now_usec() - t0)
+	return stats
 
 
 func _evaluate_and_maybe_sail(

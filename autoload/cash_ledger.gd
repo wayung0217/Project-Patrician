@@ -280,11 +280,14 @@ func post(entries: Array, reason: StringName, requester: StringName) -> Error:
 	var snap_season_stats: Dictionary = _season_stats.duplicate(true)
 
 	# 預檢自願支出非負（FRM-SYS05-02）；欠款抵償入帳在 apply 時處理
+	# 17-99 TF T8: ACT-TR-* may go negative while M1bTf1799 is on (experiment only).
 	for pe3 in parsed:
 		var acc3: Account = _accounts[String(pe3.account_id)]
 		if pe3.amount < 0 and acc3.kind != Account.Kind.SOURCE:
 			var projected: int = acc3.balance + pe3.amount
 			if projected < 0:
+				if M1bTf1799.allow_negative_trader_cash() and String(pe3.account_id).begins_with("ACT-TR-"):
+					continue
 				return _fail(ERR_SYS05_01, FIELD_AMOUNT, pe3.amount, "insufficient cash")
 
 	# Apply entries；正入帳走 FRM-SYS05-07
@@ -327,9 +330,13 @@ func post(entries: Array, reason: StringName, requester: StringName) -> Error:
 				return _fail(ERR_SYS05_08, FIELD_AMOUNT, pe4.amount, "overflow on debit")
 			var new_bal: int = acc4.balance + pe4.amount
 			if acc4.kind != Account.Kind.SOURCE and new_bal < 0:
-				# ERR-SYS05-03 保底
-				_restore_snap(snap_balances, snap_arrears, snap_season_stats)
-				return _fail(ERR_SYS05_03, FIELD_AMOUNT, pe4.amount, "negative balance")
+				if not (
+					M1bTf1799.allow_negative_trader_cash()
+					and String(acc4.id).begins_with("ACT-TR-")
+				):
+					# ERR-SYS05-03 保底
+					_restore_snap(snap_balances, snap_arrears, snap_season_stats)
+					return _fail(ERR_SYS05_03, FIELD_AMOUNT, pe4.amount, "negative balance")
 			acc4.balance = new_bal
 			deltas.append({"id": acc4.id, "delta": pe4.amount, "reason": reason})
 			_bump_season_stat(String(acc4.id), SeasonLedgerReport.KEY_SUM_DEBIT, 0 - pe4.amount)
@@ -623,6 +630,7 @@ func prorate(fee: int, days_held: int) -> int:
 
 func charge_mandatory(id: StringName, due: int, reason: StringName, requester: StringName) -> int:
 	# FRM-SYS05-06：paid = MIN(balance, due)；arrears += due − paid；balance 最低到 0
+	# 17-99 TF T8: ACT-TR-* pay full due (balance may go negative); no arrears.
 	assert(_loaded, "CashLedger.charge_mandatory before load")
 	_clear_last_error()
 	if not _is_authorized(requester):
@@ -636,8 +644,11 @@ func charge_mandatory(id: StringName, due: int, reason: StringName, requester: S
 		_fail(ERR_SYS05_04, FIELD_ACCOUNT, id, "unknown account")
 		return 0
 	var acc: Account = _accounts[key]
+	var tf_tr: bool = (
+		M1bTf1799.allow_negative_trader_cash() and key.begins_with("ACT-TR-")
+	)
 	var paid: int = due
-	if acc.balance < paid:
+	if not tf_tr and acc.balance < paid:
 		paid = acc.balance
 	var unpaid: int = due - paid
 	if paid > 0:
@@ -648,7 +659,7 @@ func charge_mandatory(id: StringName, due: int, reason: StringName, requester: S
 		], reason, requester)
 		if err != OK:
 			return 0
-	if unpaid > 0:
+	if unpaid > 0 and not tf_tr:
 		acc.arrears = acc.arrears + unpaid
 		_bump_season_stat(key, SeasonLedgerReport.KEY_ARREARS_NEW, unpaid)
 		arrears_changed.emit(acc.id, acc.arrears, acc.arrears_seasons)
@@ -789,16 +800,26 @@ func close_season() -> SeasonLedgerReport:
 			# 3 FRM-SYS05-06 扣費入 SINK
 			charge_mandatory(sched.account_id, due, sched.reason, sched.requester)
 		# 4 FRM-SYS05-08；A19：達門檻只發一次，清償歸零後可再發
-		if acc.arrears > 0:
-			acc.arrears_seasons = acc.arrears_seasons + 1
-		else:
+		# 17-99 TF T8: ACT-TR-* skip arrears seasons / bankruptcy while TF on.
+		var tf_skip: bool = (
+			M1bTf1799.allow_negative_trader_cash() and acc_id.begins_with("ACT-TR-")
+		)
+		if tf_skip:
+			acc.arrears = 0
 			acc.arrears_seasons = 0
 			_bankruptcy_referred_ids.erase(acc_id)
-		arrears_changed.emit(acc.id, acc.arrears, acc.arrears_seasons)
-		if acc.arrears_seasons >= bankrupt_lim:
-			if not _bankruptcy_referred_ids.has(acc_id):
-				_bankruptcy_referred_ids[acc_id] = true
-				bankruptcy_referred.emit(acc.id)
+			arrears_changed.emit(acc.id, acc.arrears, acc.arrears_seasons)
+		else:
+			if acc.arrears > 0:
+				acc.arrears_seasons = acc.arrears_seasons + 1
+			else:
+				acc.arrears_seasons = 0
+				_bankruptcy_referred_ids.erase(acc_id)
+			arrears_changed.emit(acc.id, acc.arrears, acc.arrears_seasons)
+			if acc.arrears_seasons >= bankrupt_lim:
+				if not _bankruptcy_referred_ids.has(acc_id):
+					_bankruptcy_referred_ids[acc_id] = true
+					bankruptcy_referred.emit(acc.id)
 
 	# 5 SeasonLedgerReport
 	var report := SeasonLedgerReport.new()

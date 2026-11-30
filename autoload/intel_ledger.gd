@@ -359,30 +359,86 @@ func on_arrivals(tick: int, arrivals: Array) -> void:
 
 func daily_step(_day: int) -> Array:
 	## FRM-SYS15-08: trim ST-BOARD by age；return pending snapshot errors.
+	## 17-99 TF T7 (exp-1799-tf only): when M1bTf1799.retain_stale(), skip WINDOW purge.
 	assert(_loaded, "IntelLedger.daily_step before load")
-	var window_d: int = Params.get_int(StringName(PRM_WINDOW_DAYS))
-	var today: int = Clock.day
-	var port_keys: Array = _rec.keys()
-	port_keys.sort()
-	for port_s_variant in port_keys:
-		var port_s: String = String(port_s_variant)
-		var board: Dictionary = _rec[port_s]
-		var pair_keys: Array = board.keys()
-		pair_keys.sort()
-		for pair_variant in pair_keys:
-			var pair: String = String(pair_variant)
-			var entry: Dictionary = board[pair]
-			var snap: Dictionary = entry.get(KEY_SNAPSHOT, {})
-			var day_taken: int = _dict_int(snap, KEY_DAY_TAKEN, 0)
-			var age: int = today - day_taken
-			if age >= window_d:
-				board.erase(pair)
-		if board.is_empty():
-			_rec.erase(port_s)
-		else:
-			_rec[port_s] = board
+	if not M1bTf1799.retain_stale():
+		var window_d: int = Params.get_int(StringName(PRM_WINDOW_DAYS))
+		var today: int = Clock.day
+		var port_keys: Array = _rec.keys()
+		port_keys.sort()
+		for port_s_variant in port_keys:
+			var port_s: String = String(port_s_variant)
+			var board: Dictionary = _rec[port_s]
+			var pair_keys: Array = board.keys()
+			pair_keys.sort()
+			for pair_variant in pair_keys:
+				var pair: String = String(pair_variant)
+				var entry: Dictionary = board[pair]
+				var snap: Dictionary = entry.get(KEY_SNAPSHOT, {})
+				var day_taken: int = _dict_int(snap, KEY_DAY_TAKEN, 0)
+				var age: int = today - day_taken
+				if age >= window_d:
+					board.erase(pair)
+			if board.is_empty():
+				_rec.erase(port_s)
+			else:
+				_rec[port_s] = board
 	var out: Array = _pending_errors.duplicate()
 	_pending_errors.clear()
+	return out
+
+
+func tf_public_board(
+	port_id: StringName, origin_port: StringName, good_id: StringName, max_age: int
+) -> Dictionary:
+	## 17-99 TF A1: PUBLIC_DELAY visibility without actor_present／broker skip; age ≤ max_age.
+	## Experiment-only. Does not mutate state.
+	assert(_loaded, "IntelLedger.tf_public_board before load")
+	_clear_last()
+	if not _ids_ok(port_id, origin_port, good_id):
+		return {}
+	var samples: Array = _tf_public_samples(port_id, origin_port, good_id, max_age)
+	return _summarize_board(samples, good_id)
+
+
+func _tf_public_samples(
+	port_id: StringName, origin_port: StringName, good_id: StringName, max_age: int
+) -> Array:
+	var today: int = Clock.day
+	var delay: int = Params.get_int(StringName(PRM_PUBLIC_DELAY))
+	var board: Dictionary = _rec.get(String(port_id), {})
+	var out: Array = []
+	var pair_keys: Array = board.keys()
+	pair_keys.sort()
+	for pair_variant in pair_keys:
+		var entry: Dictionary = board[pair_variant]
+		var snap: Dictionary = entry.get(KEY_SNAPSHOT, {})
+		if String(snap.get(KEY_ORIGIN_PORT, "")) != String(origin_port):
+			continue
+		var tick_arrived: int = _dict_int(entry, KEY_TICK_ARRIVED, 0)
+		## PUBLIC_DELAY only (no broker acceleration).
+		if delay != 0 and Clock.tick < tick_arrived + delay:
+			continue
+		var day_taken: int = _dict_int(snap, KEY_DAY_TAKEN, 0)
+		var age: int = today - day_taken
+		if age < 0 or age > max_age:
+			continue
+		var goods: Dictionary = snap.get(KEY_GOODS, {})
+		if not goods.has(String(good_id)):
+			continue
+		var g: Dictionary = goods[String(good_id)]
+		out.append({
+			KEY_SHIP_ID: snap.get(KEY_SHIP_ID, &""),
+			KEY_OWNER_ID: snap.get(KEY_OWNER_ID, &""),
+			KEY_ORIGIN_PORT: origin_port,
+			KEY_TICK_TAKEN: _dict_int(snap, KEY_TICK_TAKEN, 0),
+			KEY_DAY_TAKEN: day_taken,
+			KEY_MID_LI: _dict_int(g, KEY_MID_LI, 0),
+			KEY_BAND: _dict_int(g, KEY_BAND, 0),
+			KEY_WEEKS_X: g.get(KEY_WEEKS_X, null),
+			KEY_TICK_ARRIVED: tick_arrived,
+			KEY_AGE_DAYS: age,
+		})
 	return out
 
 
