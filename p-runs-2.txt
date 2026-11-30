@@ -1,0 +1,18 @@
+p-runs-2.txt
+RUN=46378879558
+URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46378879558
+BRANCH=exp-1801-probe
+TIP=796e043a04a180cde6e5f7c70dbe7aa58b850c0a
+TREE=1ff40413c6bd8d656dabf870bee3d8d0064bd5e0
+INT_TREE=ad2b684e9ab705f19c1670b68259dcfbd1196397
+M1B_PROBE_1801=1
+M1B_FLOW_1796=1
+BATCH=1800d
+MAX_PARALLEL=3
+FAILED=0
+B2_CUT_1080=no
+NOTE=append-only -2; 360d batch not overwritten
+
+job,arm,seed,days,duration_s,status,cpu_model,artifact
+TF-C-s1-1800,C,1,1800,659,ok,AMD EPYC 9V74 80-Core Processor,artifacts/p-TF-C-d1800-s1.zip
+INT-s1-1800,0,1,1800,5987,ok,AMD EPYC 9V45 96-Core Processor,artifacts/p-INT-d1800-s1.zip

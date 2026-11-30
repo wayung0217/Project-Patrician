@@ -1,0 +1,17 @@
+commit_sha=796e043a04a180cde6e5f7c70dbe7aa58b850c0a
+tree_sha=1ff40413c6bd8d656dabf870bee3d8d0064bd5e0
+int_tree=ad2b684e9ab705f19c1670b68259dcfbd1196397
+lane=P
+job=INT-s1-1800
+arm=0
+start=2026-11-30T08:06:42Z
+end=2026-11-30T09:46:29Z
+duration_s=5987
+status=ok
+exit_code=0
+days=1800
+seed=1
+m1b_tf_1799=0
+m1b_flow_1796=1
+m1b_probe_1801=1
+cpu_model=AMD EPYC 9V45 96-Core Processor
