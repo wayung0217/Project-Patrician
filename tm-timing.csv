@@ -1,0 +1,17 @@
+arm_zh,label,round,commit,s_2_27,s_28_90,s_full,avg_2_27,avg_28_90,n_day_stamps,cpu_model,job
+甲,jia,1,ceb808dec5312837c941be7b2fcee13bb5554385,20,24,128,0.769231,0.380952,90,AMD EPYC 7763 64-Core Processor,jia-wu
+戊,wu,1,ceb808dec5312837c941be7b2fcee13bb5554385,54,209,348,2.076923,3.317460,90,AMD EPYC 7763 64-Core Processor,jia-wu
+甲,jia,2,ceb808dec5312837c941be7b2fcee13bb5554385,20,24,128,0.769231,0.380952,90,AMD EPYC 7763 64-Core Processor,jia-wu
+戊,wu,2,ceb808dec5312837c941be7b2fcee13bb5554385,53,211,349,2.038462,3.349206,90,AMD EPYC 7763 64-Core Processor,jia-wu
+甲,jia,3,ceb808dec5312837c941be7b2fcee13bb5554385,19,24,127,0.730769,0.380952,90,AMD EPYC 7763 64-Core Processor,jia-wu
+戊,wu,3,ceb808dec5312837c941be7b2fcee13bb5554385,54,212,352,2.076923,3.365079,90,AMD EPYC 7763 64-Core Processor,jia-wu
+
+job,jia-wu
+cpu_model,AMD EPYC 7763 64-Core Processor
+mean_jia_avg_2_27,0.756410
+mean_wu_avg_2_27,2.064103
+pct_change_wu_vs_jia_avg_2_27,172.881356
+mean_jia_avg_28_90,0.380952
+mean_wu_avg_28_90,3.343915
+pct_change_wu_vs_jia_avg_28_90,777.777778
+NOTE,same-job only; do not cross-job/CPU compare

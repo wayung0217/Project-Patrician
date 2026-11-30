@@ -1,0 +1,50 @@
+LANE=TM3
+ASOF_NOTE=method fixed before CI results; numbers filled from own artifacts only
+PACK=17-102
+BRANCH=tm-1802
+MAX_PARALLEL=1
+TIP_PIN=ceb808dec5312837c941be7b2fcee13bb5554385
+TIP_TREE=26b382fb2c6e052d370e4f9f75a24ce4011d4302
+ENV_甲=M1B_TF_1799=C; M1B_TF_1802 unset; M1B_PROBE_1801 unset
+ENV_戊=M1B_TF_1799=C; M1B_TF_1802=ALL; M1B_PROBE_1801 unset
+SCENARIO=Za_G0_A0 seed=1 --days 90
+SAILS_GATE=sum(trader_summary.sail_count)>0 each 戊/wu run else void job → tm3-sails-gate.txt
+
+=== strip elapsed_ms (verbatim; compare-only, not used for timing) ===
+METHOD_NAME=summary_csv_sans_elapsed_ms
+STEPS=
+1. Read summary.csv as UTF-8 text.
+2. Parse with Python csv.reader (splitlines).
+3. If header contains column name "elapsed_ms", let idx = that column index.
+4. Drop column idx from header and from every data row.
+5. Re-join rows with comma; write bytes = ("\n".join(lines) + "\n").encode("utf-8").
+6. sha256 = hashlib.sha256(those_bytes).hexdigest()
+7. Timing / progress / lscpu / sim_runner.log / runner_specs.txt are excluded from compare set.
+
+=== Same-job interleaved (17-101 TM2 / 17-97 VER method), COMMAND原文 ===
+  for r in 1 2 3; do
+    run_one jia "$WT_TIP" "$r"   # 甲
+    run_one wu  "$WT_TIP" "$r"   # 戊
+  done
+  # each run_one:
+  # 甲: M1B_TF_1799=C; M1B_TF_1802 unset
+  # 戊: M1B_TF_1799=C; M1B_TF_1802=ALL
+  godot --headless --path <wt> -s res://sim/sim_runner.gd -- \
+    --scenario <Za_G0_A0_d90_s1.json> --inline --season-progress --day-progress --days 90 \
+    --out-dir <outdir>
+SEG_2_27 = epoch(DAY_PROGRESS day=27) - epoch(DAY_PROGRESS day=1)
+SEG_28_90 = epoch(DAY_PROGRESS day=90) - epoch(DAY_PROGRESS day=27)
+avg_2_27 = SEG_2_27 / 26
+avg_28_90 = SEG_28_90 / 63
+pct_change = (mean_wu - mean_jia) / mean_jia * 100
+NOTE=do not cross-job/CPU compare (single job this lane)
+
+=== Jobs ===
+JOB1=jia-wu: tip ceb808de 甲×3 vs 戊×3 interleaved seed1 90d
+WORKFLOW=.github/workflows/tm-1802.yml
+WORKFLOW_SHA=5793e2f71cfbd17f9a340628e6c463005653d985
+TM_CI_RUN=46412872543
+URL=https://github.com/wayung0217/Project-Patrician/actions/runs/46412872543
+CI_CONCLUSION=success
+CI_CHECKS=1/1
+CPU=AMD EPYC 7763 64-Core Processor

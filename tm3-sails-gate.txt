@@ -1,0 +1,11 @@
+job,interleaved-jia-wu
+tip,ceb808dec5312837c941be7b2fcee13bb5554385
+gate,trader_summary.sail_count sum > 0 for each 戊/wu round
+cpu_model,AMD EPYC 7763 64-Core Processor
+wu_r1,total_sails,1321
+wu_r1,RESULT,PASS
+wu_r2,total_sails,1321
+wu_r2,RESULT,PASS
+wu_r3,total_sails,1321
+wu_r3,RESULT,PASS
+JOB_VOID,0
