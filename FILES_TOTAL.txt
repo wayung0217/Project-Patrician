@@ -171,9 +171,14 @@ artifacts/m1b-tm-1799-arm-c/tf_r3/trader_summary.csv
 artifacts/m1b-tm-1799-arm-c/tm-timing-job.csv
 artifacts/tm-1799.yml.txt
 failed-runs.txt
+FILES_TOTAL.txt
 lane.txt
+orphan_push.log
+orphan_sha.txt
+orphan_tip.txt
 report.md
 tm-method.txt
 tm-timing.csv
+verify-branch-deleted.txt
 
-FILES_TOTAL=177 (includes FILES_TOTAL.txt)
+FILES_TOTAL=181 (includes FILES_TOTAL.txt)
