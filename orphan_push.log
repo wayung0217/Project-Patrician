@@ -3,7 +3,7 @@ orphan_push.log
 orphan_sha.txt ORPHAN_SHA=b547e0bd3540667220cd067b56e7cfae2167cd67
 content_commit=b547e0bd3540667220cd067b56e7cfae2167cd67
 content_tree=799efdf2f1cbc2f9d7295da6eb76e6403ef167d8
-branch_tip=PENDING
+branch_tip=64ed12aa1f630019947999ac269a67ba200db82e
 URL=https://github.com/wayung0217/Project-Patrician/tree/review/overnight-17-101-I
 === git ls-tree -r -l content ===
 100644 blob e4358b473e2fbe33f3519ed5dbf45b1a64364ebc     111	FILES_TOTAL.txt
@@ -27,4 +27,4 @@ NO_PR=yes
 NO_MERGE=yes
 P_ORPHAN_SHA=08b3d84941f40208c71a08aedb6e44b1e48dba9d
 P_RUN_1800=46378879558
-NOTE=append-only -2; 360d files kept. orphan_sha=b547e0bd3540667220cd067b56e7cfae2167cd67
+NOTE=append-only -2; 360d files kept. orphan_sha=b547e0bd3540667220cd067b56e7cfae2167cd67 branch_tip=64ed12aa1f630019947999ac269a67ba200db82e
