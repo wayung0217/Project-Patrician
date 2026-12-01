@@ -1,0 +1,50 @@
+Supplemental diagnostic delta only: V1PATH.
+Comparison base: working tree immediately before this supplement (after 17-103
+and supplement one). This file intentionally excludes all prior 17-103 changes.
+
+diff --git a/sim/m1b_tf_1803.gd b/sim/m1b_tf_1803.gd
+--- a/sim/m1b_tf_1803.gd
++++ b/sim/m1b_tf_1803.gd
+@@
+-const ALLOWED_FLAGS: Array[String] = ["L", "F0P", "F1", "RANK_V1"]
++const ALLOWED_FLAGS: Array[String] = ["L", "F0P", "F1", "RANK_V1", "V1PATH"]
+@@
+ static func uses_v1_ranking() -> bool:
+ 	## D-153/diagnostic: retain v1's weekly ranking only in explicit diagnostic runs.
+ 	return has_flag("RANK_V1")
++
++
++static func uses_v1_path() -> bool:
++	## D-153/diagnostic: retain v1 route-index and ranking execution paths.
++	return has_flag("V1PATH")
+
+diff --git a/sim/m1b_tf_1799.gd b/sim/m1b_tf_1799.gd
+--- a/sim/m1b_tf_1799.gd
++++ b/sim/m1b_tf_1799.gd
+@@
+-	if not M1bTf1803.is_enabled():
++	if not M1bTf1803.is_enabled() or M1bTf1803.uses_v1_path():
+ 		_ensure_wp()
+@@
+-		if M1bTf1803.uses_v1_ranking():
++		if M1bTf1803.uses_v1_ranking() or M1bTf1803.uses_v1_path():
+ 			_rebuild(day)
+@@
+-		if M1bTf1803.uses_v1_ranking():
++		if M1bTf1803.uses_v1_ranking() or M1bTf1803.uses_v1_path():
+ 			_rebuild(_rebuild_day)
+@@
+-	if M1bTf1803.is_enabled():
++	if M1bTf1803.is_enabled() and not M1bTf1803.uses_v1_path():
+ 		if not SeaLanes.is_loaded():
+@@
+-			if band_local != MarketPricer.BAND_VERY_LOW and band_local != MarketPricer.BAND_LOW:
++			var max_local_band: int = MarketPricer.BAND_LOW
++			if M1bTf1803.uses_v1_path():
++				max_local_band = M1bTf1803.max_local_buy_band()
++			if band_local > max_local_band:
+ 				continue
+
+V1PATH+F1 semantics: because max_local_buy_band() returns 2 with F1, _rebuild's
+local ranking eligibility includes bands 0, 1, and 2 as requested. Ordinary
+v1 and RANK_V1 without V1PATH retain the original 0/1 ranking eligibility.

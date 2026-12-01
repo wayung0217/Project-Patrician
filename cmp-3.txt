@@ -1,0 +1,173 @@
+17-103 supplement 2: recomputation script and comparison results
+
+The script below calculates all primary values from p-trips and p-pop. When
+session p-arrivals are available, it also cross-checks essential inflow against
+the sum of p-trips sell_qty; these matched exactly for the three formal runs.
+For JIA/JIAP/YI diagnostics it prefers Review copies for p-trips and p-pop.
+Probe CSVs have a one-line filename preamble before the column header, skipped
+by the reader. Values named *_ref are fixed task references.
+
+Run in Windows PowerShell from the repository root:
+
+```powershell
+param(
+  [string]$Root = '.',
+  [string]$SessionRoot = ''
+)
+function Rows([string]$Path, [bool]$Probe = $false) {
+  $lines = [IO.File]::ReadAllLines($Path, [Text.Encoding]::UTF8)
+  if ($Probe) { $lines = @($lines | Select-Object -Skip 1) }
+  return ,@(ConvertFrom-Csv -InputObject $lines)
+}
+function RunMetrics([string]$Name, [string]$Dir) {
+  $probe = Join-Path $Root "$Dir\probe_p"
+  $tripPath = Join-Path $probe 'p-trips.csv'
+  $popPath = Join-Path $probe 'p-pop.csv'
+  $trips = Rows $tripPath $true
+  $pop = Rows $popPath $true
+  $essential = @('GD-001','GD-002','GD-003','GD-014')
+  $noUse = @('GD-008','GD-009','GD-012','GD-017','GD-023','GD-026')
+  $inflow = ($trips | Where-Object { $essential -contains $_.good_id } |
+    Measure-Object -Property sell_qty -Sum).Sum
+  $arrivalInflow = 'not available'
+  $arrivalPath = ''
+  if ($SessionRoot) { $arrivalPath = Join-Path $SessionRoot "$Dir\probe_p\p-arrivals.csv" }
+  if ($arrivalPath -and (Test-Path $arrivalPath)) {
+    $arrivals = Rows $arrivalPath $true
+    $arrivalInflow = ($arrivals | Where-Object { $essential -contains $_.good_id } |
+      Measure-Object -Property trader_in -Sum).Sum
+    if ([long]$arrivalInflow -ne [long]$inflow) {
+      throw "$Name essential sell_qty ($inflow) differs from p-arrivals trader_in ($arrivalInflow)"
+    }
+  }
+  $lastSeason = ($pop | ForEach-Object { [int]$_.season_index } |
+    Measure-Object -Maximum).Maximum
+  $citizens = ($pop | Where-Object { [int]$_.season_index -eq $lastSeason } |
+    Measure-Object -Property citizen -Sum).Sum
+  $claim = @($trips | Where-Object { $_.tf_kind -eq 'claim' }).Count
+  $visit = @($trips | Where-Object { $_.tf_kind -eq 'visit' }).Count
+  $blank = @($trips | Where-Object { [string]::IsNullOrWhiteSpace($_.tf_kind) }).Count
+  $noUseTrips = @($trips | Where-Object { $noUse -contains $_.good_id }).Count
+  $duration = 'see report'
+  $timingPath = Join-Path $Root "$Dir\timing.txt"
+  if ($SessionRoot) { $timingPath = Join-Path $SessionRoot "$Dir\timing.txt" }
+  if (Test-Path $timingPath) {
+    $timing = Get-Content $timingPath -Raw
+    $durationMatch = [regex]::Match($timing, 'duration_s=([0-9.]+)')
+    if ($durationMatch.Success) { $duration = $durationMatch.Groups[1].Value }
+  }
+  [pscustomobject]@{
+    Group=$Name; Trips=$trips.Count; EssentialIn=$inflow
+    ArrivalCrossCheck=$arrivalInflow; Citizens=$citizens
+    NoUseTrips=$noUseTrips
+    NoUsePct=[math]::Round(100.0*$noUseTrips/[math]::Max($trips.Count,1),3)
+    Claim=$claim; Visit=$visit; Blank=$blank
+    OtherTfKind=($trips.Count-$claim-$visit-$blank)
+    Duration_s=$duration
+  }
+}
+$specs = @(
+  @{Name='JIA'; Dir='run3-jia-d360-s1'},
+  @{Name='JIAP'; Dir='run3-jiap-d360-s1'},
+  @{Name='YI'; Dir='run3-yi-d360-s1'},
+  @{Name='B3'; Dir='diag-B3-L-V1PATH-d360-s1'},
+  @{Name='B4'; Dir='diag-B4-YI-V1PATH-d360-s1'}
+)
+$metrics = @{}
+foreach ($spec in $specs) {
+  $metrics[$spec.Name] = RunMetrics $spec.Name $spec.Dir
+}
+$metrics.Values | Sort-Object Group | Format-Table -AutoSize
+$references = @{
+  JIA  = @{Trips=3001; EssentialIn=89468; Citizens=8852}
+  JIAP = @{Trips=2930; EssentialIn=89268; Citizens=8890}
+  YI   = @{Trips=5337; EssentialIn=164760; Citizens=10457}
+}
+foreach ($comparison in @(
+  @{Group='B3'; Ref='JIAP_ref'},
+  @{Group='B3'; Ref='JIA'},
+  @{Group='B3'; Ref='JIAP'},
+  @{Group='B4'; Ref='YI_ref'},
+  @{Group='B4'; Ref='YI'}
+)) {
+  $actual = $metrics[$comparison.Group]
+  if ($comparison.Ref.EndsWith('_ref')) {
+    $ref = $references[$comparison.Ref.Replace('_ref','')]
+  } else {
+    $ref = $metrics[$comparison.Ref]
+  }
+  foreach ($metric in @('Trips','EssentialIn','Citizens')) {
+    $expected = if ($comparison.Ref.EndsWith('_ref')) { $ref[$metric] } else { $ref.$metric }
+    $actualValue = $actual.$metric
+    $delta = [double]$actualValue - [double]$expected
+    [pscustomobject]@{
+      Group=$comparison.Group; Reference=$comparison.Ref; Metric=$metric
+      Actual=$actualValue; Expected=$expected; Difference=$delta
+      Percent=[math]::Round(100*$delta/[double]$expected,2)
+    }
+  }
+}
+```
+
+## Recomputed results (measured/run)
+
+The script above was executed from the review worktree with the session artifact
+directory supplied as SessionRoot. Essential-good sell_qty matched p-arrivals
+trader_in for JIA, JIAP, YI, B3, and B4.
+
+| Group | Trips | Essential inflow | Year-end citizens | No-use six-good trips | Share | claim / visit / blank |
+|---|---:|---:|---:|---:|---:|---:|
+| JIA | 3,001 | 89,468 | 8,852 | 504 | 16.794% | 2,084 / 917 / 0 |
+| JIAP | 3,019 | 91,196 | 8,993 | 403 | 13.349% | 2,159 / 860 / 0 |
+| YI s1 | 5,942 | 182,796 | 10,911 | 76 | 1.279% | 4,924 / 1,018 / 0 |
+| B3 L,V1PATH | 3,305 | 94,084 | 9,085 | 590 | 17.852% | 2,267 / 1,038 / 0 |
+| B4 L,F0P,F1,V1PATH | 5,180 | 159,745 | 10,906 | 105 | 2.027% | 4,189 / 991 / 0 |
+
+### Differences from references
+
+| Group vs reference | Metric | Expected | Actual | Difference | Difference % |
+|---|---|---:|---:|---:|---:|
+| B3 vs 17-102 甲′ | Trips | 2,930 | 3,305 | +375 | +12.80% |
+| B3 vs 17-102 甲′ | Essential inflow | 89,268 | 94,084 | +4,816 | +5.39% |
+| B3 vs 17-102 甲′ | Citizens | 8,890 | 9,085 | +195 | +2.19% |
+| B3 vs JIA | Trips | 3,001 | 3,305 | +304 | +10.13% |
+| B3 vs JIA | Essential inflow | 89,468 | 94,084 | +4,616 | +5.16% |
+| B3 vs JIA | Citizens | 8,852 | 9,085 | +233 | +2.63% |
+| B3 vs JIAP | Trips | 3,019 | 3,305 | +286 | +9.47% |
+| B3 vs JIAP | Essential inflow | 91,196 | 94,084 | +2,888 | +3.17% |
+| B3 vs JIAP | Citizens | 8,993 | 9,085 | +92 | +1.02% |
+| B4 vs 17-102 乙 | Trips | 5,337 | 5,180 | -157 | -2.94% |
+| B4 vs 17-102 乙 | Essential inflow | 164,760 | 159,745 | -5,015 | -3.04% |
+| B4 vs 17-102 乙 | Citizens | 10,457 | 10,906 | +449 | +4.29% |
+| B4 vs formal YI | Trips | 5,942 | 5,180 | -762 | -12.82% |
+| B4 vs formal YI | Essential inflow | 182,796 | 159,745 | -23,051 | -12.61% |
+| B4 vs formal YI | Citizens | 10,911 | 10,906 | -5 | -0.05% |
+
+### Duration on the same machine
+
+CPU for every row: Snapdragon(R) X 10-core X1P64100 @ 3.40 GHz.
+
+| Run | Duration (s) | Seconds/day |
+|---|---:|---:|
+| run3-jia-d360-s1 | 799.816 | 2.222 |
+| run3-jiap-d360-s1 | 773.398 | 2.148 |
+| run3-yi-d360-s1 | 1,010.347 | 2.807 |
+| run3-yi-d360-s2 | 952.042 | 2.645 |
+| run3-yi-d360-s3 | 904.291 | 2.512 |
+| diag-B1-L-RANK_V1-d360-s1 | 842.856 | 2.341 |
+| diag-B2-YI-RANK_V1-d360-s1 | 1,043.724 | 2.899 |
+| diag-B3-L-V1PATH-d360-s1 | 573.097 | 1.592 |
+| diag-B4-YI-V1PATH-d360-s1 | 754.009 | 2.094 |
+
+All run summaries report aborted=0. B4 runner exit_code=0 and sails=5,180.
+B3 produced 3,305 probe trips and summary aborted=0; its timing record notes
+that the detached native GUI-subsystem launcher did not preserve the OS exit
+code. The complete output files were present and read successfully.
+
+### Recompute script scope
+
+The embedded script derives trips, four essential goods' inflow, year-end
+citizens, six no-use-good trip share, tf_kind counts, duration, and optional
+p-arrivals cross-check from the listed probe files. Fixed R9-156 values are
+shown as references rather than read from another run. Timing for each seed
+and diagnostic group is read from its session timing.txt.
