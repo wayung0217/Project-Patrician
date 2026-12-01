@@ -1,12 +1,19 @@
-17-104：中途停止，沒有 P4 雜湊。
+17-104 補派一：中途停止，沒有 P4 雜湊。
 
-已執行的檢查指令：
-git rev-parse HEAD
-git rev-parse wayung0217-exp-1803-yi
-git log -1 --format='%H %s' wayung0217-exp-1803-yi
-git grep -n -F 'M1B_TF_1803' 2da5f0d9e76b03ae16561a30ec19591155df2476 --
+已執行的檢查指令（$s 為線 S 工作目錄）：
+git --no-optional-locks -C $s rev-parse HEAD
+git --no-optional-locks -C $s status --short
+git --no-optional-locks -C $s diff --no-ext-diff --stat
+git --no-optional-locks -C $s diff --no-ext-diff -- | Select-String -Pattern '1803|F0P|F1|TF_1803' -Context 1,1
+git ls-remote --heads origin refs/heads/wayung0217-exp-1803-yi
+git grep -n -F M1B_TF_1803 2da5f0d9e76b03ae16561a30ec19591155df2476 --
+Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'Godot' } | Select-Object ProcessId,ParentProcessId,Name,CommandLine
+Get-CimInstance Win32_OperatingSystem | Select-Object TotalVisibleMemorySize,FreePhysicalMemory
 Get-CimInstance Win32_Processor | Select-Object -ExpandProperty Name
+另使用 get_sessions_status 與 get_session 查詢線 S 狀態。
 
-基準 SHA：2da5f0d9e76b03ae16561a30ec19591155df2476
-搜尋結果：無相符內容；git grep 退出碼 1。
-甲′功能不可驗證，因此 P0–P4 未執行；沒有產生輸出檔或 SHA256，不提供虛構的雜湊。
+線 S 本地 HEAD：2da5f0d9e76b03ae16561a30ec19591155df2476
+遠端分支查詢退出碼 0，無相符分支。
+L、F0P、F1 存於線 S 未提交的工作目錄差異；基準搜尋 M1B_TF_1803 無結果，退出碼 1。
+協調者轉述 B3、B4 已結束且沒有其他預定模擬；本工作階段未獨立驗證其結果。
+無法可靠偵測線 S 新局並立即停止 P，也無法即時監測線 S 每局輸出與退出碼；P0–P4 未執行，沒有輸出檔或 SHA256，不提供虛構的雜湊。
