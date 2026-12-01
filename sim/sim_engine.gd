@@ -324,6 +324,14 @@ func _run_one_job(
 func _abort_summary(
 	run_id: int, combo_index: int, seed: int, combo: Dictionary, reason: String, t0: int
 ) -> Dictionary:
+	return build_abort_summary(
+		run_id, combo_index, seed, combo, reason, Time.get_ticks_msec() - t0
+	)
+
+
+static func build_abort_summary(
+	run_id: int, combo_index: int, seed: int, combo: Dictionary, reason: String, elapsed_ms: int
+) -> Dictionary:
 	## No-value MET → blank (not 0.0). MET-06 blank when no measured conservation hits.
 	return {
 		"run_id": run_id,
@@ -349,7 +357,7 @@ func _abort_summary(
 		"OBS-01": "",
 		"OBS-02": "",
 		"OBS-03": "",
-		"elapsed_ms": Time.get_ticks_msec() - t0,
+		"elapsed_ms": elapsed_ms,
 	}
 
 
