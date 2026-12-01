@@ -1,0 +1,9 @@
+17-106 閘門證據（中止時）
+
+基底：341b080ac1d2881601bbc7e855aad6248f2b2d08
+G1：失敗；CI https://github.com/wayung0217/Project-Patrician/actions/runs/46677679238
+CI head：d4dbe026c1648945c973138e493ca62453ba5b5e
+原因：godot --import 產生未追蹤的五個測試 .gd.uid，clean-tree 檢查失敗。
+測試總數：基底 CI 659 unit/property；本分支未執行（預期 669），REMOVED_NAMES 未產生。
+CI golden：未執行比較。
+G2：未執行，因 G1 未通過；四檔基底與分支 SHA-256 均未產生。
