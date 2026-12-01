@@ -1,0 +1,12 @@
+17-104：中途停止，沒有 P4 雜湊。
+
+已執行的檢查指令：
+git rev-parse HEAD
+git rev-parse wayung0217-exp-1803-yi
+git log -1 --format='%H %s' wayung0217-exp-1803-yi
+git grep -n -F 'M1B_TF_1803' 2da5f0d9e76b03ae16561a30ec19591155df2476 --
+Get-CimInstance Win32_Processor | Select-Object -ExpandProperty Name
+
+基準 SHA：2da5f0d9e76b03ae16561a30ec19591155df2476
+搜尋結果：無相符內容；git grep 退出碼 1。
+甲′功能不可驗證，因此 P0–P4 未執行；沒有產生輸出檔或 SHA256，不提供虛構的雜湊。
