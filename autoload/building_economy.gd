@@ -2016,9 +2016,10 @@ func _spawn_active_building(
 
 
 func _def_for_output_good(good_id: String) -> BuildingDef:
-	var best: BuildingDef = null
-	for k in _building_defs.keys():
-		var d: BuildingDef = _building_defs[k] as BuildingDef
+	var def_ids: Array = _building_defs.keys()
+	def_ids.sort()
+	for def_id_variant in def_ids:
+		var d: BuildingDef = _building_defs[def_id_variant] as BuildingDef
 		if d.output_good_id != good_id:
 			continue
 		if (
@@ -2026,9 +2027,8 @@ func _def_for_output_good(good_id: String) -> BuildingDef:
 			or d.build_class == "IND2"
 			or d.build_class == "IND3"
 		):
-			best = d
-			break
-	return best
+			return d
+	return null
 
 
 func _slot_free(slot: Slot, occupied: Dictionary) -> bool:
