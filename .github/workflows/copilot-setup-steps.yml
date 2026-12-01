@@ -1,0 +1,36 @@
+name: Copilot Setup Steps
+
+on:
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: "4.7.2-stable"
+  GODOT_BIN: Godot_v4.7.2-stable_linux.x86_64
+
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download Godot 4.7.2-stable
+        run: |
+          set -euo pipefail
+          curl -fsSL -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/${GODOT_BIN}.zip"
+          unzip -q godot.zip
+          rm -f godot.zip
+          chmod +x "${GODOT_BIN}"
+          mv "${GODOT_BIN}" godot
+          ./godot --version
+
+      - name: Add Godot to PATH
+        run: echo "$GITHUB_WORKSPACE" >> "$GITHUB_PATH"
+
+      - name: Verify Godot
+        run: godot --version
