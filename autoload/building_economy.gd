@@ -1369,26 +1369,44 @@ func _acquire_materials_into(
 					var price: int = int(quote[MarketPricer.KEY_TOTAL_LI])
 					var bal: int = CashLedger.balance(actor)
 					if bal >= price:
-						var cash_rc: Error = CashLedger.post(
-							[
-								CashLedger.make_entry(actor, 0 - price),
-								CashLedger.make_entry(CashLedger.ID_SINK, price),
-							],
-							REASON_TRADE,
+						if GoodsLedger.can_transfer(
+							market,
+							GoodsLedger.make_external(),
+							StringName(g),
+							buy_qty,
+							GoodsLedger.REASON_CONSTRUCT_USE,
 							REQUESTER_SYS08
-						)
-						if cash_rc == OK:
-							var seq_m: int = GoodsLedger.transfer(
-								market,
-								GoodsLedger.make_external(),
-								StringName(g),
-								buy_qty,
-								GoodsLedger.REASON_CONSTRUCT_USE,
+						):
+							var cash_rc: Error = CashLedger.post(
+								[
+									CashLedger.make_entry(actor, 0 - price),
+									CashLedger.make_entry(CashLedger.ID_SINK, price),
+								],
+								REASON_TRADE,
 								REQUESTER_SYS08
 							)
-							if seq_m > 0:
-								got = got + buy_qty
-								locked[g] = int(locked.get(g, 0)) + buy_qty
+							if cash_rc == OK:
+								var seq_m: int = GoodsLedger.transfer(
+									market,
+									GoodsLedger.make_external(),
+									StringName(g),
+									buy_qty,
+									GoodsLedger.REASON_CONSTRUCT_USE,
+									REQUESTER_SYS08
+								)
+								if seq_m > 0:
+									got = got + buy_qty
+									locked[g] = int(locked.get(g, 0)) + buy_qty
+								else:
+									# ERR-SYS03-02: reverse cash when transfer fails after preflight, as in _try_garrison_buy.
+									CashLedger.post(
+										[
+											CashLedger.make_entry(CashLedger.ID_SINK, 0 - price),
+											CashLedger.make_entry(actor, price),
+										],
+										REASON_TRADE,
+										REQUESTER_SYS08
+									)
 		var rem: int = want - got
 		if rem > 0:
 			missing[g] = rem
@@ -1998,9 +2016,10 @@ func _spawn_active_building(
 
 
 func _def_for_output_good(good_id: String) -> BuildingDef:
-	var best: BuildingDef = null
-	for k in _building_defs.keys():
-		var d: BuildingDef = _building_defs[k] as BuildingDef
+	var def_ids: Array = _building_defs.keys()
+	def_ids.sort()
+	for def_id_variant in def_ids:
+		var d: BuildingDef = _building_defs[def_id_variant] as BuildingDef
 		if d.output_good_id != good_id:
 			continue
 		if (
@@ -2008,9 +2027,8 @@ func _def_for_output_good(good_id: String) -> BuildingDef:
 			or d.build_class == "IND2"
 			or d.build_class == "IND3"
 		):
-			best = d
-			break
-	return best
+			return d
+	return null
 
 
 func _slot_free(slot: Slot, occupied: Dictionary) -> bool:

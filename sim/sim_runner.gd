@@ -154,6 +154,13 @@ func _run_scenario_orchestrator(
 			"season_progress": season_progress,
 			"day_progress": day_progress,
 		}
+		var result_path: String = String(payload["result_path"])
+		## A32: a failed child must never reuse a previous job's result.
+		if not inline_mode:
+			var remove_error: Error = _remove_previous_result(result_path)
+			if remove_error != OK:
+				push_error("sim_runner: cannot remove previous result %s" % result_path)
+				return 1
 		var jf := FileAccess.open(job_file, FileAccess.WRITE)
 		if jf == null:
 			push_error("sim_runner: cannot write job file %s" % job_file)
@@ -206,15 +213,9 @@ func _run_scenario_orchestrator(
 				push_error(
 					"sim_runner: job run_id=%s exit=%s" % [str(job["run_id"]), str(exit_code)]
 				)
-				var abort_summary := {
-					"run_id": rid,
-					"combo_index": job.get("combo_index", 0),
-					"seed": job.get("seed", 0),
-					"combo": JSON.stringify(job.get("combo", {})),
-					"aborted": 1,
-					"abort_reason": "exit code %s" % str(exit_code),
-					"elapsed_ms": 0,
-				}
+				var abort_summary: Dictionary = _report_child_abort(
+					job, result_path, exit_code, log_abs
+				)
 				summaries.append(abort_summary)
 				## Stop; do not emit partial as success (A32／M18).
 				var sid_abort: String = String(scenario["scenario_id"])
@@ -225,11 +226,16 @@ func _run_scenario_orchestrator(
 					SimMetrics.aggregate_combos(summaries),
 					scenario["daily_detail_ports"]
 				)
+				## A34: report output failures without hiding the child failure.
+				if not bool(written_abort["ok"]):
+					push_error(
+						"sim_runner: write_all failed paths=%s" % str(written_abort["failed_paths"])
+					)
 				if not out_dir.is_empty():
-					_copy_outputs(sid_abort, out_dir)
+					if not _copy_outputs(sid_abort, out_dir):
+						push_error("sim_runner: --out-dir copy failed dest=%s" % out_dir)
 				return exit_code if exit_code != 0 else 1
 
-		var result_path: String = String(payload["result_path"])
 		if not FileAccess.file_exists(result_path):
 			push_error(
 				"sim_runner: job run_id=%s missing result %s" % [str(job["run_id"]), result_path]
@@ -278,6 +284,58 @@ func _run_scenario_orchestrator(
 			push_error("sim_runner: --out-dir copy failed dest=%s" % out_dir)
 			return 1
 	return 0
+
+
+static func _remove_previous_result(result_path: String) -> Error:
+	if not FileAccess.file_exists(result_path):
+		return OK
+	return DirAccess.remove_absolute(ProjectSettings.globalize_path(result_path))
+
+
+static func _report_child_abort(
+	job: Dictionary, result_path: String, exit_code: int, log_path: String
+) -> Dictionary:
+	var summary: Dictionary = _child_abort_summary(job, result_path, exit_code)
+	print("sim_runner: abort_reason=%s" % String(summary["abort_reason"]))
+	if String(summary["abort_reason"]) == "exit code %s" % str(exit_code):
+		print("sim_runner: child abort reason unavailable; log path=%s" % log_path)
+	return summary
+
+
+static func _child_abort_summary(
+	job: Dictionary, result_path: String, exit_code: int
+) -> Dictionary:
+	var reason: String = "exit code %s" % str(exit_code)
+	var child_reason: String = ""
+	if FileAccess.file_exists(result_path):
+		var parser := JSON.new()
+		## A32: keep only the exit code if result JSON is unreadable.
+		var parse_error: Error = parser.parse(FileAccess.get_file_as_string(result_path))
+		if parse_error != OK:
+			print("sim_runner: bad child result JSON path=%s" % result_path)
+		else:
+			var result: Variant = parser.data
+			if typeof(result) == TYPE_DICTIONARY:
+				var summary: Variant = result.get("summary")
+				if typeof(summary) == TYPE_DICTIONARY:
+					if summary.get("aborted") == 1 and typeof(summary.get("abort_reason")) == TYPE_STRING:
+						child_reason = summary["abort_reason"]
+	if not child_reason.is_empty():
+		reason = "%s: %s" % [reason, child_reason]
+	return _make_child_abort_summary(job, reason)
+
+
+static func _make_child_abort_summary(job: Dictionary, reason: String) -> Dictionary:
+	var SimEngine: GDScript = load(PATH_ENGINE) as GDScript
+	var SimJsonInt: GDScript = load(PATH_JSON_INT) as GDScript
+	return SimEngine.build_abort_summary(
+		SimJsonInt.as_int(job["run_id"], "job.run_id"),
+		SimJsonInt.as_int(job["combo_index"], "job.combo_index"),
+		SimJsonInt.as_int(job["seed"], "job.seed"),
+		job["combo"],
+		reason,
+		0
+	)
 
 
 func _run_job_file(
