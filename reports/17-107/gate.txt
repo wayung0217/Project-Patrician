@@ -1,12 +1,14 @@
 17-107 gates — 最終驗收進行中
 基底：341b080ac1d2881601bbc7e855aad6248f2b2d08
-G1：最終程式待遠端 PR CI。
+G1：未通過；空提交 6d7bac454d244babdc3739a3943efb16df21014b 和關閉重開 PR 均未觸發，Checks 無項目，原因未查明。
+最近成功自動 PR CI：https://github.com/wayung0217/Project-Patrician/actions/runs/46800317429（提交 466a284f4fdaf99ee1bc05b067b57602fbe90fbd）。
+手動 CI https://github.com/wayung0217/Project-Patrician/actions/runs/46805010713：659 unit+property、30 UI、REMOVED_NAMES 空，golden 跳過；僅供參考。
 CI 46804731133 因截圖產生未追蹤 .import 而失敗；新增報告目錄 .gdignore，修正後 CI 待驗證。
 舊提交 720713302970459192e66cdf369c2857e6ab5443 通過：https://github.com/wayung0217/Project-Patrician/actions/runs/46789842756
 unit+property TOTAL_PASSING=659；UI Passing Tests=15（6+9）；REMOVED_NAMES=無；golden DIFF_CELLS=0。
 基底 CI：https://github.com/wayung0217/Project-Patrician/actions/runs/46577794649
 基底 unit+property TOTAL_PASSING=659；UI Passing Tests=6。
-最新本機聚焦測試：24/24，未推進遊戲日；最終 PR CI 預期 UI 6+24=30，未驗證。
+最新本機聚焦測試：24/24，未推進遊戲日；最終 PR 自動 CI 預期 UI 6+24=30，未驗證。
 D：重試新局依序量測第 1／2／3 日，53.899／0.124／0.257 秒，日數畫面更新抽樣間隔約 100 ms。
 G2：最終分支未驗證；D-159 的舊提交遠端比對兩局 exit 0、四檔相同，matrix 沒有強制逐局，詳見 cmp.txt。
-G3：三檔、海圖、船員及買入中本趟帳畫面已截圖；完整航行結束一趟未驗證。
+G3：三檔、海圖、船員及買入中本趟帳已有初步截圖；Owner 指示 G2 通過後重拍，正式 G3 未驗證。
