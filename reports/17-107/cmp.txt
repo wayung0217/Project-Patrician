@@ -1,0 +1,40 @@
+17-107 最終 G2：通過
+執行：https://github.com/wayung0217/Project-Patrician/actions/runs/46812613734
+新基底：a94f02f7711404e6091dc7ed3dc7e9d9a03b7f65
+最終程式提交：e12b438e1136642ac6dda25fa9c335737741b53a
+情境：Za_G0_A0、種子 1、90 日；基底 EXIT_CODE=0，分支 EXIT_CODE=0。
+兩局在 CI 並行（Owner 核准），四檔逐位元組相同：
+season_ports.csv
+  基底：6f1ec8a62a9fcad27cde8288a593369eb36d20d8f9167ef0709f711cef026b15
+  分支：6f1ec8a62a9fcad27cde8288a593369eb36d20d8f9167ef0709f711cef026b15
+season_cells.csv
+  基底：8b87e8ba6ad71a8e26863e41ef81e7d5c9dd91c39a5abdd831780df8930729ae
+  分支：8b87e8ba6ad71a8e26863e41ef81e7d5c9dd91c39a5abdd831780df8930729ae
+trader_summary.csv
+  基底：d032570be1e088b4f5728947fbaa01182bb7ba80e48d974fc65cbdd83bbb0d56
+  分支：d032570be1e088b4f5728947fbaa01182bb7ba80e48d974fc65cbdd83bbb0d56
+summary.csv（逐行移除最後 elapsed_ms 欄，其餘位元組及換行原樣保留）
+  基底：bebd1f131b50825583384b320f08c9111e419911f7be17a359a5dffb00189617
+  分支：bebd1f131b50825583384b320f08c9111e419911f7be17a359a5dffb00189617
+D159_G2_IDENTICAL=1；無首個差異。後續提交僅移除暫時流程及更新交付資料，不改程式。
+
+17-107 D-159 遠端比對（舊基底及舊提交；非最終 G2 證據）
+執行：https://github.com/wayung0217/Project-Patrician/actions/runs/46802346746
+基底：341b080ac1d2881601bbc7e855aad6248f2b2d08
+分支：720713302970459192e66cdf369c2857e6ab5443
+情境：Za_G0_A0、種子 1、90 日；兩局 EXIT_CODE=0。
+流程以 matrix 啟動，未強制逐局，不能證明符合每次一局；後續程式變更亦不在此比對範圍。
+
+season_ports.csv
+  基底：6f1ec8a62a9fcad27cde8288a593369eb36d20d8f9167ef0709f711cef026b15
+  分支：6f1ec8a62a9fcad27cde8288a593369eb36d20d8f9167ef0709f711cef026b15
+season_cells.csv
+  基底：8b87e8ba6ad71a8e26863e41ef81e7d5c9dd91c39a5abdd831780df8930729ae
+  分支：8b87e8ba6ad71a8e26863e41ef81e7d5c9dd91c39a5abdd831780df8930729ae
+trader_summary.csv
+  基底：d032570be1e088b4f5728947fbaa01182bb7ba80e48d974fc65cbdd83bbb0d56
+  分支：d032570be1e088b4f5728947fbaa01182bb7ba80e48d974fc65cbdd83bbb0d56
+summary.csv（逐行移除最後 elapsed_ms 欄，其餘位元組及換行原樣保留）
+  基底：bebd1f131b50825583384b320f08c9111e419911f7be17a359a5dffb00189617
+  分支：bebd1f131b50825583384b320f08c9111e419911f7be17a359a5dffb00189617
+D159_G2_IDENTICAL=1；無首個差異。
