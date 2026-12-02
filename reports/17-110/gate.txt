@@ -1,0 +1,10 @@
+17-110 閘門狀態
+
+【已量測】基底 origin/main：a94f02f7711404e6091dc7ed3dc7e9d9a03b7f65
+【已量測】程式提交：a7fd0521d2e746a05e238f223e409f561611aec2
+【已量測】G1 手動 CI：https://github.com/wayung0217/Project-Patrician/actions/runs/46810942171
+【已量測】結果 success；TOTAL_PASSING=674；基底 CI TOTAL_PASSING=669；新增 5；REMOVED_NAMES 空。
+【未驗證】golden-30d-compare 因 workflow_dispatch 跳過；最終提交的 PR CI 未完成。
+【未驗證】G2 未執行：剛需運入定義待裁決。
+【未驗證】G3 未執行：G2 尚未完成，且執行前須安全協調本機。
+【未驗證】旗標全關的指定輸出雜湊比較未執行。

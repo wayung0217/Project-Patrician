@@ -1,0 +1,481 @@
+diff --git a/STATUS.md b/STATUS.md
+index 8666437..f1fd28a 100644
+--- a/STATUS.md
++++ b/STATUS.md
+@@ -1,5 +1,20 @@
+ # 專案狀態（17-106）
+ 
++## 17-110 進行中：開局居民安置
++
++### 已實作並測試
++
++- 旗標 `PATRICIAN_POP_1810=1` 下的比例安置及五項新測試已實作；程式提交 `a7fd0521d2e746a05e238f223e409f561611aec2` 的手動 CI 為 674＝669＋5，REMOVED_NAMES 空。
++
++### 已實作但未完全測試
++
++- 手動 CI 沒有執行 PR golden 比較；最終提交的 CI 未驗證。旗標全關輸出雜湊亦未比較。
++- 新測試的抽籤替身未攔截所有可能的 RNG 直接呼叫。
++
++### 僅規格或計畫
++
++- G2 的剛需運入定義有衝突，等待裁決；G2 與後續 G3 尚未執行。詳見 `reports/17-110/report.md`。
++
+ ## 已實作並測試
+ 
+ - TD-02、TD-19、TD-21 已修改並完成專用測試；TD-21 的子程序 boot failure 路徑亦有隔離 profile 整合測試。
+diff --git a/autoload/population_model.gd b/autoload/population_model.gd
+index 9f8f11f..b337f2b 100644
+--- a/autoload/population_model.gd
++++ b/autoload/population_model.gd
+@@ -1191,25 +1191,69 @@ func _sync_port_residences(port_id: String, day: int, errors: Array) -> void:
+ 
+ 
+ func _opening_place_full(port_id: String, p: PortPop, day: int, errors: Array) -> void:
+-	## FRM-SYS07-14 once: place all housed classes with FRM-SYS07-12 移入 keys (local only).
+-	## A13: draw_seq 0..n-1 across poor→citizen→rich; A17: bed shortfall → ERR.
++	# FRM-SYS07-14／D-161: retain the original opening when the experiment is off.
++	if OS.get_environment("PATRICIAN_POP_1810") != "1":
++		_clear_port_occupants(port_id)
++		_draw_seq_by_purpose = {}
++		for _i in range(p.poor):
++			if not _place_one_in(port_id, day, "poor"):
++				errors.append(
++					_err(ERR_SYS07_09, "residence", port_id, "opening place: no bed for poor")
++				)
++		for _j in range(p.citizen):
++			if not _place_one_in(port_id, day, "citizen"):
++				errors.append(
++					_err(ERR_SYS07_09, "residence", port_id, "opening place: no bed for citizen")
++				)
++		for _k in range(p.rich):
++			if not _place_one_in(port_id, day, "rich"):
++				errors.append(
++					_err(ERR_SYS07_09, "residence", port_id, "opening place: no bed for rich")
++				)
++		return
++	## FRM-SYS07-14／D-161: opening allocation is local, proportional and rich-first.
+ 	_clear_port_occupants(port_id)
+ 	_draw_seq_by_purpose = {}
+-	for _i in range(p.poor):
+-		if not _place_one_in(port_id, day, "poor"):
+-			errors.append(
+-				_err(ERR_SYS07_09, "residence", port_id, "opening place: no bed for poor")
+-			)
+-	for _j in range(p.citizen):
+-		if not _place_one_in(port_id, day, "citizen"):
+-			errors.append(
+-				_err(ERR_SYS07_09, "residence", port_id, "opening place: no bed for citizen")
+-			)
+-	for _k in range(p.rich):
+-		if not _place_one_in(port_id, day, "rich"):
+-			errors.append(
+-				_err(ERR_SYS07_09, "residence", port_id, "opening place: no bed for rich")
+-			)
++	# FRM-SYS07-14／D-161: PRM-SYS07-LAMBDA_RING and PRM-SYS07-RATE_SCALE.
++	var lambda: float = Params.get_float(PRM_LAMBDA)
++	var rate_scale: int = Params.get_int(PRM_RATE_SCALE)
++	for class_entry in [["rich", p.rich], ["citizen", p.citizen], ["poor", p.poor]]:
++		var clazz: String = class_entry[0]
++		var remaining: int = class_entry[1]
++		while remaining > 0:
++			var ids: Array = []
++			var beds: Array = []
++			var weights: Array = []
++			# FRM-SYS07-14／D-161: sorted res_id fixes largest-remainder tie order.
++			for rid_v in _local_res_ids(port_id):
++				var rid: String = String(rid_v)
++				var r: Dictionary = _residents[rid]
++				var free: int = int(r["cap"]) - int(r["poor"]) - int(r["citizen"]) - int(r["rich"])
++				if free <= 0:
++					continue
++				var w: float = _ring_weight(int(r["ring"]), lambda)
++				ids.append(rid)
++				beds.append(free)
++				# FRM-SYS07-14／D-161: scaled inverse ring weight times remaining beds.
++				weights.append(floori((1.0 / w) * float(rate_scale)) * free)
++			if ids.is_empty():
++				# ERR-SYS07-09: retain one error per resident without a bed.
++				for _i in range(remaining):
++					errors.append(
++						_err(ERR_SYS07_09, "residence", port_id, "opening place: no bed for " + clazz)
++					)
++				break
++			# FRM-SYS07-14／D-161: split, cap, then redistribute the surplus with new beds.
++			var parts: Array = CashLedger.split_largest_remainder(remaining, weights)
++			if parts.is_empty():
++				# ERR-SYS05-08／ERR-SYS05-09: propagate failed allocation rather than skip it.
++				errors.append(CashLedger.last_error())
++				break
++			for i in range(ids.size()):
++				var placed: int = mini(int(parts[i]), int(beds[i]))
++				var bucket: Dictionary = _residents[ids[i]]
++				bucket[clazz] = int(bucket[clazz]) + placed
++				remaining = remaining - placed
+ 
+ 
+ func _clear_port_occupants(port_id: String) -> void:
+diff --git a/reports/17-110/cmp.txt b/reports/17-110/cmp.txt
+new file mode 100644
+index 0000000..189f712
+--- /dev/null
++++ b/reports/17-110/cmp.txt
+@@ -0,0 +1,6 @@
++17-110 G2 對照表
++
++【未驗證】基底與分支各 1 局尚未執行，無可報數字。
++【待釐清】剛需統計範圍為四項或五項；運入為到港卸貨或出售入市場。
++【未驗證】第 1 日各港及全圖三階人口、開局各環富人、第 360 日三階人口、
++航次及剛需運入皆尚無結果。
+diff --git a/reports/17-110/gate.txt b/reports/17-110/gate.txt
+new file mode 100644
+index 0000000..ddc66df
+--- /dev/null
++++ b/reports/17-110/gate.txt
+@@ -0,0 +1,10 @@
++17-110 閘門狀態
++
++【已量測】基底 origin/main：a94f02f7711404e6091dc7ed3dc7e9d9a03b7f65
++【已量測】程式提交：a7fd0521d2e746a05e238f223e409f561611aec2
++【已量測】G1 手動 CI：https://github.com/wayung0217/Project-Patrician/actions/runs/46810942171
++【已量測】結果 success；TOTAL_PASSING=674；基底 CI TOTAL_PASSING=669；新增 5；REMOVED_NAMES 空。
++【未驗證】golden-30d-compare 因 workflow_dispatch 跳過；最終提交的 PR CI 未完成。
++【未驗證】G2 未執行：剛需運入定義待裁決。
++【未驗證】G3 未執行：G2 尚未完成，且執行前須安全協調本機。
++【未驗證】旗標全關的指定輸出雜湊比較未執行。
+diff --git a/reports/17-110/r-opening.txt b/reports/17-110/r-opening.txt
+new file mode 100644
+index 0000000..09801a2
+--- /dev/null
++++ b/reports/17-110/r-opening.txt
+@@ -0,0 +1,21 @@
++17-110 線 R：開局入住基底盤點
++基底：a94f02f7711404e6091dc7ed3dc7e9d9a03b7f65
++
++【已查閱】autoload/population_model.gd:520-532：每日處理前將港口 ID 升序。
++【已查閱】autoload/population_model.gd:557-562：每日同步住宅後，
++僅在未開局安置的港口呼叫 _opening_place_full，然後設 _opening_placed。
++【已查閱】autoload/population_model.gd:1193-1212：原先清空入住人數，
++依貧民、市民、富人順序逐人呼叫 _place_one_in；沒有床位時逐人記
++ERR-SYS07-09。新工單明定的富人、市民、貧民順序有意取代此舊順序。
++【已查閱】autoload/population_model.gd:1254-1260,1287-1312：三階層候選
++條件相同，均為本港住宅且總入住數小於 cap，住宅 ID 升序。
++【已查閱】autoload/population_model.gd:1263-1267,1287-1304：三階層
++相同，lambda 來自 PRM-LAMBDA；w=exp(-lambda*(ring-1))，非正時套用
++既有 RING_WEIGHT_FLOOR。逐人抽籤採用的選擇權重是 1/w；實作
++score=u^w，選最高值。不是另一個流量選屋函式的升級權重 w。
++【已查閱】autoload/population_model.gd:1120-1124,1277-1291：舊開局
++使用 PURPOSE_IN 抽籤序號與 Rng.derive_seed／Rng.next；序號每人遞增。
++【已查閱】autoload/population_model.gd:1313-1337：其他階層流量的選屋
++函式不是開局路徑；工單要求它們不變。
++【已查閱】三階層候選與權重可辨識且相同；原先階層順序與新工單不同，
++屬工單明確要求的變更，非規格含糊。
+diff --git a/reports/17-110/report.md b/reports/17-110/report.md
+new file mode 100644
+index 0000000..b2eaa5b
+--- /dev/null
++++ b/reports/17-110/report.md
+@@ -0,0 +1,52 @@
++# 17-110 開局居民安置（未完成）
++
++## 1. 摘要
++
++【已量測】開局居民安置的比例分配已有小型住宅案例。
++【未驗證】完整一局的居民、航次與貨物變化尚未量測。
++【未驗證】第一日畫面等待時間尚未量測。
++
++## 2. 數字
++
++| 項目 | 預期 | 實際 | 差異 |
++|---|---:|---:|---:|
++| 【已量測】單元與性質測試數 | 669＋5＝674 | 674 | 0 |
++| 【未驗證】第 1 日畫面等待秒數 | ≤3 | 未量測 | — |
++| 【未驗證】第 2／3 日畫面等待秒數 | 未指定 | 未量測 | — |
++| 【未驗證】第 1 日人口步驟秒數 | 未指定 | 未量測 | — |
++
++【未驗證】兩局逐港人口、各環富人、360 日人口、航次與剛需運入見
++`cmp.txt`；尚無模擬結果，不能以基底或前次工單數字代替。
++
++## 3. 閘門
++
++- 【已量測／部分通過】G1 手動 CI：[46810942171](https://github.com/wayung0217/Project-Patrician/actions/runs/46810942171)，程式提交 `a7fd0521d2e746a05e238f223e409f561611aec2`；674＝669＋5，REMOVED_NAMES 空。
++- 【未驗證】手動 CI 略過 golden 比較；最終交付提交的 PR CI 尚未完成，故 G1 不可宣稱完整通過。
++- 【未驗證】G2：剛需運入定義衝突，尚未啟動單次基底／分支模擬。
++- 【未驗證】G3：依順序尚未執行；執行前仍須確認其他本機模擬與桌面操作能安全協調。
++- 【未驗證】旗標全關的指定輸出逐位元組雜湊：沒有本工單的同條件比較結果。
++
++## 4. 變更
++
++【已查閱】基底 `a94f02f7711404e6091dc7ed3dc7e9d9a03b7f65`；完整差異見 `diff.txt`，不含差異檔本身。
++
++- 【已查閱】`autoload/population_model.gd`：旗標 `PATRICIAN_POP_1810=1` 啟用依住宅剩餘床位的比例安置；關閉時保留舊路徑。
++- 【已查閱】`tests/unit/test_population_model_wp51.gd`：保留舊測試名稱，旗標開啟時改驗證不同種子相同，關閉時仍驗證不同。
++- 【已查閱】`tests/unit/test_population_opening_17_110.gd` 與其 `.gd.uid`：新增五個安置測試，含兩港逐棟、床位、開局表、重現與床位不足。
++- 【已查閱】`tests/fixtures/population_opening_rng_counter_17_110.gd` 與其 `.gd.uid`：計數舊抽籤入口與抽籤序號呼叫。
++- 【已查閱】`reports/17-110/r-opening.txt`：記錄舊候選、權重與順序的檔案行號。
++- 【已查閱】`reports/17-110/gate.txt`、`cmp.txt`、`report.md`、`diff.txt`：保存部分證據、未完成項與差異。
++- 【已查閱】`STATUS.md`：記錄本次尚未完成的驗證狀態。
++- 【未驗證】`timing.csv` 尚不存在，不能填入未量測數字。
++
++## 5. 散商全知自查
++
++【未驗證】本次沒有修改散商程式；各既有決策點的資料來源與 (a)／(b)／(c) 分類尚未逐項驗證，不宣稱通過。
++
++## 6. 失敗執行與待釐清問題
++
++- 【已量測】本機首次直接執行測試時缺少 Godot 匯入快取，未產生有效測試結果；匯入後重跑，新測試與舊測試共 13/13 通過，旗標關閉舊測試 8/8 通過。Godot 結束時有資源洩漏訊息。
++- 【已量測】原舊測試在旗標開啟時因仍期待不同種子產生不同入住而失敗；已保留名稱並按旗標改寫，之後通過。
++- 【未驗證】抽籤替身可計數舊抽籤入口及序號，不攔截任意直接 RNG 呼叫；尚未以獨立 RNG 層計數證明全部隨機入口均未呼叫。
++- 【待釐清】G2「剛需」：03_Systems LCR-23 寫「剛需四項：米、鹽、魚乾、木材」；00_Overview D-127 寫「五種剛需」，05_TechSpec 對該實驗列米、木炭、木材、鹽、魚乾。請 Owner 指定統計範圍。
++- 【待釐清】G2「運入」是到港卸貨量還是出售進市場量；現有 `trader_summary` 貨量按出發港記錄，不可直接當作運入。
+diff --git a/tests/fixtures/population_opening_rng_counter_17_110.gd b/tests/fixtures/population_opening_rng_counter_17_110.gd
+new file mode 100644
+index 0000000..e70bc92
+--- /dev/null
++++ b/tests/fixtures/population_opening_rng_counter_17_110.gd
+@@ -0,0 +1,14 @@
++extends "res://autoload/population_model.gd"
++
++var draw_calls := 0
++var sequence_calls := 0
++
++
++func _draw_u(_port_id: String, _day: int, _res_id: String, _purpose: String, _draw_seq: int) -> float:
++	draw_calls += 1
++	return 0.5
++
++
++func _next_draw_seq(_purpose: String) -> int:
++	sequence_calls += 1
++	return 0
+diff --git a/tests/fixtures/population_opening_rng_counter_17_110.gd.uid b/tests/fixtures/population_opening_rng_counter_17_110.gd.uid
+new file mode 100644
+index 0000000..eb66043
+--- /dev/null
++++ b/tests/fixtures/population_opening_rng_counter_17_110.gd.uid
+@@ -0,0 +1 @@
++uid://bq7s74le917gu
+diff --git a/tests/unit/test_population_model_wp51.gd b/tests/unit/test_population_model_wp51.gd
+index bacf4b8..d2e2be0 100644
+--- a/tests/unit/test_population_model_wp51.gd
++++ b/tests/unit/test_population_model_wp51.gd
+@@ -204,7 +204,7 @@ func test_WP51_same_seed_same_result() -> void:
+ 
+ 
+ func test_WP51_T2_different_seeds_differ_placement() -> void:
+-	## T2 residual: different master seeds → different residence occupants.
++	## FRM-SYS07-14／D-161: the experiment removes opening seed dependence.
+ 	var sat := TestSat.new()
+ 	_boot_two_ports(sat)
+ 	_zero_all_flow_rates()
+@@ -218,7 +218,10 @@ func test_WP51_T2_different_seeds_differ_placement() -> void:
+ 	PopulationModel.set_master_seed(99)
+ 	PopulationModel.set_port_state(PORT_A, 50, 25, 12, 0, 500, 500, 500)
+ 	PopulationModel.daily_step(1)
+-	assert_ne(_snap_occ(PORT_A), s11)
++	if OS.get_environment("PATRICIAN_POP_1810") == "1":
++		assert_eq(_snap_occ(PORT_A), s11)
++	else:
++		assert_ne(_snap_occ(PORT_A), s11)
+ 
+ 
+ func test_WP51_opening_full_placement() -> void:
+diff --git a/tests/unit/test_population_opening_17_110.gd b/tests/unit/test_population_opening_17_110.gd
+new file mode 100644
+index 0000000..4f4a264
+--- /dev/null
++++ b/tests/unit/test_population_opening_17_110.gd
+@@ -0,0 +1,187 @@
++extends GutTest
++
++const CounterModel := preload("res://tests/fixtures/population_opening_rng_counter_17_110.gd")
++const FLAG := "PATRICIAN_POP_1810"
++const TABLE := "res://docs/spec/opening_population.csv"
++const PRM_LAMBDA := "PRM-SYS07-LAMBDA_RING"
++const PRM_SCALE := "PRM-SYS07-RATE_SCALE"
++const PRM_HOUSE_CAP := "PRM-SYS07-HOUSE_CAPACITY"
++const PORT_A := "PT-01"
++const PORT_B := "PT-02"
++const HOUSE_CAP := 10
++const TEST_SCALE := 100
++const DAY := 1
++
++var _had_flag := false
++var _old_flag := ""
++var _old_registry_loaded := false
++var _model: Node
++
++
++func before_each() -> void:
++	_had_flag = OS.has_environment(FLAG)
++	_old_flag = OS.get_environment(FLAG)
++	OS.set_environment(FLAG, "1")
++	_old_registry_loaded = PortRegistry._loaded
++	PortRegistry._loaded = false
++	assert_eq(Params.load_and_validate(ParamsFixtures.path_demo()).size(), 0)
++	# PRM-SYS07-LAMBDA_RING／PRM-SYS07-RATE_SCALE: exact fixture weights 1:2:4.
++	Params._values[PRM_LAMBDA] = log(2.0)
++	Params._values[PRM_SCALE] = TEST_SCALE
++	_model = CounterModel.new()
++	_model._loaded = true
++
++
++func after_each() -> void:
++	_model.free()
++	PortRegistry._loaded = _old_registry_loaded
++	Params.load_and_validate(ParamsFixtures.path_demo())
++	if _had_flag:
++		OS.set_environment(FLAG, _old_flag)
++	else:
++		OS.unset_environment(FLAG)
++
++
++func test_TST_SYS07_21_two_ports_exact_class_placement() -> void:
++	# FRM-SYS07-14: weights are floor(reciprocal ring weight * scale) * free beds.
++	# Largest-remainder ties use ascending residence IDs, rich then citizen then poor.
++	_add_port(PORT_A, [1, 2, 3, 1, 2], 12, 16, 17)
++	_add_port(PORT_B, [3, 1, 2, 3, 1], 16, 15, 13)
++	var errors: Array = []
++	_place(PORT_A, errors)
++	_place(PORT_B, errors)
++	assert_eq(errors, [])
++	_assert_rows(PORT_A, [
++		[3, 3, 2], [3, 4, 3], [0, 3, 7], [3, 2, 2], [3, 4, 3],
++	])
++	_assert_rows(PORT_B, [
++		[1, 4, 5], [4, 2, 1], [5, 3, 2], [2, 4, 4], [4, 2, 1],
++	])
++
++
++func test_TST_SYS07_22_capacity_capped_and_redistributed() -> void:
++	# FRM-SYS07-14: rich split [10,10,9,9,2] after cap redistribution.
++	_add_port(PORT_A, [3, 3, 3, 3, 1], 5, 5, 40)
++	var errors: Array = []
++	_place(PORT_A, errors)
++	assert_eq(errors, [])
++	_assert_rows(PORT_A, [
++		[0, 0, 10], [0, 0, 10], [0, 1, 9], [0, 1, 9], [5, 3, 2],
++	])
++	for rid in _ids(PORT_A):
++		var occ: Dictionary = _model.residence_occupants(StringName(rid))
++		assert_eq(int(occ.poor) + int(occ.citizen) + int(occ.rich), HOUSE_CAP, rid)
++
++
++func test_TST_SYS07_22_one_person_without_bed_reports_one_error() -> void:
++	# ERR-SYS07-09: 50 beds, 50 rich residents and one additional poor resident.
++	_add_port(PORT_A, [1, 1, 1, 1, 1], 1, 0, 50)
++	var errors: Array = []
++	_place(PORT_A, errors)
++	assert_eq(errors.size(), 1)
++	if errors.size() == 1:
++		assert_eq(String(errors[0].get("code", "")), "ERR-SYS07-09")
++
++
++func test_TST_SYS07_23_opening_table_all_ports_and_classes() -> void:
++	# Compare the loaded resources against the checked-in opening table, not themselves.
++	var file := FileAccess.open(TABLE, FileAccess.READ)
++	assert_not_null(file)
++	if file == null:
++		return
++	assert_eq(Array(file.get_csv_line()), ["port_id", "poor", "citizen", "rich"])
++	var expected: Dictionary = {}
++	while file.get_position() < file.get_length():
++		var row := file.get_csv_line()
++		if row.size() != 4 or row[0].is_empty():
++			continue
++		assert_false(expected.has(row[0]), "duplicate port in opening table")
++		expected[row[0]] = [row[1].to_int(), row[2].to_int(), row[3].to_int()]
++	assert_eq(expected.size(), 16)
++	var errors: Array = _model.apply_opening_init()
++	assert_eq(errors, [])
++	var ids: Array = expected.keys()
++	ids.sort()
++	for pid in ids:
++		var counts: Array = expected[pid]
++		_make_opening_houses(String(pid), counts)
++		var placement_errors: Array = []
++		_place(String(pid), placement_errors)
++		assert_eq(placement_errors, [], pid)
++		var housed := [0, 0, 0]
++		for rid in _model._port_res_ids[pid]:
++			var occ: Dictionary = _model.residence_occupants(StringName(rid))
++			housed[0] += int(occ.poor)
++			housed[1] += int(occ.citizen)
++			housed[2] += int(occ.rich)
++		assert_eq(housed, counts, "%s housed by class" % pid)
++		assert_eq(housed[0] + housed[1] + housed[2], counts[0] + counts[1] + counts[2], pid)
++		assert_eq(_model.population(StringName(pid), &"POOR"), counts[0], pid)
++		assert_eq(_model.population(StringName(pid), &"CITIZEN"), counts[1], pid)
++		assert_eq(_model.population(StringName(pid), &"RICH"), counts[2], pid)
++		assert_eq(_model.beggars(StringName(pid)), 0, pid)
++
++
++func test_TST_SYS07_24_replay_without_opening_draws() -> void:
++	_add_port(PORT_A, [1, 2, 3, 1, 2], 12, 16, 17)
++	var errors: Array = []
++	_place(PORT_A, errors)
++	var first := _snapshot(PORT_A)
++	_place(PORT_A, errors)
++	assert_eq(errors, [])
++	assert_eq(_snapshot(PORT_A), first)
++	assert_eq(_model.draw_calls, 0, "opening must not use the baseline random-draw hook")
++	assert_eq(_model.sequence_calls, 0, "opening must not request a draw sequence")
++
++
++func _make_opening_houses(pid: String, counts: Array) -> void:
++	# PRM-SYS07-HOUSE_CAPACITY: enough local beds for the table's opening population.
++	var cap: int = Params.get_int(PRM_HOUSE_CAP)
++	var remaining: int = counts[0] + counts[1] + counts[2]
++	var ids: Array = []
++	while remaining > 0:
++		var rid := "%s-R%04d" % [pid, ids.size()]
++		ids.append(rid)
++		_model._residents[rid] = {
++			"poor": 0, "citizen": 0, "rich": 0,
++			"ring": 1, "cap": cap, "port": pid,
++		}
++		remaining -= cap
++	_model._port_res_ids[pid] = ids
++
++
++func _add_port(pid: String, rings: Array, poor: int, citizen: int, rich: int) -> void:
++	_model.set_port_state(pid, poor, citizen, rich, 0)
++	var ids := _ids(pid)
++	# Deliberately register in reverse order to exercise ascending residence ties.
++	ids.reverse()
++	_model._port_res_ids[pid] = ids
++	for i in range(rings.size()):
++		var rid := "%s-R%d" % [pid, i]
++		_model._residents[rid] = {
++			"poor": 0, "citizen": 0, "rich": 0,
++			"ring": rings[i], "cap": HOUSE_CAP, "port": pid,
++		}
++
++
++func _ids(pid: String) -> Array:
++	return [
++		"%s-R0" % pid, "%s-R1" % pid, "%s-R2" % pid,
++		"%s-R3" % pid, "%s-R4" % pid,
++	]
++
++
++func _place(pid: String, errors: Array) -> void:
++	_model._opening_place_full(pid, _model._ports[pid], DAY, errors)
++
++
++func _snapshot(pid: String) -> Array:
++	var result: Array = []
++	for rid in _ids(pid):
++		var occ: Dictionary = _model.residence_occupants(StringName(rid))
++		result.append([occ.poor, occ.citizen, occ.rich])
++	return result
++
++
++func _assert_rows(pid: String, expected: Array) -> void:
++	assert_eq(_snapshot(pid), expected, pid)
+diff --git a/tests/unit/test_population_opening_17_110.gd.uid b/tests/unit/test_population_opening_17_110.gd.uid
+new file mode 100644
+index 0000000..9b283f8
+--- /dev/null
++++ b/tests/unit/test_population_opening_17_110.gd.uid
+@@ -0,0 +1 @@
++uid://bac6pmde2l5jx
