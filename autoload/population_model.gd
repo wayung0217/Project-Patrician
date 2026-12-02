@@ -530,8 +530,10 @@ func daily_step(day: int) -> Array:
 	_last_flow_season = season
 	var ports: Array = _ports.keys()
 	ports.sort()
+	var timing_ports := Timing17109.begin()
 	for pid_v in ports:
 		_daily_port(String(pid_v), day, season, errors)
+	Timing17109.end_day(day, "PopulationModel.daily_step/_daily_port", timing_ports)
 	if _is_season_last_day(day):
 		_season_flow_settled[season] = true
 	return errors
@@ -547,6 +549,7 @@ func flush_signals() -> void:
 
 
 func _daily_port(port_id: String, day: int, season: int, errors: Array) -> void:
+	var timing_step := Timing17109.begin()
 	var p: PortPop = _ensure_port(port_id)
 	_draw_seq_by_purpose = {}
 	# ① S0
@@ -558,23 +561,39 @@ func _daily_port(port_id: String, day: int, season: int, errors: Array) -> void:
 	var s0_sat_c: int = p.sat_citizen
 	var s0_sat_r: int = p.sat_rich
 	# FRM-SYS07-14／D-63e: one full local placement before first movers (S0 counts).
+	Timing17109.end_day(day, "PopulationModel._daily_port/prepare", timing_step)
+	timing_step = Timing17109.begin()
 	_sync_port_residences(port_id, day, errors)
+	Timing17109.end_day(day, "PopulationModel._daily_port/_sync_port_residences", timing_step)
 	if not bool(_opening_placed.get(port_id, false)):
+		timing_step = Timing17109.begin()
 		_opening_place_full(port_id, p, day, errors)
+		Timing17109.end_day(day, "PopulationModel._daily_port/_opening_place_full", timing_step)
 		_opening_placed[port_id] = true
 	# FRM-SYS07-16／17: abundance／scarcity／excess before satisfaction.
+	timing_step = Timing17109.begin()
 	var as_state: Dictionary = _apply_abund_scarce_excess(port_id, errors)
+	Timing17109.end_day(day, "PopulationModel._daily_port/_apply_abund_scarce_excess", timing_step)
 	# ② sat targets + inertia
+	timing_step = Timing17109.begin()
 	_update_satisfaction(p, port_id, errors)
+	Timing17109.end_day(day, "PopulationModel._daily_port/_update_satisfaction", timing_step)
 	_pending_sat_ports.append(port_id)
 	# ③ streaks (use updated sat)
+	timing_step = Timing17109.begin()
 	_update_streaks(p)
+	Timing17109.end_day(day, "PopulationModel._daily_port/_update_streaks", timing_step)
 	# ④ flows from S0
+	timing_step = Timing17109.begin()
 	var flows: Dictionary = _compute_flows(
 		port_id, p, s0_poor, s0_cit, s0_rich, s0_beg, s0_sat_p, s0_sat_c, s0_sat_r, as_state
 	)
+	Timing17109.end_day(day, "PopulationModel._daily_port/_compute_flows", timing_step)
+	timing_step = Timing17109.begin()
 	_accumulate_season_flows(season, port_id, flows)
+	Timing17109.end_day(day, "PopulationModel._daily_port/_accumulate_season_flows", timing_step)
 	# ⑤ apply once
+	timing_step = Timing17109.begin()
 	p.beggar = p.beggar + int(flows["in"]) - int(flows["out_beg"])
 	p.poor = (
 		p.poor
@@ -591,15 +610,23 @@ func _daily_port(port_id: String, day: int, season: int, errors: Array) -> void:
 	)
 	p.rich = p.rich + int(flows["up2"]) - int(flows["dn2"])
 	_clamp_nonneg(p, port_id, errors)
+	Timing17109.end_day(day, "PopulationModel._daily_port/apply_and_clamp", timing_step)
 	# FRM-03／OQ-13w: release workers whose workshops vanished (e.g. demolish).
+	timing_step = Timing17109.begin()
 	var lost_poor: int = _apply_lost_workshop_workers(port_id, p)
+	Timing17109.end_day(day, "PopulationModel._daily_port/_apply_lost_workshop_workers", timing_step)
 	# FRM-03／Q-07a: residents over job_cap → citizen via PF-5 → beggar (gradual).
 	## A15（D-89c）: citizen→poor→beggar rewrite deferred — keep current path; see gaps.md.
+	timing_step = Timing17109.begin()
 	var overflow_cit: int = _apply_job_cap_overflow(port_id, p, s0_cit)
+	Timing17109.end_day(day, "PopulationModel._daily_port/_apply_job_cap_overflow", timing_step)
 	# ⑥ hire
+	timing_step = Timing17109.begin()
 	var hired_poor: int = _hire_workers(port_id, p)
+	Timing17109.end_day(day, "PopulationModel._daily_port/_hire_workers", timing_step)
 	# ⑦ incremental placement — movers only (FRM-SYS07-12／OQ-13j／D-63e)
 	## A14（D-89c）: employed-poor leave worker deduction deferred — see gaps.md.
+	timing_step = Timing17109.begin()
 	_place_movers(
 		port_id,
 		day,
@@ -611,6 +638,7 @@ func _daily_port(port_id: String, day: int, season: int, errors: Array) -> void:
 		int(flows["up2"]),
 		hired_poor
 	)
+	Timing17109.end_day(day, "PopulationModel._daily_port/_place_movers", timing_step)
 	_pending_pop_ports.append(port_id)
 
 
@@ -1197,21 +1225,27 @@ func _opening_place_full(port_id: String, p: PortPop, day: int, errors: Array) -
 	## A13: draw_seq 0..n-1 across poor→citizen→rich; A17: bed shortfall → ERR.
 	_clear_port_occupants(port_id)
 	_draw_seq_by_purpose = {}
+	var timing_step := Timing17109.begin()
 	for _i in range(p.poor):
 		if not _place_one_in(port_id, day, "poor"):
 			errors.append(
 				_err(ERR_SYS07_09, "residence", port_id, "opening place: no bed for poor")
 			)
+	Timing17109.end_day(day, "PopulationModel._opening_place_full/poor_placement_loop", timing_step)
+	timing_step = Timing17109.begin()
 	for _j in range(p.citizen):
 		if not _place_one_in(port_id, day, "citizen"):
 			errors.append(
 				_err(ERR_SYS07_09, "residence", port_id, "opening place: no bed for citizen")
 			)
+	Timing17109.end_day(day, "PopulationModel._opening_place_full/citizen_placement_loop", timing_step)
+	timing_step = Timing17109.begin()
 	for _k in range(p.rich):
 		if not _place_one_in(port_id, day, "rich"):
 			errors.append(
 				_err(ERR_SYS07_09, "residence", port_id, "opening place: no bed for rich")
 			)
+	Timing17109.end_day(day, "PopulationModel._opening_place_full/rich_placement_loop", timing_step)
 
 
 func _clear_port_occupants(port_id: String) -> void:
@@ -1277,22 +1311,29 @@ func _next_draw_seq(purpose: String) -> int:
 
 
 func _draw_u(port_id: String, day: int, res_id: String, purpose: String, draw_seq: int) -> float:
+	var timing_step := Timing17109.begin()
 	var u_seed: int = Rng.derive_seed(_seed, day, port_id, res_id, purpose, draw_seq)
 	var u_pair: Array = Rng.next(u_seed)
 	var rate_scale: int = Params.get_int(PRM_RATE_SCALE)
 	var u: float = float(absi(int(u_pair[1]) % rate_scale)) / float(rate_scale)
 	if u <= 0.0:
 		u = U_UNIT_FLOOR
+	Timing17109.end_day(day, "PopulationModel._draw_u", timing_step)
 	return u
 
 
 func _place_one_in(port_id: String, day: int, clazz: String) -> bool:
 	## 移入：weight 1/w → score = u^(1/(1/w)) = u^w among residences with free beds.
+	var timing_total := Timing17109.begin()
 	var lambda: float = Params.get_float(PRM_LAMBDA)
 	var draw_seq: int = _next_draw_seq(PURPOSE_IN)
 	var best_id := ""
 	var best_score: float = SCORE_SENTINEL_MIN
-	for rid_v in _local_res_ids(port_id):
+	var timing_step := Timing17109.begin()
+	var local_ids: Array = _local_res_ids(port_id)
+	Timing17109.end_day(day, "PopulationModel._place_one_in/_local_res_ids", timing_step)
+	timing_step = Timing17109.begin()
+	for rid_v in local_ids:
 		var rid: String = String(rid_v)
 		var r: Dictionary = _residents[rid]
 		var used: int = int(r["poor"]) + int(r["citizen"]) + int(r["rich"])
@@ -1304,10 +1345,13 @@ func _place_one_in(port_id: String, day: int, clazz: String) -> bool:
 		if score > best_score:
 			best_score = score
 			best_id = rid
+	Timing17109.end_day(day, "PopulationModel._place_one_in/candidate_scan", timing_step)
 	if best_id == "":
+		Timing17109.end_day(day, "PopulationModel._place_one_in", timing_total)
 		return false
 	var bucket: Dictionary = _residents[best_id]
 	bucket[clazz] = int(bucket[clazz]) + 1
+	Timing17109.end_day(day, "PopulationModel._place_one_in", timing_total)
 	return true
 
 

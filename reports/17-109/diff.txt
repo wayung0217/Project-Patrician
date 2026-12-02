@@ -1,0 +1,1925 @@
+diff --git a/.github/workflows/timing-17-109-h.yml b/.github/workflows/timing-17-109-h.yml
+new file mode 100644
+index 0000000..b65ef0a
+--- /dev/null
++++ b/.github/workflows/timing-17-109-h.yml
+@@ -0,0 +1,49 @@
++name: 17-109 H timing
++
++on:
++  push:
++    branches:
++      - wayung0217-diag-1809
++
++permissions:
++  contents: read
++
++jobs:
++  timing:
++    runs-on: ubuntu-latest
++    timeout-minutes: 90
++    steps:
++      - uses: actions/checkout@v7
++      - name: Download Godot
++        run: |
++          set -euo pipefail
++          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
++          unzip -q godot.zip
++          chmod +x Godot_v4.7.2-stable_linux.x86_64
++          mv Godot_v4.7.2-stable_linux.x86_64 godot
++          ./godot --version
++      - name: Import project
++        run: ./godot --headless --path . --import
++      - name: One three-day run
++        env:
++          PATRICIAN_TIMING_17_109: "1"
++          PATRICIAN_TIMING_DIR: ${{ github.workspace }}/out/timing-17-109-h/Za_G0_A0
++        run: |
++          set -euo pipefail
++          mkdir -p out/timing-17-109-h/Za_G0_A0 out/timing-17-109-h/_scenarios
++          python3 tools/m1b_prepare_scenario.py --group Za_G0_A0 --out out/timing-17-109-h/_scenarios/Za_G0_A0.json
++          ./godot --headless --path . -s res://sim/sim_runner.gd -- \
++            --scenario "$GITHUB_WORKSPACE/out/timing-17-109-h/_scenarios/Za_G0_A0.json" \
++            --days 3 --inline --season-progress --day-progress \
++            --out-dir "$GITHUB_WORKSPACE/out/timing-17-109-h/Za_G0_A0"
++          cd out/timing-17-109-h/Za_G0_A0
++          python3 -c 'import csv; r=list(csv.DictReader(open("summary.csv", newline=""))); assert len(r)==1 and r[0]["seed"]=="1" and r[0]["aborted"].lower() in ("false","0"), r; d=list(csv.DictReader(open("timing_day.csv", newline=""))); assert {int(x["day"]) for x in d if x["step"]=="tick_day"}=={1,2,3}; print("GATE one job, seed 1, three completed days, not aborted: PASS")'
++          sha256sum season_ports.csv season_cells.csv trader_summary.csv summary.csv timing_boot.csv timing_day.csv timing_lazy.csv
++      - name: Upload timing and simulation outputs
++        if: always()
++        uses: actions/upload-artifact@v7
++        with:
++          name: timing-17-109-h-Za_G0_A0
++          path: out/timing-17-109-h/
++          retention-days: 14
++          if-no-files-found: warn
+diff --git a/STATUS.md b/STATUS.md
+index 8666437..bb49674 100644
+--- a/STATUS.md
++++ b/STATUS.md
+@@ -1,5 +1,12 @@
+ # 專案狀態（17-106）
+ 
++## 17-109 診斷分支狀態
++
++- 已實作並實測：雲端三日單局和本機除錯畫面三日單局已量測；詳見 `reports/17-109/report.md`。
++- 已實作但未完全測試：H 首日人口步驟未拆至函式；無同條件基底四檔可驗證輸出一致；高頻計時負擔未量化。
++- 僅規格或盤點：散商既有決策與資訊、逐利限制之衝突只作靜態盤點，沒有修正。
++- 本分支僅供一次性診斷，未合併。
++
+ ## 已實作並測試
+ 
+ - TD-02、TD-19、TD-21 已修改並完成專用測試；TD-21 的子程序 boot failure 路徑亦有隔離 profile 整合測試。
+diff --git a/autoload/building_economy.gd b/autoload/building_economy.gd
+index 43915cf..3337ce9 100644
+--- a/autoload/building_economy.gd
++++ b/autoload/building_economy.gd
+@@ -333,10 +333,18 @@ func load_and_validate(
+ 		_emit_errors(errors)
+ 		return errors
+ 
++	var timing_step := Timing17109.begin()
+ 	var zones_by_port: Dictionary = _load_zones(zones_dir, errors)
++	Timing17109.end_boot("BuildingEconomy.load_and_validate/_load_zones", timing_step)
++	timing_step = Timing17109.begin()
+ 	var city_by_port: Dictionary = _load_city_centers(city_center_dir, errors)
++	Timing17109.end_boot("BuildingEconomy.load_and_validate/_load_city_centers", timing_step)
++	timing_step = Timing17109.begin()
+ 	_building_defs = _load_building_defs(buildings_dir, errors)
++	Timing17109.end_boot("BuildingEconomy.load_and_validate/_load_building_defs", timing_step)
++	timing_step = Timing17109.begin()
+ 	_load_build_queues(build_queue_dir, errors)
++	Timing17109.end_boot("BuildingEconomy.load_and_validate/_load_build_queues", timing_step)
+ 	## D-97(a)／D-102(f)／D-111(c)／FRM-SYS08-21: ERR-SYS08-13 on coherent datasets.
+ 	## Same validation path for all boots — tests must ship legal build_queue + opening_public
+ 	## (optional dirs). Never clear queues to bypass validation.
+@@ -350,14 +358,19 @@ func load_and_validate(
+ 			break
+ 	if city_covers_registry:
+ 		var opening_load_errs: Array = []
++		timing_step = Timing17109.begin()
+ 		var opening_publics: Array = _load_opening_public(opening_public_dir, opening_load_errs)
++		Timing17109.end_boot("BuildingEconomy.load_and_validate/_load_opening_public", timing_step)
+ 		for oe in opening_load_errs:
+ 			errors.append(oe)
++		timing_step = Timing17109.begin()
+ 		_validate_build_queue_import_d97a(city_by_port, opening_publics, errors)
++		Timing17109.end_boot("BuildingEconomy.load_and_validate/_validate_build_queue_import_d97a", timing_step)
+ 	if not errors.is_empty():
+ 		_emit_errors(errors)
+ 		return errors
+ 
++	timing_step = Timing17109.begin()
+ 	for port_variant in PortRegistry.all_ids():
+ 		var port_id: String = String(port_variant)
+ 		_build_port_slots(port_id, zones_by_port, city_by_port)
+@@ -373,6 +386,7 @@ func load_and_validate(
+ 		_season_vacancy_tax_acc[port_id] = 0
+ 		if not _city_spend_hist.has(port_id):
+ 			_city_spend_hist[port_id] = []
++	Timing17109.end_boot("BuildingEconomy.load_and_validate/build_port_slots", timing_step)
+ 
+ 	_loaded = true
+ 	return errors
+@@ -1654,8 +1668,12 @@ func apply_opening_init(
+ 	## Order: residences → gathering (IND1) → processing (IND2／3) → public → player kontor.
+ 	assert(_loaded, "BuildingEconomy.apply_opening_init before load")
+ 	var errors: Array = []
++	var timing_step := Timing17109.begin()
+ 	var openings: Array = _load_opening_workshops(opening_dir, errors)
++	Timing17109.end_boot("BuildingEconomy.apply_opening_init/_load_opening_workshops", timing_step)
++	timing_step = Timing17109.begin()
+ 	var publics: Array = _load_opening_public(opening_public_dir, errors)
++	Timing17109.end_boot("BuildingEconomy.apply_opening_init/_load_opening_public", timing_step)
+ 	if openings.is_empty():
+ 		errors.append(
+ 			_err(ERR_SYS08_10, "opening_workshops", opening_dir, "opening workshops dir empty or missing")
+@@ -1722,7 +1740,9 @@ func apply_opening_init(
+ 				continue
+ 			var need_h: int = ceili(float(pop_n) / float(house_cap))
+ 			for _h in range(need_h):
++				timing_step = Timing17109.begin()
+ 				var rslot: StringName = _find_open_civil_slot(port_id, occupied)
++				Timing17109.end_boot("BuildingEconomy.apply_opening_init/_find_open_civil_slot", timing_step)
+ 				if rslot == &"":
+ 					errors.append(_err(ERR_SYS08_10, "residence", port_id, "no civil slot for residence"))
+ 					break
+@@ -1928,6 +1948,7 @@ func apply_opening_market_stock() -> Array:
+ 	var k: float = Params.get_float(PRM_OUTPUT_K)
+ 	## Σ full-staff weekly output W per (port, good) from opening workshops.
+ 	var out_sum: Dictionary = {}
++	var timing_step := Timing17109.begin()
+ 	var ports_b: Array = _buildings_by_port.keys()
+ 	ports_b.sort()
+ 	for pid_v in ports_b:
+@@ -1943,6 +1964,7 @@ func apply_opening_market_stock() -> Array:
+ 			var w_full: float = float(def.max_workers) * float(def.base_output_per_worker) * k
+ 			var key: String = "%s|%s" % [port_id, def.output_good_id]
+ 			out_sum[key] = float(out_sum.get(key, 0.0)) + w_full
++	Timing17109.end_boot("BuildingEconomy.apply_opening_market_stock/output_sum", timing_step)
+ 
+ 	var ports: Array = []
+ 	for pv in PortRegistry.all_ids():
+@@ -1956,13 +1978,16 @@ func apply_opening_market_stock() -> Array:
+ 	for port_id2 in ports:
+ 		var mkt: Dictionary = GoodsLedger.make_market(String(port_id2))
+ 		for good_id in goods:
++			timing_step = Timing17109.begin()
+ 			var pot: int = DemandModel.weekly_potential_demand(
+ 				StringName(String(port_id2)), StringName(String(good_id))
+ 			)
++			Timing17109.end_boot("BuildingEconomy.apply_opening_market_stock/weekly_potential_demand", timing_step)
+ 			var w_sum: float = float(out_sum.get("%s|%s" % [String(port_id2), String(good_id)], 0.0))
+ 			var q: int = demand_w * pot + floori(float(output_w) * w_sum)
+ 			if q <= 0:
+ 				continue
++			timing_step = Timing17109.begin()
+ 			var seq: int = GoodsLedger.transfer(
+ 				GoodsLedger.make_external(),
+ 				mkt,
+@@ -1971,6 +1996,7 @@ func apply_opening_market_stock() -> Array:
+ 				GoodsLedger.REASON_GENESIS,
+ 				REQUESTER_SYS08
+ 			)
++			Timing17109.end_boot("BuildingEconomy.apply_opening_market_stock/transfer", timing_step)
+ 			if seq <= 0:
+ 				errors.append(
+ 					_err(
+diff --git a/autoload/intel_ledger.gd b/autoload/intel_ledger.gd
+index 11b6708..373b368 100644
+--- a/autoload/intel_ledger.gd
++++ b/autoload/intel_ledger.gd
+@@ -208,6 +208,7 @@ func seed_opening_board() -> Array:
+ 	var weeks_scale: int = Params.get_int(StringName(PRM_WEEKS_SCALE))
+ 	## Two-pass: price every (O,g); write only if no ERR-SYS15-05 (C-06 collect-all).
+ 	var snaps_by_origin: Dictionary = {} ## origin:String → goods Dictionary
++	var timing_step := Timing17109.begin()
+ 	for o_v in ports:
+ 		var o: StringName = o_v
+ 		var goods_snap: Dictionary = {}
+@@ -240,9 +241,11 @@ func seed_opening_board() -> Array:
+ 				KEY_WEEKS_X: weeks_x,
+ 			}
+ 		snaps_by_origin[String(o)] = goods_snap
++	Timing17109.end_boot("IntelLedger.seed_opening_board/price_snapshots", timing_step)
+ 	if not errors.is_empty():
+ 		_emit_errors(errors)
+ 		return errors
++	timing_step = Timing17109.begin()
+ 	for p_v in ports:
+ 		var p: StringName = p_v
+ 		var port_s: String = String(p)
+@@ -266,6 +269,7 @@ func seed_opening_board() -> Array:
+ 				KEY_SNAPSHOT: snap,
+ 				KEY_TICK_ARRIVED: 0,
+ 			}
++	Timing17109.end_boot("IntelLedger.seed_opening_board/publish_snapshots", timing_step)
+ 	return errors
+ 
+ 
+diff --git a/autoload/population_model.gd b/autoload/population_model.gd
+index 9f8f11f..0d52622 100644
+--- a/autoload/population_model.gd
++++ b/autoload/population_model.gd
+@@ -342,7 +342,9 @@ func apply_opening_init(opening_pop_dir: String = OPENING_POP_DIR) -> Array:
+ 	## A17: sorted load; unknown port／bad resource collected (C-06), not silent.
+ 	assert(_loaded, "PopulationModel.apply_opening_init before load")
+ 	var errors: Array = []
++	var timing_step := Timing17109.begin()
+ 	var rows: Array = _load_opening_population(opening_pop_dir, errors)
++	Timing17109.end_boot("PopulationModel.apply_opening_init/_load_opening_population", timing_step)
+ 	var seen: Dictionary = {} ## port_id → true
+ 	var pending: Array = [] ## OpeningPopulation rows ready to apply
+ 	if rows.is_empty() and errors.is_empty():
+@@ -528,8 +530,10 @@ func daily_step(day: int) -> Array:
+ 	_last_flow_season = season
+ 	var ports: Array = _ports.keys()
+ 	ports.sort()
++	var timing_ports := Timing17109.begin()
+ 	for pid_v in ports:
+ 		_daily_port(String(pid_v), day, season, errors)
++	Timing17109.end_day(day, "PopulationModel.daily_step/_daily_port", timing_ports)
+ 	if _is_season_last_day(day):
+ 		_season_flow_settled[season] = true
+ 	return errors
+@@ -545,6 +549,7 @@ func flush_signals() -> void:
+ 
+ 
+ func _daily_port(port_id: String, day: int, season: int, errors: Array) -> void:
++	var timing_step := Timing17109.begin()
+ 	var p: PortPop = _ensure_port(port_id)
+ 	_draw_seq_by_purpose = {}
+ 	# ① S0
+@@ -556,23 +561,39 @@ func _daily_port(port_id: String, day: int, season: int, errors: Array) -> void:
+ 	var s0_sat_c: int = p.sat_citizen
+ 	var s0_sat_r: int = p.sat_rich
+ 	# FRM-SYS07-14／D-63e: one full local placement before first movers (S0 counts).
++	Timing17109.end_day(day, "PopulationModel._daily_port/prepare", timing_step)
++	timing_step = Timing17109.begin()
+ 	_sync_port_residences(port_id, day, errors)
++	Timing17109.end_day(day, "PopulationModel._daily_port/_sync_port_residences", timing_step)
+ 	if not bool(_opening_placed.get(port_id, false)):
++		timing_step = Timing17109.begin()
+ 		_opening_place_full(port_id, p, day, errors)
++		Timing17109.end_day(day, "PopulationModel._daily_port/_opening_place_full", timing_step)
+ 		_opening_placed[port_id] = true
+ 	# FRM-SYS07-16／17: abundance／scarcity／excess before satisfaction.
++	timing_step = Timing17109.begin()
+ 	var as_state: Dictionary = _apply_abund_scarce_excess(port_id, errors)
++	Timing17109.end_day(day, "PopulationModel._daily_port/_apply_abund_scarce_excess", timing_step)
+ 	# ② sat targets + inertia
++	timing_step = Timing17109.begin()
+ 	_update_satisfaction(p, port_id, errors)
++	Timing17109.end_day(day, "PopulationModel._daily_port/_update_satisfaction", timing_step)
+ 	_pending_sat_ports.append(port_id)
+ 	# ③ streaks (use updated sat)
++	timing_step = Timing17109.begin()
+ 	_update_streaks(p)
++	Timing17109.end_day(day, "PopulationModel._daily_port/_update_streaks", timing_step)
+ 	# ④ flows from S0
++	timing_step = Timing17109.begin()
+ 	var flows: Dictionary = _compute_flows(
+ 		port_id, p, s0_poor, s0_cit, s0_rich, s0_beg, s0_sat_p, s0_sat_c, s0_sat_r, as_state
+ 	)
++	Timing17109.end_day(day, "PopulationModel._daily_port/_compute_flows", timing_step)
++	timing_step = Timing17109.begin()
+ 	_accumulate_season_flows(season, port_id, flows)
++	Timing17109.end_day(day, "PopulationModel._daily_port/_accumulate_season_flows", timing_step)
+ 	# ⑤ apply once
++	timing_step = Timing17109.begin()
+ 	p.beggar = p.beggar + int(flows["in"]) - int(flows["out_beg"])
+ 	p.poor = (
+ 		p.poor
+@@ -589,15 +610,23 @@ func _daily_port(port_id: String, day: int, season: int, errors: Array) -> void:
+ 	)
+ 	p.rich = p.rich + int(flows["up2"]) - int(flows["dn2"])
+ 	_clamp_nonneg(p, port_id, errors)
++	Timing17109.end_day(day, "PopulationModel._daily_port/apply_and_clamp", timing_step)
+ 	# FRM-03／OQ-13w: release workers whose workshops vanished (e.g. demolish).
++	timing_step = Timing17109.begin()
+ 	var lost_poor: int = _apply_lost_workshop_workers(port_id, p)
++	Timing17109.end_day(day, "PopulationModel._daily_port/_apply_lost_workshop_workers", timing_step)
+ 	# FRM-03／Q-07a: residents over job_cap → citizen via PF-5 → beggar (gradual).
+ 	## A15（D-89c）: citizen→poor→beggar rewrite deferred — keep current path; see gaps.md.
++	timing_step = Timing17109.begin()
+ 	var overflow_cit: int = _apply_job_cap_overflow(port_id, p, s0_cit)
++	Timing17109.end_day(day, "PopulationModel._daily_port/_apply_job_cap_overflow", timing_step)
+ 	# ⑥ hire
++	timing_step = Timing17109.begin()
+ 	var hired_poor: int = _hire_workers(port_id, p)
++	Timing17109.end_day(day, "PopulationModel._daily_port/_hire_workers", timing_step)
+ 	# ⑦ incremental placement — movers only (FRM-SYS07-12／OQ-13j／D-63e)
+ 	## A14（D-89c）: employed-poor leave worker deduction deferred — see gaps.md.
++	timing_step = Timing17109.begin()
+ 	_place_movers(
+ 		port_id,
+ 		day,
+@@ -609,6 +638,7 @@ func _daily_port(port_id: String, day: int, season: int, errors: Array) -> void:
+ 		int(flows["up2"]),
+ 		hired_poor
+ 	)
++	Timing17109.end_day(day, "PopulationModel._daily_port/_place_movers", timing_step)
+ 	_pending_pop_ports.append(port_id)
+ 
+ 
+@@ -1195,21 +1225,27 @@ func _opening_place_full(port_id: String, p: PortPop, day: int, errors: Array) -
+ 	## A13: draw_seq 0..n-1 across poor→citizen→rich; A17: bed shortfall → ERR.
+ 	_clear_port_occupants(port_id)
+ 	_draw_seq_by_purpose = {}
++	var timing_step := Timing17109.begin()
+ 	for _i in range(p.poor):
+ 		if not _place_one_in(port_id, day, "poor"):
+ 			errors.append(
+ 				_err(ERR_SYS07_09, "residence", port_id, "opening place: no bed for poor")
+ 			)
++	Timing17109.end_day(day, "PopulationModel._opening_place_full/poor_placement_loop", timing_step)
++	timing_step = Timing17109.begin()
+ 	for _j in range(p.citizen):
+ 		if not _place_one_in(port_id, day, "citizen"):
+ 			errors.append(
+ 				_err(ERR_SYS07_09, "residence", port_id, "opening place: no bed for citizen")
+ 			)
++	Timing17109.end_day(day, "PopulationModel._opening_place_full/citizen_placement_loop", timing_step)
++	timing_step = Timing17109.begin()
+ 	for _k in range(p.rich):
+ 		if not _place_one_in(port_id, day, "rich"):
+ 			errors.append(
+ 				_err(ERR_SYS07_09, "residence", port_id, "opening place: no bed for rich")
+ 			)
++	Timing17109.end_day(day, "PopulationModel._opening_place_full/rich_placement_loop", timing_step)
+ 
+ 
+ func _clear_port_occupants(port_id: String) -> void:
+@@ -1275,22 +1311,29 @@ func _next_draw_seq(purpose: String) -> int:
+ 
+ 
+ func _draw_u(port_id: String, day: int, res_id: String, purpose: String, draw_seq: int) -> float:
++	var timing_step := Timing17109.begin()
+ 	var u_seed: int = Rng.derive_seed(_seed, day, port_id, res_id, purpose, draw_seq)
+ 	var u_pair: Array = Rng.next(u_seed)
+ 	var rate_scale: int = Params.get_int(PRM_RATE_SCALE)
+ 	var u: float = float(absi(int(u_pair[1]) % rate_scale)) / float(rate_scale)
+ 	if u <= 0.0:
+ 		u = U_UNIT_FLOOR
++	Timing17109.end_day(day, "PopulationModel._draw_u", timing_step)
+ 	return u
+ 
+ 
+ func _place_one_in(port_id: String, day: int, clazz: String) -> bool:
+ 	## 移入：weight 1/w → score = u^(1/(1/w)) = u^w among residences with free beds.
++	var timing_total := Timing17109.begin()
+ 	var lambda: float = Params.get_float(PRM_LAMBDA)
+ 	var draw_seq: int = _next_draw_seq(PURPOSE_IN)
+ 	var best_id := ""
+ 	var best_score: float = SCORE_SENTINEL_MIN
+-	for rid_v in _local_res_ids(port_id):
++	var timing_step := Timing17109.begin()
++	var local_ids: Array = _local_res_ids(port_id)
++	Timing17109.end_day(day, "PopulationModel._place_one_in/_local_res_ids", timing_step)
++	timing_step = Timing17109.begin()
++	for rid_v in local_ids:
+ 		var rid: String = String(rid_v)
+ 		var r: Dictionary = _residents[rid]
+ 		var used: int = int(r["poor"]) + int(r["citizen"]) + int(r["rich"])
+@@ -1302,10 +1345,13 @@ func _place_one_in(port_id: String, day: int, clazz: String) -> bool:
+ 		if score > best_score:
+ 			best_score = score
+ 			best_id = rid
++	Timing17109.end_day(day, "PopulationModel._place_one_in/candidate_scan", timing_step)
+ 	if best_id == "":
++		Timing17109.end_day(day, "PopulationModel._place_one_in", timing_total)
+ 		return false
+ 	var bucket: Dictionary = _residents[best_id]
+ 	bucket[clazz] = int(bucket[clazz]) + 1
++	Timing17109.end_day(day, "PopulationModel._place_one_in", timing_total)
+ 	return true
+ 
+ 
+diff --git a/autoload/sea_lanes.gd b/autoload/sea_lanes.gd
+index fd21c02..8864466 100644
+--- a/autoload/sea_lanes.gd
++++ b/autoload/sea_lanes.gd
+@@ -101,15 +101,25 @@ func load_and_validate(
+ 		_emit_errors(errors)
+ 		return errors
+ 
++	var timing_step := Timing17109.begin()
+ 	_load_nodes(nodes_dir, errors)
++	Timing17109.end_boot("SimLoop.boot/SeaLanes.load_and_validate/_load_nodes", timing_step)
++	timing_step = Timing17109.begin()
+ 	_load_regions(regions_dir, errors)
++	Timing17109.end_boot("SimLoop.boot/SeaLanes.load_and_validate/_load_regions", timing_step)
++	timing_step = Timing17109.begin()
+ 	_load_lanes(lanes_dir, errors)
++	Timing17109.end_boot("SimLoop.boot/SeaLanes.load_and_validate/_load_lanes", timing_step)
+ 	if not errors.is_empty():
+ 		_emit_errors(errors)
+ 		return errors
+ 
++	timing_step = Timing17109.begin()
+ 	_build_adjacency()
++	Timing17109.end_boot("SimLoop.boot/SeaLanes.load_and_validate/_build_adjacency", timing_step)
++	timing_step = Timing17109.begin()
+ 	errors.append_array(_validate_loaded())
++	Timing17109.end_boot("SimLoop.boot/SeaLanes.load_and_validate/_validate_loaded", timing_step)
+ 	if not errors.is_empty():
+ 		_clear_graph_only()
+ 		_emit_errors(errors)
+@@ -211,7 +221,9 @@ func path(from_node: Variant, to_node: Variant) -> Array:
+ 	if not _nodes.has(src) or not _nodes.has(dst):
+ 		_record_fail(ERR_SYS14_03, FIELD_PATH, "%s→%s" % [src, dst], "no path (unknown node)")
+ 		return []
++	var timing_step := Timing17109.begin()
+ 	var result: Array = _dijkstra(src, dst)
++	Timing17109.end_lazy("SeaLanes.path/_dijkstra", Clock.day, timing_step)
+ 	if result.is_empty():
+ 		_record_fail(ERR_SYS14_03, FIELD_PATH, "%s→%s" % [src, dst], "no path (ERR-SYS14-03)")
+ 		return []
+diff --git a/autoload/ship_registry.gd b/autoload/ship_registry.gd
+index 3ad2d79..55aeb86 100644
+--- a/autoload/ship_registry.gd
++++ b/autoload/ship_registry.gd
+@@ -513,6 +513,7 @@ func tick_step(tick: int) -> void:
+ 	## 25.1 F／D-34d: after arrival loop, on_arrivals at most once (batch atomic).
+ 	## A24／D-05: queue ship_arrived; do not flush here — SimLoop day-end flush_signals emits.
+ 	assert(_loaded, "ShipRegistry.tick_step before load")
++	var timing_step := Timing17109.begin()
+ 	var arriving: Array = []
+ 	for key in _ships.keys():
+ 		var s: Ship = _ships[key]
+@@ -527,6 +528,8 @@ func tick_step(tick: int) -> void:
+ 				)
+ 			arriving.append(s)
+ 	arriving.sort_custom(func(a: Ship, b: Ship) -> bool: return String(a.ship_id) < String(b.ship_id))
++	Timing17109.end_day(Timing17109.tick_day(Clock.day), "ShipRegistry.tick_step/find_sort_arrivals", timing_step)
++	timing_step = Timing17109.begin()
+ 	var arrivals: Array = []
+ 	for s_variant in arriving:
+ 		var s: Ship = s_variant
+@@ -550,6 +553,7 @@ func tick_step(tick: int) -> void:
+ 		})
+ 	if not arrivals.is_empty() and _ship_observer != null:
+ 		_ship_observer.on_arrivals(tick, arrivals)
++	Timing17109.end_day(Timing17109.tick_day(Clock.day), "ShipRegistry.tick_step/process_arrivals", timing_step)
+ 
+ 
+ func daily_step(_day: int) -> Array:
+diff --git a/autoload/sim_loop.gd b/autoload/sim_loop.gd
+index 8655fad..9f3c4c0 100644
+--- a/autoload/sim_loop.gd
++++ b/autoload/sim_loop.gd
+@@ -89,59 +89,96 @@ func boot(
+ 	# 任一錯誤 → 回傳完整清單且不啟動時鐘（_booted 維持 false）。
+ 	_booted = false
+ 	var errors: Array = []
++	var timing_boot := Timing17109.begin()
++	var timing_step := Timing17109.begin()
+ 
+ 	# D-08e: surface duplicate-register errors collected before boot (C-06).
+ 	errors.append_array(_capacity_reg_errors)
+ 
+ 	errors.append_array(Params.load_and_validate(params_path))
++	Timing17109.end_boot("SimLoop.boot/Params.load_and_validate", timing_step)
++	timing_step = Timing17109.begin()
+ 	errors.append_array(Clock.load_and_validate())
++	Timing17109.end_boot("SimLoop.boot/Clock.load_and_validate", timing_step)
++	timing_step = Timing17109.begin()
+ 	errors.append_array(GoodCatalog.load_and_validate(goods_dir))
++	Timing17109.end_boot("SimLoop.boot/GoodCatalog.load_and_validate", timing_step)
++	timing_step = Timing17109.begin()
+ 	errors.append_array(PortRegistry.load_and_validate(ports_dir))
++	Timing17109.end_boot("SimLoop.boot/PortRegistry.load_and_validate", timing_step)
++	timing_step = Timing17109.begin()
+ 	errors.append_array(SeaLanes.load_and_validate(sea_nodes_dir, sea_regions_dir, sea_lanes_dir))
++	Timing17109.end_boot("SimLoop.boot/SeaLanes.load_and_validate", timing_step)
++	timing_step = Timing17109.begin()
+ 	errors.append_array(GoodsLedger.load_and_validate())
++	Timing17109.end_boot("SimLoop.boot/GoodsLedger.load_and_validate", timing_step)
++	timing_step = Timing17109.begin()
+ 	errors.append_array(MarketPricer.load_and_validate(curve_path))
++	Timing17109.end_boot("SimLoop.boot/MarketPricer.load_and_validate", timing_step)
++	timing_step = Timing17109.begin()
+ 	errors.append_array(CashLedger.load_and_validate())
++	Timing17109.end_boot("SimLoop.boot/CashLedger.load_and_validate", timing_step)
++	timing_step = Timing17109.begin()
+ 	# 2.2-01／D-26b: TradeDesk after CashLedger (before TierRegistry／BuildingEconomy).
+ 	errors.append_array(TradeDesk.load_and_validate())
++	Timing17109.end_boot("SimLoop.boot/TradeDesk.load_and_validate", timing_step)
+ 	# D-17d／D-17c: PopulationModel after CashLedger／before BuildingEconomy.
+ 	# WP-34／D-30a: always wire DemandModel sat when unset (no file_exists gate).
+ 	if not PopulationModel.has_satisfaction_input_provider():
+ 		PopulationModel.set_satisfaction_input_provider(DemandModel.get_satisfaction_input_provider())
++	timing_step = Timing17109.begin()
+ 	errors.append_array(PopulationModel.load_and_validate())
++	Timing17109.end_boot("SimLoop.boot/PopulationModel.load_and_validate", timing_step)
+ 	if PopulationModel.is_loaded():
+ 		if not BuildingEconomy.has_population_provider():
+ 			BuildingEconomy.set_population_provider(PopulationModel.get_population_provider())
+ 		if not BuildingEconomy.has_workforce_provider():
+ 			BuildingEconomy.set_workforce_provider(PopulationModel.get_workforce_provider())
++	timing_step = Timing17109.begin()
+ 	errors.append_array(BuildingEconomy.load_and_validate())
++	Timing17109.end_boot("SimLoop.boot/BuildingEconomy.load_and_validate", timing_step)
+ 	# WP-24／FRM-SYS07-14／FRM-SYS08-21: opening from CSV tres (no-op if dirs empty).
+ 	if PopulationModel.is_loaded() and errors.is_empty():
++		timing_step = Timing17109.begin()
+ 		errors.append_array(PopulationModel.apply_opening_init())
++		Timing17109.end_boot("SimLoop.boot/PopulationModel.apply_opening_init", timing_step)
+ 	if BuildingEconomy.is_loaded() and errors.is_empty():
++		timing_step = Timing17109.begin()
+ 		errors.append_array(BuildingEconomy.apply_opening_init())
++		Timing17109.end_boot("SimLoop.boot/BuildingEconomy.apply_opening_init", timing_step)
+ 
+ 	# D-09a／WP-22／D-30a: DemandModel after opening init when no ConsumptionProvider pre-injected.
+ 	# Missing demand dir → ERR-SYS06-01 collected; refuse boot (C-06／D-25b). Injected
+ 	# fixture ConsumptionProvider still skips DemandModel load.
+ 	if _consumption == null:
++		timing_step = Timing17109.begin()
+ 		errors.append_array(DemandModel.load_and_validate(demand_tables_path))
++		Timing17109.end_boot("SimLoop.boot/DemandModel.load_and_validate", timing_step)
+ 		if DemandModel.is_loaded():
+ 			_consumption = DemandModel.get_consumption_provider()
+ 
+ 	## D-97(c)／WP-62b／FRM-SYS08-21: opening MARKET stock after DemandModel（last opening step）.
+ 	if BuildingEconomy.is_loaded() and DemandModel.is_loaded() and errors.is_empty():
++		timing_step = Timing17109.begin()
+ 		errors.append_array(BuildingEconomy.apply_opening_market_stock())
++		Timing17109.end_boot("SimLoop.boot/BuildingEconomy.apply_opening_market_stock", timing_step)
+ 
+ 	# D-14b／D-19f: ShipRegistry after PopulationModel／BuildingEconomy opening; inject SailorPool.
+ 	if not ShipRegistry.has_sailor_pool_provider() and PopulationModel.is_loaded():
+ 		ShipRegistry.set_sailor_pool_provider(PopulationModel.get_sailor_pool_provider())
++	timing_step = Timing17109.begin()
+ 	errors.append_array(ShipRegistry.load_and_validate())
++	Timing17109.end_boot("SimLoop.boot/ShipRegistry.load_and_validate", timing_step)
+ 	# FRM-SYS13-06／D-19f (d): opening SH-01 after WP-24 opening init.
+ 	if ShipRegistry.is_loaded() and errors.is_empty():
++		timing_step = Timing17109.begin()
+ 		errors.append_array(ShipRegistry.apply_opening_init())
++		Timing17109.end_boot("SimLoop.boot/ShipRegistry.apply_opening_init", timing_step)
+ 
+ 	# D-34d／25.1／D-60f: IntelLedger after ShipRegistry; inject ShipEventObserver＋BrokerProvider.
++	timing_step = Timing17109.begin()
+ 	errors.append_array(IntelLedger.load_and_validate())
++	Timing17109.end_boot("SimLoop.boot/IntelLedger.load_and_validate", timing_step)
+ 	if IntelLedger.is_loaded() and ShipRegistry.is_loaded():
+ 		ShipRegistry.set_ship_observer(IntelLedger.get_ship_event_observer())
+ 	# D-60f BrokerProvider injection site:
+@@ -152,11 +189,15 @@ func boot(
+ 
+ 	# FRM-SYS15-11／D-123／25.1 F 開機: after opening MARKET stock + IntelLedger load, before day-1.
+ 	if IntelLedger.is_loaded() and errors.is_empty():
++		timing_step = Timing17109.begin()
+ 		errors.append_array(IntelLedger.seed_opening_board())
++		Timing17109.end_boot("SimLoop.boot/IntelLedger.seed_opening_board", timing_step)
+ 
+ 	# D-23g／WP-36: TraderRegistry after IntelLedger; load only when layers.TRADERS enabled.
+ 	if TraderRegistry.is_enabled():
++		timing_step = Timing17109.begin()
+ 		errors.append_array(TraderRegistry.load_and_validate())
++		Timing17109.end_boot("SimLoop.boot/TraderRegistry.load_and_validate", timing_step)
+ 
+ 	# 2.3-03: 未注入 provider（且 DemandModel 未載入）→ boot() 回錯誤。
+ 	if _consumption == null:
+@@ -178,6 +219,7 @@ func boot(
+ 
+ 	if not errors.is_empty():
+ 		_booted = false
++		Timing17109.end_boot("SimLoop.boot", timing_boot)
+ 		return errors
+ 
+ 	# D-08e / WP-18: default WAREHOUSE provider from BuildingEconomy unless tests pre-register.
+@@ -212,14 +254,18 @@ func boot(
+ 		errors.append(grant_err)
+ 		push_error("SimLoop: genesis_grant failed: %s" % str(grant_err))
+ 		_booted = false
++		Timing17109.end_boot("SimLoop.boot", timing_boot)
+ 		return errors
+ 
+ 	# WP-36／17.1 F boot: ① roster → ② grant_genesis_cash → ③ ships（before warmup）.
+ 	if TraderRegistry.is_enabled():
++		timing_step = Timing17109.begin()
+ 		var tr_errors: Array = TraderRegistry.apply_boot_steps()
++		Timing17109.end_boot("SimLoop.boot/TraderRegistry.apply_boot_steps", timing_step)
+ 		if not tr_errors.is_empty():
+ 			errors.append_array(tr_errors)
+ 			_booted = false
++			Timing17109.end_boot("SimLoop.boot", timing_boot)
+ 			return errors
+ 
+ 	# D-05(b)／D-07: boot day=0 (Clock._tick=0); ledgers track the same calendar day.
+@@ -227,6 +273,7 @@ func boot(
+ 	CashLedger.set_day(Clock.day)
+ 
+ 	_booted = true
++	Timing17109.end_boot("SimLoop.boot", timing_boot)
+ 	return errors
+ 
+ 
+@@ -241,14 +288,19 @@ func tick_day() -> Array:
+ 	if Clock.is_paused:
+ 		push_error("SimLoop.tick_day called while Clock.is_paused=true (GP-01)")
+ 		return day_errors
++	var timing_day := Timing17109.begin()
++	var timing_step := Timing17109.begin()
+ 
+ 	# 2.3-01 步驟 1: 逐 tick 推進一日份（D-14d／13-02）；信號於步驟 6。
+ 	# D-05(b)／D-07: boot day=0 → first day advance → day=1；workshop PRODUCE via BuildingEconomy.daily_step (D-86).
+ 	# 每個 tick 後執行「tick 步驟清單」（本 WP 為空；WP-30 加 ShipRegistry.tick_step）。
+ 	var tpd: int = Params.get_int(PRM_TICKS_PER_DAY)
++	Timing17109.begin_tick_day(Clock.day + 1)
+ 	for _i in range(tpd):
+ 		Clock.advance_one_tick()
+ 		_run_tick_steps(Clock.tick)
++	Timing17109.end_tick_day()
++	Timing17109.end_day(Clock.day, "tick_day/ticks", timing_step)
+ 	GoodsLedger.set_day(Clock.day)
+ 	CashLedger.set_day(Clock.day)
+ 
+@@ -258,29 +310,43 @@ func tick_day() -> Array:
+ 
+ 	# D-12h／D-12d／8.6 F: BuildingEconomy.daily_step = ① build + ② workshop PRODUCE + ④ wages.
+ 	# Role-cell PRODUCE path removed (WP-20／D-86); SYS-03 produce coverage is BuildingEconomy workshop path.
++	timing_step = Timing17109.begin()
+ 	day_errors.append_array(BuildingEconomy.daily_step(Clock.day))
++	Timing17109.end_day(Clock.day, "tick_day/BuildingEconomy.daily_step", timing_step)
+ 
+ 	# 14-03: PopulationModel after workshop produce (WP-21).
+ 	if PopulationModel.is_loaded():
++		timing_step = Timing17109.begin()
+ 		day_errors.append_array(PopulationModel.daily_step(Clock.day))
++		Timing17109.end_day(Clock.day, "tick_day/PopulationModel.daily_step", timing_step)
+ 
+ 	# D-19f (b)／13-07: ShipRegistry crew wage accrual after BE + PopulationModel.
+ 	if ShipRegistry.is_loaded():
++		timing_step = Timing17109.begin()
+ 		day_errors.append_array(ShipRegistry.daily_step(Clock.day))
++		Timing17109.end_day(Clock.day, "tick_day/ShipRegistry.daily_step", timing_step)
+ 
+ 	# 25.1 F／D-34d: IntelLedger.daily_step after ShipRegistry, before TraderRegistry.
+ 	if IntelLedger.is_loaded():
++		timing_step = Timing17109.begin()
+ 		day_errors.append_array(IntelLedger.daily_step(Clock.day))
++		Timing17109.end_day(Clock.day, "tick_day/IntelLedger.daily_step", timing_step)
+ 
+ 	# 17.1 F／WP-36: TraderRegistry.daily_step after IntelLedger.
+ 	if TraderRegistry.is_enabled() and TraderRegistry.is_loaded():
++		timing_step = Timing17109.begin()
+ 		day_errors.append_array(TraderRegistry.daily_step(Clock.day))
++		Timing17109.end_day(Clock.day, "tick_day/TraderRegistry.daily_step", timing_step)
+ 
+ 	# 2.3-03 步驟 3: 注入的 ConsumptionProvider 執行 CONSUME，依 (port_id, good_id) 升序
++	timing_step = Timing17109.begin()
+ 	day_errors.append_array(_run_daily_consume(Clock.day))
++	Timing17109.end_day(Clock.day, "tick_day/_run_daily_consume", timing_step)
+ 
+ 	# 2.3-04 步驟 4: 守恆檢查（是否每日執行依 PRM-SYS03-CONSERVATION_CHECK_EVERY_TICK）
++	timing_step = Timing17109.begin()
+ 	GoodsLedger.maybe_check_conservation_on_tick()
++	Timing17109.end_day(Clock.day, "tick_day/conservation", timing_step)
+ 
+ 	# 2.3-05 步驟 5（僅 day_in_season = D 當日）: 商季 cutoff
+ 	var at_cutoff: bool = day_in_season == days_d
+@@ -299,12 +365,15 @@ func tick_day() -> Array:
+ 		GoodsLedger.check_conservation()
+ 
+ 	# 15-07／15.1 F: after conservation, before signals — roll offtake snapshot (C-04 explicit call).
++	timing_step = Timing17109.begin()
+ 	GoodsLedger.roll_offtake_snapshot(Clock.day)
++	Timing17109.end_day(Clock.day, "tick_day/roll_offtake_snapshot", timing_step)
+ 
+ 	# 2.3-06 步驟 6: 全部寫入完成後才發出信號（D-05(a)）
+ 	# D-12h／14-03 ⑧: flush BuildingEconomy + PopulationModel signals before clock signals.
+ 	# WP-22／D-05: DemandModel.flush_signals once after all same-day writes.
+ 	# WP-33／D-28d: TradeDesk observer day-errors + trade_executed flush (order unchanged).
++	timing_step = Timing17109.begin()
+ 	day_errors.append_array(TradeDesk.take_day_errors())
+ 	BuildingEconomy.flush_signals()
+ 	if DemandModel.is_loaded():
+@@ -323,6 +392,8 @@ func tick_day() -> Array:
+ 		# D-05(c): season_index = floori((day−1)/D)；首季 0
+ 		Clock.season_cutoff.emit(Clock.season_index)
+ 
++	Timing17109.end_day(Clock.day, "tick_day/signal_flush", timing_step)
++	Timing17109.end_day(Clock.day, "tick_day", timing_day)
+ 	return day_errors
+ 
+ 
+@@ -330,7 +401,9 @@ func _run_tick_steps(current_tick: int) -> void:
+ 	# 13-02／C-04: explicit tick-step list in SimLoop (no signal / call_deferred).
+ 	# WP-30: ShipRegistry.tick_step(tick).
+ 	if ShipRegistry.is_loaded():
++		var timing_step := Timing17109.begin()
+ 		ShipRegistry.tick_step(current_tick)
++		Timing17109.end_day(Timing17109.tick_day(Clock.day), "tick_day/ticks/ShipRegistry.tick_step", timing_step)
+ 	# 15-02／FRM-SYS03-10: debug pending invariant each tick.
+ 	if OS.is_debug_build() and GoodsLedger.is_loaded():
+ 		GoodsLedger.debug_check_offtake_invariants()
+@@ -359,6 +432,7 @@ func _run_daily_consume(day: int) -> Array:
+ 	assert(_consumption != null, "SimLoop consume without provider")
+ 	var day_errors: Array = []
+ 	var jobs: Array = []
++	var timing_step := Timing17109.begin()
+ 	for port_variant in PortRegistry.all_ids():
+ 		var port_id: String = String(port_variant)
+ 		for good_variant in GoodCatalog.all_ids():
+@@ -369,6 +443,8 @@ func _run_daily_consume(day: int) -> Array:
+ 			return String(a["good"]) < String(b["good"])
+ 		return String(a["port"]) < String(b["port"])
+ 	)
++	Timing17109.end_day(day, "tick_day/_run_daily_consume/list_sort", timing_step)
++	timing_step = Timing17109.begin()
+ 	for job_variant in jobs:
+ 		var job: Dictionary = job_variant
+ 		var port_sn: StringName = StringName(String(job["port"]))
+@@ -402,4 +478,5 @@ func _run_daily_consume(day: int) -> Array:
+ 				"SimLoop CONSUME transfer failed port=%s good=%s qty=%s info=%s"
+ 				% [String(job["port"]), String(job["good"]), qty, str(info)]
+ 			)
++	Timing17109.end_day(day, "tick_day/_run_daily_consume/process", timing_step)
+ 	return day_errors
+diff --git a/autoload/trader_registry.gd b/autoload/trader_registry.gd
+index 78c6b4e..8fb19ed 100644
+--- a/autoload/trader_registry.gd
++++ b/autoload/trader_registry.gd
+@@ -292,23 +292,33 @@ func apply_boot_steps() -> Array:
+ 	var errors: Array = []
+ 	if not _enabled:
+ 		return errors
++	var timing_step := Timing17109.begin()
+ 	errors.append_array(load_and_validate())
++	Timing17109.end_boot("TraderRegistry.apply_boot_steps/load_and_validate", timing_step)
+ 	if not errors.is_empty() or not _loaded:
+ 		return errors
++	timing_step = Timing17109.begin()
+ 	errors.append_array(_step_create_roster())
++	Timing17109.end_boot("TraderRegistry.apply_boot_steps/_step_create_roster", timing_step)
+ 	if not errors.is_empty():
+ 		return errors
++	timing_step = Timing17109.begin()
+ 	var g_rc: Error = grant_genesis_cash()
++	Timing17109.end_boot("TraderRegistry.apply_boot_steps/grant_genesis_cash", timing_step)
+ 	if g_rc != OK:
+ 		var ge: Dictionary = last_error()
+ 		if ge.is_empty():
+ 			ge = _err(ERR_SYS17_02, "grant_genesis_cash", g_rc, "genesis failed")
+ 		errors.append(ge)
+ 		return errors
++	timing_step = Timing17109.begin()
+ 	errors.append_array(_step_assign_ships())
++	Timing17109.end_boot("TraderRegistry.apply_boot_steps/_step_assign_ships", timing_step)
+ 	if not errors.is_empty():
+ 		return errors
++	timing_step = Timing17109.begin()
+ 	_build_voyage_matrix()
++	Timing17109.end_boot("TraderRegistry.apply_boot_steps/_build_voyage_matrix", timing_step)
+ 	return errors
+ 
+ 
+@@ -391,13 +401,22 @@ func daily_step(day: int) -> Array:
+ 	_day_errors.clear()
+ 	if not _enabled or not _loaded:
+ 		return _day_errors
++	var timing_step := Timing17109.begin()
+ 	_refresh_freeze_from_arrears()
++	Timing17109.end_day(day, "TraderRegistry.daily_step/_refresh_freeze_from_arrears", timing_step)
++	timing_step = Timing17109.begin()
+ 	_build_board_cache_day()
++	Timing17109.end_day(day, "TraderRegistry.daily_step/_build_board_cache_day", timing_step)
+ 	## FRM-SYS17-04（D-150）：gap(D) 於當日散商處理前快取一次。
++	timing_step = Timing17109.begin()
+ 	_cache_explore_gaps(day)
++	Timing17109.end_day(day, "TraderRegistry.daily_step/_cache_explore_gaps", timing_step)
+ 	## Explore lottery once per day (FRM-SYS17-04).
++	timing_step = Timing17109.begin()
+ 	var explore_set: Dictionary = _pick_explore_traders(day)
++	Timing17109.end_day(day, "TraderRegistry.daily_step/_pick_explore_traders", timing_step)
+ 	## Process (trader_id, ship_id) ascending (D-109 plan-per-ship).
++	timing_step = Timing17109.begin()
+ 	var pairs: Array = []
+ 	for tid in all_trader_ids():
+ 		var t: Dictionary = _traders[String(tid)]
+@@ -417,9 +436,11 @@ func daily_step(day: int) -> Array:
+ 			return ta < tb
+ 		return String(a[1]) < String(b[1])
+ 	)
++	Timing17109.end_day(day, "TraderRegistry.daily_step/pairs_sort", timing_step)
+ 	var diag_eval := 0
+ 	var diag_excl_ports: Dictionary = {}
+ 	var diag_sails := 0
++	timing_step = Timing17109.begin()
+ 	for pair in pairs:
+ 		var tid: StringName = pair[0]
+ 		var sid: StringName = pair[1]
+@@ -430,6 +451,7 @@ func daily_step(day: int) -> Array:
+ 		if typeof(excl_v) == TYPE_DICTIONARY:
+ 			for dk in (excl_v as Dictionary).keys():
+ 				diag_excl_ports[String(dk)] = true
++	Timing17109.end_day(day, "TraderRegistry.daily_step/_process_ship_day", timing_step)
+ 	if _diag_z != null and _diag_z.has_method("note_day_eval"):
+ 		_diag_z.call(
+ 			"note_day_eval",
+@@ -724,7 +746,10 @@ func _process_ship_day(tid: StringName, sid: StringName, day: int, explore: bool
+ 		if StringName(plan.get("phase", &"")) == TradeEvaluator.PHASE_OUTBOUND:
+ 			return empty
+ 	## Idle docked → evaluate.
+-	return _evaluate_and_maybe_sail(tid, sid, t, info, explore)
++	var timing_step := Timing17109.begin()
++	var result := _evaluate_and_maybe_sail(tid, sid, t, info, explore)
++	Timing17109.end_day(day, "TraderRegistry._process_ship_day/_evaluate_and_maybe_sail", timing_step)
++	return result
+ 
+ 
+ func _try_sell(tid: StringName, sid: StringName, t: Dictionary, plan: Dictionary, info: Dictionary) -> void:
+@@ -798,6 +823,7 @@ func _evaluate_and_maybe_sail(
+ 	## 每次評估、每種貨最多呼叫 mid_price(本港, good) 一次；區域字典，評估結束即丟棄。
+ 	var mid_by_good: Dictionary = {}
+ 	## Coarse pass then top-3 precise (D-104(c)⑤).
++	var timing_step := Timing17109.begin()
+ 	var coarse: Array = []
+ 	for dest_v in ports:
+ 		var dest: StringName = dest_v
+@@ -885,6 +911,7 @@ func _evaluate_and_maybe_sail(
+ 		if dest_saw_good and not dest_had_intel and not explore:
+ 			excl_dests[String(dest)] = true
+ 	stats["excl_dests"] = excl_dests
++	Timing17109.end_day(Clock.day, "TraderRegistry._evaluate_and_maybe_sail/coarse", timing_step)
+ 	coarse.sort_custom(func(a, b):
+ 		if int(a["score"]) != int(b["score"]):
+ 			return int(a["score"]) > int(b["score"])
+@@ -1030,7 +1057,9 @@ func _cache_explore_gaps(day: int) -> void:
+ 		for p in ports:
+ 			if p == d:
+ 				continue
++			var timing_step := Timing17109.begin()
+ 			var st: Dictionary = IntelLedger.origin_report_stats(StringName(p), StringName(d))
++			Timing17109.end_day(day, "TraderRegistry._cache_explore_gaps/origin_report_stats", timing_step)
+ 			var n: int = int(st.get("n", 0))
+ 			var age: int = int(st.get("newest_age_days", -1))
+ 			## Fresh iff some origin=D report with age < WINDOW (newest_age = min age).
+@@ -1200,7 +1229,9 @@ func _afford_qty_cached(
+ 	var key := String(good)
+ 	if cache.has(key):
+ 		return int(cache[key])
++	var timing_step := Timing17109.begin()
+ 	var qty: int = CashLedger.max_affordable_qty(actor, port, good)
++	Timing17109.end_day(Clock.day, "TraderRegistry._evaluate_and_maybe_sail/cache_miss/max_affordable_qty", timing_step)
+ 	cache[key] = qty
+ 	return qty
+ 
+@@ -1213,7 +1244,9 @@ func _mid_price_cached(cache: Dictionary, port: StringName, good: StringName) ->
+ 	var key := String(good)
+ 	if cache.has(key):
+ 		return float(cache[key])
++	var timing_step := Timing17109.begin()
+ 	var mid: float = MarketPricer.mid_price(port, good)
++	Timing17109.end_day(Clock.day, "TraderRegistry._evaluate_and_maybe_sail/cache_miss/mid_price", timing_step)
+ 	cache[key] = mid
+ 	return mid
+ 
+diff --git a/core/demand_model.gd b/core/demand_model.gd
+index e5124dc..7475fc6 100644
+--- a/core/demand_model.gd
++++ b/core/demand_model.gd
+@@ -88,13 +88,17 @@ func last_error() -> Dictionary:
+ 
+ func get_consumption_provider() -> ConsumptionProvider:
+ 	if _cons_adapter == null:
++		var timing_step := Timing17109.begin()
+ 		_cons_adapter = _ConsAdapter.new(self)
++		Timing17109.end_boot("DemandModel/create_consumption_adapter", timing_step)
+ 	return _cons_adapter
+ 
+ 
+ func get_satisfaction_input_provider() -> SatisfactionInputProvider:
+ 	if _sat_adapter == null:
++		var timing_step := Timing17109.begin()
+ 		_sat_adapter = _SatAdapter.new(self)
++		Timing17109.end_boot("DemandModel/create_satisfaction_adapter", timing_step)
+ 	return _sat_adapter
+ 
+ 
+@@ -241,9 +245,12 @@ func satisfaction_input(port_id: StringName, clazz: StringName) -> float:
+ 
+ func consume_qty(port_id: StringName, good_id: StringName, day: int) -> int:
+ 	assert(_loaded, "DemandModel.consume_qty before load")
++	var timing_step := Timing17109.begin()
+ 	_ensure_day_plan(day)
+ 	var key := "%s|%s" % [String(port_id), String(good_id)]
+-	return _to_int(_consume_plan.get(key, 0))
++	var result := _to_int(_consume_plan.get(key, 0))
++	Timing17109.end_lazy("DemandModel.consume_qty", day, timing_step)
++	return result
+ 
+ 
+ func rate_scaled(clazz: StringName, good_id: StringName) -> int:
+@@ -616,12 +623,18 @@ func _ensure_day_plan(day: int) -> void:
+ 		_record(ERR_SYS06_01, "day", day, "DemandModel day must advance chronologically (FRM-SYS06-10)")
+ 		return
+ 	# Advance accumulators chronologically to `day` (FRM-SYS06-10); then build consume plan.
++	var timing_plan := Timing17109.begin()
+ 	while _last_advanced_day < day:
+ 		_last_advanced_day = _last_advanced_day + 1
++		var timing_step := Timing17109.begin()
+ 		_advance_accumulators_one_day()
++		Timing17109.end_lazy("DemandModel._ensure_day_plan/_advance_accumulators_one_day", day, timing_step)
+ 	_plan_day = day
+ 	_has_plan = true
++	var timing_build := Timing17109.begin()
+ 	_build_consume_plan()
++	Timing17109.end_lazy("DemandModel._ensure_day_plan/_build_consume_plan", day, timing_build)
++	Timing17109.end_lazy("DemandModel._ensure_day_plan/rebuild", day, timing_plan)
+ 
+ 
+ func _advance_accumulators_one_day() -> void:
+@@ -642,7 +655,9 @@ func _advance_accumulators_one_day() -> void:
+ 	for port_s in ports:
+ 		for good_s in goods:
+ 			var key := "%s|%s" % [port_s, good_s]
++			var timing_step := Timing17109.begin()
+ 			var w_num: int = _w_num(port_s, good_s)
++			Timing17109.end_lazy("DemandModel._advance_accumulators_one_day/_w_num", _last_advanced_day, timing_step)
+ 			var acc: int = _to_int(_acc.get(key, 0))
+ 			acc = acc + w_num
+ 			var q: int = floori(float(acc) / float(_period_D))
+@@ -668,7 +683,9 @@ func _build_consume_plan() -> void:
+ 		goods.append(String(g))
+ 	goods.sort()
+ 	for port_s in ports:
++		var timing_step := Timing17109.begin()
+ 		_plan_port_day(port_s, goods)
++		Timing17109.end_lazy("DemandModel._build_consume_plan/_plan_port_day", _plan_day, timing_step)
+ 
+ 
+ func _plan_port_day(port_s: String, goods: Array) -> void:
+diff --git a/core/timing_17109.gd b/core/timing_17109.gd
+new file mode 100644
+index 0000000..dc6cf8f
+--- /dev/null
++++ b/core/timing_17109.gd
+@@ -0,0 +1,83 @@
++class_name Timing17109
++extends RefCounted
++## 17-109 H: diagnostic timings are inclusive; parent and child rows must not be added.
++
++static var _enabled: bool = OS.get_environment("PATRICIAN_TIMING_17_109") == "1"
++static var _boot: Dictionary = {}
++static var _day: Dictionary = {}
++static var _lazy: Dictionary = {}
++static var _tick_day: int = -1
++
++
++static func begin() -> int:
++	return Time.get_ticks_usec() if _enabled else 0
++
++
++static func end_boot(name: String, start: int) -> void:
++	if _enabled:
++		_add(_boot, name, Time.get_ticks_usec() - start)
++
++
++static func end_day(day: int, name: String, start: int) -> void:
++	if _enabled:
++		_add(_day, "%d\t%s" % [day, name], Time.get_ticks_usec() - start)
++
++
++static func end_lazy(item: String, day: int, start: int) -> void:
++	if _enabled:
++		_add(_lazy, "%s\t%d" % [item, day], Time.get_ticks_usec() - start)
++
++
++static func begin_tick_day(day: int) -> void:
++	if _enabled:
++		_tick_day = day
++
++
++static func end_tick_day() -> void:
++	if _enabled:
++		_tick_day = -1
++
++
++static func tick_day(fallback_day: int) -> int:
++	return _tick_day if _enabled and _tick_day >= 0 else fallback_day
++
++
++static func _add(table: Dictionary, key: String, elapsed: int) -> void:
++	table[key] = int(table.get(key, 0)) + elapsed
++
++
++static func flush() -> bool:
++	if not _enabled:
++		return true
++	var directory := OS.get_environment("PATRICIAN_TIMING_DIR")
++	if directory.is_empty():
++		push_error("17-109: PATRICIAN_TIMING_DIR is required")
++		return false
++	directory = ProjectSettings.globalize_path(directory)
++	if DirAccess.make_dir_recursive_absolute(directory) != OK:
++		push_error("17-109: cannot create timing directory: %s" % directory)
++		return false
++	var ok := _write(directory.path_join("timing_boot.csv"), ["step", "usec"], _boot)
++	ok = _write(directory.path_join("timing_day.csv"), ["day", "step", "usec"], _day) and ok
++	ok = _write(directory.path_join("timing_lazy.csv"), ["item", "day", "usec"], _lazy) and ok
++	return ok
++
++
++static func _write(path: String, header: Array, table: Dictionary) -> bool:
++	var file := FileAccess.open(path, FileAccess.WRITE)
++	if file == null:
++		push_error("17-109: cannot write timing file: %s" % path)
++		return false
++	file.store_csv_line(PackedStringArray(header))
++	var keys := table.keys()
++	keys.sort()
++	for key in keys:
++		var row := String(key).split("\t")
++		row.append(str(table[key]))
++		file.store_csv_line(row)
++	if file.get_error() != OK:
++		push_error("17-109: write failed: %s" % path)
++		file.close()
++		return false
++	file.close()
++	return true
+diff --git a/core/timing_17109.gd.uid b/core/timing_17109.gd.uid
+new file mode 100644
+index 0000000..bb99257
+--- /dev/null
++++ b/core/timing_17109.gd.uid
+@@ -0,0 +1 @@
++uid://ckh1l44d1709h
+diff --git a/reports/17-109/r-lazy.txt b/reports/17-109/r-lazy.txt
+new file mode 100644
+index 0000000..487385d
+--- /dev/null
++++ b/reports/17-109/r-lazy.txt
+@@ -0,0 +1,62 @@
++17-109 R：首次建立工作靜態盤點
++基底：a94f02f7711404e6091dc7ed3dc7e9d9a03b7f65
++本清單為程式碼靜態盤點；實際命中、耗時及開局資料是否完整均未驗證。
++除錯畫面載入後即自動開機，並非先按「開始」；「前進一日」呼叫 SimLoop.tick_day。
++
++1. ui/debug_main.gd::_build_ui：場景 _ready 首次建立 UI 控制項及載入海圖腳本；
++   UI 實例重用。依賴場景與 ui/sea_map.gd；資源是否已快取未驗證。
++   證據：ui/debug_main.gd:35-38,101-105。
++2. ui/debug_boot.gd::boot_formal_l1：畫面 ready 時合併情境並開機，
++   每日不重跑；依賴 scenario_L1_baseline.json、params.json，缺檔或解析失敗中止。
++   證據：ui/debug_main.gd:40-45；ui/debug_boot.gd:7-9,22-24,31-68。
++3. autoload/sim_loop.gd::boot：依序載入並驗證 Params、Clock、GoodCatalog、
++   PortRegistry、SeaLanes、GoodsLedger、MarketPricer、CashLedger、TradeDesk、
++   PopulationModel、BuildingEconomy、DemandModel、ShipRegistry、IntelLedger、
++   TraderRegistry；各依賴資料檔與先前模組。成功開機後狀態供後續使用。
++   證據：autoload/sim_loop.gd:78-157。
++4. autoload/sea_lanes.gd::load_and_validate：開機載入節點、地區、航線並建 adjacency；
++   後續 path 使用已載入的圖，未見路徑結果快取。依賴海路資料、Params、
++   PortRegistry。證據：autoload/sea_lanes.gd:70-119,200-220。
++5. PopulationModel.apply_opening_init、BuildingEconomy.apply_opening_init、
++   BuildingEconomy.apply_opening_market_stock：有條件開機初始化人口、建築及市場庫存，
++   不每日重建；依賴開局資料與已載模組，實際命中未驗證。
++   證據：autoload/sim_loop.gd:127-132,145-148。
++6. core/demand_model.gd::load_and_validate 與 get_*_provider：開機載表，
++   provider adapter 首次需要時建立並保留；依賴需求資料表及 Params。
++   證據：autoload/sim_loop.gd:135-141；core/demand_model.gd:87-115。
++7. ShipRegistry.load_and_validate／apply_opening_init：開機載入並初始化船舶狀態；
++   後續使用 registry 狀態，依賴船舶資料及人口、建築開局結果。
++   證據：autoload/sim_loop.gd:150-156。
++8. IntelLedger.seed_opening_board：開機載入情報後建立開局 board，
++   後續讀取及更新；依賴情報、船舶與開局庫存狀態。
++   證據：autoload/sim_loop.gd:158-170。
++9. ui/debug_main.gd::_refresh_all／_refresh_market：開機成功刷新市場畫面，
++   後續每次刷新重新計算顯示，未見 UI 價格結果快取；依賴所選港、貨物、
++   庫存及價格，成功開機後才可用。證據：ui/debug_main.gd:49-62,418-468。
++10. DemandModel.consume_qty → _ensure_day_plan → _advance_accumulators_one_day →
++    _build_consume_plan：首次消耗查詢建立該日需求計畫，同日重用，跨日重建；
++    依賴需求表、參數、港貨清單、人口、當下庫存與替代規則。
++    證據：autoload/sim_loop.gd:350-376；core/demand_model.gd:242-246,606-708。
++11. SimLoop._run_daily_consume：建立並排序港貨消耗工作清單；每次日推進重建，
++    不屬跨日快取；依賴港口、貨物、消耗 provider、庫存。
++    證據：autoload/sim_loop.gd:350-376。
++12. ShipRegistry.tick_step／SeaLanes.path：每日逐 tick 更新；路徑在出航時查詢，
++    並非按前進一日必然觸發；依賴船舶、起訖港與海路圖，未見路徑結果快取。
++    證據：autoload/sim_loop.gd:238-243,339-345；autoload/ship_registry.gd:303,722。
++13. TraderRegistry.daily_step／_cache_explore_gaps：啟用時建立決策期快取及
++    探索缺口；依賴本港資料、船舶資訊與海路，實際啟用和命中未驗證。
++    證據：autoload/trader_registry.gd:389,395-397,1014,1193-1217；
++    autoload/sim_loop.gd:168-170,258-260。
++14. SimLoop.tick_day 日結快照與訊號 flush：每日消耗後更新 offtake snapshot、
++    發送待發訊號；依賴當日 GoodsLedger 寫入及待發訊號，非跨日一次性快取。
++    證據：autoload/sim_loop.gd:290-320。
++15. PopulationModel._daily_port → _sync_port_residences → _opening_place_full：
++    首日同步本港住宅後，按開局各階層人數逐人安置；_opening_placed 標記使
++    其後不再做完整安置。依賴開局人口、住宅與房屋容量、種子及傳入 day；
++    原路徑位於當日 BuildingEconomy.daily_step 之後。開局時已載人口與初始建築，
++    但首日建築步驟後的狀態及 day=1 並不等同於 boot 當下；是否可等價提前未驗證。
++    證據：autoload/population_model.gd:340-387,551-575,1157-1254,1313-1360。
++    本項由後續 U 埋點補充，最初只讀盤點遺漏；U 第 1 日累計 52,828,357 usec。
++
++靜態盤點不能證明實際資料、快取命中、散商是否啟用或玩家是否出航；
++耗時及是否可於開局預先完成須依實際資料依賴和測量判定，不在此推測。
+diff --git a/reports/17-109/report.md b/reports/17-109/report.md
+new file mode 100644
+index 0000000..1df4051
+--- /dev/null
++++ b/reports/17-109/report.md
+@@ -0,0 +1,122 @@
++# 17-109 開局與首日耗時拆解
++
++## 1. 摘要
++
++【實測】居民首次入住是第一日等待的主要部分。
++【實測】第二、三日等待明顯較短。
++【未驗證】居民首次入住能否在開局時等價完成。
++
++## 2. 數字
++
++【實測】單位秒；H 為 Actions 無頭 Za_G0_A0／seed 1／3 日，U 為本機 formal L1 除錯畫面，兩者情境不同，不是同條件比較。參考值是工單引述的另一局，非目標，約 100 ms 抽樣；差額＝U 減參考值。
++
++| 項目 | H 無頭 | U 畫面 | 參考值 | U−參考 |
++|---|---:|---:|---:|---:|
++| 開機總時間 | 未量到；僅 SimLoop.boot 0.386676 | 3.684802 | 未提供 | — |
++| 第 1 日 | 60.751128 | 53.103217 | 53.899 | -0.795783 |
++| 第 2 日 | 6.641566 | 0.097705 | 0.124 | -0.026295 |
++| 第 3 日 | 6.577274 | 0.095614 | 0.257 | -0.161386 |
++
++【實測】U CPU：AMD Ryzen 7 7800X3D 8-Core；GPU：NVIDIA GeForce RTX 5060 Ti。啟動計時由 Godot 計時器在建立 console 子程序前開始，到偵測首個繪製完成的計時檔為止；1 ms 輪詢、排程及寫檔造成額外誤差，未量化。各日 U 從按鈕處理至繪製完成；H 從 tick_day 進入至返回。H 未量到完整進程開機時間。
++
++### U 第 1 日前十大不重疊步驟
++
++【實測】占比以按鈕至首幀 53,103,217 usec 為分母；未歸屬 13,451 usec，包含繪製等待、按鈕其他工作及計時負擔。
++
++| 步驟 | usec | 占比 |
++|---|---:|---:|
++| PopulationModel.daily_step | 53,052,355 | 99.90422% |
++| BuildingEconomy.daily_step | 19,589 | 0.03689% |
++| 每日消耗 | 11,150 | 0.02100% |
++| 畫面 refresh_all | 4,577 | 0.00862% |
++| offtake 快照 | 1,260 | 0.00237% |
++| IntelLedger.daily_step | 328 | 0.00062% |
++| 守恆檢查 | 235 | 0.00044% |
++| 日內 ticks | 232 | 0.00044% |
++| 信號 flush | 34 | 0.00006% |
++| ShipRegistry.daily_step | 6 | 0.00001% |
++
++【實測】人口步驟內，首次全港住宅安置 52,828,357 usec；其中貧民／市民／富人安置迴圈分別 38,738,481／12,884,513／1,205,185 usec，餘 178 usec。候選掃描 52,595,813、隨機數抽取 51,753,179 usec 為跨呼叫累計且互相包含，不可相加，也不是無埋點耗時。高頻埋點負擔未量化。
++
++### 首次建立清單
++
++【實測／靜態盤點】數字為 usec；H/U 的個別列均可能是包含式。資料條件只述現況，不代表已驗證可提前；詳細依賴、重用及引用見 `r-lazy.txt`。
++
++| 項 | H／U 數字 | 依賴與開局狀態 |
++|---|---|---|
++| 1 UI 控制項、海圖腳本 | H 不適用；U 27,300 | 場景和腳本；U ready 時存在。 |
++| 2 情境參數合併 | H 808；U 3,960 | 參數及各自情境；兩者情境不同。 |
++| 3 模組載入及索引 | H boot 386,676；U 665,938 | 模組輸入檔與先序模組；各項見 boot CSV，boot 本身含其他工作。 |
++| 4 海路圖 adjacency | H 143；U 207 | 海路資料、參數、港口；已在 boot 建立。 |
++| 5 人口／建築／市場開局 | H 1,527／196,611／14,738；U 6,475／236,709／13,477 | 開局人口、建築及市場資料；已在 boot 建立。 |
++| 6 需求 adapter | H 4／4；U 3／4 | provider adapter 在 boot 建立；對應需求表稍後載入。 |
++| 7 船舶資料／初始船 | H 18／35；U 13／34 | 已載模組及開局船舶資料；已在 boot 建立。 |
++| 8 開局情報 board | H 34,520；U 32,816 | 情報、船舶和開局市場；已在 boot 建立。 |
++| 9 市場面板 | H 不適用；U 開局 3,722、首日 4,412 | 成功 boot 後選港、貨物、庫存、價格；每次刷新重算。 |
++| 10 每日需求計畫 | H 第 1 日 6,279；U 5,691 | 人口、當日庫存及需求表；同日重用、跨日重建；boot 時首日動態狀態未驗證。 |
++| 11 消耗工作表排序 | H 1,110；U 1,093 | 港貨清單及當日消耗；每天重建。 |
++| 12 海路查找／船 tick | H 開局 Dijkstra 累計 26,373、首日 8,383；U 首日船 tick 150 | 路徑依賴海路、起訖港；數字是多次呼叫累計，非首次單次，出航不保證發生。 |
++| 13 散商候選與探索快取 | H 第 1 日 gap 2,671、daily_step 8,109,753；U 無該列 | 依船、本港市場、情報及既有全港資料；H 當日建立，U 未觀測此步。 |
++| 14 日結快照／信號 | H 1,319／502；U 1,260／34 | 依當日帳簿及待發信號；每天更新。 |
++| 15 首次住宅安置 | H 未拆出；U 52,828,357 | 初始人口、住宅、容量、種子及 day；原流程在首日建築步驟後，boot 時初始人口及建築已載，但首日後狀態及 day=1 是否等價未驗證。 |
++
++【未驗證】R 最初漏列第 15 項；其餘未單獨量到的資源快取命中、各 provider 和單次路徑建立，不能以累計時間冒充首次耗時。
++
++### 首日與次日差額
++
++【實測】U 按鈕至首幀差 53,005,512 usec＝tick_day 差 53,004,959＋refresh_all 差 -74＋其餘差 627；精確加總。tick_day 差＝人口 53,007,331＋其他步驟 -2,373＋未歸屬差 1；精確加總。
++
++【實測】H tick_day 差 54,109,562 usec＝人口 52,556,947＋散商 1,556,628＋其他步驟 -4,014＋未歸屬差 1；精確加總。H 人口內部缺少當次資料，不能以 U 的細分當成 H 的測量。
++
++## 3. 閘門
++
++- 【實測 PASS】H 單局 seed 1、三日、未中止；[Actions run 46802281992](https://github.com/wayung0217/Project-Patrician/actions/runs/46802281992)，執行 commit `a052086e054eef5777fa54dd58f93f9bd4797d71`。
++- 【實測 PASS】U 開機及三次單獨點擊均有首幀列；執行前未發現其他 Godot 程序。
++- 【實測 FAIL】H 首日 PopulationModel.daily_step 52,602,074 usec，未拆至函式；H 的 ShipRegistry.tick_step 子項因時鐘跨日標記錯誤無法正確歸日。後續只修正 U 埋點，未補跑 H。
++- 【未驗證】旗標全關及開啟時四個既有輸出與同條件基底是否逐位元組相同：沒有基底 3 日單局證據，且不得追加局數；summary 的 elapsed_ms 本身包含執行時間。17-106 的 360 日與基底 CI 的 30 日不能代替。
++- 【實測】H 四檔 SHA-256：summary `62ae0e079ee5d8eb6d90de2bbecf93f80d827fbb4d5321d60a004eae289c7aef`；season_ports `fc441ed27c454d3849b664eb368df87a26290396db6cd4bb63bcd7264a9115c4`；season_cells `d34a9baff92a1764af894ae59c36e95445d637f7560bd7df6316c68ac29f45c5`；trader_summary `5c02d2a52160c3357240d77718c9c1dabe2b03e7a4c861edc8d197e6b97200ac`。這些不是基底比較。
++- 【未驗證】所有首次建立工作逐項獨立計時、旗標不改遊戲行為及量測開銷均未完全證明；不得宣稱通過。
++
++## 4. 變更
++
++【實測】基底 `a94f02f7711404e6091dc7ed3dc7e9d9a03b7f65`；僅診斷分支。完整程式及交付差異見 `diff.txt`；差異檔不包含自身。
++
++- `.github/workflows/timing-17-109-h.yml`：診斷分支單局 Actions。
++- `core/timing_17109.gd`、`.gd.uid`：旗標控制計時彙總及 CSV。
++- `autoload/sim_loop.gd`：開機、日步及船 tick 計時。
++- `autoload/building_economy.gd`：建築開機細分。
++- `autoload/population_model.gd`：人口開局及 U 人口安置細分。
++- `autoload/sea_lanes.gd`：海路載入及路徑計時。
++- `autoload/ship_registry.gd`：船 tick 子項計時。
++- `autoload/intel_ledger.gd`：情報板開局計時。
++- `autoload/trader_registry.gd`：散商開局及每日評估計時。
++- `core/demand_model.gd`：需求 adapter 和每日計畫計時。
++- `sim/sim_engine.gd`、`sim/sim_runner.gd`：無頭情境合併及計時輸出。
++- `ui/debug_boot.gd`、`ui/debug_main.gd`：畫面開局、刷新及繪製完成計時。
++- `tools/timing_17109_launcher.gd`、`.gd.uid`：使用 Godot 計時器啟動畫面並觀測首幀。
++- `STATUS.md`：記錄已實測及未驗證狀態。
++- `reports/17-109/`：盤點、計時 CSV、本報告及差異檔。
++
++## 5. 散商全知自查
++
++【靜態盤點，未驗證實際每次命中】分類：(a) 本港市場、(b) 本港牙行牌與延遲船報、(c) 本船貨物；不屬三者標「不符」，不把靜態盤點當作合規證明。
++
++| 決策點 | 資料來源及分類 |
++|---|---|
++| 是否處理／到港賣貨 | 自船狀態、計畫及貨艙 (c)，本港報價 (a)；另讀帳戶／欠薪，非 (a)/(b)/(c)。 |
++| 候選港貨及航行 | 本港庫存／價格 (a)、本港 board_for 的目的港船報 (b)、本船貨艙 (c)；亦讀全港清單、航程矩陣及目的港 weekly_potential_demand，不符限制。 |
++| 探索目的港 | `_cache_explore_gaps` 對所有港查 `IntelLedger.origin_report_stats`，不是只讀船所在港的 board，不符限制。 |
++| 排序與是否出航 | 讀買價、估計賣價、帳戶餘額及 daily profit，並依利潤門檻決定；不符禁止逐利限制。 |
++
++【靜態盤點】上述為基底既有行為；本工單未修正。參考 `autoload/trader_registry.gd:399-430,727-1020,1041-1080` 與 `core/demand_model.gd:153-184`。
++
++## 6. 標記
++
++【實測】表中數字來自本工單兩次指定單局及其計時檔；各包含式父子項不可相加。
++【未驗證】時鐘呼叫和高頻記錄對耗時的增量；所有現有遊戲輸出不變；首日資料能否等價提前。
++
++## 7. 失敗執行與待釐清
++
++【實測】`--check-only -s` 直接檢查 UI 因缺少 autoload 名稱失敗；改用 autoload 環境僅載入腳本成功，未執行額外遊戲。Godot 匯入及此載入檢查有資源釋放警告。
++【實測】第一次 artifact 下載因名稱不符失敗，使用實際名稱下載成功。
++【未驗證】H 漏測無法由已產生的 CSV 還原；依每線一局限制未補跑。無其他待釐清。
+diff --git a/reports/17-109/timing_boot.csv b/reports/17-109/timing_boot.csv
+new file mode 100644
+index 0000000..4c6c6e8
+--- /dev/null
++++ b/reports/17-109/timing_boot.csv
+@@ -0,0 +1,52 @@
++step,usec
++BuildingEconomy.apply_opening_init/_find_open_civil_slot,44939
++BuildingEconomy.apply_opening_init/_load_opening_public,9117
++BuildingEconomy.apply_opening_init/_load_opening_workshops,6890
++BuildingEconomy.apply_opening_market_stock/output_sum,635
++BuildingEconomy.apply_opening_market_stock/transfer,4062
++BuildingEconomy.apply_opening_market_stock/weekly_potential_demand,9261
++BuildingEconomy.load_and_validate/_load_build_queues,28441
++BuildingEconomy.load_and_validate/_load_building_defs,4023
++BuildingEconomy.load_and_validate/_load_city_centers,1294
++BuildingEconomy.load_and_validate/_load_opening_public,9142
++BuildingEconomy.load_and_validate/_load_zones,4927
++BuildingEconomy.load_and_validate/_validate_build_queue_import_d97a,396
++BuildingEconomy.load_and_validate/build_port_slots,18820
++DemandModel/create_consumption_adapter,4
++DemandModel/create_satisfaction_adapter,4
++IntelLedger.seed_opening_board/price_snapshots,31479
++IntelLedger.seed_opening_board/publish_snapshots,2935
++PopulationModel.apply_opening_init/_load_opening_population,1448
++SimEngine/params_merge,808
++SimLoop.boot,386676
++SimLoop.boot/BuildingEconomy.apply_opening_init,196611
++SimLoop.boot/BuildingEconomy.apply_opening_market_stock,14738
++SimLoop.boot/BuildingEconomy.load_and_validate,67349
++SimLoop.boot/CashLedger.load_and_validate,25
++SimLoop.boot/Clock.load_and_validate,10
++SimLoop.boot/DemandModel.load_and_validate,5727
++SimLoop.boot/GoodCatalog.load_and_validate,2608
++SimLoop.boot/GoodsLedger.load_and_validate,7
++SimLoop.boot/IntelLedger.load_and_validate,24
++SimLoop.boot/IntelLedger.seed_opening_board,34520
++SimLoop.boot/MarketPricer.load_and_validate,226
++SimLoop.boot/Params.load_and_validate,1285
++SimLoop.boot/PopulationModel.apply_opening_init,1527
++SimLoop.boot/PopulationModel.load_and_validate,75
++SimLoop.boot/PortRegistry.load_and_validate,9301
++SimLoop.boot/SeaLanes.load_and_validate,21162
++SimLoop.boot/SeaLanes.load_and_validate/_build_adjacency,143
++SimLoop.boot/SeaLanes.load_and_validate/_load_lanes,4843
++SimLoop.boot/SeaLanes.load_and_validate/_load_nodes,2539
++SimLoop.boot/SeaLanes.load_and_validate/_load_regions,664
++SimLoop.boot/SeaLanes.load_and_validate/_validate_loaded,12956
++SimLoop.boot/ShipRegistry.apply_opening_init,35
++SimLoop.boot/ShipRegistry.load_and_validate,18
++SimLoop.boot/TradeDesk.load_and_validate,2
++SimLoop.boot/TraderRegistry.apply_boot_steps,31024
++SimLoop.boot/TraderRegistry.load_and_validate,217
++TraderRegistry.apply_boot_steps/_build_voyage_matrix,27741
++TraderRegistry.apply_boot_steps/_step_assign_ships,2472
++TraderRegistry.apply_boot_steps/_step_create_roster,288
++TraderRegistry.apply_boot_steps/grant_genesis_cash,407
++TraderRegistry.apply_boot_steps/load_and_validate,106
+diff --git a/reports/17-109/timing_day.csv b/reports/17-109/timing_day.csv
+new file mode 100644
+index 0000000..47035ca
+--- /dev/null
++++ b/reports/17-109/timing_day.csv
+@@ -0,0 +1,91 @@
++day,step,usec
++0,ShipRegistry.tick_step/find_sort_arrivals,845
++0,ShipRegistry.tick_step/process_arrivals,36
++0,tick_day/ticks/ShipRegistry.tick_step,938
++1,ShipRegistry.tick_step/find_sort_arrivals,1129
++1,ShipRegistry.tick_step/process_arrivals,271
++1,SimEngine/day,60751236
++1,SimEngine/sample_daily,1
++1,TraderRegistry._cache_explore_gaps/origin_report_stats,2463
++1,TraderRegistry._evaluate_and_maybe_sail/cache_miss/max_affordable_qty,614728
++1,TraderRegistry._evaluate_and_maybe_sail/cache_miss/mid_price,161653
++1,TraderRegistry._evaluate_and_maybe_sail/coarse,7514488
++1,TraderRegistry._process_ship_day/_evaluate_and_maybe_sail,8101332
++1,TraderRegistry.daily_step/_build_board_cache_day,2
++1,TraderRegistry.daily_step/_cache_explore_gaps,2671
++1,TraderRegistry.daily_step/_pick_explore_traders,1812
++1,TraderRegistry.daily_step/_process_ship_day,8104704
++1,TraderRegistry.daily_step/_refresh_freeze_from_arrears,111
++1,TraderRegistry.daily_step/pairs_sort,421
++1,tick_day,60751128
++1,tick_day/BuildingEconomy.daily_step,21504
++1,tick_day/IntelLedger.daily_step,375
++1,tick_day/PopulationModel.daily_step,52602074
++1,tick_day/ShipRegistry.daily_step,197
++1,tick_day/TraderRegistry.daily_step,8109753
++1,tick_day/_run_daily_consume,12550
++1,tick_day/_run_daily_consume/list_sort,1110
++1,tick_day/_run_daily_consume/process,11337
++1,tick_day/conservation,1796
++1,tick_day/roll_offtake_snapshot,1319
++1,tick_day/signal_flush,502
++1,tick_day/ticks,1032
++1,tick_day/ticks/ShipRegistry.tick_step,1458
++2,ShipRegistry.tick_step/find_sort_arrivals,1213
++2,ShipRegistry.tick_step/process_arrivals,2274
++2,SimEngine/day,6641855
++2,SimEngine/sample_daily,2
++2,TraderRegistry._cache_explore_gaps/origin_report_stats,2944
++2,TraderRegistry._evaluate_and_maybe_sail/cache_miss/max_affordable_qty,575199
++2,TraderRegistry._evaluate_and_maybe_sail/cache_miss/mid_price,126695
++2,TraderRegistry._evaluate_and_maybe_sail/coarse,6145023
++2,TraderRegistry._process_ship_day/_evaluate_and_maybe_sail,6523266
++2,TraderRegistry.daily_step/_build_board_cache_day,1
++2,TraderRegistry.daily_step/_cache_explore_gaps,3171
++2,TraderRegistry.daily_step/_pick_explore_traders,1928
++2,TraderRegistry.daily_step/_process_ship_day,6547420
++2,TraderRegistry.daily_step/_refresh_freeze_from_arrears,113
++2,TraderRegistry.daily_step/pairs_sort,429
++2,tick_day,6641566
++2,tick_day/BuildingEconomy.daily_step,22503
++2,tick_day/IntelLedger.daily_step,428
++2,tick_day/PopulationModel.daily_step,45127
++2,tick_day/ShipRegistry.daily_step,155
++2,tick_day/TraderRegistry.daily_step,6553125
++2,tick_day/_run_daily_consume,12793
++2,tick_day/_run_daily_consume/list_sort,1071
++2,tick_day/_run_daily_consume/process,11622
++2,tick_day/conservation,1882
++2,tick_day/roll_offtake_snapshot,2075
++2,tick_day/signal_flush,524
++2,tick_day/ticks,2929
++2,tick_day/ticks/ShipRegistry.tick_step,3564
++3,ShipRegistry.tick_step/find_sort_arrivals,58
++3,ShipRegistry.tick_step/process_arrivals,546
++3,SimEngine/day,6577533
++3,SimEngine/sample_daily,2
++3,TraderRegistry._cache_explore_gaps/origin_report_stats,3358
++3,TraderRegistry._evaluate_and_maybe_sail/cache_miss/max_affordable_qty,595949
++3,TraderRegistry._evaluate_and_maybe_sail/cache_miss/mid_price,122559
++3,TraderRegistry._evaluate_and_maybe_sail/coarse,6193267
++3,TraderRegistry._process_ship_day/_evaluate_and_maybe_sail,6458769
++3,TraderRegistry.daily_step/_build_board_cache_day,2
++3,TraderRegistry.daily_step/_cache_explore_gaps,3575
++3,TraderRegistry.daily_step/_pick_explore_traders,2009
++3,TraderRegistry.daily_step/_process_ship_day,6481223
++3,TraderRegistry.daily_step/_refresh_freeze_from_arrears,110
++3,TraderRegistry.daily_step/pairs_sort,403
++3,tick_day,6577274
++3,tick_day/BuildingEconomy.daily_step,22923
++3,tick_day/IntelLedger.daily_step,502
++3,tick_day/PopulationModel.daily_step,46113
++3,tick_day/ShipRegistry.daily_step,144
++3,tick_day/TraderRegistry.daily_step,6487376
++3,tick_day/_run_daily_consume,13101
++3,tick_day/_run_daily_consume/list_sort,1078
++3,tick_day/_run_daily_consume/process,11923
++3,tick_day/conservation,1477
++3,tick_day/roll_offtake_snapshot,2514
++3,tick_day/signal_flush,317
++3,tick_day/ticks,2784
++3,tick_day/ticks/ShipRegistry.tick_step,610
+diff --git a/reports/17-109/timing_lazy.csv b/reports/17-109/timing_lazy.csv
+new file mode 100644
+index 0000000..de9434a
+--- /dev/null
++++ b/reports/17-109/timing_lazy.csv
+@@ -0,0 +1,23 @@
++item,day,usec
++DemandModel._advance_accumulators_one_day/_w_num,1,2466
++DemandModel._advance_accumulators_one_day/_w_num,2,2482
++DemandModel._advance_accumulators_one_day/_w_num,3,2426
++DemandModel._build_consume_plan/_plan_port_day,1,3042
++DemandModel._build_consume_plan/_plan_port_day,2,3035
++DemandModel._build_consume_plan/_plan_port_day,3,3071
++DemandModel._ensure_day_plan/_advance_accumulators_one_day,1,3210
++DemandModel._ensure_day_plan/_advance_accumulators_one_day,2,3176
++DemandModel._ensure_day_plan/_advance_accumulators_one_day,3,3221
++DemandModel._ensure_day_plan/_build_consume_plan,1,3067
++DemandModel._ensure_day_plan/_build_consume_plan,2,3114
++DemandModel._ensure_day_plan/_build_consume_plan,3,3171
++DemandModel._ensure_day_plan/rebuild,1,6279
++DemandModel._ensure_day_plan/rebuild,2,6292
++DemandModel._ensure_day_plan/rebuild,3,6394
++DemandModel.consume_qty,1,6857
++DemandModel.consume_qty,2,6855
++DemandModel.consume_qty,3,6943
++SeaLanes.path/_dijkstra,0,26373
++SeaLanes.path/_dijkstra,1,8383
++SeaLanes.path/_dijkstra,2,4083
++SeaLanes.path/_dijkstra,3,1550
+diff --git a/reports/17-109/timing_ui.csv b/reports/17-109/timing_ui.csv
+new file mode 100644
+index 0000000..b26b005
+--- /dev/null
++++ b/reports/17-109/timing_ui.csv
+@@ -0,0 +1,17 @@
++day,step,usec
++0,UI.process_start_to_first_frame_observed,3684802
++0,UI._build_ui,27300
++0,UI.DebugBoot.boot_formal_l1,670350
++0,UI._refresh_market,3722
++0,UI._refresh_all,3883
++0,UI._ready,702002
++0,UI._ready_start_to_first_frame,746321
++1,UI._refresh_market,4412
++1,UI._refresh_all,4577
++1,UI.button_to_frame,53103217
++2,UI._refresh_market,4486
++2,UI._refresh_all,4651
++2,UI.button_to_frame,97705
++3,UI._refresh_market,4487
++3,UI._refresh_all,4648
++3,UI.button_to_frame,95614
+diff --git a/reports/17-109/timing_ui_boot.csv b/reports/17-109/timing_ui_boot.csv
+new file mode 100644
+index 0000000..a427da8
+--- /dev/null
++++ b/reports/17-109/timing_ui_boot.csv
+@@ -0,0 +1,46 @@
++step,usec
++BuildingEconomy.apply_opening_init/_find_open_civil_slot,36233
++BuildingEconomy.apply_opening_init/_load_opening_public,47840
++BuildingEconomy.apply_opening_init/_load_opening_workshops,34876
++BuildingEconomy.apply_opening_market_stock/output_sum,569
++BuildingEconomy.apply_opening_market_stock/transfer,3264
++BuildingEconomy.apply_opening_market_stock/weekly_potential_demand,8951
++BuildingEconomy.load_and_validate/_load_build_queues,135971
++BuildingEconomy.load_and_validate/_load_building_defs,18149
++BuildingEconomy.load_and_validate/_load_city_centers,6222
++BuildingEconomy.load_and_validate/_load_opening_public,49856
++BuildingEconomy.load_and_validate/_load_zones,23585
++BuildingEconomy.load_and_validate/_validate_build_queue_import_d97a,328
++BuildingEconomy.load_and_validate/build_port_slots,19647
++DebugBoot.boot_formal_l1/SimLoop.boot,665943
++DebugBoot.boot_formal_l1/params_merge,3960
++DemandModel/create_consumption_adapter,4
++DemandModel/create_satisfaction_adapter,3
++IntelLedger.seed_opening_board/price_snapshots,27941
++IntelLedger.seed_opening_board/publish_snapshots,4803
++PopulationModel.apply_opening_init/_load_opening_population,6411
++SimLoop.boot,665938
++SimLoop.boot/BuildingEconomy.apply_opening_init,236709
++SimLoop.boot/BuildingEconomy.apply_opening_market_stock,13477
++SimLoop.boot/BuildingEconomy.load_and_validate,253961
++SimLoop.boot/CashLedger.load_and_validate,28
++SimLoop.boot/Clock.load_and_validate,10
++SimLoop.boot/DemandModel.load_and_validate,28386
++SimLoop.boot/GoodCatalog.load_and_validate,11181
++SimLoop.boot/GoodsLedger.load_and_validate,8
++SimLoop.boot/IntelLedger.load_and_validate,20
++SimLoop.boot/IntelLedger.seed_opening_board,32816
++SimLoop.boot/MarketPricer.load_and_validate,669
++SimLoop.boot/Params.load_and_validate,7071
++SimLoop.boot/PopulationModel.apply_opening_init,6475
++SimLoop.boot/PopulationModel.load_and_validate,75
++SimLoop.boot/PortRegistry.load_and_validate,15665
++SimLoop.boot/SeaLanes.load_and_validate,59177
++SimLoop.boot/SeaLanes.load_and_validate/_build_adjacency,207
++SimLoop.boot/SeaLanes.load_and_validate/_load_lanes,31718
++SimLoop.boot/SeaLanes.load_and_validate/_load_nodes,12383
++SimLoop.boot/SeaLanes.load_and_validate/_load_regions,3194
++SimLoop.boot/SeaLanes.load_and_validate/_validate_loaded,11658
++SimLoop.boot/ShipRegistry.apply_opening_init,34
++SimLoop.boot/ShipRegistry.load_and_validate,13
++SimLoop.boot/TradeDesk.load_and_validate,2
+diff --git a/reports/17-109/timing_ui_day.csv b/reports/17-109/timing_ui_day.csv
+new file mode 100644
+index 0000000..af51c4a
+--- /dev/null
++++ b/reports/17-109/timing_ui_day.csv
+@@ -0,0 +1,95 @@
++day,step,usec
++1,PopulationModel._daily_port/_accumulate_season_flows,104
++1,PopulationModel._daily_port/_apply_abund_scarce_excess,16577
++1,PopulationModel._daily_port/_apply_job_cap_overflow,565
++1,PopulationModel._daily_port/_apply_lost_workshop_workers,57
++1,PopulationModel._daily_port/_compute_flows,1007
++1,PopulationModel._daily_port/_hire_workers,719
++1,PopulationModel._daily_port/_opening_place_full,52828357
++1,PopulationModel._daily_port/_place_movers,201260
++1,PopulationModel._daily_port/_sync_port_residences,1439
++1,PopulationModel._daily_port/_update_satisfaction,1818
++1,PopulationModel._daily_port/_update_streaks,94
++1,PopulationModel._daily_port/apply_and_clamp,65
++1,PopulationModel._daily_port/prepare,50
++1,PopulationModel._draw_u,51753179
++1,PopulationModel._opening_place_full/citizen_placement_loop,12884513
++1,PopulationModel._opening_place_full/poor_placement_loop,38738481
++1,PopulationModel._opening_place_full/rich_placement_loop,1205185
++1,PopulationModel._place_one_in,52796584
++1,PopulationModel._place_one_in/_local_res_ids,80717
++1,PopulationModel._place_one_in/candidate_scan,52595813
++1,PopulationModel.daily_step/_daily_port,53052337
++1,ShipRegistry.tick_step/find_sort_arrivals,53
++1,ShipRegistry.tick_step/process_arrivals,31
++1,tick_day,53085211
++1,tick_day/BuildingEconomy.daily_step,19589
++1,tick_day/IntelLedger.daily_step,328
++1,tick_day/PopulationModel.daily_step,53052355
++1,tick_day/ShipRegistry.daily_step,6
++1,tick_day/_run_daily_consume,11150
++1,tick_day/_run_daily_consume/list_sort,1093
++1,tick_day/_run_daily_consume/process,10020
++1,tick_day/conservation,235
++1,tick_day/roll_offtake_snapshot,1260
++1,tick_day/signal_flush,34
++1,tick_day/ticks,232
++1,tick_day/ticks/ShipRegistry.tick_step,150
++2,PopulationModel._daily_port/_accumulate_season_flows,70
++2,PopulationModel._daily_port/_apply_abund_scarce_excess,14495
++2,PopulationModel._daily_port/_apply_job_cap_overflow,433
++2,PopulationModel._daily_port/_apply_lost_workshop_workers,34
++2,PopulationModel._daily_port/_compute_flows,645
++2,PopulationModel._daily_port/_hire_workers,620
++2,PopulationModel._daily_port/_place_movers,26296
++2,PopulationModel._daily_port/_sync_port_residences,523
++2,PopulationModel._daily_port/_update_satisfaction,1630
++2,PopulationModel._daily_port/_update_streaks,57
++2,PopulationModel._daily_port/apply_and_clamp,32
++2,PopulationModel._daily_port/prepare,28
++2,PopulationModel._draw_u,25706
++2,PopulationModel.daily_step/_daily_port,45011
++2,ShipRegistry.tick_step/find_sort_arrivals,44
++2,ShipRegistry.tick_step/process_arrivals,25
++2,tick_day,80252
++2,tick_day/BuildingEconomy.daily_step,20815
++2,tick_day/IntelLedger.daily_step,337
++2,tick_day/PopulationModel.daily_step,45024
++2,tick_day/ShipRegistry.daily_step,6
++2,tick_day/_run_daily_consume,11645
++2,tick_day/_run_daily_consume/list_sort,1111
++2,tick_day/_run_daily_consume/process,10496
++2,tick_day/conservation,236
++2,tick_day/roll_offtake_snapshot,1820
++2,tick_day/signal_flush,28
++2,tick_day/ticks,320
++2,tick_day/ticks/ShipRegistry.tick_step,247
++3,PopulationModel._daily_port/_accumulate_season_flows,62
++3,PopulationModel._daily_port/_apply_abund_scarce_excess,14444
++3,PopulationModel._daily_port/_apply_job_cap_overflow,429
++3,PopulationModel._daily_port/_apply_lost_workshop_workers,37
++3,PopulationModel._daily_port/_compute_flows,638
++3,PopulationModel._daily_port/_hire_workers,623
++3,PopulationModel._daily_port/_place_movers,24957
++3,PopulationModel._daily_port/_sync_port_residences,503
++3,PopulationModel._daily_port/_update_satisfaction,1659
++3,PopulationModel._daily_port/_update_streaks,62
++3,PopulationModel._daily_port/apply_and_clamp,37
++3,PopulationModel._daily_port/prepare,31
++3,PopulationModel._draw_u,24372
++3,PopulationModel.daily_step/_daily_port,43601
++3,ShipRegistry.tick_step/find_sort_arrivals,51
++3,ShipRegistry.tick_step/process_arrivals,32
++3,tick_day,78776
++3,tick_day/BuildingEconomy.daily_step,19966
++3,tick_day/IntelLedger.daily_step,339
++3,tick_day/PopulationModel.daily_step,43614
++3,tick_day/ShipRegistry.daily_step,5
++3,tick_day/_run_daily_consume,12064
++3,tick_day/_run_daily_consume/list_sort,1123
++3,tick_day/_run_daily_consume/process,10903
++3,tick_day/conservation,254
++3,tick_day/roll_offtake_snapshot,2256
++3,tick_day/signal_flush,32
++3,tick_day/ticks,226
++3,tick_day/ticks/ShipRegistry.tick_step,150
+diff --git a/reports/17-109/timing_ui_lazy.csv b/reports/17-109/timing_ui_lazy.csv
+new file mode 100644
+index 0000000..a3221b9
+--- /dev/null
++++ b/reports/17-109/timing_ui_lazy.csv
+@@ -0,0 +1,19 @@
++item,day,usec
++DemandModel._advance_accumulators_one_day/_w_num,1,2131
++DemandModel._advance_accumulators_one_day/_w_num,2,2250
++DemandModel._advance_accumulators_one_day/_w_num,3,2291
++DemandModel._build_consume_plan/_plan_port_day,1,2826
++DemandModel._build_consume_plan/_plan_port_day,2,2859
++DemandModel._build_consume_plan/_plan_port_day,3,2978
++DemandModel._ensure_day_plan/_advance_accumulators_one_day,1,2840
++DemandModel._ensure_day_plan/_advance_accumulators_one_day,2,2976
++DemandModel._ensure_day_plan/_advance_accumulators_one_day,3,3029
++DemandModel._ensure_day_plan/_build_consume_plan,1,2849
++DemandModel._ensure_day_plan/_build_consume_plan,2,2971
++DemandModel._ensure_day_plan/_build_consume_plan,3,3079
++DemandModel._ensure_day_plan/rebuild,1,5691
++DemandModel._ensure_day_plan/rebuild,2,5950
++DemandModel._ensure_day_plan/rebuild,3,6110
++DemandModel.consume_qty,1,6290
++DemandModel.consume_qty,2,6552
++DemandModel.consume_qty,3,6734
+diff --git a/sim/sim_engine.gd b/sim/sim_engine.gd
+index 9249e90..a62e589 100644
+--- a/sim/sim_engine.gd
++++ b/sim/sim_engine.gd
+@@ -125,9 +125,11 @@ func _run_one_job(
+ 	var t0: int = Time.get_ticks_msec()
+ 
+ 	var merged_path: String = "%srun_%d.json" % [MERGED_PARAMS_DIR, run_id]
++	var timing_merge := Timing17109.begin()
+ 	var merge_res: Dictionary = SimParamsMerge.merge_to_user(
+ 		params_formal_path, overrides, combo, merged_path
+ 	)
++	Timing17109.end_boot("SimEngine/params_merge", timing_merge)
+ 	if not bool(merge_res["ok"]):
+ 		return {
+ 			"summary": _abort_summary(
+@@ -247,7 +249,9 @@ func _run_one_job(
+ 	var run_state := {"aborted": false, "abort_reason": ""}
+ 	## FRM-SYS23-06: sample after season_cutoff is emitted (SimLoop step 6).
+ 	var on_cutoff := func(season_index: int) -> void:
++		var timing_step := Timing17109.begin()
+ 		sampler.sample_season(run_id, seed, season_index)
++		Timing17109.end_day(Clock.day, "SimEngine/sample_season", timing_step)
+ 		if print_season_progress:
+ 			_emit_season_progress(season_index, total_days, days_per_season, seasons_y, sampler)
+ 	if not Clock.season_cutoff.is_connected(on_cutoff):
+@@ -255,6 +259,7 @@ func _run_one_job(
+ 
+ 	for day_i in range(total_days):
+ 		var day_num: int = day_i + 1 ## first advance yields day=1
++		var timing_day := Timing17109.begin()
+ 		if _before_day.is_valid():
+ 			_before_day.call(combo_index, day_num)
+ 		## A31／H8／ERR-SYS23-07: collect tick_day errors; do not discard.
+@@ -281,11 +286,14 @@ func _run_one_job(
+ 			]
+ 			break
+ 		## Daily detail after day's writes／signals／relocate.
++		var timing_sample := Timing17109.begin()
+ 		for pid_v in daily_ports:
+ 			sampler.sample_daily(run_id, seed, Clock.day, String(pid_v))
++		Timing17109.end_day(day_num, "SimEngine/sample_daily", timing_sample)
+ 		## 17-85 B: after day's writes／signals／relocate／sample_daily — day+total only.
+ 		if print_day_progress and not bool(run_state["aborted"]):
+ 			_emit_day_progress(int(Clock.day), total_days)
++		Timing17109.end_day(day_num, "SimEngine/day", timing_day)
+ 
+ 	if Clock.season_cutoff.is_connected(on_cutoff):
+ 		Clock.season_cutoff.disconnect(on_cutoff)
+diff --git a/sim/sim_runner.gd b/sim/sim_runner.gd
+index 6ba11b4..d55ab68 100644
+--- a/sim/sim_runner.gd
++++ b/sim/sim_runner.gd
+@@ -58,6 +58,8 @@ func _main() -> void:
+ 		## W1: accept user:// or absolute; resolve via globalize_path when user://.
+ 		var resolved_job: String = _resolve_path(job_path)
+ 		var rc: int = _run_job_file(resolved_job, season_progress, days_raw, day_progress)
++		if not Timing17109.flush():
++			rc = 1
+ 		quit(rc)
+ 		return
+ 	if scenario_path.is_empty():
+@@ -78,6 +80,8 @@ func _main() -> void:
+ 	var rc2: int = _run_scenario_orchestrator(
+ 		scenario_path, ports_dir, inline_mode, season_progress, days_raw, out_dir, day_progress
+ 	)
++	if not Timing17109.flush():
++		rc2 = 1
+ 	quit(rc2)
+ 
+ 
+diff --git a/tools/timing_17109_launcher.gd b/tools/timing_17109_launcher.gd
+new file mode 100644
+index 0000000..4c367e2
+--- /dev/null
++++ b/tools/timing_17109_launcher.gd
+@@ -0,0 +1,55 @@
++extends SceneTree
++## 17-109: measurement-only parent; the child is the sole UI simulation.
++
++func _initialize() -> void:
++	if OS.get_environment("PATRICIAN_UI_CHECK_ONLY") == "1":
++		if load("res://ui/debug_main.gd") == null:
++			push_error("17-109: UI script failed to load")
++			quit(1)
++			return
++		print("17-109 UI script loaded")
++		quit()
++		return
++	var dir := OS.get_environment("PATRICIAN_TIMING_DIR")
++	var executable := OS.get_environment("PATRICIAN_UI_GODOT")
++	if dir.is_empty() or executable.is_empty():
++		push_error("17-109: timing directory and console Godot are required")
++		quit(1)
++		return
++	var marker := dir.path_join("timing_ui.csv")
++	if FileAccess.file_exists(marker):
++		push_error("17-109: UI timing file already exists; refusing to overwrite")
++		quit(1)
++		return
++	var started := Time.get_ticks_usec()
++	var pid := OS.create_process(executable, PackedStringArray([
++		"--path", ProjectSettings.globalize_path("res://"),
++		"--windowed", "--log-file", dir.path_join("timing_ui_godot.log"),
++	]))
++	if pid <= 0:
++		push_error("17-109: failed to start UI Godot")
++		quit(1)
++		return
++	while not FileAccess.file_exists(marker):
++		if not OS.is_process_running(pid):
++			push_error("17-109: UI Godot exited before its first frame")
++			quit(1)
++			return
++		OS.delay_usec(1000)
++	var elapsed := Time.get_ticks_usec() - started
++	var path := dir.path_join("timing_ui_startup.csv")
++	var file := FileAccess.open(path, FileAccess.WRITE)
++	if file == null:
++		push_error("17-109: cannot write startup timing: %s" % path)
++		quit(1)
++		return
++	file.store_csv_line(PackedStringArray(["day", "step", "usec"]))
++	file.store_csv_line(PackedStringArray(["0", "UI.process_start_to_first_frame_observed", str(elapsed)]))
++	if file.get_error() != OK:
++		push_error("17-109: startup timing write failed: %s" % path)
++		file.close()
++		quit(1)
++		return
++	file.close()
++	print("17-109 UI PID=", pid, " startup_usec=", elapsed)
++	quit()
+diff --git a/tools/timing_17109_launcher.gd.uid b/tools/timing_17109_launcher.gd.uid
+new file mode 100644
+index 0000000..0671e45
+--- /dev/null
++++ b/tools/timing_17109_launcher.gd.uid
+@@ -0,0 +1 @@
++uid://s6lvwdo8em7l
+diff --git a/ui/debug_boot.gd b/ui/debug_boot.gd
+index 8613d4b..2cf960c 100644
+--- a/ui/debug_boot.gd
++++ b/ui/debug_boot.gd
+@@ -49,6 +49,7 @@ static func boot_formal_l1() -> Dictionary:
+ 		}]
+ 		return out
+ 	var overrides: Dictionary = (scen as Dictionary).get("overrides", {})
++	var timing_merge := Timing17109.begin()
+ 	var merge_gds: GDScript = load("res://sim/params_merge.gd") as GDScript
+ 	var merge_res: Dictionary = merge_gds.call(
+ 		"merge_to_user",
+@@ -57,12 +58,14 @@ static func boot_formal_l1() -> Dictionary:
+ 		{},
+ 		MERGED_PATH
+ 	)
++	Timing17109.end_boot("DebugBoot.boot_formal_l1/params_merge", timing_merge)
+ 	out["merge_errors"] = merge_res.get("errors", [])
+ 	if not bool(merge_res.get("ok")):
+ 		out["errors"] = out["merge_errors"]
+ 		return out
+ 	var merged_path: String = String(merge_res["path"])
+ 	out["merged_path"] = merged_path
++	var timing_boot := Timing17109.begin()
+ 	var boot_errors: Array = SimLoop.boot(
+ 		merged_path,
+ 		GoodCatalog.GOODS_DIR,
+@@ -73,6 +76,7 @@ static func boot_formal_l1() -> Dictionary:
+ 		SeaLanes.LANES_DIR,
+ 		DemandModel.TABLES_PATH
+ 	)
++	Timing17109.end_boot("DebugBoot.boot_formal_l1/SimLoop.boot", timing_boot)
+ 	out["errors"] = boot_errors
+ 	out["ok"] = boot_errors.is_empty() and SimLoop.is_booted()
+ 	return out
+diff --git a/ui/debug_main.gd b/ui/debug_main.gd
+index 1cca190..1155f8d 100644
+--- a/ui/debug_main.gd
++++ b/ui/debug_main.gd
+@@ -19,6 +19,11 @@ var _selected_ship: StringName = &""
+ var _trade_qty: int = 1
+ var _continuous: bool = false
+ var _accum_sec: float = 0.0
++var _timing_ui_enabled: bool = OS.get_environment("PATRICIAN_TIMING_17_109") == "1"
++var _timing_ui_rows: Array = []
++var _timing_ui_ready_start: int = 0
++var _timing_ui_button_start: int = 0
++var _timing_ui_first_frame: bool = true
+ 
+ var _sea_map: Control
+ var _market_tree: Tree
+@@ -37,12 +42,20 @@ var _trade_result: Label
+ 
+ 
+ func _ready() -> void:
++	if _timing_ui_enabled:
++		_timing_ui_ready_start = Time.get_ticks_usec()
++		RenderingServer.frame_post_draw.connect(_timing_ui_after_frame)
+ 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
++	var timing_build := Timing17109.begin()
+ 	_build_ui()
++	_timing_ui_add(0, "UI._build_ui", timing_build)
+ 	_append_msg("WP-61 Debug UI starting…")
++	var timing_boot := Timing17109.begin()
+ 	var boot: Dictionary = DebugBoot.boot_formal_l1()
++	_timing_ui_add(0, "UI.DebugBoot.boot_formal_l1", timing_boot)
+ 	if not bool(boot.get("ok")):
+ 		_booted = false
++		_timing_ui_add(0, "UI.boot_failed", _timing_ui_ready_start)
+ 		_append_msg("BOOT FAILED — errors follow (not swallowed):")
+ 		for e in boot.get("errors", []):
+ 			_append_msg(str(e))
+@@ -65,6 +78,7 @@ func _ready() -> void:
+ 	_refresh_ship_options()
+ 	_refresh_dest_options()
+ 	_refresh_all()
++	_timing_ui_add(0, "UI._ready", _timing_ui_ready_start)
+ 
+ 
+ func _process(delta: float) -> void:
+@@ -239,6 +253,8 @@ func _on_pause() -> void:
+ func _on_step_day() -> void:
+ 	if not _booted:
+ 		return
++	if _timing_ui_enabled:
++		_timing_ui_button_start = Time.get_ticks_usec()
+ 	if Clock.is_paused:
+ 		Clock.set_paused(false)
+ 	_advance_day()
+@@ -418,6 +434,7 @@ func _refresh_dest_options() -> void:
+ func _refresh_all() -> void:
+ 	if not _booted:
+ 		return
++	var timing_refresh := Timing17109.begin()
+ 	_day_label.text = "日＝%s　季＝%s　tick＝%s　暫停＝%s　連續＝%s" % [
+ 		str(Clock.day), str(Clock.season_index), str(Clock.tick),
+ 		str(Clock.is_paused), str(_continuous)
+@@ -432,12 +449,15 @@ func _refresh_all() -> void:
+ 	_port_label.text = "選定港：%s（點海圖選港）" % pname
+ 	_refresh_market()
+ 	_refresh_player()
++	_timing_ui_add(Clock.day, "UI._refresh_all", timing_refresh)
+ 
+ 
+ func _refresh_market() -> void:
++	var timing_market := Timing17109.begin()
+ 	_market_tree.clear()
+ 	var root: TreeItem = _market_tree.create_item()
+ 	if not _booted or _selected_port == &"" or not GoodCatalog.is_loaded():
++		_timing_ui_add(Clock.day, "UI._refresh_market", timing_market)
+ 		return
+ 	var market: Dictionary = GoodsLedger.make_market(String(_selected_port))
+ 	for gid in GoodCatalog.all_ids():
+@@ -475,6 +495,41 @@ func _refresh_market() -> void:
+ 		item.set_text(6, String(BAND_LABELS.get(band, str(band))))
+ 		if good_id == _selected_good:
+ 			item.select(0)
++	_timing_ui_add(Clock.day, "UI._refresh_market", timing_market)
++
++
++func _timing_ui_add(day: int, step: String, start: int) -> void:
++	if _timing_ui_enabled:
++		_timing_ui_rows.append([str(day), step, str(Time.get_ticks_usec() - start)])
++
++
++func _timing_ui_after_frame() -> void:
++	if not _timing_ui_enabled:
++		return
++	var changed := false
++	if _timing_ui_first_frame:
++		_timing_ui_add(0, "UI._ready_start_to_first_frame", _timing_ui_ready_start)
++		_timing_ui_first_frame = false
++		changed = true
++	if _timing_ui_button_start != 0:
++		_timing_ui_add(Clock.day, "UI.button_to_frame", _timing_ui_button_start)
++		_timing_ui_button_start = 0
++		changed = true
++	if not changed:
++		return
++	var path := OS.get_environment("PATRICIAN_TIMING_DIR").path_join("timing_ui.csv")
++	var file := FileAccess.open(path, FileAccess.WRITE)
++	if file == null:
++		push_error("17-109: cannot write UI timing file: %s" % path)
++		return
++	file.store_csv_line(PackedStringArray(["day", "step", "usec"]))
++	for row in _timing_ui_rows:
++		file.store_csv_line(PackedStringArray(row))
++	if file.get_error() != OK:
++		push_error("17-109: UI timing write failed: %s" % path)
++	file.close()
++	if not Timing17109.flush():
++		push_error("17-109: UI boot/day/lazy timing write failed")
+ 
+ 
+ func _refresh_player() -> void:

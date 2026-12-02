@@ -1,0 +1,62 @@
+17-109 R：首次建立工作靜態盤點
+基底：a94f02f7711404e6091dc7ed3dc7e9d9a03b7f65
+本清單為程式碼靜態盤點；實際命中、耗時及開局資料是否完整均未驗證。
+除錯畫面載入後即自動開機，並非先按「開始」；「前進一日」呼叫 SimLoop.tick_day。
+
+1. ui/debug_main.gd::_build_ui：場景 _ready 首次建立 UI 控制項及載入海圖腳本；
+   UI 實例重用。依賴場景與 ui/sea_map.gd；資源是否已快取未驗證。
+   證據：ui/debug_main.gd:35-38,101-105。
+2. ui/debug_boot.gd::boot_formal_l1：畫面 ready 時合併情境並開機，
+   每日不重跑；依賴 scenario_L1_baseline.json、params.json，缺檔或解析失敗中止。
+   證據：ui/debug_main.gd:40-45；ui/debug_boot.gd:7-9,22-24,31-68。
+3. autoload/sim_loop.gd::boot：依序載入並驗證 Params、Clock、GoodCatalog、
+   PortRegistry、SeaLanes、GoodsLedger、MarketPricer、CashLedger、TradeDesk、
+   PopulationModel、BuildingEconomy、DemandModel、ShipRegistry、IntelLedger、
+   TraderRegistry；各依賴資料檔與先前模組。成功開機後狀態供後續使用。
+   證據：autoload/sim_loop.gd:78-157。
+4. autoload/sea_lanes.gd::load_and_validate：開機載入節點、地區、航線並建 adjacency；
+   後續 path 使用已載入的圖，未見路徑結果快取。依賴海路資料、Params、
+   PortRegistry。證據：autoload/sea_lanes.gd:70-119,200-220。
+5. PopulationModel.apply_opening_init、BuildingEconomy.apply_opening_init、
+   BuildingEconomy.apply_opening_market_stock：有條件開機初始化人口、建築及市場庫存，
+   不每日重建；依賴開局資料與已載模組，實際命中未驗證。
+   證據：autoload/sim_loop.gd:127-132,145-148。
+6. core/demand_model.gd::load_and_validate 與 get_*_provider：開機載表，
+   provider adapter 首次需要時建立並保留；依賴需求資料表及 Params。
+   證據：autoload/sim_loop.gd:135-141；core/demand_model.gd:87-115。
+7. ShipRegistry.load_and_validate／apply_opening_init：開機載入並初始化船舶狀態；
+   後續使用 registry 狀態，依賴船舶資料及人口、建築開局結果。
+   證據：autoload/sim_loop.gd:150-156。
+8. IntelLedger.seed_opening_board：開機載入情報後建立開局 board，
+   後續讀取及更新；依賴情報、船舶與開局庫存狀態。
+   證據：autoload/sim_loop.gd:158-170。
+9. ui/debug_main.gd::_refresh_all／_refresh_market：開機成功刷新市場畫面，
+   後續每次刷新重新計算顯示，未見 UI 價格結果快取；依賴所選港、貨物、
+   庫存及價格，成功開機後才可用。證據：ui/debug_main.gd:49-62,418-468。
+10. DemandModel.consume_qty → _ensure_day_plan → _advance_accumulators_one_day →
+    _build_consume_plan：首次消耗查詢建立該日需求計畫，同日重用，跨日重建；
+    依賴需求表、參數、港貨清單、人口、當下庫存與替代規則。
+    證據：autoload/sim_loop.gd:350-376；core/demand_model.gd:242-246,606-708。
+11. SimLoop._run_daily_consume：建立並排序港貨消耗工作清單；每次日推進重建，
+    不屬跨日快取；依賴港口、貨物、消耗 provider、庫存。
+    證據：autoload/sim_loop.gd:350-376。
+12. ShipRegistry.tick_step／SeaLanes.path：每日逐 tick 更新；路徑在出航時查詢，
+    並非按前進一日必然觸發；依賴船舶、起訖港與海路圖，未見路徑結果快取。
+    證據：autoload/sim_loop.gd:238-243,339-345；autoload/ship_registry.gd:303,722。
+13. TraderRegistry.daily_step／_cache_explore_gaps：啟用時建立決策期快取及
+    探索缺口；依賴本港資料、船舶資訊與海路，實際啟用和命中未驗證。
+    證據：autoload/trader_registry.gd:389,395-397,1014,1193-1217；
+    autoload/sim_loop.gd:168-170,258-260。
+14. SimLoop.tick_day 日結快照與訊號 flush：每日消耗後更新 offtake snapshot、
+    發送待發訊號；依賴當日 GoodsLedger 寫入及待發訊號，非跨日一次性快取。
+    證據：autoload/sim_loop.gd:290-320。
+15. PopulationModel._daily_port → _sync_port_residences → _opening_place_full：
+    首日同步本港住宅後，按開局各階層人數逐人安置；_opening_placed 標記使
+    其後不再做完整安置。依賴開局人口、住宅與房屋容量、種子及傳入 day；
+    原路徑位於當日 BuildingEconomy.daily_step 之後。開局時已載人口與初始建築，
+    但首日建築步驟後的狀態及 day=1 並不等同於 boot 當下；是否可等價提前未驗證。
+    證據：autoload/population_model.gd:340-387,551-575,1157-1254,1313-1360。
+    本項由後續 U 埋點補充，最初只讀盤點遺漏；U 第 1 日累計 52,828,357 usec。
+
+靜態盤點不能證明實際資料、快取命中、散商是否啟用或玩家是否出航；
+耗時及是否可於開局預先完成須依實際資料依賴和測量判定，不在此推測。

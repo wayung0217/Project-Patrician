@@ -19,6 +19,11 @@ var _selected_ship: StringName = &""
 var _trade_qty: int = 1
 var _continuous: bool = false
 var _accum_sec: float = 0.0
+var _timing_ui_enabled: bool = OS.get_environment("PATRICIAN_TIMING_17_109") == "1"
+var _timing_ui_rows: Array = []
+var _timing_ui_ready_start: int = 0
+var _timing_ui_button_start: int = 0
+var _timing_ui_first_frame: bool = true
 
 var _sea_map: Control
 var _market_tree: Tree
@@ -37,12 +42,20 @@ var _trade_result: Label
 
 
 func _ready() -> void:
+	if _timing_ui_enabled:
+		_timing_ui_ready_start = Time.get_ticks_usec()
+		RenderingServer.frame_post_draw.connect(_timing_ui_after_frame)
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	var timing_build := Timing17109.begin()
 	_build_ui()
+	_timing_ui_add(0, "UI._build_ui", timing_build)
 	_append_msg("WP-61 Debug UI starting…")
+	var timing_boot := Timing17109.begin()
 	var boot: Dictionary = DebugBoot.boot_formal_l1()
+	_timing_ui_add(0, "UI.DebugBoot.boot_formal_l1", timing_boot)
 	if not bool(boot.get("ok")):
 		_booted = false
+		_timing_ui_add(0, "UI.boot_failed", _timing_ui_ready_start)
 		_append_msg("BOOT FAILED — errors follow (not swallowed):")
 		for e in boot.get("errors", []):
 			_append_msg(str(e))
@@ -65,6 +78,7 @@ func _ready() -> void:
 	_refresh_ship_options()
 	_refresh_dest_options()
 	_refresh_all()
+	_timing_ui_add(0, "UI._ready", _timing_ui_ready_start)
 
 
 func _process(delta: float) -> void:
@@ -239,6 +253,8 @@ func _on_pause() -> void:
 func _on_step_day() -> void:
 	if not _booted:
 		return
+	if _timing_ui_enabled:
+		_timing_ui_button_start = Time.get_ticks_usec()
 	if Clock.is_paused:
 		Clock.set_paused(false)
 	_advance_day()
@@ -418,6 +434,7 @@ func _refresh_dest_options() -> void:
 func _refresh_all() -> void:
 	if not _booted:
 		return
+	var timing_refresh := Timing17109.begin()
 	_day_label.text = "日＝%s　季＝%s　tick＝%s　暫停＝%s　連續＝%s" % [
 		str(Clock.day), str(Clock.season_index), str(Clock.tick),
 		str(Clock.is_paused), str(_continuous)
@@ -432,12 +449,15 @@ func _refresh_all() -> void:
 	_port_label.text = "選定港：%s（點海圖選港）" % pname
 	_refresh_market()
 	_refresh_player()
+	_timing_ui_add(Clock.day, "UI._refresh_all", timing_refresh)
 
 
 func _refresh_market() -> void:
+	var timing_market := Timing17109.begin()
 	_market_tree.clear()
 	var root: TreeItem = _market_tree.create_item()
 	if not _booted or _selected_port == &"" or not GoodCatalog.is_loaded():
+		_timing_ui_add(Clock.day, "UI._refresh_market", timing_market)
 		return
 	var market: Dictionary = GoodsLedger.make_market(String(_selected_port))
 	for gid in GoodCatalog.all_ids():
@@ -475,6 +495,41 @@ func _refresh_market() -> void:
 		item.set_text(6, String(BAND_LABELS.get(band, str(band))))
 		if good_id == _selected_good:
 			item.select(0)
+	_timing_ui_add(Clock.day, "UI._refresh_market", timing_market)
+
+
+func _timing_ui_add(day: int, step: String, start: int) -> void:
+	if _timing_ui_enabled:
+		_timing_ui_rows.append([str(day), step, str(Time.get_ticks_usec() - start)])
+
+
+func _timing_ui_after_frame() -> void:
+	if not _timing_ui_enabled:
+		return
+	var changed := false
+	if _timing_ui_first_frame:
+		_timing_ui_add(0, "UI._ready_start_to_first_frame", _timing_ui_ready_start)
+		_timing_ui_first_frame = false
+		changed = true
+	if _timing_ui_button_start != 0:
+		_timing_ui_add(Clock.day, "UI.button_to_frame", _timing_ui_button_start)
+		_timing_ui_button_start = 0
+		changed = true
+	if not changed:
+		return
+	var path := OS.get_environment("PATRICIAN_TIMING_DIR").path_join("timing_ui.csv")
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		push_error("17-109: cannot write UI timing file: %s" % path)
+		return
+	file.store_csv_line(PackedStringArray(["day", "step", "usec"]))
+	for row in _timing_ui_rows:
+		file.store_csv_line(PackedStringArray(row))
+	if file.get_error() != OK:
+		push_error("17-109: UI timing write failed: %s" % path)
+	file.close()
+	if not Timing17109.flush():
+		push_error("17-109: UI boot/day/lazy timing write failed")
 
 
 func _refresh_player() -> void:

@@ -528,7 +528,7 @@ func tick_step(tick: int) -> void:
 				)
 			arriving.append(s)
 	arriving.sort_custom(func(a: Ship, b: Ship) -> bool: return String(a.ship_id) < String(b.ship_id))
-	Timing17109.end_day(Clock.day, "ShipRegistry.tick_step/find_sort_arrivals", timing_step)
+	Timing17109.end_day(Timing17109.tick_day(Clock.day), "ShipRegistry.tick_step/find_sort_arrivals", timing_step)
 	timing_step = Timing17109.begin()
 	var arrivals: Array = []
 	for s_variant in arriving:
@@ -553,7 +553,7 @@ func tick_step(tick: int) -> void:
 		})
 	if not arrivals.is_empty() and _ship_observer != null:
 		_ship_observer.on_arrivals(tick, arrivals)
-	Timing17109.end_day(Clock.day, "ShipRegistry.tick_step/process_arrivals", timing_step)
+	Timing17109.end_day(Timing17109.tick_day(Clock.day), "ShipRegistry.tick_step/process_arrivals", timing_step)
 
 
 func daily_step(_day: int) -> Array:

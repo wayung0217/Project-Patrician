@@ -1,0 +1,17 @@
+day,step,usec
+0,UI.process_start_to_first_frame_observed,3684802
+0,UI._build_ui,27300
+0,UI.DebugBoot.boot_formal_l1,670350
+0,UI._refresh_market,3722
+0,UI._refresh_all,3883
+0,UI._ready,702002
+0,UI._ready_start_to_first_frame,746321
+1,UI._refresh_market,4412
+1,UI._refresh_all,4577
+1,UI.button_to_frame,53103217
+2,UI._refresh_market,4486
+2,UI._refresh_all,4651
+2,UI.button_to_frame,97705
+3,UI._refresh_market,4487
+3,UI._refresh_all,4648
+3,UI.button_to_frame,95614

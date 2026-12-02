@@ -6,6 +6,7 @@ static var _enabled: bool = OS.get_environment("PATRICIAN_TIMING_17_109") == "1"
 static var _boot: Dictionary = {}
 static var _day: Dictionary = {}
 static var _lazy: Dictionary = {}
+static var _tick_day: int = -1
 
 
 static func begin() -> int:
@@ -25,6 +26,20 @@ static func end_day(day: int, name: String, start: int) -> void:
 static func end_lazy(item: String, day: int, start: int) -> void:
 	if _enabled:
 		_add(_lazy, "%s\t%d" % [item, day], Time.get_ticks_usec() - start)
+
+
+static func begin_tick_day(day: int) -> void:
+	if _enabled:
+		_tick_day = day
+
+
+static func end_tick_day() -> void:
+	if _enabled:
+		_tick_day = -1
+
+
+static func tick_day(fallback_day: int) -> int:
+	return _tick_day if _enabled and _tick_day >= 0 else fallback_day
 
 
 static func _add(table: Dictionary, key: String, elapsed: int) -> void:

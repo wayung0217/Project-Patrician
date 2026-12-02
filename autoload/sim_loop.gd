@@ -295,9 +295,11 @@ func tick_day() -> Array:
 	# D-05(b)／D-07: boot day=0 → first day advance → day=1；workshop PRODUCE via BuildingEconomy.daily_step (D-86).
 	# 每個 tick 後執行「tick 步驟清單」（本 WP 為空；WP-30 加 ShipRegistry.tick_step）。
 	var tpd: int = Params.get_int(PRM_TICKS_PER_DAY)
+	Timing17109.begin_tick_day(Clock.day + 1)
 	for _i in range(tpd):
 		Clock.advance_one_tick()
 		_run_tick_steps(Clock.tick)
+	Timing17109.end_tick_day()
 	Timing17109.end_day(Clock.day, "tick_day/ticks", timing_step)
 	GoodsLedger.set_day(Clock.day)
 	CashLedger.set_day(Clock.day)
@@ -401,7 +403,7 @@ func _run_tick_steps(current_tick: int) -> void:
 	if ShipRegistry.is_loaded():
 		var timing_step := Timing17109.begin()
 		ShipRegistry.tick_step(current_tick)
-		Timing17109.end_day(Clock.day, "tick_day/ticks/ShipRegistry.tick_step", timing_step)
+		Timing17109.end_day(Timing17109.tick_day(Clock.day), "tick_day/ticks/ShipRegistry.tick_step", timing_step)
 	# 15-02／FRM-SYS03-10: debug pending invariant each tick.
 	if OS.is_debug_build() and GoodsLedger.is_loaded():
 		GoodsLedger.debug_check_offtake_invariants()
