@@ -1,0 +1,739 @@
+diff --git a/STATUS.md b/STATUS.md
+new file mode 100644
+index 0000000..0d7732a
+--- /dev/null
++++ b/STATUS.md
+@@ -0,0 +1,14 @@
++# 專案狀態
++
++## 已實作並測試
++
++- 17-107：速度切換、海圖座標方向及船員／玩家成交顯示的新增介面測試 9／9 通過（本機執行；未推進遊戲日）。
++
++## 已實作但未完成驗證
++
++- 17-107：完整除錯介面、遠端 CI、畫面截圖及 90 日輸出一致性仍待驗證；本機測試結束有 Godot 資源釋放訊息。
++- 17-107：每艘船本趟帳缺少可公開查詢的船隻歸屬及趟次資料，介面明示缺口；未捏造數值。
++
++## 僅規格或計畫
++
++- 17-107：單日按鈕實際耗時、分步耗時與跨版本 90 日比較尚未完成；實際模擬須等待 17-106 結束確認。
+diff --git a/reports/17-107/cmp.txt b/reports/17-107/cmp.txt
+new file mode 100644
+index 0000000..c461c22
+--- /dev/null
++++ b/reports/17-107/cmp.txt
+@@ -0,0 +1,3 @@
++17-107 G2 — 未執行
++基底：341b080ac1d2881601bbc7e855aad6248f2b2d08
++等待協調者確認 17-106 模擬結束後，依序執行兩局及記錄四檔 sha256。
+diff --git a/reports/17-107/gate.txt b/reports/17-107/gate.txt
+new file mode 100644
+index 0000000..dddd584
+--- /dev/null
++++ b/reports/17-107/gate.txt
+@@ -0,0 +1,7 @@
++17-107 gates — 進行中
++基底：341b080ac1d2881601bbc7e855aad6248f2b2d08
++G1：未完成；本機新增介面測試 9/9，遠端 CI 尚未完成。
++基底 CI：https://github.com/wayung0217/Project-Patrician/actions/runs/46577794649
++基底 unit+property TOTAL_PASSING=659；基底 UI Passing Tests=6。
++G2：未執行；等待協調者確認 17-106 模擬結束。
++G3：未完成；尚未截圖。
+diff --git a/reports/17-107/r-inventory.txt b/reports/17-107/r-inventory.txt
+new file mode 100644
+index 0000000..599ca99
+--- /dev/null
++++ b/reports/17-107/r-inventory.txt
+@@ -0,0 +1,21 @@
++17-107 R 只讀盤點（基底 341b080ac1d2881601bbc7e855aad6248f2b2d08）
++狀態：程式碼靜態檢視，未實際模擬。
++
++時間推進
++- ui/debug_main.gd 的 _process(delta) 在連續且未暫停時累積時間，並以 while 補跑超過間隔的日數；ui/debug_config.gd 的 SECONDS_PER_GAME_DAY 為 1.0 秒。
++- _on_pause() 暫停並關閉連續；_on_step_day() 解除暫停後同步推進一天；_on_continuous() 開始連續並清零累積時間；_on_stop_continuous() 停止連續。
++- _advance_day() 同步呼叫 SimLoop.tick_day() 後更新介面。
++
++海圖
++- ui/sea_map.gd 優先從 SeaLanes.nodes() 取得 SeaNode 資源的 x、y，否則讀取節點資源；航線端點取自 SeaLanes.lane_endpoints()，另有資源讀取後備途徑。
++- 控制項依節點座標極值縮放並留邊；x 正向向右，y 映射使用 1.0 - ny 而反轉。工單指定資料 y 越大越南，螢幕 y 向下增長，因此此反轉值得修正。
++
++玩家面板
++- ui/debug_main.gd 的 _refresh_player() 使用 CashLedger 的公開查詢取得現金，以 ShipRegistry.ship_ids()、ship_info() 取得船舶資訊；貨艙經 GoodsLedger、ShipRegistry 和 GoodCatalog 的公開查詢取得。
++- ShipRegistry.ship_info() 回傳 crew、type、acc_wage 等資料；滿編上限可依船型透過 Params 公開查詢 PRM-SYS13-CREW，無須呼叫私有 _crew_cap()。
++- 船員週工資參數 PRM-SYS13-CREW_WAGE_WK 可由 Params 公開查詢；acc_wage 為累計值而非每週工資，是否及如何顯示仍須依實際公開資料及工單驗證。
++
++成交與本趟帳
++- TradeDesk.execute_trade() 成功成交後通知 TradeObserver，日末發出 trade_executed；信號含 actor、港、貨、方向、數量、總額及序號，不含船隻歸屬。公開 last_trade_total_li() 僅提供最近一次成交總額。
++- ui/debug/debug_trade_observer.gd 的 record_trade() 目前不保存歷史；其參數包含 actor、港、貨、買賣方向、數量、成交前後 mid 和序號。
++- 現有公開查詢未找到完整成交歷史及每艘船的趟次帳，是否能從成交事件可靠取得船舶歸屬及全部所需欄位須進一步查核。
+diff --git a/reports/17-107/report.md b/reports/17-107/report.md
+new file mode 100644
+index 0000000..6ed9020
+--- /dev/null
++++ b/reports/17-107/report.md
+@@ -0,0 +1,46 @@
++# 17-107 報告（進行中）
++
++## 摘要
++
++船隻速度可選三檔或暫停。港口位置已調整，船員和成交可在面板查看。
++每艘船的本趟帳仍缺資料，未填入猜測數字。
++以上為已實作，實際畫面及航行尚未驗證。
++
++## 要求數字
++
++| 項目 | 預期 | 實際 | 差異 |
++|---|---:|---:|---|
++| 介面新增測試 | 9 | 9 通過 | 0（本機執行；退出時有資源釋放訊息） |
++| 基底 unit＋property 測試 | 基底實際數 | 659 | 未驗證本分支 |
++| 基底 UI 測試 | 基底實際數 | 6 | 未驗證本分支完整套件 |
++| 第 1、2、3 日按下至完成秒數 | 各量一次 | 未量測 | 待確認 17-106 結束 |
++
++## 閘門
++
++- G1：未驗證。本機新增測試 9／9；遠端 CI 尚未完成。基底 CI `TOTAL_PASSING=659`，UI `Passing Tests 6`。
++- G2：未驗證。等待 17-106 模擬結束確認，兩局必須依序執行。
++- G3：未驗證。速度、玩家面板及海圖截圖尚未完成。
++
++## 修改
++
++- `ui/debug_config.gd`：新增速度及面板大小常數（已實作）。
++- `ui/debug_main.gd`：速度、超時顯示及玩家面板整合（已實作；完整介面未驗證）。
++- `ui/sea_map.gd`：依資料方向修正海圖 y 軸（已實作，聚焦測試已執行）。
++- `ui/debug/debug_ship_trade_panel.gd`：顯示公開船員資料及玩家近期成交，缺口明示（已實作，聚焦測試已執行）。
++- `tests/ui/test_17_107_*.gd` 及 `.uid`：新增三組介面測試（本機執行 9／9 通過）。
++- `reports/17-107/`：盤點和驗收記錄（進行中）。
++- `STATUS.md`：記錄已驗證和未驗證狀態（已更新）。
++- 差異見 `diff.txt`（產生時排除該差異檔本身）。
++
++## 散商全知自查
++
++- 本工單未修改散商決策點（靜態差異待最終檢查）；無新增決策讀取。
++
++## 失敗執行及開放問題
++
++- 本機首次新增測試有 3 項失敗：測試替身未初始化現金帳；修正測試初始化後 9／9 通過（本機執行）。
++- Godot 退出時輸出資源與物件未釋放訊息；另跑既有純單元測試亦出現同類訊息，根因尚未確認（本機執行）。
++- 每艘船本趟帳：公開成交事件未提供船隻歸屬或趟次；未實作不可可靠取得的帳目，介面顯示缺口（程式碼靜態查核）。
++- 現有日推進日誌未提供各步耗時；第 1 日步驟耗時無法由現有記錄判定（程式碼靜態查核）。
++- S 使用者核准 EX-07／D-157：僅 UI 速度排程及超時顯示可用牆鐘，且不傳入模擬或寫入輸出（已記錄；G2 未驗證）。
++- 自行處理：補齊測試替身依賴、還原 Godot 匯入產生的既有檔案行尾（已處理）。
+diff --git a/tests/ui/test_17_107_sea_map.gd b/tests/ui/test_17_107_sea_map.gd
+new file mode 100644
+index 0000000..c00e494
+--- /dev/null
++++ b/tests/ui/test_17_107_sea_map.gd
+@@ -0,0 +1,46 @@
++extends GutTest
++## 17-107 / 04C_SeaChart: node y increases towards the south.
++
++const SEA_MAP := preload("res://ui/sea_map.gd")
++
++var _map
++
++
++func before_each() -> void:
++	_map = SEA_MAP.new()
++	_map.size = Vector2(DebugConfig.MAP_WIDTH, DebugConfig.MAP_HEIGHT)
++	_map._load_nodes_from_dir(SeaLanes.NODES_DIR)
++	_map._recompute_bounds()
++
++
++func after_each() -> void:
++	_map.free()
++
++
++func _port_position(port_id: String) -> Vector2:
++	var node := load("res://data/sea/nodes/%s.tres" % port_id) as SeaNode
++	return _map._world_to_local(float(node.x), float(node.y))
++
++
++func test_17_107_ports_follow_chart_orientation() -> void:
++	var yuegang := _port_position("PT-01")
++	var fuzhou := _port_position("PT-03")
++	var naha := _port_position("PT-11")
++	var nagasaki := _port_position("PT-12")
++	var hirado := _port_position("PT-13")
++	var center: Vector2 = _map.size / 2.0
++
++	assert_lt(yuegang.x, center.x, "月港在西側")
++	assert_lt(fuzhou.x, center.x, "福州在西側")
++	assert_lt(fuzhou.y, yuegang.y, "福州在月港北方")
++	assert_gt(nagasaki.x, center.x, "長崎在東側")
++	assert_lt(nagasaki.y, center.y, "長崎在北側")
++	assert_gt(hirado.x, center.x, "平戶在東側")
++	assert_lt(hirado.y, center.y, "平戶在北側")
++	assert_gt(naha.x, center.x, "那霸在東側")
++	assert_gt(naha.y, center.y, "那霸在南側")
++
++
++func test_17_107_displayed_port_positions_are_selectable() -> void:
++	for port_id in ["PT-01", "PT-03", "PT-11", "PT-12", "PT-13"]:
++		assert_eq(_map._hit_port(_port_position(port_id)), StringName(port_id))
+diff --git a/tests/ui/test_17_107_sea_map.gd.uid b/tests/ui/test_17_107_sea_map.gd.uid
+new file mode 100644
+index 0000000..412afa3
+--- /dev/null
++++ b/tests/ui/test_17_107_sea_map.gd.uid
+@@ -0,0 +1 @@
++uid://ba4ct5ee3rana
+diff --git a/tests/ui/test_17_107_ship_trade_panel.gd b/tests/ui/test_17_107_ship_trade_panel.gd
+new file mode 100644
+index 0000000..43d06de
+--- /dev/null
++++ b/tests/ui/test_17_107_ship_trade_panel.gd
+@@ -0,0 +1,82 @@
++extends GutTest
++
++const PanelScript := preload("res://ui/debug/debug_ship_trade_panel.gd")
++const ACTOR := &"ACT-PLAYER"
++const OTHER_ACTOR := &"ACT-TRADER"
++const PARAMS_FIXTURE := "res://tests/fixtures/params_all_keys.json"
++
++var _panel: VBoxContainer
++
++
++func before_each() -> void:
++	_panel = PanelScript.new()
++	add_child(_panel)
++
++
++func after_each() -> void:
++	_panel.free()
++
++
++func _history_text() -> String:
++	var scroll: ScrollContainer = _panel.get_child(2)
++	var label: Label = scroll.get_child(0)
++	return label.text
++
++
++func _emit_trade(actor: StringName, seq: int) -> void:
++	TradeDesk.trade_executed.emit(
++		actor, &"PT-03", &"GD-001", MarketPricer.SIDE_BUY, 1, 100, seq
++	)
++
++
++func test_history_only_keeps_configured_actor_and_latest_ten() -> void:
++	_emit_trade(ACTOR, 100)
++	_emit_trade(&"", 101)
++	assert_eq(_history_text(), "", "未設定玩家時不應記錄")
++	_panel.call("configure", ACTOR)
++	for seq in range(1, 12):
++		_emit_trade(ACTOR, seq)
++	for seq in range(200, 212):
++		_emit_trade(OTHER_ACTOR, seq)
++	var text := _history_text()
++	assert_eq(text.split("\n").size(), 10)
++	assert_false(text.contains("seq=1　"), "最舊玩家成交應被移除")
++	assert_string_contains(text, "seq=2　")
++	assert_string_contains(text, "seq=11　")
++	assert_false(text.contains("ACT-TRADER"), "散商成交不應佔用玩家紀錄")
++	assert_false(text.contains("seq=100　"), "設定之前的成交不應補記")
++
++
++func test_changing_actor_clears_previous_history() -> void:
++	_panel.call("configure", ACTOR)
++	_emit_trade(ACTOR, 1)
++	_panel.call("configure", OTHER_ACTOR)
++	assert_eq(_history_text(), "")
++	_emit_trade(ACTOR, 2)
++	_emit_trade(OTHER_ACTOR, 3)
++	assert_false(_history_text().contains("seq=2　"))
++	assert_string_contains(_history_text(), "seq=3　")
++	_panel.call("configure", &"")
++	_emit_trade(OTHER_ACTOR, 4)
++	assert_eq(_history_text(), "")
++
++
++func test_weekly_wage_zero_crew_is_not_disabled() -> void:
++	assert_eq(
++		PanelScript.format_weekly_wage(0, 70),
++		FormatTael.format_tael(0) + "／週"
++	)
++	assert_eq(PanelScript.format_weekly_wage(0, 0), "船員工資未啟用")
++	assert_eq(PanelScript.format_weekly_wage(null, 70), "缺口：船員工資資料未提供")
++
++
++func test_ship_text_uses_public_params_and_keeps_trip_gaps() -> void:
++	assert_eq(Params.load_and_validate(PARAMS_FIXTURE).size(), 0)
++	var text: String = _panel.call("_ship_text", &"SHIP:0001", {
++		"type": &"SH-01", "crew": 0,
++	})
++	assert_string_contains(text, "船員 0／20")
++	assert_string_contains(text, FormatTael.format_tael(0) + "／週")
++	assert_false(text.contains("船員工資未啟用"))
++	assert_string_contains(text, "買入、賣出、差額、日數缺口")
++	assert_string_contains(text, "期間工資缺口")
+diff --git a/tests/ui/test_17_107_ship_trade_panel.gd.uid b/tests/ui/test_17_107_ship_trade_panel.gd.uid
+new file mode 100644
+index 0000000..7cffeda
+--- /dev/null
++++ b/tests/ui/test_17_107_ship_trade_panel.gd.uid
+@@ -0,0 +1 @@
++uid://ct2pl5xbyd0la
+diff --git a/tests/ui/test_17_107_speed.gd b/tests/ui/test_17_107_speed.gd
+new file mode 100644
+index 0000000..bf4dc17
+--- /dev/null
++++ b/tests/ui/test_17_107_speed.gd
+@@ -0,0 +1,96 @@
++extends GutTest
++## 17-107 / D-155 ⑧: speed controls without running a simulation day.
++
++
++class FakeSpeedUI extends "res://ui/debug_main.gd":
++	var day_calls: int = 0
++	var messages: Array[String] = []
++	var now_msec: int = 0
++	var day_duration_msec: int = 0
++
++	func _tick_day() -> Array:
++		day_calls += 1
++		now_msec += day_duration_msec
++		return []
++
++	func _debug_time_msec() -> int:
++		return now_msec
++
++	func _refresh_market() -> void:
++		pass
++
++	func _refresh_player() -> void:
++		pass
++
++	func _append_msg(text: String) -> void:
++		messages.append(text)
++
++
++var _ui: FakeSpeedUI
++var _was_paused: bool
++
++
++func before_all() -> void:
++	assert_eq(Params.load_and_validate("res://tests/fixtures/params_all_keys.json").size(), 0)
++	assert_eq(CashLedger.load_and_validate().size(), 0)
++
++
++func before_each() -> void:
++	_was_paused = Clock.is_paused
++	Clock.set_paused(false)
++	_ui = FakeSpeedUI.new()
++	_ui._day_label = Label.new()
++	_ui._cash_label = Label.new()
++	_ui._port_label = Label.new()
++	_ui._ship_trade_panel = preload("res://ui/debug/debug_ship_trade_panel.gd").new()
++	_ui.add_child(_ui._day_label)
++	_ui.add_child(_ui._cash_label)
++	_ui.add_child(_ui._port_label)
++	_ui.add_child(_ui._ship_trade_panel)
++	_ui._booted = true
++
++
++func after_each() -> void:
++	_ui.free()
++	Clock.set_paused(_was_paused)
++
++
++func test_speed_selection_updates_interval_and_display() -> void:
++	var cases := [
++		["_on_normal_speed", 12000, "正常"],
++		["_on_fast_speed", 4000, "快"],
++		["_on_fastest_speed", 2000, "最快"],
++	]
++	for test_case in cases:
++		_ui.call(test_case[0])
++		assert_eq(_ui._speed_day_msec, test_case[1])
++		assert_true(_ui._continuous)
++		assert_false(Clock.is_paused)
++		assert_true(_ui._day_label.text.contains("速度＝" + test_case[2]))
++
++
++func test_pause_stops_day_scheduling_until_speed_selected() -> void:
++	_ui._on_fast_speed()
++	_ui._on_pause()
++	_ui.now_msec += _ui._speed_day_msec
++	_ui._process(0.0)
++	assert_true(Clock.is_paused)
++	assert_false(_ui._continuous)
++	assert_eq(_ui.day_calls, 0)
++	assert_true(_ui._day_label.text.contains("速度＝暫停"))
++
++	_ui._on_fastest_speed()
++	assert_false(Clock.is_paused)
++	assert_true(_ui._continuous)
++	assert_true(_ui._day_label.text.contains("速度＝最快"))
++
++
++func test_overrun_does_not_run_multiple_days_in_one_process() -> void:
++	_ui._on_fastest_speed()
++	_ui.now_msec += _ui._speed_day_msec
++	_ui.day_duration_msec = _ui._speed_day_msec + 1
++	_ui._process(0.0)
++	assert_eq(_ui.day_calls, 1)
++	assert_true("本日運算 2.00 秒，超過檔位" in _ui.messages)
++	_ui._process(0.0)
++	assert_eq(_ui.day_calls, 2)
+diff --git a/tests/ui/test_17_107_speed.gd.uid b/tests/ui/test_17_107_speed.gd.uid
+new file mode 100644
+index 0000000..3fc442d
+--- /dev/null
++++ b/tests/ui/test_17_107_speed.gd.uid
+@@ -0,0 +1 @@
++uid://dl638p6abfvue
+diff --git a/ui/debug/debug_ship_trade_panel.gd b/ui/debug/debug_ship_trade_panel.gd
+new file mode 100644
+index 0000000..80414e7
+--- /dev/null
++++ b/ui/debug/debug_ship_trade_panel.gd
+@@ -0,0 +1,124 @@
++extends VBoxContainer
++## 17-107：唯讀船員資訊及成交紀錄。
++
++const HISTORY_LIMIT := 10
++
++var _actor: StringName = &""
++var _ship_label: Label
++var _history_label: Label
++var _history: Array[Dictionary] = []
++
++
++func _ready() -> void:
++	_ship_label = Label.new()
++	_ship_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
++	add_child(_ship_label)
++
++	var title := Label.new()
++	title.text = "最近成交紀錄（玩家）"
++	add_child(title)
++	var scroll := ScrollContainer.new()
++	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
++	add_child(scroll)
++	_history_label = Label.new()
++	scroll.add_child(_history_label)
++	TradeDesk.trade_executed.connect(_on_trade_executed)
++	_render_history()
++
++
++func configure(actor: StringName) -> void:
++	if _actor != actor:
++		_history.clear()
++		_render_history()
++	_actor = actor
++	refresh()
++
++
++func refresh() -> void:
++	if _ship_label == null:
++		return
++	var lines := PackedStringArray()
++	if not ShipRegistry.is_loaded():
++		_ship_label.text = "船隻資料缺口：尚未載入"
++		return
++	var ids: Array = ShipRegistry.ship_ids(_actor)
++	ids.sort()
++	for id in ids:
++		var info: Dictionary = ShipRegistry.ship_info(StringName(id))
++		lines.append(_ship_text(id, info))
++	_ship_label.text = "\n".join(lines)
++
++
++func _ship_text(id: Variant, info: Dictionary) -> String:
++	var crew_text := "缺口"
++	var cap_text := "缺口"
++	var wage_text := "缺口：船員工資資料未提供"
++	var crew: Variant = info.get("crew")
++	if typeof(crew) == TYPE_INT:
++		crew_text = str(crew)
++
++	# PRM-SYS13-CREW：公開參數表提供各船型滿編。
++	if Params.is_loaded() and Params.has_prm(StringName(ShipRegistry.PRM_CREW)):
++		var caps: Variant = Params.get_value(StringName(ShipRegistry.PRM_CREW))
++		if typeof(caps) == TYPE_DICTIONARY and info.has("type"):
++			var ship_type := String(info["type"])
++			if caps.has(ship_type) and typeof(caps[ship_type]) == TYPE_INT:
++				cap_text = str(caps[ship_type])
++
++	# PRM-SYS13-CREW_WAGE_WK：每位船員每週工資。
++	if Params.is_loaded() and Params.has_prm(StringName(ShipRegistry.PRM_CREW_WAGE_WK)):
++		var wage: Variant = Params.get_value(StringName(ShipRegistry.PRM_CREW_WAGE_WK))
++		wage_text = format_weekly_wage(crew, wage)
++
++	var trip_wage_text := "期間工資缺口"
++	if wage_text == "船員工資未啟用":
++		trip_wage_text += "（目前船員工資未啟用）"
++	return (
++		"船 %s 船員 %s／%s　%s\n"
++		+ "本趟帳：買入、賣出、差額、日數缺口；%s"
++	) % [str(id), crew_text, cap_text, wage_text, trip_wage_text]
++
++
++static func format_weekly_wage(crew: Variant, wage: Variant) -> String:
++	if typeof(wage) != TYPE_INT:
++		return "缺口：船員工資資料未提供"
++	if wage == 0:
++		return "船員工資未啟用"
++	if typeof(crew) != TYPE_INT:
++		return "缺口：船員工資資料未提供"
++	# FRM-SYS13-07：每日累計 crew × 每人週薪；整船週薪同為兩者乘積。
++	return FormatTael.format_tael(crew * wage) + "／週"
++
++
++func _on_trade_executed(
++		actor_id: StringName, port_id: StringName, good_id: StringName,
++		side: int, qty: int, total_li: int, seq: int
++) -> void:
++	if _actor == &"" or actor_id != _actor:
++		return
++	var side_text := "缺口：交易方向未知"
++	if side == MarketPricer.SIDE_BUY:
++		side_text = "買入"
++	elif side == MarketPricer.SIDE_SELL:
++		side_text = "賣出"
++	_history.append({
++		"actor": actor_id, "port": port_id, "good": good_id,
++		"side": side_text, "qty": qty, "total": total_li, "seq": seq,
++	})
++	_history.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["seq"] > b["seq"])
++	if _history.size() > HISTORY_LIMIT:
++		_history.pop_back()
++	_render_history()
++
++
++func _render_history() -> void:
++	if _history_label == null:
++		return
++	var lines := PackedStringArray()
++	for trade in _history:
++		lines.append("seq=%s　%s　%s　%s　%s × %s　%s　船隻歸屬缺口" % [
++			str(trade["seq"]), str(trade["actor"]), str(trade["port"]),
++			trade["side"], str(trade["good"]), str(trade["qty"]),
++			FormatTael.format_tael(trade["total"]),
++		])
++	_history_label.text = "\n".join(lines)
+diff --git a/ui/debug/debug_ship_trade_panel.gd.uid b/ui/debug/debug_ship_trade_panel.gd.uid
+new file mode 100644
+index 0000000..ef1a00c
+--- /dev/null
++++ b/ui/debug/debug_ship_trade_panel.gd.uid
+@@ -0,0 +1 @@
++uid://uos4rxrvsjo3
+diff --git a/ui/debug_config.gd b/ui/debug_config.gd
+index 1a53e9c..6cc017b 100644
+--- a/ui/debug_config.gd
++++ b/ui/debug_config.gd
+@@ -4,8 +4,12 @@ extends RefCounted
+ ## Named constants in ui/ are allowed for pixels, font sizes, and debug clock speed.
+ 
+ 
+-## Real-world seconds per simulated game day while continuous play is on.
+-const SECONDS_PER_GAME_DAY: float = 1.0
++## D-155 ⑧: debug speed settings; formal PRM pending the formal UI.
++const NORMAL_DAY_MSEC: int = 12000
++const FAST_DAY_MSEC: int = 4000
++const FASTEST_DAY_MSEC: int = 2000
++const MSEC_PER_SECOND: float = 1000.0
++const SECONDS_PER_GAME_DAY: float = NORMAL_DAY_MSEC / MSEC_PER_SECOND
+ 
+ ## Sea chart layout (pixels).
+ const MAP_WIDTH: int = 520
+@@ -20,6 +24,7 @@ const SELECTED_RING: float = 3.0
+ const FONT_SIZE_BODY: int = 14
+ const FONT_SIZE_TITLE: int = 16
+ const PANEL_MIN_WIDTH: int = 360
++const TRADE_HISTORY_MIN_HEIGHT: int = 96
+ const MESSAGE_MAX_LINES: int = 200
+ 
+ ## Market table column widths (approx chars; Tree uses expand).
+diff --git a/ui/debug_main.gd b/ui/debug_main.gd
+index 1cca190..acf7c64 100644
+--- a/ui/debug_main.gd
++++ b/ui/debug_main.gd
+@@ -4,6 +4,7 @@ extends Control
+ 
+ const ACTOR := &"ACT-PLAYER"
+ const DEFAULT_GOOD := &"GD-001"
++const SHIP_TRADE_PANEL := preload("res://ui/debug/debug_ship_trade_panel.gd")
+ const BAND_LABELS := {
+ 	0: "過低",
+ 	1: "偏低",
+@@ -17,12 +18,16 @@ var _selected_port: StringName = &""
+ var _selected_good: StringName = DEFAULT_GOOD
+ var _selected_ship: StringName = &""
+ var _trade_qty: int = 1
++# D-155 ⑧: debug speed selection, pending formal UI parameters.
+ var _continuous: bool = false
+-var _accum_sec: float = 0.0
++var _speed_day_msec: int = DebugConfig.NORMAL_DAY_MSEC
++var _speed_label: String = "正常"
++var _day_started_msec: int = 0
+ 
+ var _sea_map: Control
+ var _market_tree: Tree
+ var _player_label: Label
++var _ship_trade_panel: VBoxContainer
+ var _msg_log: RichTextLabel
+ var _status_label: Label
+ var _day_label: Label
+@@ -50,6 +55,7 @@ func _ready() -> void:
+ 		_status_label.add_theme_color_override("font_color", Color(1, 0.3, 0.3))
+ 		return
+ 	_booted = true
++	_ship_trade_panel.call("configure", ACTOR)
+ 	_status_label.text = "開機成功（formal L1 + debug providers）"
+ 	_append_msg("BOOT OK merged=%s" % str(boot.get("merged_path")))
+ 	_sea_map.reload_from_sea()
+@@ -67,14 +73,13 @@ func _ready() -> void:
+ 	_refresh_all()
+ 
+ 
+-func _process(delta: float) -> void:
++func _process(_delta: float) -> void:
+ 	if not _booted or not _continuous:
+ 		return
+ 	if Clock.is_paused:
+ 		return
+-	_accum_sec += delta
+-	while _accum_sec >= DebugConfig.SECONDS_PER_GAME_DAY:
+-		_accum_sec -= DebugConfig.SECONDS_PER_GAME_DAY
++	# EX-07／D-157: wall-clock timing is confined to scheduling UI day advances.
++	if _debug_time_msec() - _day_started_msec >= _speed_day_msec:
+ 		_advance_day()
+ 
+ 
+@@ -104,8 +109,9 @@ func _build_ui() -> void:
+ 	left.add_child(time_row)
+ 	_add_btn(time_row, "暫停", _on_pause)
+ 	_add_btn(time_row, "前進一日", _on_step_day)
+-	_add_btn(time_row, "連續", _on_continuous)
+-	_add_btn(time_row, "停止連續", _on_stop_continuous)
++	_add_btn(time_row, "正常", _on_normal_speed)
++	_add_btn(time_row, "快", _on_fast_speed)
++	_add_btn(time_row, "最快", _on_fastest_speed)
+ 
+ 	_sea_map = load("res://ui/sea_map.gd").new() as Control
+ 	_sea_map.size_flags_vertical = Control.SIZE_EXPAND_FILL
+@@ -136,6 +142,10 @@ func _build_ui() -> void:
+ 	_player_label = Label.new()
+ 	_player_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+ 	right.add_child(_player_label)
++	_ship_trade_panel = SHIP_TRADE_PANEL.new()
++	_ship_trade_panel.custom_minimum_size.y = DebugConfig.TRADE_HISTORY_MIN_HEIGHT
++	_ship_trade_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
++	right.add_child(_ship_trade_panel)
+ 
+ 	right.add_child(_section("交易"))
+ 	var trade_row := HBoxContainer.new()
+@@ -245,28 +255,70 @@ func _on_step_day() -> void:
+ 
+ 
+ func _on_continuous() -> void:
++	_on_normal_speed()
++
++
++func _on_normal_speed() -> void:
++	_set_speed(DebugConfig.NORMAL_DAY_MSEC, "正常")
++
++
++func _on_fast_speed() -> void:
++	_set_speed(DebugConfig.FAST_DAY_MSEC, "快")
++
++
++func _on_fastest_speed() -> void:
++	_set_speed(DebugConfig.FASTEST_DAY_MSEC, "最快")
++
++
++func _set_speed(day_msec: int, label: String) -> void:
+ 	if not _booted:
+ 		return
+ 	Clock.set_paused(false)
+ 	_continuous = true
+-	_accum_sec = 0.0
+-	_append_msg("時間：連續（每 %.2f 現實秒＝1 日）" % DebugConfig.SECONDS_PER_GAME_DAY)
++	_speed_day_msec = day_msec
++	_speed_label = label
++	# EX-07／D-157: start a fresh UI scheduling interval when selecting a speed.
++	_day_started_msec = _debug_time_msec()
++	_append_msg("時間：%s（每 %.2f 現實秒＝1 日）" % [
++		_speed_label, _speed_day_msec / DebugConfig.MSEC_PER_SECOND
++	])
++	_refresh_all()
+ 
+ 
+ func _on_stop_continuous() -> void:
+ 	_continuous = false
+ 	_append_msg("時間：停止連續")
++	_refresh_all()
+ 
+ 
+ func _advance_day() -> void:
+ 	var before: int = Clock.day
+-	var errs: Array = SimLoop.tick_day()
++	if _continuous:
++		# EX-07／D-157: measure this day and schedule the next from its start.
++		_day_started_msec = _debug_time_msec()
++	var errs: Array = _tick_day()
++	if _continuous:
++		# EX-07／D-157: elapsed time is used only for the UI overrun message.
++		var elapsed_msec: int = _debug_time_msec() - _day_started_msec
++		if elapsed_msec > _speed_day_msec:
++			_append_msg("本日運算 %.2f 秒，超過檔位" % (
++				elapsed_msec / DebugConfig.MSEC_PER_SECOND
++			))
+ 	for e in errs:
+ 		_append_msg("日推進錯誤: %s" % str(e))
+ 	_append_msg("日推進 day %s → %s（錯誤 %s 條）" % [str(before), str(Clock.day), str(errs.size())])
+ 	_refresh_all()
+ 
+ 
++func _debug_time_msec() -> int:
++	# EX-07／D-157: wall-clock time is used only for debug scheduling and display.
++	return Time.get_ticks_msec()
++
++
++func _tick_day() -> Array:
++	return SimLoop.tick_day()
++
++
+ func _on_buy() -> void:
+ 	_do_trade(MarketPricer.SIDE_BUY)
+ 
+@@ -418,9 +470,12 @@ func _refresh_dest_options() -> void:
+ func _refresh_all() -> void:
+ 	if not _booted:
+ 		return
+-	_day_label.text = "日＝%s　季＝%s　tick＝%s　暫停＝%s　連續＝%s" % [
++	var speed_display: String = _speed_label if _continuous and not Clock.is_paused else "暫停"
++	if not _continuous and not Clock.is_paused:
++		speed_display = "停止"
++	_day_label.text = "日＝%s　季＝%s　tick＝%s　暫停＝%s　速度＝%s" % [
+ 		str(Clock.day), str(Clock.season_index), str(Clock.tick),
+-		str(Clock.is_paused), str(_continuous)
++		str(Clock.is_paused), speed_display
+ 	]
+ 	var bal: int = CashLedger.balance(ACTOR) if CashLedger.has_account(ACTOR) else 0
+ 	_cash_label.text = "現金（%s）：%s" % [String(ACTOR), FormatTael.format_tael(bal)]
+@@ -432,6 +487,7 @@ func _refresh_all() -> void:
+ 	_port_label.text = "選定港：%s（點海圖選港）" % pname
+ 	_refresh_market()
+ 	_refresh_player()
++	_ship_trade_panel.call("refresh")
+ 
+ 
+ func _refresh_market() -> void:
+diff --git a/ui/sea_map.gd b/ui/sea_map.gd
+index 40d2668..0486080 100644
+--- a/ui/sea_map.gd
++++ b/ui/sea_map.gd
+@@ -153,8 +153,8 @@ func _world_to_local(wx: float, wy: float) -> Vector2:
+ 		h = 1.0
+ 	var nx: float = (wx - _min_x) / _span_x
+ 	var ny: float = (wy - _min_y) / _span_y
+-	# y grows south in data; flip for screen
+-	return Vector2(pad + nx * w, pad + (1.0 - ny) * h)
++	# 17-107 / 04C_SeaChart: data y grows south, as screen y does.
++	return Vector2(pad + nx * w, pad + ny * h)
+ 
+ 
+ func _draw() -> void:

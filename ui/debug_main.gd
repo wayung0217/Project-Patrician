@@ -4,6 +4,7 @@ extends Control
 
 const ACTOR := &"ACT-PLAYER"
 const DEFAULT_GOOD := &"GD-001"
+const SHIP_TRADE_PANEL := preload("res://ui/debug/debug_ship_trade_panel.gd")
 const BAND_LABELS := {
 	0: "過低",
 	1: "偏低",
@@ -17,12 +18,16 @@ var _selected_port: StringName = &""
 var _selected_good: StringName = DEFAULT_GOOD
 var _selected_ship: StringName = &""
 var _trade_qty: int = 1
+# D-155 ⑧: debug speed selection, pending formal UI parameters.
 var _continuous: bool = false
-var _accum_sec: float = 0.0
+var _speed_day_msec: int = DebugConfig.NORMAL_DAY_MSEC
+var _speed_label: String = "正常"
+var _day_started_msec: int = 0
 
 var _sea_map: Control
 var _market_tree: Tree
 var _player_label: Label
+var _ship_trade_panel: VBoxContainer
 var _msg_log: RichTextLabel
 var _status_label: Label
 var _day_label: Label
@@ -50,6 +55,7 @@ func _ready() -> void:
 		_status_label.add_theme_color_override("font_color", Color(1, 0.3, 0.3))
 		return
 	_booted = true
+	_ship_trade_panel.call("configure", ACTOR)
 	_status_label.text = "開機成功（formal L1 + debug providers）"
 	_append_msg("BOOT OK merged=%s" % str(boot.get("merged_path")))
 	_sea_map.reload_from_sea()
@@ -67,14 +73,13 @@ func _ready() -> void:
 	_refresh_all()
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if not _booted or not _continuous:
 		return
 	if Clock.is_paused:
 		return
-	_accum_sec += delta
-	while _accum_sec >= DebugConfig.SECONDS_PER_GAME_DAY:
-		_accum_sec -= DebugConfig.SECONDS_PER_GAME_DAY
+	# EX-07／D-157: wall-clock timing is confined to scheduling UI day advances.
+	if _debug_time_msec() - _day_started_msec >= _speed_day_msec:
 		_advance_day()
 
 
@@ -104,8 +109,9 @@ func _build_ui() -> void:
 	left.add_child(time_row)
 	_add_btn(time_row, "暫停", _on_pause)
 	_add_btn(time_row, "前進一日", _on_step_day)
-	_add_btn(time_row, "連續", _on_continuous)
-	_add_btn(time_row, "停止連續", _on_stop_continuous)
+	_add_btn(time_row, "正常", _on_normal_speed)
+	_add_btn(time_row, "快", _on_fast_speed)
+	_add_btn(time_row, "最快", _on_fastest_speed)
 
 	_sea_map = load("res://ui/sea_map.gd").new() as Control
 	_sea_map.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -136,6 +142,10 @@ func _build_ui() -> void:
 	_player_label = Label.new()
 	_player_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	right.add_child(_player_label)
+	_ship_trade_panel = SHIP_TRADE_PANEL.new()
+	_ship_trade_panel.custom_minimum_size.y = DebugConfig.TRADE_HISTORY_MIN_HEIGHT
+	_ship_trade_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	right.add_child(_ship_trade_panel)
 
 	right.add_child(_section("交易"))
 	var trade_row := HBoxContainer.new()
@@ -245,26 +255,68 @@ func _on_step_day() -> void:
 
 
 func _on_continuous() -> void:
+	_on_normal_speed()
+
+
+func _on_normal_speed() -> void:
+	_set_speed(DebugConfig.NORMAL_DAY_MSEC, "正常")
+
+
+func _on_fast_speed() -> void:
+	_set_speed(DebugConfig.FAST_DAY_MSEC, "快")
+
+
+func _on_fastest_speed() -> void:
+	_set_speed(DebugConfig.FASTEST_DAY_MSEC, "最快")
+
+
+func _set_speed(day_msec: int, label: String) -> void:
 	if not _booted:
 		return
 	Clock.set_paused(false)
 	_continuous = true
-	_accum_sec = 0.0
-	_append_msg("時間：連續（每 %.2f 現實秒＝1 日）" % DebugConfig.SECONDS_PER_GAME_DAY)
+	_speed_day_msec = day_msec
+	_speed_label = label
+	# EX-07／D-157: start a fresh UI scheduling interval when selecting a speed.
+	_day_started_msec = _debug_time_msec()
+	_append_msg("時間：%s（每 %.2f 現實秒＝1 日）" % [
+		_speed_label, _speed_day_msec / DebugConfig.MSEC_PER_SECOND
+	])
+	_refresh_all()
 
 
 func _on_stop_continuous() -> void:
 	_continuous = false
 	_append_msg("時間：停止連續")
+	_refresh_all()
 
 
 func _advance_day() -> void:
 	var before: int = Clock.day
-	var errs: Array = SimLoop.tick_day()
+	if _continuous:
+		# EX-07／D-157: measure this day and schedule the next from its start.
+		_day_started_msec = _debug_time_msec()
+	var errs: Array = _tick_day()
+	if _continuous:
+		# EX-07／D-157: elapsed time is used only for the UI overrun message.
+		var elapsed_msec: int = _debug_time_msec() - _day_started_msec
+		if elapsed_msec > _speed_day_msec:
+			_append_msg("本日運算 %.2f 秒，超過檔位" % (
+				elapsed_msec / DebugConfig.MSEC_PER_SECOND
+			))
 	for e in errs:
 		_append_msg("日推進錯誤: %s" % str(e))
 	_append_msg("日推進 day %s → %s（錯誤 %s 條）" % [str(before), str(Clock.day), str(errs.size())])
 	_refresh_all()
+
+
+func _debug_time_msec() -> int:
+	# EX-07／D-157: wall-clock time is used only for debug scheduling and display.
+	return Time.get_ticks_msec()
+
+
+func _tick_day() -> Array:
+	return SimLoop.tick_day()
 
 
 func _on_buy() -> void:
@@ -418,9 +470,12 @@ func _refresh_dest_options() -> void:
 func _refresh_all() -> void:
 	if not _booted:
 		return
-	_day_label.text = "日＝%s　季＝%s　tick＝%s　暫停＝%s　連續＝%s" % [
+	var speed_display: String = _speed_label if _continuous and not Clock.is_paused else "暫停"
+	if not _continuous and not Clock.is_paused:
+		speed_display = "停止"
+	_day_label.text = "日＝%s　季＝%s　tick＝%s　暫停＝%s　速度＝%s" % [
 		str(Clock.day), str(Clock.season_index), str(Clock.tick),
-		str(Clock.is_paused), str(_continuous)
+		str(Clock.is_paused), speed_display
 	]
 	var bal: int = CashLedger.balance(ACTOR) if CashLedger.has_account(ACTOR) else 0
 	_cash_label.text = "現金（%s）：%s" % [String(ACTOR), FormatTael.format_tael(bal)]
@@ -432,6 +487,7 @@ func _refresh_all() -> void:
 	_port_label.text = "選定港：%s（點海圖選港）" % pname
 	_refresh_market()
 	_refresh_player()
+	_ship_trade_panel.call("refresh")
 
 
 func _refresh_market() -> void:
