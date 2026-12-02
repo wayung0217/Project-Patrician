@@ -153,8 +153,8 @@ func _world_to_local(wx: float, wy: float) -> Vector2:
 		h = 1.0
 	var nx: float = (wx - _min_x) / _span_x
 	var ny: float = (wy - _min_y) / _span_y
-	# y grows south in data; flip for screen
-	return Vector2(pad + nx * w, pad + (1.0 - ny) * h)
+	# 17-107 / 04C_SeaChart: data y grows south, as screen y does.
+	return Vector2(pad + nx * w, pad + ny * h)
 
 
 func _draw() -> void:

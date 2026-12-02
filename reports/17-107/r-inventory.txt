@@ -1,0 +1,21 @@
+17-107 R 只讀盤點（基底 341b080ac1d2881601bbc7e855aad6248f2b2d08）
+狀態：程式碼靜態檢視，未實際模擬。
+
+時間推進
+- ui/debug_main.gd 的 _process(delta) 在連續且未暫停時累積時間，並以 while 補跑超過間隔的日數；ui/debug_config.gd 的 SECONDS_PER_GAME_DAY 為 1.0 秒。
+- _on_pause() 暫停並關閉連續；_on_step_day() 解除暫停後同步推進一天；_on_continuous() 開始連續並清零累積時間；_on_stop_continuous() 停止連續。
+- _advance_day() 同步呼叫 SimLoop.tick_day() 後更新介面。
+
+海圖
+- ui/sea_map.gd 優先從 SeaLanes.nodes() 取得 SeaNode 資源的 x、y，否則讀取節點資源；航線端點取自 SeaLanes.lane_endpoints()，另有資源讀取後備途徑。
+- 控制項依節點座標極值縮放並留邊；x 正向向右，y 映射使用 1.0 - ny 而反轉。工單指定資料 y 越大越南，螢幕 y 向下增長，因此此反轉值得修正。
+
+玩家面板
+- ui/debug_main.gd 的 _refresh_player() 使用 CashLedger 的公開查詢取得現金，以 ShipRegistry.ship_ids()、ship_info() 取得船舶資訊；貨艙經 GoodsLedger、ShipRegistry 和 GoodCatalog 的公開查詢取得。
+- ShipRegistry.ship_info() 回傳 crew、type、acc_wage 等資料；滿編上限可依船型透過 Params 公開查詢 PRM-SYS13-CREW，無須呼叫私有 _crew_cap()。
+- 船員週工資參數 PRM-SYS13-CREW_WAGE_WK 可由 Params 公開查詢；acc_wage 為累計值而非每週工資，是否及如何顯示仍須依實際公開資料及工單驗證。
+
+成交與本趟帳
+- TradeDesk.execute_trade() 成功成交後通知 TradeObserver，日末發出 trade_executed；信號含 actor、港、貨、方向、數量、總額及序號，不含船隻歸屬。公開 last_trade_total_li() 僅提供最近一次成交總額。
+- ui/debug/debug_trade_observer.gd 的 record_trade() 目前不保存歷史；其參數包含 actor、港、貨、買賣方向、數量、成交前後 mid 和序號。
+- 現有公開查詢未找到完整成交歷史及每艘船的趟次帳，是否能從成交事件可靠取得船舶歸屬及全部所需欄位須進一步查核。
