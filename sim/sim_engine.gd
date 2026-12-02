@@ -245,9 +245,30 @@ func _run_one_job(
 	## R9-65 B1／C-04／2.3-06: no Clock.day_ticked lambda for relocate.
 	## Daily step after SimLoop.tick_day (signals already flushed／emitted inside tick_day).
 	var run_state := {"aborted": false, "abort_reason": ""}
+	## D-163: append-only transfer trace for GD-026 source / destination attribution.
+	var on_d17_transfer := func(event: TransferEvent) -> void:
+		if event.good_id != &"GD-026":
+			return
+		print(
+			"D17_TRANSFER ",
+			JSON.stringify({
+				"day": event.day,
+				"reason": String(event.reason),
+				"requester": String(event.requester),
+				"qty": event.qty,
+				"from": event.from,
+				"to": event.to,
+			})
+		)
+	GoodsLedger.goods_transferred.connect(on_d17_transfer)
 	## FRM-SYS23-06: sample after season_cutoff is emitted (SimLoop step 6).
 	var on_cutoff := func(season_index: int) -> void:
+		var season_cell_start: int = sampler.season_cells.size()
 		sampler.sample_season(run_id, seed, season_index)
+		for c_i in range(season_cell_start, sampler.season_cells.size()):
+			var c: Dictionary = sampler.season_cells[c_i]
+			if String(c.get("good_id", "")) == "GD-026":
+				print("D17_SEASON ", JSON.stringify(c))
 		if print_season_progress:
 			_emit_season_progress(season_index, total_days, days_per_season, seasons_y, sampler)
 	if not Clock.season_cutoff.is_connected(on_cutoff):
@@ -289,6 +310,8 @@ func _run_one_job(
 
 	if Clock.season_cutoff.is_connected(on_cutoff):
 		Clock.season_cutoff.disconnect(on_cutoff)
+	if GoodsLedger.goods_transferred.is_connected(on_d17_transfer):
+		GoodsLedger.goods_transferred.disconnect(on_d17_transfer)
 	## SmokeDays < one season never hits season_cutoff — still emit one ASCII PROGRESS.
 	if print_season_progress:
 		var si_final: int = int(Clock.season_index) if Clock != null else 0

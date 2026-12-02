@@ -1,0 +1,88 @@
+name: 17-111 Nagasaki arms diagnostic
+on:
+  push:
+    branches:
+      - wayung0217-diag-1811
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download Godot
+        run: |
+          set -euo pipefail
+          curl -fsSL -o godot.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          unzip -q godot.zip
+          mv Godot_v4.7.2-stable_linux.x86_64 godot
+          chmod +x godot
+          ./godot --version
+      - name: Import project
+        run: ./godot --headless --path . --import
+      - name: Run Za_G0_A0 seed 1 for 900 days
+        id: sim
+        env:
+          M1B_GROUP_NAME: Za_G0_A0
+          M1B_GROUP_I: "1"
+          M1B_GROUP_N: "1"
+        run: |
+          set -euo pipefail
+          mkdir -p out/17-111
+          python3 tools/m1b_prepare_scenario.py --group Za_G0_A0 --out out/17-111/scenario.json
+          python3 -c 'import json,pathlib; p=pathlib.Path("out/17-111/scenario.json"); v=json.loads(p.read_text()); v["seeds"]=[1]; p.write_text(json.dumps(v,indent=2)+"\n")'
+          git rev-parse HEAD > out/17-111/diagnostic_sha.txt
+          set +e
+          timeout --kill-after=30s 16000s ./godot --headless --path . -s res://sim/sim_runner.gd -- --scenario "$(pwd)/out/17-111/scenario.json" --inline --season-progress --days 900 --out-dir "$(pwd)/out/17-111/sim-output" > out/17-111/sim_runner.log 2>&1
+          rc=$?
+          set -e
+          echo "$rc" > out/17-111/exit_code.txt
+          tail -n 40 out/17-111/sim_runner.log || true
+      - name: Build report tables and capture full diff
+        if: always()
+        env:
+          DIAG_BASE_SHA: fa7d4d4c54d528d02865b28587f3214398d4e9ad
+        run: |
+          mkdir -p out/17-111/reports
+          rc="$(cat out/17-111/exit_code.txt 2>/dev/null || echo not-run)"
+          if [ -f out/17-111/sim_runner.log ]; then
+            python3 - <<'PY'
+          import json, os, pathlib, subprocess
+          params=json.loads(pathlib.Path("data/params/params.json").read_text())
+          rc=pathlib.Path("out/17-111/exit_code.txt").read_text().strip() if pathlib.Path("out/17-111/exit_code.txt").exists() else "not-run"
+          sha=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
+          subprocess.run(["python3","tools/diag_17_111.py","--log","out/17-111/sim_runner.log","--output","out/17-111/reports","--base-sha",os.environ["DIAG_BASE_SHA"],"--diag-sha",sha,"--run-url",f'{os.environ["GITHUB_SERVER_URL"]}/{os.environ["GITHUB_REPOSITORY"]}/actions/runs/{os.environ["GITHUB_RUN_ID"]}',"--exit-code",rc,"--summary","out/17-111/sim-output/summary.csv","--days-per-season",str(params["PRM-SYS00-DAYS_PER_SEASON"]),"--days-per-week",str(params["PRM-SYS04-DAYS_PER_WEEK"])],check=True)
+          PY
+          fi
+          git diff --no-ext-diff "$DIAG_BASE_SHA" HEAD -- autoload/building_economy.gd sim/sim_engine.gd tools/diag_17_111.py .github/workflows/diag-17-111.yml > out/17-111/reports/diff.txt
+          if [ -f out/17-111/sim_runner.log ]; then sha256sum out/17-111/sim_runner.log > out/17-111/log_sha256.txt; fi
+      - name: Enforce diagnostic gates
+        if: always()
+        run: |
+          set -euo pipefail
+          test "$(cat out/17-111/exit_code.txt)" = "0"
+          python3 - <<'PY'
+          import csv, json, pathlib
+          log=pathlib.Path("out/17-111/sim_runner.log").read_text(errors="replace").splitlines()
+          seasons=[json.loads(line[len("D17_SEASON "):]) for line in log if line.startswith("D17_SEASON ")]
+          progress=[line for line in log if line.startswith("PROGRESS ")]
+          summary=list(csv.DictReader(open("out/17-111/sim-output/summary.csv", newline="")))
+          observed=sorted({int(row["season_index"]) for row in seasons})
+          ports={row["port_id"] for row in seasons}
+          workshop_days=[json.loads(line[len("D17_WORKSHOP "):])["day"] for line in log if line.startswith("D17_WORKSHOP ")]
+          assert len(summary)==1 and summary[0]["aborted"]=="0", summary
+          assert observed==list(range(10)), observed
+          assert len(seasons)==len(ports)*10, (len(seasons),len(ports))
+          assert len(progress)>=10, len(progress)
+          assert min(workshop_days)==1 and max(workshop_days)==900, (min(workshop_days),max(workshop_days))
+          assert any(line.startswith("D17_WORKSHOP ") for line in log)
+          assert any(line.startswith("D17_TRANSFER ") for line in log)
+          print(f"seasons={len(observed)} ports={len(ports)} season_rows={len(seasons)} progress={len(progress)}")
+          PY
+      - name: Upload diagnostic artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: 17-111-nagasaki-arms
+          path: out/17-111/
+          if-no-files-found: warn
+          retention-days: 14

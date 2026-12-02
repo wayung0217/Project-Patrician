@@ -152,6 +152,7 @@ var _queue_pos: Dictionary = {} ## port → int next index
 var _zone_streak: Dictionary = {} ## port → int
 var _acc_arms: Dictionary = {} ## port → int (ACC_SCALE units)
 var _acc_powder: Dictionary = {} ## port → int
+var _d17_daily_production: Dictionary = {} ## building_id → daily diagnostic row
 var _city_spend_hist: Dictionary = {} ## port → Array[int] recent season spends
 var _season_city_spend: Dictionary = {} ## port → int spend this season
 ## WP-67／D-97(e) OBS-05 persistence: "port|season" → value.
@@ -738,6 +739,7 @@ func daily_step(day: int) -> Array:
 	## 8.6 F／14-05: ① build → ② produce → ③ garrison → ④ wage+rent → ⑤ zone streak.
 	assert(_loaded, "BuildingEconomy.daily_step before load")
 	var errors: Array = []
+	_d17_daily_production.clear()
 	_step_construction(errors)
 	_step_produce(errors)
 	_step_garrison_procure(day, errors)
@@ -745,6 +747,7 @@ func daily_step(day: int) -> Array:
 	_step_rent_accrual()
 	_step_zone_streak()
 	_step_land_held_days()
+	_emit_d17_daily_workshops()
 	return errors
 
 
@@ -941,11 +944,31 @@ func _produce_workshop(bld: Building, def: BuildingDef, errors: Array) -> void:
 	if out < 0:
 		out = 0
 
+	var reason: StringName = &""
 	if out < out_pot:
-		var reason: StringName = SHORTFALL_INPUT
+		reason = SHORTFALL_INPUT
 		if out_cap < out_feas:
 			reason = SHORTFALL_CAPACITY
 		_pending_shortfalls.append({"id": bld.building_id, "reason": reason})
+
+	if bld.port_id == "PT-12" and def.output_good_id == String(GOOD_ARMS):
+		var d17_inputs: Array = []
+		for inp_variant3 in inputs:
+			var inp3: Dictionary = inp_variant3
+			d17_inputs.append({
+				"good_id": String(inp3["good"]),
+				"inventory": GoodsLedger.get_qty(src, StringName(String(inp3["good"]))),
+				"market_stock": GoodsLedger.get_qty(
+					GoodsLedger.make_market(bld.port_id), StringName(String(inp3["good"]))
+				),
+			})
+		_d17_daily_production[String(bld.building_id)] = {
+			"potential": out_pot,
+			"feasible": mini(out_pot, out_feas),
+			"actual": out,
+			"shortfall_reason": String(reason) if out < out_pot else "",
+			"inputs": d17_inputs,
+		}
 
 	if out <= 0:
 		return
@@ -982,6 +1005,83 @@ func _produce_workshop(bld: Building, def: BuildingDef, errors: Array) -> void:
 	)
 	if seq_p <= 0:
 		errors.append(GoodsLedger.last_error())
+
+
+func _emit_d17_daily_workshops() -> void:
+	## D-163: diagnostic-only snapshot; no state writes or decision inputs.
+	var ids: Array = _buildings_by_port.get("PT-12", []).duplicate()
+	ids.sort()
+	for id_v in ids:
+		var bld: Building = _buildings.get(String(id_v), null) as Building
+		if bld == null:
+			continue
+		var def: BuildingDef = _building_defs.get(String(bld.type), null) as BuildingDef
+		if def == null or def.output_good_id != String(GOOD_ARMS):
+			continue
+		var workers: int = _workers_of(bld.building_id)
+		var city_owner: bool = _is_city_owner(bld.owner)
+		var inventory: Dictionary
+		if city_owner:
+			inventory = GoodsLedger.make_market(bld.port_id)
+		else:
+			inventory = GoodsLedger.make_warehouse(String(bld.owner), bld.port_id)
+		var production: Dictionary = _d17_daily_production.get(
+			String(bld.building_id),
+			{"potential": 0, "feasible": 0, "actual": 0, "shortfall_reason": "", "inputs": []}
+		)
+		var input_rows: Array = production["inputs"]
+		if input_rows.is_empty():
+			for inp_v in _recipe_inputs(def):
+				var inp: Dictionary = inp_v
+				input_rows.append({
+					"good_id": String(inp["good"]),
+					"inventory": GoodsLedger.get_qty(
+						inventory, StringName(String(inp["good"]))
+					),
+					"market_stock": GoodsLedger.get_qty(
+						GoodsLedger.make_market(bld.port_id),
+						StringName(String(inp["good"]))
+					),
+				})
+		var cash: Variant = null
+		if CashLedger.has_account(bld.owner):
+			cash = CashLedger.balance(bld.owner)
+		var status: String = "OTHER"
+		match bld.state:
+			Building.State.ACTIVE:
+				status = "ACTIVE"
+			Building.State.PAUSED:
+				status = "PAUSED"
+			Building.State.BUILDING:
+				status = "BUILDING"
+			Building.State.WAITING_MATERIAL:
+				status = "WAITING_MATERIAL"
+		# FRM-08: full-staff weekly potential from the existing per-worker output formula.
+		# PRM-SYS08-OUTPUT_PER_WORKER_K: diagnostic read of the production multiplier.
+		var full_staff_weekly: float = (
+			float(def.max_workers) * float(def.base_output_per_worker)
+			* Params.get_float(PRM_OUTPUT_K)
+		)
+		print(
+			"D17_WORKSHOP ",
+			JSON.stringify({
+				"day": Clock.day,
+				"building_id": String(bld.building_id),
+				"owner": String(bld.owner),
+				"status": status,
+				"closed": bld.state == Building.State.PAUSED,
+				"workers": workers,
+				"max_workers": def.max_workers,
+				"full_staff_weekly_potential": full_staff_weekly,
+				"actual_worker_potential": int(production["potential"]),
+				"feasible": int(production["feasible"]),
+				"actual": int(production["actual"]),
+				"shortfall_reason": String(production["shortfall_reason"]),
+				"inputs": input_rows,
+				"inventory": GoodsLedger.get_qty(inventory, GOOD_ARMS),
+				"owner_cash": cash,
+			})
+		)
 
 
 func _is_workshop(bld: Building) -> bool:
@@ -3376,6 +3476,7 @@ func _clear_state() -> void:
 	_zone_streak = {}
 	_acc_arms = {}
 	_acc_powder = {}
+	_d17_daily_production = {}
 	_city_spend_hist = {}
 	_season_city_spend = {}
 	_obs05_spend_by_cat = {}
