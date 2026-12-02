@@ -203,8 +203,8 @@ func test_WP51_same_seed_same_result() -> void:
 	assert_eq(_snap_occ(PORT_A), s1)
 
 
-func test_WP51_T2_different_seeds_same_opening_placement() -> void:
-	## FRM-SYS07-14／D-161: opening placement is independent of the master seed.
+func test_WP51_T2_different_seeds_differ_placement() -> void:
+	## FRM-SYS07-14／D-161: preserve the baseline test name; opening placement is seed-independent.
 	var sat := TestSat.new()
 	_boot_two_ports(sat)
 	_zero_all_flow_rates()

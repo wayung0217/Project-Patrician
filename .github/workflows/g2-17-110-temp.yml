@@ -1,0 +1,173 @@
+name: G2 17-110 temporary comparison
+
+on:
+  push:
+    branches:
+      - wayung0217-pop-1810
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: baseline
+            ref: b75aff21826510bf8223af21a18ed4189f605dd2
+          - label: branch
+            ref: 57c6dd2d3a154acf08fa970713ef30c2e133d21f
+    steps:
+      - name: Wait for G1 PR CI on this revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 720); do
+            RUN=$(gh run list --repo "${GITHUB_REPOSITORY}" --workflow ci.yml --event pull_request --branch wayung0217-pop-1810 --limit 20 --json databaseId,headSha,status,conclusion \
+              | jq -r --arg sha "$SOURCE_SHA" '.[] | select(.headSha == $sha) | [.databaseId,.status,.conclusion] | @tsv' | head -1)
+            if [[ -n "$RUN" ]]; then
+              read -r RUN_ID STATUS CONCLUSION <<< "$RUN"
+              if [[ "$STATUS" == "completed" ]]; then
+                FAILED=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}/jobs?per_page=100" \
+                  --jq '[.jobs[] | select(.conclusion == "failure") | .name] | unique | join(",")')
+                if [[ "$CONCLUSION" == "success" ]]; then
+                  echo "G1_PASS run=$RUN_ID source_sha=$SOURCE_SHA"
+                  exit 0
+                fi
+                if [[ "$FAILED" == "golden-30d-compare" ]]; then
+                  echo "G1_EXPECTED_GOLDEN_DIFF run=$RUN_ID source_sha=$SOURCE_SHA"
+                  exit 0
+                fi
+                echo "G1 failed: conclusion=$CONCLUSION failed_jobs=$FAILED run=$RUN_ID"
+                exit 1
+              fi
+            fi
+            sleep 15
+          done
+          echo "G1 run not completed for $SOURCE_SHA"
+          exit 1
+
+      - name: Checkout simulation source
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ matrix.ref }}
+          path: repo
+
+      - name: Instrument log-only G2 measurements
+        working-directory: repo
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          marker = '\t\t_opening_placed[port_id] = true\n'
+          pop = Path("autoload/population_model.gd")
+          text = pop.read_text(encoding="utf-8")
+          insert = marker + '''\t\tif OS.get_environment("PATRICIAN_17_110_CAPTURE") == "1" and day == 1:
+          \t\t\tprint("P17_110_OPEN|%s|%d|%d|%d|%d" % [port_id, p.rich, p.citizen, p.poor, p.beggar])
+          \t\t\tvar capture_ring_totals: Dictionary = {}
+          \t\t\tfor capture_rid_v in _local_res_ids(port_id):
+          \t\t\t\tvar capture_res: Dictionary = _residents[String(capture_rid_v)]
+          \t\t\t\tvar capture_ring: int = int(capture_res["ring"])
+          \t\t\t\tcapture_ring_totals[capture_ring] = int(capture_ring_totals.get(capture_ring, 0)) + int(capture_res["rich"])
+          \t\t\tvar capture_rings: Array = capture_ring_totals.keys()
+          \t\t\tcapture_rings.sort()
+          \t\t\tfor capture_ring_v in capture_rings:
+          \t\t\t\tprint("P17_110_OPEN_RING|%s|%d|%d" % [port_id, int(capture_ring_v), int(capture_ring_totals[capture_ring_v])])
+          '''
+          if text.count(marker) != 1:
+              raise SystemExit("opening instrumentation marker mismatch")
+          pop.write_text(text.replace(marker, insert), encoding="utf-8")
+
+          marker = '\t_pending_pop_ports.append(port_id)\n\n\nfunc _update_satisfaction'
+          insert = '''\t_pending_pop_ports.append(port_id)
+          \tif OS.get_environment("PATRICIAN_17_110_CAPTURE") == "1" and day == 1:
+          \t\tprint("P17_110_END|%s|%d|%d|%d|%d" % [port_id, p.rich, p.citizen, p.poor, p.beggar])
+
+
+          func _update_satisfaction'''
+          if text.count(marker) != 1:
+              raise SystemExit("daily-end instrumentation marker mismatch")
+          pop.write_text(text.replace(marker, insert), encoding="utf-8")
+
+          desk = Path("autoload/trade_desk.gd")
+          text = desk.read_text(encoding="utf-8")
+          marker = '\t\t)\n\n\nfunc execute_trade('
+          insert = '''\t\t)
+          \t\tif OS.get_environment("PATRICIAN_17_110_CAPTURE") == "1" and int(item["side"]) == MarketPricer.SIDE_SELL and String(item["actor"]).begins_with("ACT-TR-"):
+          \t\t\tprint("P17_110_SELL|%d|%s|%s|%d" % [Clock.day, String(item["port"]), String(item["good"]), int(item["qty"])])
+
+
+          func execute_trade('''
+          if text.count(marker) != 1:
+              raise SystemExit("trade instrumentation marker mismatch")
+          desk.write_text(text.replace(marker, insert), encoding="utf-8")
+          PY
+
+      - name: Download Godot 4.7.2-stable
+        run: |
+          set -euo pipefail
+          cd repo
+          curl -fsSL -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          chmod +x Godot_v4.7.2-stable_linux.x86_64
+          mv Godot_v4.7.2-stable_linux.x86_64 godot
+          ./godot --version
+
+      - name: Import project
+        working-directory: repo
+        run: ./godot --headless --path . --import
+
+      - name: Run one 360-day Za_G0_A0 seed-1 simulation
+        working-directory: repo
+        env:
+          PATRICIAN_17_110_CAPTURE: "1"
+          SOURCE_REF: ${{ matrix.ref }}
+          SOURCE_LABEL: ${{ matrix.label }}
+        run: |
+          set -euo pipefail
+          mkdir -p "out/${SOURCE_LABEL}"
+          python3 tools/m1b_prepare_scenario.py --group Za_G0_A0 --out "out/${SOURCE_LABEL}/scenario.json"
+          echo "$SOURCE_REF" > "out/${SOURCE_LABEL}/source_sha.txt"
+          ./godot --headless --path . -s res://sim/sim_runner.gd -- \
+            --scenario "$(pwd)/out/${SOURCE_LABEL}/scenario.json" \
+            --inline --season-progress --days 360 \
+            --out-dir "$(pwd)/out/${SOURCE_LABEL}/results" \
+            2>&1 | tee "out/${SOURCE_LABEL}/sim.log"
+          test -s "out/${SOURCE_LABEL}/results/summary.csv"
+          test -s "out/${SOURCE_LABEL}/results/season_ports.csv"
+          test -s "out/${SOURCE_LABEL}/results/season_cells.csv"
+          test -s "out/${SOURCE_LABEL}/results/trader_summary.csv"
+          python3 - <<'PY'
+          import csv
+          from pathlib import Path
+          import os
+          root = Path("out") / os.environ["SOURCE_LABEL"] / "results"
+          for name in ("summary.csv", "season_ports.csv", "season_cells.csv", "trader_summary.csv"):
+              with (root / name).open(newline="", encoding="utf-8") as f:
+                  rows = list(csv.DictReader(f))
+              print(f"CSV_SHAPE {name} rows={len(rows)} columns={len(rows[0]) if rows else 0}")
+              if not rows:
+                  raise SystemExit(f"empty output: {name}")
+          log = (Path("out") / os.environ["SOURCE_LABEL"] / "sim.log").read_text(encoding="utf-8", errors="replace")
+          for marker, expected in (("P17_110_OPEN|", 16), ("P17_110_END|", 16)):
+              count = sum(line.startswith(marker) for line in log.splitlines())
+              print(f"CAPTURE_SHAPE {marker} rows={count}")
+              if count != expected:
+                  raise SystemExit(f"expected {expected} {marker} rows, got {count}")
+          print("TRADE_SELL_EVENTS", sum(line.startswith("P17_110_SELL|") for line in log.splitlines()))
+          PY
+
+      - name: Upload G2 run artifact
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: g2-17-110-${{ matrix.label }}
+          path: repo/out/${{ matrix.label }}/
+          retention-days: 7
