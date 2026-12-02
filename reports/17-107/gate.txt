@@ -1,6 +1,7 @@
 17-107 gates — 最終驗收進行中
 基底：341b080ac1d2881601bbc7e855aad6248f2b2d08
 G1：最終程式待遠端 PR CI。
+CI 46804731133 因截圖產生未追蹤 .import 而失敗；新增報告目錄 .gdignore，修正後 CI 待驗證。
 舊提交 720713302970459192e66cdf369c2857e6ab5443 通過：https://github.com/wayung0217/Project-Patrician/actions/runs/46789842756
 unit+property TOTAL_PASSING=659；UI Passing Tests=15（6+9）；REMOVED_NAMES=無；golden DIFF_CELLS=0。
 基底 CI：https://github.com/wayung0217/Project-Patrician/actions/runs/46577794649
