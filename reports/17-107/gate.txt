@@ -1,7 +1,11 @@
 17-107 gates — 進行中
 基底：341b080ac1d2881601bbc7e855aad6248f2b2d08
-G1：未完成；本機新增介面測試 9/9，遠端 CI 尚未完成。
+G1：通過（提交 720713302970459192e66cdf369c2857e6ab5443）。
+PR CI：https://github.com/wayung0217/Project-Patrician/actions/runs/46789842756
+unit+property TOTAL_PASSING=659；UI Passing Tests=15（6+9）；REMOVED_NAMES=無。
+golden-30d-compare DIFF_CELLS=0；CSV_ROWS_A=527 CSV_ROWS_B=527 CSV_COLS_A=19 CSV_COLS_B=19。
 基底 CI：https://github.com/wayung0217/Project-Patrician/actions/runs/46577794649
 基底 unit+property TOTAL_PASSING=659；基底 UI Passing Tests=6。
-G2：未執行；等待協調者確認 17-106 模擬結束。
-G3：未完成；尚未截圖。
+D：重試新局依序量測第 1／2／3 日，53.899／0.124／0.257 秒，日數畫面更新抽樣間隔約 100 ms；首次嘗試因視窗遮擋無效。
+G2：未通過。四檔排除 elapsed_ms 後逐位元組相同，但分支程序輸出後以 0xc0000005 結束；雜湊見 cmp.txt。
+G3：未執行；依停止條件暫停。
