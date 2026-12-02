@@ -1,21 +1,15 @@
 17-110 線 R：開局入住基底盤點
 基底：a94f02f7711404e6091dc7ed3dc7e9d9a03b7f65
+G2 基底：b75aff21826510bf8223af21a18ed4189f605dd2
 
-【已查閱】autoload/population_model.gd:520-532：每日處理前將港口 ID 升序。
-【已查閱】autoload/population_model.gd:557-562：每日同步住宅後，
-僅在未開局安置的港口呼叫 _opening_place_full，然後設 _opening_placed。
-【已查閱】autoload/population_model.gd:1193-1212：原先清空入住人數，
-依貧民、市民、富人順序逐人呼叫 _place_one_in；沒有床位時逐人記
-ERR-SYS07-09。新工單明定的富人、市民、貧民順序有意取代此舊順序。
-【已查閱】autoload/population_model.gd:1254-1260,1287-1312：三階層候選
-條件相同，均為本港住宅且總入住數小於 cap，住宅 ID 升序。
-【已查閱】autoload/population_model.gd:1263-1267,1287-1304：三階層
-相同，lambda 來自 PRM-LAMBDA；w=exp(-lambda*(ring-1))，非正時套用
-既有 RING_WEIGHT_FLOOR。逐人抽籤採用的選擇權重是 1/w；實作
-score=u^w，選最高值。不是另一個流量選屋函式的升級權重 w。
-【已查閱】autoload/population_model.gd:1120-1124,1277-1291：舊開局
-使用 PURPOSE_IN 抽籤序號與 Rng.derive_seed／Rng.next；序號每人遞增。
-【已查閱】autoload/population_model.gd:1313-1337：其他階層流量的選屋
-函式不是開局路徑；工單要求它們不變。
-【已查閱】三階層候選與權重可辨識且相同；原先階層順序與新工單不同，
-屬工單明確要求的變更，非規格含糊。
+【已查閱】a94 與 b75 間 autoload/population_model.gd 未變更；以下行為亦適用於 G2 基底。
+
+【未驗證／靜態查閱】autoload/population_model.gd:520-532：每日處理前將港口 ID 升序。
+【未驗證／靜態查閱】autoload/population_model.gd:557-562：每日同步住宅後，僅在未開局安置的港口呼叫 _opening_place_full，然後設 _opening_placed。
+【未驗證／靜態查閱】autoload/population_model.gd:1193-1212：原先清空入住人數，依貧民、市民、富人順序逐人呼叫 _place_one_in；沒有床位時逐人記 ERR-SYS07-09。新工單明定的富人、市民、貧民順序有意取代此舊順序。
+【未驗證／靜態查閱】autoload/population_model.gd:1254-1260,1287-1312：三階層候選條件相同，均為本港住宅且總入住數小於 cap，住宅 ID 升序。
+【未驗證／靜態查閱】autoload/population_model.gd:1263-1267,1287-1304：三階層相同，lambda 來自 PRM-SYS07-LAMBDA_RING；w=exp(-lambda*(ring-1))，非正時套用既有 RING_WEIGHT_FLOOR。逐人抽籤採用的選擇權重是 1/w；實作 score=u^w，選最高值。不是另一個流量選屋函式的升級權重 w。
+【未驗證／靜態查閱】autoload/population_model.gd:1120-1124,1277-1291：舊開局使用 PURPOSE_IN 抽籤序號與 Rng.derive_seed／Rng.next；序號每人遞增。
+【未驗證／靜態查閱】autoload/population_model.gd:1313-1337：其他階層流量的選屋函式不是開局路徑；工單要求它們不變。
+【未驗證／靜態查閱】三階層候選與權重可辨識且相同；原先階層順序與新工單不同，屬工單明確要求的變更，非規格含糊。
+【已量測／執行】D-162 另定開局富人以 w、其餘兩階層以 1/w 乘 RATE_SCALE 後乘剩餘床位；此為補派後實作權重，不是上述基底權重。
