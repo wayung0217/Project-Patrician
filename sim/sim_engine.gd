@@ -247,7 +247,15 @@ func _run_one_job(
 	var run_state := {"aborted": false, "abort_reason": ""}
 	## FRM-SYS23-06: sample after season_cutoff is emitted (SimLoop step 6).
 	var on_cutoff := func(season_index: int) -> void:
+		# 17-108: emit existing sampled rows without filtering or changing simulation state.
+		var c_cells_start: int = sampler.season_cells.size()
+		var c_ports_start: int = sampler.season_ports.size()
 		sampler.sample_season(run_id, seed, season_index)
+		if OS.get_environment("C_ARMS_TRACE") == "1":
+			for c_i in range(c_cells_start, sampler.season_cells.size()):
+				print("C_ARMS_CELL ", JSON.stringify(sampler.season_cells[c_i]))
+			for c_i in range(c_ports_start, sampler.season_ports.size()):
+				print("C_ARMS_PORT ", JSON.stringify(sampler.season_ports[c_i]))
 		if print_season_progress:
 			_emit_season_progress(season_index, total_days, days_per_season, seasons_y, sampler)
 	if not Clock.season_cutoff.is_connected(on_cutoff):
