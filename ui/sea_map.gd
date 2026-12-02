@@ -154,7 +154,9 @@ func _world_to_local(wx: float, wy: float) -> Vector2:
 	var nx: float = (wx - _min_x) / _span_x
 	var ny: float = (wy - _min_y) / _span_y
 	# 17-107 / 04C_SeaChart: data y grows south, as screen y does.
-	return Vector2(pad + nx * w, pad + ny * h)
+	if OS.get_environment(DebugConfig.UI_17_107_FLAG) == "1":
+		return Vector2(pad + nx * w, pad + ny * h)
+	return Vector2(pad + nx * w, pad + (1.0 - ny) * h)
 
 
 func _draw() -> void:

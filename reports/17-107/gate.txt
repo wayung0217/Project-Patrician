@@ -1,11 +1,11 @@
-17-107 gates — 進行中
+17-107 gates — 最終驗收進行中
 基底：341b080ac1d2881601bbc7e855aad6248f2b2d08
-G1：通過（提交 720713302970459192e66cdf369c2857e6ab5443）。
-PR CI：https://github.com/wayung0217/Project-Patrician/actions/runs/46789842756
-unit+property TOTAL_PASSING=659；UI Passing Tests=15（6+9）；REMOVED_NAMES=無。
-golden-30d-compare DIFF_CELLS=0；CSV_ROWS_A=527 CSV_ROWS_B=527 CSV_COLS_A=19 CSV_COLS_B=19。
+G1：最終程式待遠端 PR CI。
+舊提交 720713302970459192e66cdf369c2857e6ab5443 通過：https://github.com/wayung0217/Project-Patrician/actions/runs/46789842756
+unit+property TOTAL_PASSING=659；UI Passing Tests=15（6+9）；REMOVED_NAMES=無；golden DIFF_CELLS=0。
 基底 CI：https://github.com/wayung0217/Project-Patrician/actions/runs/46577794649
-基底 unit+property TOTAL_PASSING=659；基底 UI Passing Tests=6。
-D：重試新局依序量測第 1／2／3 日，53.899／0.124／0.257 秒，日數畫面更新抽樣間隔約 100 ms；首次嘗試因視窗遮擋無效。
-G2：未通過。四檔排除 elapsed_ms 後逐位元組相同，但分支程序輸出後以 0xc0000005 結束；雜湊見 cmp.txt。
-G3：未執行；依停止條件暫停。
+基底 unit+property TOTAL_PASSING=659；UI Passing Tests=6。
+最新本機聚焦測試：24/24，未推進遊戲日；最終 PR CI 預期 UI 6+24=30，未驗證。
+D：重試新局依序量測第 1／2／3 日，53.899／0.124／0.257 秒，日數畫面更新抽樣間隔約 100 ms。
+G2：最終分支未驗證；D-159 的舊提交遠端比對兩局 exit 0、四檔相同，matrix 沒有強制逐局，詳見 cmp.txt。
+G3：三檔、海圖、船員及買入中本趟帳畫面已截圖；完整航行結束一趟未驗證。

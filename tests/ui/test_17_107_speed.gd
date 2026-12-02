@@ -28,6 +28,7 @@ class FakeSpeedUI extends "res://ui/debug_main.gd":
 
 var _ui: FakeSpeedUI
 var _was_paused: bool
+var _previous_ui_flag: String
 
 
 func before_all() -> void:
@@ -36,6 +37,8 @@ func before_all() -> void:
 
 
 func before_each() -> void:
+	_previous_ui_flag = OS.get_environment(DebugConfig.UI_17_107_FLAG)
+	OS.set_environment(DebugConfig.UI_17_107_FLAG, "1")
 	_was_paused = Clock.is_paused
 	Clock.set_paused(false)
 	_ui = FakeSpeedUI.new()
@@ -53,6 +56,7 @@ func before_each() -> void:
 func after_each() -> void:
 	_ui.free()
 	Clock.set_paused(_was_paused)
+	OS.set_environment(DebugConfig.UI_17_107_FLAG, _previous_ui_flag)
 
 
 func test_speed_selection_updates_interval_and_display() -> void:
@@ -93,4 +97,11 @@ func test_overrun_does_not_run_multiple_days_in_one_process() -> void:
 	assert_eq(_ui.day_calls, 1)
 	assert_true("本日運算 2.00 秒，超過檔位" in _ui.messages)
 	_ui._process(0.0)
+	assert_eq(_ui.day_calls, 2)
+
+
+func test_flag_off_preserves_previous_continuous_clock() -> void:
+	_ui._ui_17_107 = false
+	_ui._on_continuous()
+	_ui._process(2.0)
 	assert_eq(_ui.day_calls, 2)

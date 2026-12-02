@@ -5,11 +5,12 @@ extends RefCounted
 
 
 ## D-155 ⑧: debug speed settings; formal PRM pending the formal UI.
+const UI_17_107_FLAG: String = "EX_17_107_UI"
 const NORMAL_DAY_MSEC: int = 12000
 const FAST_DAY_MSEC: int = 4000
 const FASTEST_DAY_MSEC: int = 2000
 const MSEC_PER_SECOND: float = 1000.0
-const SECONDS_PER_GAME_DAY: float = NORMAL_DAY_MSEC / MSEC_PER_SECOND
+const SECONDS_PER_GAME_DAY: float = 1.0
 
 ## Sea chart layout (pixels).
 const MAP_WIDTH: int = 520

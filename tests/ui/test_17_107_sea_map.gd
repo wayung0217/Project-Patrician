@@ -4,9 +4,12 @@ extends GutTest
 const SEA_MAP := preload("res://ui/sea_map.gd")
 
 var _map
+var _previous_ui_flag: String
 
 
 func before_each() -> void:
+	_previous_ui_flag = OS.get_environment(DebugConfig.UI_17_107_FLAG)
+	OS.set_environment(DebugConfig.UI_17_107_FLAG, "1")
 	_map = SEA_MAP.new()
 	_map.size = Vector2(DebugConfig.MAP_WIDTH, DebugConfig.MAP_HEIGHT)
 	_map._load_nodes_from_dir(SeaLanes.NODES_DIR)
@@ -15,6 +18,7 @@ func before_each() -> void:
 
 func after_each() -> void:
 	_map.free()
+	OS.set_environment(DebugConfig.UI_17_107_FLAG, _previous_ui_flag)
 
 
 func _port_position(port_id: String) -> Vector2:
@@ -44,3 +48,8 @@ func test_17_107_ports_follow_chart_orientation() -> void:
 func test_17_107_displayed_port_positions_are_selectable() -> void:
 	for port_id in ["PT-01", "PT-03", "PT-11", "PT-12", "PT-13"]:
 		assert_eq(_map._hit_port(_port_position(port_id)), StringName(port_id))
+
+
+func test_flag_off_preserves_previous_vertical_mapping() -> void:
+	OS.set_environment(DebugConfig.UI_17_107_FLAG, "0")
+	assert_gt(_port_position("PT-03").y, _port_position("PT-01").y)
