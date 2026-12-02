@@ -1,0 +1,19 @@
+17-108 閘門證據（執行／實測）
+基底：a94f02f7711404e6091dc7ed3dc7e9d9a03b7f65
+PR #115 合併 SHA 與基底相同；git merge-base --is-ancestor 回傳 0。
+基底 CI：https://github.com/wayung0217/Project-Patrician/actions/runs/46800522764
+基底 unit／property：TOTAL_PASSING=669。
+整合提交：d716b5bf6c3668f66c90646d9db8e6aa1a022ec7
+
+G1：失敗。
+CI：https://github.com/wayung0217/Project-Patrician/actions/runs/46804631264
+gut-unit (0) 與 gut-unit (3) 失敗；gut-unit-gate skipped。
+四個分片日誌顯示 682 個測試，其中 674 通過、8 失敗；期望 682 全部通過。
+失敗之一：ERR-SYS08-09，ZONE_POP_MIN actual 2 expected 4；同樣問題見 ZONE_OPEN_COST_LI。
+失敗名稱：test_17_108_day_errors_hook_aborts_on_missing_code、TST-SYS23-12、13、14、15、17、19、20。
+REMOVED_NAMES：閘門跳過，未產生；未驗證。
+CI 的 golden jobs 在 workflow_dispatch 跳過；不視為通過。
+
+G2：未執行。依 G1 失敗停止，沒有四檔雜湊或警告 CSV。
+G3：未完成。先前並行啟動的診斷仍在執行：
+https://github.com/wayung0217/Project-Patrician/actions/runs/46802121808

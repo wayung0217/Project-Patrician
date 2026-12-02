@@ -1,0 +1,25 @@
+17-108 A8 靜態盤點；以下為未實作的分類建議，未驗證執行結果。
+甲＝錯誤，乙＝警告；A2 明定待料不記錯。
+
+檔案 | 函式 | 條件 | 建議
+autoload/building_economy.gd | _step_produce | 活躍工坊找不到建築定義而略過 | 甲
+autoload/building_economy.gd | _produce_workshop | 產出貨品 ID 為空而返回 | 甲
+autoload/building_economy.gd | _acquire_materials_into | 購料報價失敗而未記錄 | 甲
+autoload/building_economy.gd | _acquire_materials_into | 原料缺貨或現金不足，材料仍未齊 | 乙；A2 指定目前不記錯
+autoload/building_economy.gd | _opening_staff_port | 人口模型未載入或建築定義缺失 | 甲
+autoload/building_economy.gd | _weekly_income_estimate | 工坊定義缺失而回傳 0 | 甲
+autoload/building_economy.gd | _try_garrison_buy | 報價失敗而停止採購 | 甲
+autoload/building_economy.gd | _season_city_build_queue／_find_city_public_upgrade_target | 找不到升級目標而停在隊列 | 甲
+autoload/building_economy.gd | _season_city_build_queue／_try_start_city_public | 建造或升級訂單失敗未加入日清單 | 甲
+autoload/building_economy.gd | _season_zone_open | 區域索引越界 | 甲；旗標開啟時 A7 預計在啟動攔截
+autoload/building_economy.gd | _season_zone_open | 建成率未達或城市現金不足而等待 | 乙
+autoload/building_economy.gd | _season_zone_open | 分錄失敗或付款後沒有開出槽位 | 甲
+autoload/building_economy.gd | _zone_built_ratio_ok | ZONE_USED_MIN_PPM 缺失便略過建成率門檻 | 乙
+autoload/building_economy.gd | _season_city_auto_housing | 住宅上限不正或人口模型未載入 | 甲
+autoload/building_economy.gd | _season_city_auto_housing | 未達住宅需求或仍有空床而不建 | 乙
+autoload/building_economy.gd | _season_city_auto_housing | 選出的槽位不存在、土地持有人不符或建造失敗 | 甲
+autoload/building_economy.gd | _season_wages | 強制扣款失敗未列日清單 | 甲
+autoload/building_economy.gd | _season_rents | 分錄失敗後仍清除租金累加值 | 甲
+autoload/building_economy.gd | _charge_to_city | 分錄或強制扣款失敗未列日清單 | 甲
+autoload/building_economy.gd | _season_levy | 分錄失敗後仍記錄徵稅支出 | 甲
+autoload/ship_registry.gd | cutoff_step | 船隊強制扣款失敗 | A5 已處理；未經 CI 驗證

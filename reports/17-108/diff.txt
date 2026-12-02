@@ -1,0 +1,1820 @@
+diff --git a/STATUS.md b/STATUS.md
+index 8666437..cfebb48 100644
+--- a/STATUS.md
++++ b/STATUS.md
+@@ -1,4 +1,22 @@
+-# 專案狀態（17-106）
++# 專案狀態（17-108，未完成）
++
++## 已實作並測試
++
++- 17-108 基底 `a94f02f7711404e6091dc7ed3dc7e9d9a03b7f65` 的 CI 46800522764 成功，unit／property 669 項通過。
++
++## 已實作但未完全測試
++
++- 17-108 A、B 線部分修改及新測試已提交；整合 CI 46804631264 失敗，682 項中 674 項通過、8 項失敗；不得視為已完成。
++- B3 尚無法區分缺少的階級值與明確 0；B4 局內非整數仍可回傳 0，錯誤傳播未完成。
++- G2 未執行；線 C 診斷 CI 46802121808 仍在執行，未有完整逐季結果。
++
++## 僅規格或盤點
++
++- 17-108 的剩餘靜默分支分級是建議，未修改。
++
++---
++
++# 先前專案狀態（17-106）
+ 
+ ## 已實作並測試
+ 
+diff --git a/autoload/building_economy.gd b/autoload/building_economy.gd
+index 43915cf..a2602da 100644
+--- a/autoload/building_economy.gd
++++ b/autoload/building_economy.gd
+@@ -32,6 +32,9 @@ const ERR_SYS08_11 := &"ERR-SYS08-11" ## D-113(c): 建設順序表引用未知
+ const ERR_SYS08_12 := &"ERR-SYS08-12"
+ const ERR_SYS08_13 := &"ERR-SYS08-13"
+ const ERR_SYS08_14 := &"ERR-SYS08-14" ## D-102(b)／FRM-SYS08-18: 工坊週毛利為負，無法報收購價
++const ERR_SYS03_02 := &"ERR-SYS03-02"
++const WRN_SYS08_01 := &"WRN-SYS08-01"
++const WRN_SYS08_02 := &"WRN-SYS08-02"
+ 
+ const CODE_PARAMS_NOT_LOADED := &"PARAMS_NOT_LOADED"
+ const CODE_PORT_REGISTRY_NOT_LOADED := &"PORT_REGISTRY_NOT_LOADED"
+@@ -334,6 +337,31 @@ func load_and_validate(
+ 		return errors
+ 
+ 	var zones_by_port: Dictionary = _load_zones(zones_dir, errors)
++	if _pat_17_108_enabled() and not zones_by_port.is_empty():
++		## FRM-SYS08-16／A7／PRM-SYS08-ZONE_POP_MIN／PRM-SYS08-ZONE_OPEN_COST_LI:
++		## both zone tables cover zones 2..maximum zone.
++		var max_zone := 0
++		var zone_ports: Array = zones_by_port.keys()
++		zone_ports.sort()
++		for zone_port_v in zone_ports:
++			for zone_v in zones_by_port[zone_port_v]:
++				var zone_def: ZoneDef = zone_v
++				if zone_def.zone > max_zone:
++					max_zone = zone_def.zone
++		var expected_zone_values: int = max_zone - 1
++		for prm_v in [PRM_ZONE_POP_MIN, PRM_ZONE_OPEN_COST]:
++			var prm: String = String(prm_v)
++			var values: Array = Params.get_value(StringName(prm))
++			if values.size() != expected_zone_values:
++				## ERR-SYS08-09: reject a zone table whose length does not match the map.
++				errors.append(
++					_err(
++						ERR_SYS08_09,
++						prm,
++						{"actual": values.size(), "expected": expected_zone_values},
++						"zone parameter length must equal maximum map zone minus one (A7)"
++					)
++				)
+ 	var city_by_port: Dictionary = _load_city_centers(city_center_dir, errors)
+ 	_building_defs = _load_building_defs(buildings_dir, errors)
+ 	_load_build_queues(build_queue_dir, errors)
+@@ -762,9 +790,9 @@ func season_step() -> Array:
+ 		_season_wages(port_id)
+ 		_season_rents(port_id)
+ 		_season_land_and_vacancy(port_id)
+-		_season_city_build_queue(port_id)
++		_season_city_build_queue(port_id, errors)
+ 		_season_zone_open(port_id)
+-		_season_city_auto_housing(port_id) ## FRM-SYS08-24 after zone open (D-101／D-115a)
++		_season_city_auto_housing(port_id, errors) ## FRM-SYS08-24 after zone open (D-101／D-115a)
+ 		_season_levy(port_id)
+ 		_persist_obs05_season(port_id)
+ 		_clear_season_accums(port_id)
+@@ -789,7 +817,7 @@ func flush_signals() -> void:
+ 	_pending_shortfalls = []
+ 
+ 
+-func _step_construction(_errors: Array) -> void:
++func _step_construction(errors: Array) -> void:
+ 	var ids: Array = _buildings.keys()
+ 	ids.sort()
+ 	for id_variant in ids:
+@@ -807,7 +835,7 @@ func _step_construction(_errors: Array) -> void:
+ 			else:
+ 				need = bld.missing_materials.duplicate(true)
+ 			var still: Dictionary = _apply_acquire(
+-				bld.owner, bld.port_id, need, bld.locked_materials
++				bld.owner, bld.port_id, need, bld.locked_materials, errors
+ 			)
+ 			bld.missing_materials = still
+ 			if still.is_empty():
+@@ -967,7 +995,11 @@ func _produce_workshop(bld: Building, def: BuildingDef, errors: Array) -> void:
+ 			REQUESTER_SYS08
+ 		)
+ 		if seq_c <= 0:
+-			errors.append(GoodsLedger.last_error())
++			if _pat_17_108_enabled() and GoodsLedger.last_error().is_empty():
++				## ERR-SYS03-02: preserve a failed transfer even when its ledger error is absent.
++				errors.append(_err(ERR_SYS03_02, "good_id", inp2["good"], "workshop consume transfer failed"))
++			else:
++				errors.append(GoodsLedger.last_error())
+ 
+ 	var out_good: String = def.output_good_id
+ 	if out_good.is_empty():
+@@ -981,7 +1013,11 @@ func _produce_workshop(bld: Building, def: BuildingDef, errors: Array) -> void:
+ 		REQUESTER_SYS08
+ 	)
+ 	if seq_p <= 0:
+-		errors.append(GoodsLedger.last_error())
++		if _pat_17_108_enabled() and GoodsLedger.last_error().is_empty():
++			## ERR-SYS03-02: preserve a failed transfer even when its ledger error is absent.
++			errors.append(_err(ERR_SYS03_02, "good_id", out_good, "workshop produce transfer failed"))
++		else:
++			errors.append(GoodsLedger.last_error())
+ 
+ 
+ func _is_workshop(bld: Building) -> bool:
+@@ -1302,9 +1338,15 @@ func _is_gathering_belt(slot: Slot) -> bool:
+ 	return slot.zone == max_open + 1
+ 
+ 
+-func _apply_acquire(actor: StringName, port_id: String, need: Dictionary, locked: Dictionary) -> Dictionary:
++func _apply_acquire(
++	actor: StringName,
++	port_id: String,
++	need: Dictionary,
++	locked: Dictionary,
++	errors: Array = []
++) -> Dictionary:
+ 	## Call public acquire_materials (D-17b); fold acquired amounts into locked.
+-	var result: Dictionary = acquire_materials(actor, StringName(port_id), need)
++	var result: Dictionary = acquire_materials(actor, StringName(port_id), need, errors)
+ 	var missing: Dictionary = result["missing"] as Dictionary
+ 	for g_variant in need.keys():
+ 		var g: String = String(g_variant)
+@@ -1316,18 +1358,20 @@ func _apply_acquire(actor: StringName, port_id: String, need: Dictionary, locked
+ 	return missing
+ 
+ 
+-func acquire_materials(actor: StringName, port_id: StringName, needs: Dictionary) -> Dictionary:
++func acquire_materials(
++	actor: StringName, port_id: StringName, needs: Dictionary, errors: Array = []
++) -> Dictionary:
+ 	## D-17b public BC-2 entry: {acquired: bool, missing: Dictionary}.
+ 	## Materials are CONSTRUCT_USE'd; caller tracks locked = need − missing.
+ 	var locked: Dictionary = {}
+ 	var missing: Dictionary = _acquire_materials_into(
+-		actor, String(port_id), needs.duplicate(true), locked
++		actor, String(port_id), needs.duplicate(true), locked, errors
+ 	)
+ 	return {"acquired": missing.is_empty(), "missing": missing.duplicate(true)}
+ 
+ 
+ func _acquire_materials_into(
+-	actor: StringName, port_id: String, need: Dictionary, locked: Dictionary
++	actor: StringName, port_id: String, need: Dictionary, locked: Dictionary, errors: Array = []
+ ) -> Dictionary:
+ 	## BC-2 + D-12e: per good ascending; warehouse then market CONSTRUCT_USE; missing → WAITING.
+ 	var missing: Dictionary = {}
+@@ -1356,6 +1400,9 @@ func _acquire_materials_into(
+ 				if seq_w > 0:
+ 					got = got + take
+ 					locked[g] = int(locked.get(g, 0)) + take
++				elif _pat_17_108_enabled():
++					## ERR-SYS03-02: retain the original warehouse transfer error.
++					_append_last_error(errors, GoodsLedger.last_error())
+ 		var still: int = want - got
+ 		if still > 0:
+ 			var market: Dictionary = GoodsLedger.make_market(port_id)
+@@ -1398,8 +1445,11 @@ func _acquire_materials_into(
+ 									got = got + buy_qty
+ 									locked[g] = int(locked.get(g, 0)) + buy_qty
+ 								else:
++									if _pat_17_108_enabled():
++										## ERR-SYS03-02: retain the original market transfer error.
++										_append_last_error(errors, GoodsLedger.last_error())
+ 									# ERR-SYS03-02: reverse cash when transfer fails after preflight, as in _try_garrison_buy.
+-									CashLedger.post(
++									var reverse_rc: Error = CashLedger.post(
+ 										[
+ 											CashLedger.make_entry(CashLedger.ID_SINK, 0 - price),
+ 											CashLedger.make_entry(actor, price),
+@@ -1407,6 +1457,15 @@ func _acquire_materials_into(
+ 										REASON_TRADE,
+ 										REQUESTER_SYS08
+ 									)
++									if _pat_17_108_enabled() and reverse_rc != OK:
++										## CashLedger.last_error: retain a failed compensating posting.
++										_append_last_error(errors, CashLedger.last_error())
++							elif _pat_17_108_enabled():
++								## CashLedger.last_error: retain the failed purchase posting.
++								_append_last_error(errors, CashLedger.last_error())
++						elif _pat_17_108_enabled():
++							## ERR-SYS03-02: retain the transfer preflight error.
++							_append_last_error(errors, GoodsLedger.last_error())
+ 		var rem: int = want - got
+ 		if rem > 0:
+ 			missing[g] = rem
+@@ -2474,7 +2533,7 @@ func _weekly_income_estimate(bld: Building) -> int:
+ 	return 0
+ 
+ 
+-func _step_garrison_procure(_day: int, _errors: Array) -> void:
++func _step_garrison_procure(_day: int, errors: Array) -> void:
+ 	## FRM-14／D-92a: all-int acc；daily += GARRISON×RATE×ACC_SCALE；
+ 	## 1 擔 = DAYS_PER_WEEK×ACC_SCALE；不得先 ÷7 再量化.
+ 	var acc_scale: int = Params.get_int(PRM_ACC_SCALE)
+@@ -2500,11 +2559,13 @@ func _step_garrison_procure(_day: int, _errors: Array) -> void:
+ 		_acc_powder[port_id] = int(_acc_powder.get(port_id, 0)) + floori(
+ 			AmountQuantize.quantize_amount(add_powder)
+ 		)
+-		_try_garrison_buy(port_id, GOOD_ARMS, _acc_arms, thresh)
+-		_try_garrison_buy(port_id, GOOD_POWDER, _acc_powder, thresh)
++		_try_garrison_buy(port_id, GOOD_ARMS, _acc_arms, thresh, errors)
++		_try_garrison_buy(port_id, GOOD_POWDER, _acc_powder, thresh, errors)
+ 
+ 
+-func _try_garrison_buy(port_id: String, good: StringName, acc_map: Dictionary, thresh: int) -> void:
++func _try_garrison_buy(
++	port_id: String, good: StringName, acc_map: Dictionary, thresh: int, errors: Array = []
++) -> void:
+ 	## FRM-SYS08-14／D-111(d)／D-97(d)／WP-67: q = MIN(FLOOR(acc/thresh), MARKET, CITY-affordable).
+ 	## Cap MARKET first (no max_affordable overstock probes → ERR-SYS04-06).
+ 	## Goods fail after cash → offsetting post (keep original); spend → garrison_li.
+@@ -2519,16 +2580,31 @@ func _try_garrison_buy(port_id: String, good: StringName, acc_map: Dictionary, t
+ 	var stock: int = GoodsLedger.get_qty(market, good)
+ 	## Spec: stock short → buy MIN(..., MARKET) (FRM-SYS08-14); not a C-05 qty gap.
+ 	var q: int = mini(units, stock)
++	var cash_limited := false
++	var transaction_failed := false
++	var quote_failed := false
++	if _pat_17_108_enabled() and stock <= 0:
++		## WRN-SYS08-02: no market stock; include port and good in the detail.
++		errors.append(
++			_err(
++				WRN_SYS08_02,
++				"good_id",
++				good,
++				"port=%s good=%s reason=market has no stock" % [port_id, String(good)]
++			)
++		)
+ 	var price := 0
+ 	while q > 0:
+ 		var quote: Dictionary = MarketPricer.quote(
+ 			StringName(port_id), good, MarketPricer.SIDE_BUY, q
+ 		)
+ 		if quote.has(MarketPricer.KEY_ERROR):
++			quote_failed = true
+ 			q = 0
+ 			break
+ 		price = int(quote[MarketPricer.KEY_TOTAL_LI])
+ 		if price > CashLedger.balance(city):
++			cash_limited = true
+ 			q = q - 1
+ 			continue
+ 		## Pre-validate goods path (stock already gated); then write cash then goods.
+@@ -2540,6 +2616,10 @@ func _try_garrison_buy(port_id: String, good: StringName, acc_map: Dictionary, t
+ 			GoodsLedger.REASON_CONSUME,
+ 			REQUESTER_SYS08
+ 		):
++			if _pat_17_108_enabled():
++				## ERR-SYS03-02: retain the transfer preflight error.
++				_append_last_error(errors, GoodsLedger.last_error())
++			transaction_failed = true
+ 			q = 0
+ 			break
+ 		var cash_rc: Error = CashLedger.post(
+@@ -2551,6 +2631,10 @@ func _try_garrison_buy(port_id: String, good: StringName, acc_map: Dictionary, t
+ 			REQUESTER_SYS08
+ 		)
+ 		if cash_rc != OK:
++			if _pat_17_108_enabled():
++				## CashLedger.last_error: retain the failed purchase posting.
++				_append_last_error(errors, CashLedger.last_error())
++			transaction_failed = true
+ 			q = 0
+ 			break
+ 		var seq: int = GoodsLedger.transfer(
+@@ -2563,9 +2647,15 @@ func _try_garrison_buy(port_id: String, good: StringName, acc_map: Dictionary, t
+ 		)
+ 		if seq > 0:
+ 			_note_city_spend(port_id, price, SPEND_CAT_GARRISON)
++			if _pat_17_108_enabled() and cash_limited:
++				_append_garrison_cash_warning(errors, port_id, good)
+ 		else:
++			if _pat_17_108_enabled():
++				## ERR-SYS03-02: retain the original market transfer error.
++				_append_last_error(errors, GoodsLedger.last_error())
++			transaction_failed = true
+ 			## Goods failed after cash — offsetting entry; keep original post (D-97d).
+-			CashLedger.post(
++			var reverse_rc: Error = CashLedger.post(
+ 				[
+ 					CashLedger.make_entry(CashLedger.ID_SINK, 0 - price),
+ 					CashLedger.make_entry(city, price),
+@@ -2573,8 +2663,20 @@ func _try_garrison_buy(port_id: String, good: StringName, acc_map: Dictionary, t
+ 				REASON_TRADE,
+ 				REQUESTER_SYS08
+ 			)
++			if _pat_17_108_enabled() and reverse_rc != OK:
++				## CashLedger.last_error: retain a failed compensating posting.
++				_append_last_error(errors, CashLedger.last_error())
+ 			q = 0
+ 		break
++	if (
++		_pat_17_108_enabled()
++		and cash_limited
++		and q <= 0
++		and not transaction_failed
++		and not quote_failed
++	):
++		## WRN-SYS08-02: city cash limits the affordable garrison purchase.
++		_append_garrison_cash_warning(errors, port_id, good)
+ 	## D-81／D-92a: discard unmet whole units; keep fractional remainder (acc % thresh).
+ 	if thresh > 0:
+ 		acc_map[port_id] = int(acc_map.get(port_id, 0)) % thresh
+@@ -2787,7 +2889,7 @@ func _charge_to_city(
+ 		CashLedger.charge_mandatory(payer, unpaid, reason, REQUESTER_SYS08)
+ 
+ 
+-func _season_city_build_queue(port_id: String) -> void:
++func _season_city_build_queue(port_id: String, errors: Array = []) -> void:
+ 	## FRM-15: start next queue items while CITY can afford; no skipping.
+ 	var steps: Array = _queue_by_port.get(port_id, [])
+ 	var pos: int = int(_queue_pos.get(port_id, 0))
+@@ -2795,6 +2897,17 @@ func _season_city_build_queue(port_id: String) -> void:
+ 	CashLedger.create_account(city, Account.Kind.CITY)
+ 	while pos < steps.size():
+ 		var step: BuildStep = steps[pos] as BuildStep
++		if _pat_17_108_enabled() and not Params.has_prm(StringName(PRM_BUILD_CASH_LI)):
++			## ERR-SYS08-09: report a missing public construction cash parameter.
++			_record_fail(
++				ERR_SYS08_09,
++				PRM_BUILD_CASH_LI,
++				null,
++				"required public construction cash PRM missing (A1)"
++			)
++			_append_last_error(errors, last_error())
++			break
++		## PRM-SYS08-BUILD_CASH_LI: read the public queue cost table.
+ 		var cash_map: Dictionary = Params.get_value(PRM_BUILD_CASH_LI)
+ 		var cost: int = int(cash_map.get("PUBLIC", 0))
+ 		# Upgrade cost if target_level > 1
+@@ -2803,11 +2916,25 @@ func _season_city_build_queue(port_id: String) -> void:
+ 		## D-113(b)／FRM-SYS08-15: cost＝0 → still start + advance queue_pos (skip cash post).
+ 		## cost<0 = PUBLIC_UPGRADE_CASH_FAIL → ERR-SYS08-09 already recorded; stop (no skip).
+ 		if cost < 0:
++			if _pat_17_108_enabled():
++				## ERR-SYS08-09: surface the failed public-upgrade parameter lookup.
++				_append_last_error(errors, last_error())
+ 			break
+ 		if CashLedger.balance(city) < cost:
++			if _pat_17_108_enabled():
++				## WRN-SYS08-01: city construction queue is waiting for cash.
++				errors.append(
++					_err(
++						WRN_SYS08_01,
++						"port_id",
++						port_id,
++						"port=%s reason=city cash insufficient for public construction cost=%d"
++						% [port_id, cost]
++					)
++				)
+ 			break
+ 		# Mark as started: advance pos (actual order_build needs free public slot — best-effort).
+-		var started: bool = _try_start_city_public(port_id, city, step, cost)
++		var started: bool = _try_start_city_public(port_id, city, step, cost, errors)
+ 		if not started:
+ 			break
+ 		pos = pos + 1
+@@ -2820,6 +2947,16 @@ func _public_upgrade_cash(port_id: String, to_level: int) -> int:
+ 	var pop: int = 0
+ 	if _population != null:
+ 		pop = _population.population(StringName(port_id))
++	if _pat_17_108_enabled() and not Params.has_prm(StringName(PRM_UPGRADE_PER_CAPITA)):
++		## ERR-SYS08-09: report a missing upgrade fee parameter.
++		_record_fail(
++			ERR_SYS08_09,
++			PRM_UPGRADE_PER_CAPITA,
++			null,
++			"required UPGRADE_PER_CAPITA PRM missing (A1)"
++		)
++		return PUBLIC_UPGRADE_CASH_FAIL
++	## PRM-SYS08-UPGRADE_PER_CAPITA: read the public upgrade fee table.
+ 	var arr: Array = Params.get_value(PRM_UPGRADE_PER_CAPITA)
+ 	var idx: int = _upgrade_level_index(to_level)
+ 	if idx < 0 or idx >= arr.size():
+@@ -2846,7 +2983,9 @@ func _recompute_r(port_id: String) -> int:
+ 	return r_max
+ 
+ 
+-func _try_start_city_public(port_id: String, city: StringName, step: BuildStep, cost: int) -> bool:
++func _try_start_city_public(
++	port_id: String, city: StringName, step: BuildStep, cost: int, errors: Array = []
++) -> bool:
+ 	## WP-65／A8／FRM-SYS08-15 D-81／D-111(b): L1 → same path as order_build；
+ 	## def from loaded buildings only（不得 invent BuildingDef）.
+ 	var type_id: String = step.cb_id
+@@ -2856,19 +2995,35 @@ func _try_start_city_public(port_id: String, city: StringName, step: BuildStep,
+ 			_record_fail(
+ 				ERR_SYS08_11, "type", type_id, "BuildingDef missing for city queue (FRM-SYS08-15)"
+ 			)
++			if _pat_17_108_enabled():
++				_append_last_error(errors, last_error())
+ 			return false
+ 		var cash_map: Dictionary = Params.get_value(PRM_BUILD_CASH_LI)
+ 		if not cash_map.has("PUBLIC"):
++			## ERR-SYS08-09: public build cash entry is required by the city queue.
+ 			_record_fail(
+ 				ERR_SYS08_09, PRM_BUILD_CASH_LI, "PUBLIC", "BUILD_CASH_LI PUBLIC missing (A11)"
+ 			)
++			if _pat_17_108_enabled():
++				_append_last_error(errors, last_error())
+ 			return false
+ 		var slot_id: StringName = _find_public_slot(port_id)
+ 		if slot_id == &"":
+-			## D-113(c): no empty public slot → ERR-SYS08-01; stop; do not skip.
+-			_record_fail(
+-				ERR_SYS08_01, "public", type_id, "no public slot for city queue new-build (D-113c)"
+-			)
++			if _pat_17_108_enabled():
++				## WRN-SYS08-01: no free public construction slot is available.
++				errors.append(
++					_err(
++						WRN_SYS08_01,
++						"port_id",
++						port_id,
++						"port=%s reason=no empty public slot for %s" % [port_id, type_id]
++					)
++				)
++			else:
++				## D-113(c): baseline behavior records ERR-SYS08-01 when no slot exists.
++				_record_fail(
++					ERR_SYS08_01, "public", type_id, "no public slot for city queue new-build (D-113c)"
++				)
+ 			return false
+ 		var bid: StringName = order_build(city, slot_id, StringName(type_id))
+ 		if bid == &"":
+@@ -2991,16 +3146,36 @@ func _civil_slot_counts_built(slot: Slot) -> bool:
+ 	return true
+ 
+ 
+-func _season_city_auto_housing(port_id: String) -> void:
++func _season_city_auto_housing(port_id: String, errors: Array = []) -> void:
+ 	## FRM-SYS08-24／WP-68：after zone open；switch off → no-op.
+ 	if not _city_housing_on:
+ 		return
+-	if not Params.has_prm(PRM_CITY_HOUSING_RESERVE_MULT):
+-		return
+-	if not Params.has_prm(PRM_CITY_HOUSING_MAX_PER_SEASON):
+-		return
+-	if not Params.has_prm(PRM_HOUSE_CAPACITY):
+-		return
++	if _pat_17_108_enabled():
++		## PRM-SYS08-CITY_HOUSING_RESERVE_MULT／CITY_HOUSING_MAX_PER_SEASON
++		## and PRM-SYS07-HOUSE_CAPACITY: validate all housing parameters before reads.
++		var missing_params: Array = []
++		for prm_v in [
++			PRM_CITY_HOUSING_RESERVE_MULT,
++			PRM_CITY_HOUSING_MAX_PER_SEASON,
++			PRM_HOUSE_CAPACITY,
++		]:
++			var prm: String = String(prm_v)
++			if not Params.has_prm(StringName(prm)):
++				missing_params.append(prm)
++		for missing_v in missing_params:
++			var missing_prm: String = String(missing_v)
++			## ERR-SYS08-09: report every missing city-housing parameter.
++			_record_fail(ERR_SYS08_09, missing_prm, null, "required city auto-housing PRM missing (A1)")
++			_append_last_error(errors, last_error())
++		if not missing_params.is_empty():
++			return
++	else:
++		if not Params.has_prm(PRM_CITY_HOUSING_RESERVE_MULT):
++			return
++		if not Params.has_prm(PRM_CITY_HOUSING_MAX_PER_SEASON):
++			return
++		if not Params.has_prm(PRM_HOUSE_CAPACITY):
++			return
+ 	var house_cap: int = Params.get_int(PRM_HOUSE_CAPACITY)
+ 	var max_n: int = Params.get_int(PRM_CITY_HOUSING_MAX_PER_SEASON)
+ 	if max_n <= 0:
+@@ -3025,11 +3200,25 @@ func _season_city_auto_housing(port_id: String) -> void:
+ 	if free_beds > 0:
+ 		return
+ 	if not _building_defs.has(TYPE_RESIDENCE):
++		## ERR-SYS08-11: city auto-housing requires the residence definition.
+ 		_record_fail(ERR_SYS08_11, "type", TYPE_RESIDENCE, "RB-01 missing for city auto housing")
++		if _pat_17_108_enabled():
++			_append_last_error(errors, last_error())
+ 		return
++	if _pat_17_108_enabled() and not Params.has_prm(StringName(PRM_BUILD_CASH_LI)):
++		## ERR-SYS08-09: report a missing residence construction cash parameter.
++		_record_fail(
++			ERR_SYS08_09, PRM_BUILD_CASH_LI, null, "required residence construction cash PRM missing (A1)"
++		)
++		_append_last_error(errors, last_error())
++		return
++	## PRM-SYS08-BUILD_CASH_LI: read the residence construction cash table.
+ 	var cash_map: Dictionary = Params.get_value(PRM_BUILD_CASH_LI)
+ 	if not cash_map.has("RESIDENCE"):
++		## ERR-SYS08-09: report a missing residence cash entry.
+ 		_record_fail(ERR_SYS08_09, PRM_BUILD_CASH_LI, "RESIDENCE", "BUILD_CASH_LI RESIDENCE missing")
++		if _pat_17_108_enabled():
++			_append_last_error(errors, last_error())
+ 		return
+ 	var build_cash: int = int(cash_map["RESIDENCE"])
+ 	var reserve_mult: int = Params.get_int(PRM_CITY_HOUSING_RESERVE_MULT)
+@@ -3040,10 +3229,31 @@ func _season_city_auto_housing(port_id: String) -> void:
+ 	while built_n < max_n:
+ 		## ③: balance ≥ reserve × build cash.
+ 		if CashLedger.balance(city) < need_bal:
++			if _pat_17_108_enabled():
++				## WRN-SYS08-01: city housing is waiting for its reserve cash.
++				errors.append(
++					_err(
++						WRN_SYS08_01,
++						"port_id",
++						port_id,
++						"port=%s reason=city cash below housing reserve requirement=%d"
++						% [port_id, need_bal]
++					)
++				)
+ 			break
+ 		## ⑤: outermost unowned／city empty civil slot.
+ 		var slot_id: StringName = _find_city_housing_slot(port_id)
+ 		if slot_id == &"":
++			if _pat_17_108_enabled():
++				## WRN-SYS08-01: no free open civil land is available for housing.
++				errors.append(
++					_err(
++						WRN_SYS08_01,
++						"port_id",
++						port_id,
++						"port=%s reason=no available open civil slot for city housing" % port_id
++					)
++				)
+ 			break
+ 		var slot: Slot = _slot(slot_id)
+ 		if slot == null:
+@@ -3396,6 +3606,26 @@ func _clear_last_error() -> void:
+ 	_last_errors = []
+ 
+ 
++func _pat_17_108_enabled() -> bool:
++	return OS.get_environment("PAT_17_108") == "1"
++
++
++func _append_last_error(errors: Array, error: Dictionary) -> void:
++	if not error.is_empty():
++		errors.append(error.duplicate(true))
++
++
++func _append_garrison_cash_warning(errors: Array, port_id: String, good: StringName) -> void:
++	errors.append(
++		_err(
++			WRN_SYS08_02,
++			"good_id",
++			good,
++			"port=%s good=%s reason=city cash insufficient" % [port_id, String(good)]
++		)
++	)
++
++
+ func _fail(code: StringName, field: String, value: Variant, message: String) -> int:
+ 	_record_fail(code, field, value, message)
+ 	return 0
+diff --git a/autoload/ship_registry.gd b/autoload/ship_registry.gd
+index 3ad2d79..32c8d5f 100644
+--- a/autoload/ship_registry.gd
++++ b/autoload/ship_registry.gd
+@@ -584,6 +584,10 @@ func cutoff_step(_season_index: int) -> Array:
+ 				due_w = ceili(AmountQuantize.quantize_amount(float(s.acc_wage) / float(days_pw)))
+ 			if due_w > 0:
+ 				CashLedger.charge_mandatory(s.owner, due_w, REASON_CREW_WAGE, REQUESTER)
++				if _pat_17_108_enabled():
++					var wage_error: Dictionary = CashLedger.last_error()
++					if not wage_error.is_empty():
++						errors.append(wage_error)
+ 			s.acc_wage = 0
+ 		var days_held: int = Clock.day - s.held_from_day + 1
+ 		if days_held < 0:
+@@ -606,6 +610,10 @@ func cutoff_step(_season_index: int) -> Array:
+ 			)
+ 		if due_r > 0:
+ 			CashLedger.charge_mandatory(s.owner, due_r, REASON_SHIP_REPAIR, REQUESTER)
++			if _pat_17_108_enabled():
++				var repair_error: Dictionary = CashLedger.last_error()
++				if not repair_error.is_empty():
++					errors.append(repair_error)
+ 		s.held_from_day = Clock.day + 1
+ 	return errors
+ 
+@@ -846,6 +854,10 @@ func _clear_last() -> void:
+ 	_last_error = {}
+ 
+ 
++func _pat_17_108_enabled() -> bool:
++	return OS.get_environment("PAT_17_108") == "1"
++
++
+ func _record(code: StringName, field: String, value: Variant, message: String) -> void:
+ 	_last_error = ErrorInfoUtil.make_validation(code, SYS_ID, SCRIPT_PATH, field, value, message)
+ 	push_error("ShipRegistry: %s" % str(_last_error))
+diff --git a/core/demand_model.gd b/core/demand_model.gd
+index e5124dc..2c9b414 100644
+--- a/core/demand_model.gd
++++ b/core/demand_model.gd
+@@ -416,6 +416,30 @@ func _load_tables(demand_dir: String) -> Array:
+ 	errors.append_array(_parse_rates_from_tres(rate_res))
+ 	errors.append_array(_parse_weights_from_tres(weight_res))
+ 	errors.append_array(_parse_subst_from_tres(subst_res))
++	if OS.get_environment("PAT_17_108") == "1" and GoodCatalog.is_loaded():
++		errors.append_array(_validate_catalog_coverage(rate_res, weight_res))
++	return errors
++
++
++func _validate_catalog_coverage(rate_resources: Array, weight_resources: Array) -> Array:
++	## TD-03／ERR-SYS06-01／ERR-SYS06-02: each catalog good needs exactly one row.
++	var rates: Dictionary = {}
++	var weights: Dictionary = {}
++	for item in rate_resources:
++		if item is DemandRate:
++			var good_id: String = String((item as DemandRate).good_id)
++			rates[good_id] = rates.get(good_id, 0) + 1
++	for item in weight_resources:
++		if item is SatisfactionWeight:
++			var good_id: String = String((item as SatisfactionWeight).good_id)
++			weights[good_id] = weights.get(good_id, 0) + 1
++	var errors: Array = []
++	for id_v in GoodCatalog.all_ids():
++		var id: String = String(id_v)
++		if rates.get(id, 0) != 1:
++			errors.append(_err(ERR_SYS06_01, "rate_cj.good_id", id, "catalog good requires exactly one rate row"))
++		if weights.get(id, 0) != 1:
++			errors.append(_err(ERR_SYS06_02, "sat_weight_pct.good_id", id, "catalog good requires exactly one weight row"))
+ 	return errors
+ 
+ 
+diff --git a/reports/17-108/c-arms.md b/reports/17-108/c-arms.md
+new file mode 100644
+index 0000000..820fe91
+--- /dev/null
++++ b/reports/17-108/c-arms.md
+@@ -0,0 +1,9 @@
++# 17-108 線 C：武器診斷
++
++【執行】診斷分支以基底 `a94f02f7711404e6091dc7ed3dc7e9d9a03b7f65` 建立；不開 PR、不合併。
++
++【執行】[診斷 CI](https://github.com/wayung0217/Project-Patrician/actions/runs/46802121808) 在 G1 結果前已啟動，設定 Za_G0_A0、seed 1、2610 日；執行尚未完成。
++
++【實測】歷史 [720 日 CI](https://github.com/wayung0217/Project-Patrician/actions/runs/45971759650) 的 seed 1 工作約 234.5 分鐘；據此 2700 日可能超過工單的 345 分鐘門檻，故依工單改用 2610 日。
++
++【未驗證】各季兵員、應購累積、實際買入、市場庫存、報價、城市現金、略過原因及首次歸零季尚無完整結果。`c-arms.csv` 尚未產出，不以空表冒充結果。
+diff --git a/reports/17-108/cmp.txt b/reports/17-108/cmp.txt
+new file mode 100644
+index 0000000..1560d18
+--- /dev/null
++++ b/reports/17-108/cmp.txt
+@@ -0,0 +1,3 @@
++17-108 G2 比對：未執行。
++G1 已失敗，依工單停止，不執行兩邊 360 日局。
++四檔 SHA-256、排除 elapsed_ms 的 summary 比較及 day_warnings.csv 全文：未產生，未驗證。
+diff --git a/reports/17-108/gate.txt b/reports/17-108/gate.txt
+new file mode 100644
+index 0000000..19266a5
+--- /dev/null
++++ b/reports/17-108/gate.txt
+@@ -0,0 +1,19 @@
++17-108 閘門證據（執行／實測）
++基底：a94f02f7711404e6091dc7ed3dc7e9d9a03b7f65
++PR #115 合併 SHA 與基底相同；git merge-base --is-ancestor 回傳 0。
++基底 CI：https://github.com/wayung0217/Project-Patrician/actions/runs/46800522764
++基底 unit／property：TOTAL_PASSING=669。
++整合提交：d716b5bf6c3668f66c90646d9db8e6aa1a022ec7
++
++G1：失敗。
++CI：https://github.com/wayung0217/Project-Patrician/actions/runs/46804631264
++gut-unit (0) 與 gut-unit (3) 失敗；gut-unit-gate skipped。
++四個分片日誌顯示 682 個測試，其中 674 通過、8 失敗；期望 682 全部通過。
++失敗之一：ERR-SYS08-09，ZONE_POP_MIN actual 2 expected 4；同樣問題見 ZONE_OPEN_COST_LI。
++失敗名稱：test_17_108_day_errors_hook_aborts_on_missing_code、TST-SYS23-12、13、14、15、17、19、20。
++REMOVED_NAMES：閘門跳過，未產生；未驗證。
++CI 的 golden jobs 在 workflow_dispatch 跳過；不視為通過。
++
++G2：未執行。依 G1 失敗停止，沒有四檔雜湊或警告 CSV。
++G3：未完成。先前並行啟動的診斷仍在執行：
++https://github.com/wayung0217/Project-Patrician/actions/runs/46802121808
+diff --git a/reports/17-108/report.md b/reports/17-108/report.md
+new file mode 100644
+index 0000000..ced5024
+--- /dev/null
++++ b/reports/17-108/report.md
+@@ -0,0 +1,53 @@
++# 17-108 技術債第二批
++
++## 1. 白話摘要
++
++【未驗證】港口欠貨與城市現金不足的提示已修改，仍未確認完整結果。
++【實測】部分情況在開局時中止，其他情況尚未完成確認。
++【未驗證】港口武器的逐季變化仍在計算。
++
++## 2. 數字
++
++| 項目 | 預期 | 實際 | 差異 |
++|---|---:|---:|---:|
++| 【實測】基底測試通過數 | 669 | 669 | 0 |
++| 【實測】整合測試通過數 | 682 | 674 | -8 |
++| 【實測】整合測試失敗數 | 0 | 8 | +8 |
++| 【未驗證】360 日輸出一致檔數 | 4 | 未執行 | 未知 |
++
++## 3. 閘門
++
++- 【實測】G1 **失敗**：[CI 46804631264](https://github.com/wayung0217/Project-Patrician/actions/runs/46804631264) 的 `gut-unit (0)`、`gut-unit (3)` 失敗；測試分片顯示 674 通過、8 失敗。`gut-unit-gate` 跳過，REMOVED_NAMES 未產生。
++- 【未驗證】G2 **未執行**：依 G1 失敗停止；四檔雜湊與警告 CSV 未產生。
++- 【未驗證】G3 **未完成**：[線 C 診斷](https://github.com/wayung0217/Project-Patrician/actions/runs/46802121808) 尚在執行。
++
++## 4. 變更
++
++【實測】基底 `a94f02f7711404e6091dc7ed3dc7e9d9a03b7f65` 包含 #115 合併；整合提交 `d716b5bf6c3668f66c90646d9db8e6aa1a022ec7`。完整差異見 `diff.txt`，不含該檔自身。
++
++- 【未驗證】`autoload/building_economy.gd`：加入指定城建、營房及施工錯誤處理與區域陣列檢查。
++- 【未驗證】`autoload/ship_registry.gd`：將季末扣款的非空錯誤加入日清單。
++- 【未驗證】`core/demand_model.gd`：檢查貨品需求與滿意權重列的覆蓋。
++- 【未驗證】`sim/sim_engine.gd`、`sim/csv_out.gd`、`sim/sim_runner.gd`：加入分級、警告計數與輸出。
++- 【未驗證】`tests/unit/test_sys23_wp26_b.gd`：改寫舊斷言並新增測試。
++- 【實測】`tests/unit/test_sys23_wp28_t.gd` 與其 `.gd.uid`：新增獨立測試並提交 Godot 產生的 UID；部分測試失敗。
++- 【執行】`gate.txt`、`cmp.txt`、`silent-left.txt`、`tests.txt`、`c-arms.md`：記錄門檻、未執行比對、靜默分支、測試處置及診斷狀態。
++- 【執行】`STATUS.md`：區分已驗證與未完成事項。
++
++## 5. 全知性自檢
++
++【靜態核對】本次未變更散商決策點；新增邏輯為城建、營房、船隊及模擬錯誤處理，沒有新增散商讀取資料，因此無新增 (a)／(b)／(c) 決策。
++
++## 6. 驗證範圍
++
++【實測】G1 基底 669；整合日誌合計 682 個測試、674 通過、8 失敗。基底 CI 全綠，整合 CI 未通過。
++【未驗證】旗標 `PAT_17_108` 關閉時的輸出雜湊一致性，以及啟用時的完整行為均未完成驗證。
++【執行】線 T 依使用者授權讀取基底與測試介面，未讀 A、B 新修改。
++
++## 7. 失敗與待釐清
++
++【實測】G1 測試使用的 demo 區域參數兩個陣列長度為 2，而現有地圖檢查預期 4；多個測試在目標日執行前因此中止。
++【未驗證】B3 目前無法區分資源中缺少的階級值與明確的 0。
++【未驗證】B4 局內非整數仍可由 `SimJsonInt.as_int` 回傳 0，錯誤傳播未完成。
++【執行】A5 的工單文字與實際支付金額回傳型別衝突；使用者裁定檢查非空 `last_error`。基底函式開頭清空舊錯誤，實付 0 的正常欠款路徑不殘留前次錯誤。
++【未驗證】診斷數據與首次武器消耗歸零季尚未取得；無 `c-arms.csv`。PR 尚未開啟，未合併。
+diff --git a/reports/17-108/silent-left.txt b/reports/17-108/silent-left.txt
+new file mode 100644
+index 0000000..e91bb32
+--- /dev/null
++++ b/reports/17-108/silent-left.txt
+@@ -0,0 +1,25 @@
++17-108 A8 靜態盤點；以下為未實作的分類建議，未驗證執行結果。
++甲＝錯誤，乙＝警告；A2 明定待料不記錯。
++
++檔案 | 函式 | 條件 | 建議
++autoload/building_economy.gd | _step_produce | 活躍工坊找不到建築定義而略過 | 甲
++autoload/building_economy.gd | _produce_workshop | 產出貨品 ID 為空而返回 | 甲
++autoload/building_economy.gd | _acquire_materials_into | 購料報價失敗而未記錄 | 甲
++autoload/building_economy.gd | _acquire_materials_into | 原料缺貨或現金不足，材料仍未齊 | 乙；A2 指定目前不記錯
++autoload/building_economy.gd | _opening_staff_port | 人口模型未載入或建築定義缺失 | 甲
++autoload/building_economy.gd | _weekly_income_estimate | 工坊定義缺失而回傳 0 | 甲
++autoload/building_economy.gd | _try_garrison_buy | 報價失敗而停止採購 | 甲
++autoload/building_economy.gd | _season_city_build_queue／_find_city_public_upgrade_target | 找不到升級目標而停在隊列 | 甲
++autoload/building_economy.gd | _season_city_build_queue／_try_start_city_public | 建造或升級訂單失敗未加入日清單 | 甲
++autoload/building_economy.gd | _season_zone_open | 區域索引越界 | 甲；旗標開啟時 A7 預計在啟動攔截
++autoload/building_economy.gd | _season_zone_open | 建成率未達或城市現金不足而等待 | 乙
++autoload/building_economy.gd | _season_zone_open | 分錄失敗或付款後沒有開出槽位 | 甲
++autoload/building_economy.gd | _zone_built_ratio_ok | ZONE_USED_MIN_PPM 缺失便略過建成率門檻 | 乙
++autoload/building_economy.gd | _season_city_auto_housing | 住宅上限不正或人口模型未載入 | 甲
++autoload/building_economy.gd | _season_city_auto_housing | 未達住宅需求或仍有空床而不建 | 乙
++autoload/building_economy.gd | _season_city_auto_housing | 選出的槽位不存在、土地持有人不符或建造失敗 | 甲
++autoload/building_economy.gd | _season_wages | 強制扣款失敗未列日清單 | 甲
++autoload/building_economy.gd | _season_rents | 分錄失敗後仍清除租金累加值 | 甲
++autoload/building_economy.gd | _charge_to_city | 分錄或強制扣款失敗未列日清單 | 甲
++autoload/building_economy.gd | _season_levy | 分錄失敗後仍記錄徵稅支出 | 甲
++autoload/ship_registry.gd | cutoff_step | 船隊強制扣款失敗 | A5 已處理；未經 CI 驗證
+diff --git a/reports/17-108/tests.txt b/reports/17-108/tests.txt
+new file mode 100644
+index 0000000..cfddf64
+--- /dev/null
++++ b/reports/17-108/tests.txt
+@@ -0,0 +1,10 @@
++17-108 舊測試處置表及新增測試；執行結果以 G1 CI 為準。
++
++舊測試名稱 | 處置
++test_WP26_json_int_rejects_non_integral | 保留名稱；原本期待非整數回傳 0 的斷言改為局前非整數中止檢查。局內錯誤傳播仍未完成，不能視為 B4 通過。
++test_WP58_A34_write_failure_reports_ok_false | 保留名稱；旗標啟用時增加 day_warnings 寫入失敗的錯誤數預期。
++
++新增 TST-SYS23-12 至 TST-SYS23-20 共 9 個函式；另有 4 個測試函式。
++G1 基底測試數：669；期望整合測試數：682（669＋13）。
++CI 日誌：682 執行、674 通過、8 失敗；名稱門檻被跳過。
++REMOVED_NAMES：閘門未執行，未驗證。
+diff --git a/sim/csv_out.gd b/sim/csv_out.gd
+index 587bf96..a97d858 100644
+--- a/sim/csv_out.gd
++++ b/sim/csv_out.gd
+@@ -41,7 +41,8 @@ static func write_all(
+ 	sampler: SimSampler,
+ 	summaries: Array,
+ 	combo_rows: Array,
+-	daily_ports: Array
++	daily_ports: Array,
++	day_warnings: Array = []
+ ) -> Dictionary:
+ 	## Returns {ok, paths: PackedStringArray, failed_paths: PackedStringArray}.
+ 	var d: String = ensure_dir(scenario_id)
+@@ -86,6 +87,13 @@ static func write_all(
+ 		paths.append(trader_path)
+ 	else:
+ 		failed.append(trader_path)
++	if OS.get_environment("PAT_17_108") == "1":
++		## FRM-SYS23-12／ERR-SYS23-07: output failure is reported with the other paths.
++		var warnings_path: String = d + "day_warnings.csv"
++		if _write_day_warnings(warnings_path, day_warnings):
++			paths.append(warnings_path)
++		else:
++			failed.append(warnings_path)
+ 	return {
+ 		"ok": failed.is_empty(),
+ 		"paths": paths,
+@@ -93,6 +101,25 @@ static func write_all(
+ 	}
+ 
+ 
++static func _write_day_warnings(path: String, rows: Array) -> bool:
++	## FRM-SYS23-12: code ascending, then run_id ascending.
++	var sorted_rows: Array = rows.duplicate()
++	sorted_rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
++		var a_code: String = String(a["code"])
++		var b_code: String = String(b["code"])
++		if a_code != b_code:
++			return a_code < b_code
++		return float(a["run_id"]) < float(b["run_id"])
++	)
++	var lines := PackedStringArray(["run_id,code,count"])
++	for row_v in sorted_rows:
++		var row: Dictionary = row_v
++		lines.append("%s,%s,%s" % [
++			_fmt(row["run_id"]), _csv_escape(String(row["code"])), _fmt(row["count"])
++		])
++	return _store(path, lines)
++
++
+ static func _write_season_cells(path: String, rows: Array) -> bool:
+ 	var lines: PackedStringArray = PackedStringArray([SimSampler.HDR_SEASON_CELLS])
+ 	for r_v in rows:
+diff --git a/sim/sim_engine.gd b/sim/sim_engine.gd
+index 9249e90..ae755ff 100644
+--- a/sim/sim_engine.gd
++++ b/sim/sim_engine.gd
+@@ -30,6 +30,8 @@ var session_reset: Callable = Callable()
+ ## take_day_errors (SimLoop step 6); do not reintroduce private _day_errors writes
+ ## when a public inject path exists.
+ var _before_day: Callable = Callable()
++## Test-only FRM-SYS23-11 input: (combo_index, day) -> Array, enabled by PAT_17_108.
++var _day_errors_hook: Callable = Callable()
+ ## 17-59／17-60 W5: print-only season progress (no state change; golden identical).
+ var print_season_progress: bool = false
+ ## 17-85 B: print-only per-day progress (default off; no Time.*／sampler／ledger).
+@@ -47,6 +49,15 @@ func clear_before_day_hook() -> void:
+ 	_before_day = Callable()
+ 
+ 
++func set_day_errors_hook(hook: Callable) -> void:
++	## Inject additional entries after tick_day and before the day-error gate.
++	_day_errors_hook = hook
++
++
++func clear_day_errors_hook() -> void:
++	_day_errors_hook = Callable()
++
++
+ func run_scenario_dict(scenario: Dictionary) -> Dictionary:
+ 	## scenario must already be validated／normalized.
+ 	## Returns {ok, errors, summaries, combo_rows, sampler, out}.
+@@ -63,6 +74,7 @@ func run_scenario_dict(scenario: Dictionary) -> Dictionary:
+ 	)
+ 
+ 	var summaries: Array = []
++	var day_warnings: Array = []
+ 	## Aggregate season samples across all runs into one sampler for CSV write.
+ 	var all_sampler := SimSampler.new()
+ 	all_sampler.acc = SimTransferAcc.new()
+@@ -73,6 +85,7 @@ func run_scenario_dict(scenario: Dictionary) -> Dictionary:
+ 		if session_reset.is_valid():
+ 			session_reset.call()
+ 		var one: Dictionary = _run_one_job(scenario, job, overrides, daily_ports)
++		day_warnings.append_array(one.get("day_warnings", []))
+ 		if one.has("summary"):
+ 			summaries.append(one["summary"])
+ 		## Merge sampled rows into all_sampler for combined CSV.
+@@ -91,7 +104,7 @@ func run_scenario_dict(scenario: Dictionary) -> Dictionary:
+ 	var combo_rows: Array = SimMetrics.aggregate_combos(summaries)
+ 	var sid: String = String(scenario[SimScenarioValidator.KEY_SCENARIO_ID])
+ 	var written: Dictionary = SimCsvOut.write_all(
+-		sid, all_sampler, summaries, combo_rows, daily_ports
++		sid, all_sampler, summaries, combo_rows, daily_ports, day_warnings
+ 	)
+ 	## A34: write failure → ok false (do not claim success with incomplete CSV).
+ 	var write_ok: bool = bool(written.get("ok", false))
+@@ -117,6 +130,25 @@ func run_one_job(
+ func _run_one_job(
+ 	scenario: Dictionary, job: Dictionary, overrides: Dictionary, daily_ports: Array
+ ) -> Dictionary:
++	if _pat_17_108_enabled():
++		## ERR-SYS23-07: reject invalid direct JSON integers before boot or conversion.
++		var bad_ints: PackedStringArray = PackedStringArray()
++		for key in ["run_id", "combo_index", "seed"]:
++			var value: Variant = job.get(key)
++			if not SimJsonInt.is_json_int(value):
++				bad_ints.append("job.%s=%s" % [key, str(value)])
++		for key in [SimScenarioValidator.KEY_YEARS, SimScenarioValidator.KEY_WARMUP, "days_override"]:
++			if scenario.has(key) and not SimJsonInt.is_json_int(scenario[key]):
++				bad_ints.append("scenario.%s=%s" % [key, str(scenario[key])])
++		if not bad_ints.is_empty():
++			var abort_result: Dictionary = build_abort_summary(
++				0, 0, 0, job.get("combo", {}), "%s: non-integral %s" % [
++					ERR_SYS23_07, "; ".join(bad_ints)
++				], 0
++			)
++			for key in ["run_id", "combo_index", "seed"]:
++				abort_result[key] = job.get(key)
++			return {"summary": abort_result}
+ 	## 乙：job 可能經 JSON roundtrip（CLI 子行程）→ floori 還原整數。
+ 	var run_id: int = _job_int(job["run_id"])
+ 	var combo_index: int = _job_int(job["combo_index"])
+@@ -245,6 +277,7 @@ func _run_one_job(
+ 	## R9-65 B1／C-04／2.3-06: no Clock.day_ticked lambda for relocate.
+ 	## Daily step after SimLoop.tick_day (signals already flushed／emitted inside tick_day).
+ 	var run_state := {"aborted": false, "abort_reason": ""}
++	var warning_counts: Dictionary = {}
+ 	## FRM-SYS23-06: sample after season_cutoff is emitted (SimLoop step 6).
+ 	var on_cutoff := func(season_index: int) -> void:
+ 		sampler.sample_season(run_id, seed, season_index)
+@@ -261,6 +294,24 @@ func _run_one_job(
+ 		var day_errors: Array = SimLoop.tick_day()
+ 		if bool(run_state["aborted"]):
+ 			break
++		if _pat_17_108_enabled():
++			if _day_errors_hook.is_valid():
++				var injected: Variant = _day_errors_hook.call(combo_index, day_num)
++				if typeof(injected) == TYPE_ARRAY:
++					day_errors.append_array(injected)
++				else:
++					## ERR-SYS23-07: malformed test hook output is fatal, not silently skipped.
++					day_errors.append("day_errors_hook returned non-array: %s" % str(injected))
++			## FRM-SYS23-11／12: classify and count all entries before aborting.
++			_count_day_warnings(day_errors, warning_counts)
++			var new_fatal: Array = _fatal_day_errors(day_errors)
++			if not new_fatal.is_empty():
++				## ERR-SYS23-07: non-WRN entries abort the run.
++				run_state["aborted"] = true
++				run_state["abort_reason"] = "%s: day_errors: %s" % [
++					ERR_SYS23_07, _format_day_errors(new_fatal)
++				]
++				break
+ 		## Explicit SimEngine daily relocate step (after tick_day; R9-65 B1).
+ 		if relocate_on and not bool(run_state["aborted"]):
+ 			var rr: Dictionary = SimRelocator.run_day(f_ppm, ppm_scale, acc)
+@@ -272,7 +323,8 @@ func _run_one_job(
+ 			run_state["aborted"] = true
+ 			run_state["abort_reason"] = "%s: conservation violated" % ERR_SYS23_07
+ 			break
+-		## G／ERR-SYS23-07: any system ERR aborts this combo (WRN does not).
++		## FRM-SYS23-11／ERR-SYS23-07: enabled mode rejects every non-WRN entry;
++		## the legacy mode retains its original ERR-or-empty gate.
+ 		var fatal: Array = _fatal_day_errors(day_errors)
+ 		if not fatal.is_empty():
+ 			run_state["aborted"] = true
+@@ -318,7 +370,15 @@ func _run_one_job(
+ 		combo,
+ 		sid
+ 	)
+-	return {"summary": summary, "sampler": sampler}
++	var result := {"summary": summary, "sampler": sampler}
++	if _pat_17_108_enabled():
++		var warning_rows: Array = []
++		var warning_codes: Array = warning_counts.keys()
++		warning_codes.sort()
++		for code in warning_codes:
++			warning_rows.append({"run_id": run_id, "code": code, "count": warning_counts[code]})
++		result["day_warnings"] = warning_rows
++	return result
+ 
+ 
+ func _abort_summary(
+@@ -376,19 +436,43 @@ static func _job_int(v: Variant) -> int:
+ 
+ 
+ static func _fatal_day_errors(day_errors: Array) -> Array:
+-	## Severity gate (WP-58 A31): ERR-* aborts; empty／WRN-* continue.
++	## FRM-SYS23-11／ERR-SYS23-07: only WRN-* is nonfatal when enabled.
++	## Legacy WP-58 A31 gate is preserved when the flag is off.
+ 	var fatal: Array = []
+ 	for err_v in day_errors:
+ 		if typeof(err_v) != TYPE_DICTIONARY:
+ 			fatal.append(err_v)
+ 			continue
+ 		var err: Dictionary = err_v
+-		var code: String = String(err.get(ErrorInfoUtil.KEY_CODE, err.get("code", "")))
+-		if code.is_empty() or code.begins_with("ERR-"):
+-			fatal.append(err)
++		var code_v: Variant = err.get(ErrorInfoUtil.KEY_CODE, err.get("code", ""))
++		if _pat_17_108_enabled():
++			if (typeof(code_v) != TYPE_STRING and typeof(code_v) != TYPE_STRING_NAME) or not str(code_v).begins_with("WRN-"):
++				fatal.append(err)
++		else:
++			var code: String = String(code_v)
++			if code.is_empty() or code.begins_with("ERR-"):
++				fatal.append(err)
+ 	return fatal
+ 
+ 
++static func _pat_17_108_enabled() -> bool:
++	return OS.get_environment("PAT_17_108") == "1"
++
++
++static func _count_day_warnings(day_errors: Array, counts: Dictionary) -> void:
++	## FRM-SYS23-12: count each WRN entry, including on an aborted day.
++	for err_v in day_errors:
++		if typeof(err_v) != TYPE_DICTIONARY:
++			continue
++		var err: Dictionary = err_v
++		var code_v: Variant = err.get(ErrorInfoUtil.KEY_CODE, err.get("code", ""))
++		if typeof(code_v) != TYPE_STRING and typeof(code_v) != TYPE_STRING_NAME:
++			continue
++		var code: String = str(code_v)
++		if code.begins_with("WRN-"):
++			counts[code] = counts.get(code, 0) + 1
++
++
+ static func _format_day_errors(fatal: Array) -> String:
+ 	## Compact abort_reason payload for summary.csv (ERR-SYS23-07).
+ 	var parts: PackedStringArray = PackedStringArray()
+@@ -397,11 +481,19 @@ static func _format_day_errors(fatal: Array) -> String:
+ 			parts.append(str(err_v))
+ 			continue
+ 		var err: Dictionary = err_v
+-		var code: String = String(err.get(ErrorInfoUtil.KEY_CODE, err.get("code", "")))
++		var code_v: Variant = err.get(ErrorInfoUtil.KEY_CODE, err.get("code", ""))
++		if _pat_17_108_enabled() and typeof(code_v) != TYPE_STRING and typeof(code_v) != TYPE_STRING_NAME:
++			parts.append(str(err))
++			continue
++		var code: String = String(code_v)
+ 		var detail: Variant = err.get(ErrorInfoUtil.KEY_DETAIL, err.get("detail", {}))
+ 		var msg: String = ""
+ 		if typeof(detail) == TYPE_DICTIONARY:
+-			msg = String((detail as Dictionary).get(ErrorInfoUtil.DETAIL_MESSAGE, ""))
++			var message_v: Variant = (detail as Dictionary).get(ErrorInfoUtil.DETAIL_MESSAGE, "")
++			if _pat_17_108_enabled() and typeof(message_v) != TYPE_STRING and typeof(message_v) != TYPE_STRING_NAME:
++				msg = str(message_v)
++			else:
++				msg = String(message_v)
+ 		if msg.is_empty():
+ 			parts.append(code if not code.is_empty() else str(err))
+ 		else:
+diff --git a/sim/sim_runner.gd b/sim/sim_runner.gd
+index 6ba11b4..bb75759 100644
+--- a/sim/sim_runner.gd
++++ b/sim/sim_runner.gd
+@@ -129,6 +129,7 @@ func _run_scenario_orchestrator(
+ 	var exe: String = OS.get_executable_path()
+ 	var project_path: String = ProjectSettings.globalize_path("res://").trim_suffix("/")
+ 	var summaries: Array = []
++	var day_warnings: Array = []
+ 	var all_sampler: RefCounted = SimSampler.new()
+ 	all_sampler.set("acc", SimTransferAcc.new())
+ 	var SimJsonInt: GDScript = load(PATH_JSON_INT) as GDScript
+@@ -217,6 +218,12 @@ func _run_scenario_orchestrator(
+ 					job, result_path, exit_code, log_abs
+ 				)
+ 				summaries.append(abort_summary)
++				if OS.get_environment("PAT_17_108") == "1" and FileAccess.file_exists(result_path):
++					var failed_result: Variant = JSON.parse_string(
++						FileAccess.get_file_as_string(result_path)
++					)
++					if typeof(failed_result) == TYPE_DICTIONARY:
++						day_warnings.append_array(failed_result.get("day_warnings", []))
+ 				## Stop; do not emit partial as success (A32／M18).
+ 				var sid_abort: String = String(scenario["scenario_id"])
+ 				var written_abort: Dictionary = SimCsvOut.write_all(
+@@ -224,7 +231,8 @@ func _run_scenario_orchestrator(
+ 					all_sampler,
+ 					summaries,
+ 					SimMetrics.aggregate_combos(summaries),
+-					scenario["daily_detail_ports"]
++					scenario["daily_detail_ports"],
++					day_warnings
+ 				)
+ 				## A34: report output failures without hiding the child failure.
+ 				if not bool(written_abort["ok"]):
+@@ -247,6 +255,8 @@ func _run_scenario_orchestrator(
+ 			push_error("sim_runner: job run_id=%s bad result JSON" % str(job["run_id"]))
+ 			return 1
+ 		var res: Dictionary = res_v
++		if OS.get_environment("PAT_17_108") == "1":
++			day_warnings.append_array(res.get("day_warnings", []))
+ 		if res.has("summary"):
+ 			summaries.append(res["summary"])
+ 		if res.has("season_cells"):
+@@ -267,12 +277,24 @@ func _run_scenario_orchestrator(
+ 				(daily[pid] as Array).append_array(dr[pid])
+ 			all_sampler.set("daily_rows", daily)
+ 		if inline_mode and exit_code != 0:
++			if OS.get_environment("PAT_17_108") == "1":
++				## FRM-SYS23-12／ERR-SYS23-07: retain warnings for an aborted inline run.
++				var sid_abort_inline: String = String(scenario["scenario_id"])
++				var inline_written: Dictionary = SimCsvOut.write_all(
++					sid_abort_inline, all_sampler, summaries,
++					SimMetrics.aggregate_combos(summaries), scenario["daily_detail_ports"],
++					day_warnings
++				)
++				if not bool(inline_written["ok"]):
++					push_error("sim_runner: write_all failed paths=%s" % str(inline_written["failed_paths"]))
++				if not out_dir.is_empty() and not _copy_outputs(sid_abort_inline, out_dir):
++					push_error("sim_runner: --out-dir copy failed dest=%s" % out_dir)
+ 			return exit_code if exit_code != 0 else 1
+ 
+ 	var combo_rows: Array = SimMetrics.aggregate_combos(summaries)
+ 	var sid: String = String(scenario["scenario_id"])
+ 	var written: Dictionary = SimCsvOut.write_all(
+-		sid, all_sampler, summaries, combo_rows, scenario["daily_detail_ports"]
++		sid, all_sampler, summaries, combo_rows, scenario["daily_detail_ports"], day_warnings
+ 	)
+ 	## A34: CSV write failure → non-zero exit.
+ 	if not bool(written.get("ok", false)):
+@@ -394,6 +416,8 @@ func _run_job_file(
+ 		"obs_ext_rows": [],
+ 		"trader_summary_rows": [],
+ 	}
++	if OS.get_environment("PAT_17_108") == "1":
++		out["day_warnings"] = one.get("day_warnings", [])
+ 	if one.has("sampler"):
+ 		var sm: RefCounted = one["sampler"]
+ 		out["season_cells"] = sm.get("season_cells")
+diff --git a/tests/unit/test_sys23_wp26_b.gd b/tests/unit/test_sys23_wp26_b.gd
+index 84d9c2c..4c72330 100644
+--- a/tests/unit/test_sys23_wp26_b.gd
++++ b/tests/unit/test_sys23_wp26_b.gd
+@@ -69,8 +69,8 @@ func test_WP58_A34_write_failure_reports_ok_false() -> void:
+ 	print("WP58_A34 write_all=%s" % str(written))
+ 	assert_false(bool(written.get("ok", true)), "A34: ok must be false on write failure")
+ 	assert_gt((written.get("failed_paths", PackedStringArray()) as PackedStringArray).size(), 0)
+-	## Six CSV writers each push_error once (season_cells/ports/summary/combos/obs_ext＋trader_summary D-110d).
+-	assert_push_error_count(6)
++	## FRM-SYS23-12 adds one writer when PAT_17_108 is enabled.
++	assert_push_error_count(7 if OS.get_environment("PAT_17_108") == "1" else 6)
+ 	## Cleanup blocker file.
+ 	DirAccess.remove_absolute(abs_blocked)
+ 
+@@ -503,25 +503,112 @@ func test_WP26_layer1_two_years_headers_and_counts() -> void:
+ 
+ 
+ func test_WP26_json_int_rejects_non_integral() -> void:
+-	## C-06：非整數 float 不得被 floori 靜默吞；SimJsonInt 報錯並回 0。
++	## ERR-SYS23-07: engine preflight must abort on a non-integral job field.
+ 	assert_true(SimJsonInt.is_json_int(3))
+ 	assert_true(SimJsonInt.is_json_int(3.0))
+ 	assert_false(SimJsonInt.is_json_int(3.7))
+ 	assert_eq(SimJsonInt.as_int(3.0, "ok_float"), 3)
+-	assert_eq(SimJsonInt.as_int(3.7, "bad_float"), 0)
+-	assert_push_error("non-integral rejected for bad_float")
++	var old_flag: String = OS.get_environment("PAT_17_108")
++	OS.set_environment("PAT_17_108", "1")
++	var one: Dictionary = SimEngine.new().run_one_job(
++		{"years": 1, "warmup_years": 0},
++		{"run_id": 1, "combo_index": 0, "seed": 3.7, "combo": {}}, {}, []
++	)
++	var summary: Dictionary = one["summary"]
++	assert_eq(summary["aborted"], 1)
++	assert_true("ERR-SYS23-07" in String(summary["abort_reason"]))
++	assert_true("job.seed=3.7" in String(summary["abort_reason"]))
++	OS.set_environment("PAT_17_108", old_flag)
+ 	## grid_expand skips non-integral seeds (no silent floori).
+ 	var jobs: Array = SimGridExpand.expand({}, [1.5])
+ 	assert_eq(jobs.size(), 0)
+ 	assert_push_error("non-integral seed rejected")
+-	## transfer_acc produced／consumed 走 as_int。
+-	var acc := SimTransferAcc.new()
+-	acc._produced["PT-01|GD-001"] = 2.3
+-	assert_eq(acc.produced("PT-01", "GD-001"), 0)
+-	assert_push_error("non-integral rejected for produced")
+ 	print("WP26_json_int_rejects_non_integral ok")
+ 
+ 
++func test_17_108_day_error_classification_and_counts() -> void:
++	var old_flag: String = OS.get_environment("PAT_17_108")
++	OS.set_environment("PAT_17_108", "1")
++	var entries: Array = [
++		{"code": "WRN-TRADE-OBSERVER-FAIL"}, {"code": "WRN-SYS02-01"},
++		{"code": "WRN-TRADE-OBSERVER-FAIL"},
++		{"code": "ERR-TEST"}, {"code": "OTHER"}, {}, "malformed", {"code": null},
++	]
++	var fatal: Array = SimEngine._fatal_day_errors(entries)
++	assert_eq(fatal.size(), 5)
++	var counts: Dictionary = {}
++	SimEngine._count_day_warnings(entries, counts)
++	assert_eq(counts, {"WRN-SYS02-01": 1, "WRN-TRADE-OBSERVER-FAIL": 2})
++	OS.set_environment("PAT_17_108", "")
++	assert_eq(SimEngine._fatal_day_errors([{"code": "OTHER"}]).size(), 0)
++	OS.set_environment("PAT_17_108", old_flag)
++
++
++func test_17_108_day_errors_hook_aborts_on_missing_code() -> void:
++	var old_flag: String = OS.get_environment("PAT_17_108")
++	OS.set_environment("PAT_17_108", "1")
++	var scenario: Dictionary = _fast_scenario("sys23_17_108_day_hook")
++	scenario["seeds"] = [1]
++	scenario["days_override"] = 1
++	var engine := _make_engine()
++	engine.demand_tables_path = DemandModel.TABLES_PATH
++	engine.session_reset = _session_reset
++	var calls: Array = []
++	engine.set_day_errors_hook(func(combo_index: int, day: int) -> Array:
++		calls.append([combo_index, day])
++		return [{"message": "missing code"}]
++	)
++	var result: Dictionary = engine.run_scenario_dict(scenario)
++	engine.clear_day_errors_hook()
++	OS.set_environment("PAT_17_108", old_flag)
++	assert_true(result["ok"], str(result.get("errors", [])))
++	assert_eq(calls, [[0, 1]])
++	var summaries: Array = result["summaries"]
++	assert_eq(summaries.size(), 1)
++	var summary: Dictionary = summaries[0]
++	assert_eq(summary["aborted"], 1)
++	assert_true("ERR-SYS23-07" in String(summary["abort_reason"]))
++	assert_true("missing code" in String(summary["abort_reason"]))
++
++
++func test_17_108_warning_csv_order_and_empty() -> void:
++	var path := "user://test_17_108_day_warnings.csv"
++	assert_true(SimCsvOut._write_day_warnings(path, [
++		{"run_id": 2, "code": "WRN-TRADE-OBSERVER-FAIL", "count": 1},
++		{"run_id": 2, "code": "WRN-SYS02-01", "count": 2},
++		{"run_id": 1, "code": "WRN-SYS02-01", "count": 1},
++	]))
++	assert_eq(
++		FileAccess.get_file_as_string(path),
++		"run_id,code,count\n1,WRN-SYS02-01,1\n2,WRN-SYS02-01,2\n2,WRN-TRADE-OBSERVER-FAIL,1\n"
++	)
++	assert_true(SimCsvOut._write_day_warnings(path, []))
++	assert_eq(FileAccess.get_file_as_string(path), "run_id,code,count\n")
++	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
++
++
++func test_17_108_catalog_row_coverage() -> void:
++	assert_eq(Params.load_and_validate(ParamsFixtures.path_demo()).size(), 0)
++	_build_goods(GOODS_ROOT + "base/")
++	assert_eq(GoodCatalog.load_and_validate(GOODS_ROOT + "base/").size(), 0)
++	var rates: Array = []
++	var weights: Array = []
++	for id in GoodCatalog.all_ids():
++		var rate := DemandRate.new()
++		rate.good_id = id
++		rates.append(rate)
++		var weight := SatisfactionWeight.new()
++		weight.good_id = id
++		weights.append(weight)
++	assert_eq(DemandModel._validate_catalog_coverage(rates, weights).size(), 0)
++	rates.append(rates[0])
++	weights.remove_at(0)
++	var errors: Array = DemandModel._validate_catalog_coverage(rates, weights)
++	assert_eq(errors.size(), 2)
++	assert_eq(String(errors[0]["code"]), "ERR-SYS06-01")
++	assert_eq(String(errors[1]["code"]), "ERR-SYS06-02")
++
++
+ func test_WP26_empty_sample_mets_blank_not_zero() -> void:
+ 	## D-52c／9.8：無評估樣本時 MET-01..05b／OBS-02 必須空白，不得寫 0。
+ 	var empty := SimSampler.new()
+diff --git a/tests/unit/test_sys23_wp28_t.gd b/tests/unit/test_sys23_wp28_t.gd
+new file mode 100644
+index 0000000..0e8594c
+--- /dev/null
++++ b/tests/unit/test_sys23_wp28_t.gd
+@@ -0,0 +1,521 @@
++extends GutTest
++## D-155 ③／TST-SYS23-12..20: independent SYS-23 warning and abort tests.
++
++
++const DEMAND_CSV_OK := "res://tests/fixtures/demand/ok/"
++const DEMAND_ROOT := "user://pat_17_108_tst18/demand/"
++const CsvImport := preload("res://tools/csv_import.gd")
++const WARNING_BUILDING_ID := &"TST-WARNING-BARRACKS"
++const MISSING_BUILDING_ID := "CB-MISSING-TST-SYS23-15"
++## D-155 ③ fixture values: one invalid day count, a level-two barracks, and day two cleanup.
++const NON_INTEGRAL_DAY_COUNT := 3.7
++const TEST_BARRACKS_LEVEL := 2
++const SECOND_SIM_DAY := 2
++const WARNING_CSV_LINE_COUNT := 2
++const FORMAL_MAX_ZONE_ID := 5
++## A7: formal zone parameter arrays contain max zone id minus one entries.
++const FORMAL_ZONE_PARAM_LENGTH := FORMAL_MAX_ZONE_ID - 1
++
++var _previous_pat_flag: String
++var _had_previous_pat_flag := false
++var _warning_port := ""
++var _warning_stock_at_trigger := 0
++var _warning_stock_recorded := false
++var _tst17_cash_listener: Callable
++
++
++func before_each() -> void:
++	_had_previous_pat_flag = OS.has_environment("PAT_17_108")
++	_previous_pat_flag = OS.get_environment("PAT_17_108")
++	OS.set_environment("PAT_17_108", "1")
++	_reset_sim_state()
++
++
++func after_each() -> void:
++	if _tst17_cash_listener.is_valid() and CashLedger.cash_changed.is_connected(_tst17_cash_listener):
++		CashLedger.cash_changed.disconnect(_tst17_cash_listener)
++	_tst17_cash_listener = Callable()
++	_reset_sim_state()
++	if _had_previous_pat_flag:
++		OS.set_environment("PAT_17_108", _previous_pat_flag)
++	else:
++		OS.unset_environment("PAT_17_108")
++	for scenario_id in [
++		"sys23_tst12_warn",
++		"sys23_tst13_missing_code",
++		"sys23_tst13_control",
++		"sys23_tst14_garrison",
++		"sys23_tst15_city_build",
++		"sys23_tst16_fleet_debit",
++		"sys23_tst17_garrison_rollback",
++		"sys23_tst19_zone_pop_min",
++		"sys23_tst19_zone_open_cost",
++	]:
++		_wipe_dir(SimCsvOut.out_dir(scenario_id))
++	_wipe_dir(DEMAND_ROOT)
++
++
++func test_TST_SYS23_12_one_warning_is_nonfatal_and_counted() -> void:
++	var run: Dictionary = _run_garrison_warning("sys23_tst12_warn")
++	assert_true(bool(run["result"]["ok"]))
++	var summaries: Array = run["result"]["summaries"]
++	assert_eq(summaries.size(), 1)
++	assert_eq(int((summaries[0] as Dictionary)["aborted"]), 0)
++	var warning_csv: String = String(run["warning_csv"])
++	var lines: PackedStringArray = warning_csv.strip_edges().split("\n")
++	assert_eq(lines.size(), WARNING_CSV_LINE_COUNT)
++	assert_eq(lines[0], "run_id,code,count")
++	assert_eq(lines[1], "0,WRN-SYS08-02,1")
++
++
++func test_TST_SYS23_13_dictionary_without_code_aborts() -> void:
++	var control_scenario: Dictionary = _scenario("sys23_tst13_control")
++	control_scenario["days_override"] = 1
++	var control: Dictionary = _new_engine().run_scenario_dict(control_scenario)
++	assert_true(bool(control["ok"]))
++	var control_summaries: Array = control["summaries"]
++	assert_eq(control_summaries.size(), 1)
++	assert_eq(int((control_summaries[0] as Dictionary)["aborted"]), 0)
++
++	var engine := _new_engine()
++	var injected := [false]
++	engine.set_day_errors_hook(func(combo_index: int, day: int) -> Array:
++		if combo_index == 0 and day == 1:
++			injected[0] = true
++			return [{"message": "missing code"}]
++		return []
++	)
++	var scenario: Dictionary = _scenario("sys23_tst13_missing_code")
++	scenario["days_override"] = 1
++	var result: Dictionary = engine.run_scenario_dict(scenario)
++	engine.clear_day_errors_hook()
++	assert_true(bool(injected[0]))
++	assert_true(bool(result["ok"]))
++	var summaries: Array = result["summaries"]
++	assert_eq(summaries.size(), 1)
++	var summary: Dictionary = summaries[0]
++	assert_eq(int(summary["aborted"]), 1)
++	assert_true(String(summary["abort_reason"]).contains("ERR-SYS23-07"))
++	_handle_gut_errors()
++
++
++func test_TST_SYS23_14_empty_garrison_market_warns_without_abort() -> void:
++	var run: Dictionary = _run_garrison_warning("sys23_tst14_garrison")
++	assert_true(bool(run["result"]["ok"]))
++	var summaries: Array = run["result"]["summaries"]
++	assert_eq(summaries.size(), 1)
++	assert_eq(int((summaries[0] as Dictionary)["aborted"]), 0)
++	assert_true(bool(run["stock_recorded"]))
++	assert_eq(int(run["stock_at_trigger"]), 0)
++	assert_true(String(run["warning_csv"]).contains("WRN-SYS08-02"))
++
++
++func test_TST_SYS23_15_missing_city_building_definition_aborts() -> void:
++	var engine := _new_engine()
++	engine.set_before_day_hook(func(combo_index: int, day: int) -> void:
++		if combo_index != 0 or day != 1:
++			return
++		var port_id: String = _first_building_port()
++		var step := BuildStep.new()
++		step.port_id = port_id
++		step.step = 0
++		step.cb_id = MISSING_BUILDING_ID
++		step.target_level = 1
++		BuildingEconomy.set_build_queue(port_id, [step])
++		_fund_city_queue(port_id)
++	)
++	var result: Dictionary = engine.run_scenario_dict(_scenario("sys23_tst15_city_build"))
++	assert_true(bool(result["ok"]))
++	var summaries: Array = result["summaries"]
++	assert_eq(summaries.size(), 1)
++	var summary: Dictionary = summaries[0]
++	assert_eq(int(summary["aborted"]), 1)
++	assert_true(String(summary["abort_reason"]).contains("ERR-SYS08-11"))
++	_handle_gut_errors()
++
++
++func test_TST_SYS23_16_fleet_season_debit_failure_aborts() -> void:
++	var engine := _new_engine()
++	engine.set_before_day_hook(func(combo_index: int, day: int) -> void:
++		if combo_index != 0 or day != 1:
++			return
++		var ports: Array = PortRegistry.all_ids()
++		ports.sort()
++		var ship_id: StringName = ShipRegistry.spawn_docked_ship(
++			ShipRegistry.OPENING_TYPE, &"TST-NO-CASH-ACCOUNT", StringName(ports[0]), 1
++		)
++		assert_ne(ship_id, &"")
++		var ship: Ship = ShipRegistry._ships[String(ship_id)]
++		## FRM-SYS13-07: this produces a positive season-end wage due from PRM-SYS04-DAYS_PER_WEEK.
++		ship.acc_wage = Params.get_int("PRM-SYS04-DAYS_PER_WEEK")
++		ship.held_from_day = Clock.day + 1
++	)
++	var result: Dictionary = engine.run_scenario_dict(_scenario("sys23_tst16_fleet_debit"))
++	assert_true(bool(result["ok"]))
++	var summaries: Array = result["summaries"]
++	assert_eq(summaries.size(), 1)
++	var summary: Dictionary = summaries[0]
++	assert_eq(int(summary["aborted"]), 1)
++	assert_true(String(summary["abort_reason"]).contains("ERR-SYS23-07"))
++	_handle_gut_errors()
++
++
++func test_TST_SYS23_17_garrison_rollback_failure_aborts() -> void:
++	var observed := {
++		"called": false,
++		"goods_seq": 0,
++		"market_after": 0,
++		"sink_before_drain": 0,
++		"sink_after_drain": 0,
++		"drain_result": FAILED,
++		"purchase_debit": 0,
++	}
++	var engine := _new_engine()
++	engine.set_before_day_hook(func(combo_index: int, day: int) -> void:
++		if combo_index != 0 or day != 1:
++			return
++		_install_empty_garrison_market()
++		BuildingEconomy.set_build_queue(_warning_port, [])
++		var city: StringName = CashLedger.make_city_id(_warning_port)
++		var market: Dictionary = GoodsLedger.make_market(_warning_port)
++		assert_gt(GoodsLedger.transfer(
++			GoodsLedger.make_external(), market, BuildingEconomy.GOOD_ARMS, 1,
++			GoodsLedger.REASON_GENESIS, BuildingEconomy.REQUESTER_SYS08
++		), 0)
++		var quote: Dictionary = MarketPricer.quote(
++			StringName(_warning_port), BuildingEconomy.GOOD_ARMS, MarketPricer.SIDE_BUY, 1
++		)
++		assert_false(quote.has(MarketPricer.KEY_ERROR), str(quote))
++		var price: int = quote[MarketPricer.KEY_TOTAL_LI]
++		assert_gt(price, 0)
++		var shortfall: int = price - CashLedger.balance(city)
++		if shortfall > 0:
++			assert_eq(CashLedger.post(
++				[CashLedger.make_entry(CashLedger.ID_SOURCE, 0 - shortfall),
++				CashLedger.make_entry(city, shortfall)],
++				&"TST_SYS23_17_FUND", BuildingEconomy.REQUESTER_SYS08
++			), OK)
++		_tst17_cash_listener = func(
++			account_id: StringName, _balance: int, delta: int, reason: StringName
++		) -> void:
++			if observed["called"] or account_id != city or delta >= 0:
++				return
++			if reason != BuildingEconomy.REASON_TRADE:
++				return
++			observed["called"] = true
++			observed["purchase_debit"] = 0 - delta
++			var stock: int = GoodsLedger.get_qty(market, BuildingEconomy.GOOD_ARMS)
++			if stock > 0:
++				observed["goods_seq"] = GoodsLedger.transfer(
++					market, GoodsLedger.make_external(), BuildingEconomy.GOOD_ARMS, stock,
++					GoodsLedger.REASON_CONSUME, BuildingEconomy.REQUESTER_SYS08
++				)
++			observed["market_after"] = GoodsLedger.get_qty(market, BuildingEconomy.GOOD_ARMS)
++			var sink: int = CashLedger.balance(CashLedger.ID_SINK)
++			observed["sink_before_drain"] = sink
++			if sink > 0:
++				observed["drain_result"] = CashLedger.post(
++					[CashLedger.make_entry(CashLedger.ID_SINK, 0 - sink),
++					CashLedger.make_entry(CashLedger.ID_SOURCE, sink)],
++					&"TST_SYS23_17_DRAIN", BuildingEconomy.REQUESTER_SYS08
++				)
++			observed["sink_after_drain"] = CashLedger.balance(CashLedger.ID_SINK)
++		CashLedger.cash_changed.connect(_tst17_cash_listener)
++	)
++	var scenario: Dictionary = _scenario("sys23_tst17_garrison_rollback")
++	scenario["days_override"] = 1
++	var result: Dictionary = engine.run_scenario_dict(scenario)
++	if _tst17_cash_listener.is_valid() and CashLedger.cash_changed.is_connected(_tst17_cash_listener):
++		CashLedger.cash_changed.disconnect(_tst17_cash_listener)
++	assert_true(bool(observed["called"]))
++	assert_gt(int(observed["purchase_debit"]), 0)
++	assert_gt(int(observed["goods_seq"]), 0)
++	assert_eq(int(observed["market_after"]), 0)
++	assert_gt(int(observed["sink_before_drain"]), 0)
++	assert_eq(int(observed["drain_result"]), OK)
++	assert_eq(int(observed["sink_after_drain"]), 0)
++	assert_true(bool(result["ok"]))
++	var summaries: Array = result["summaries"]
++	assert_eq(summaries.size(), 1)
++	var summary: Dictionary = summaries[0]
++	assert_eq(int(summary["aborted"]), 1)
++	assert_true(String(summary["abort_reason"]).contains("ERR-SYS23-07"))
++	_handle_gut_errors()
++
++
++func test_TST_SYS23_18_missing_demand_good_refuses_boot() -> void:
++	assert_eq(Params.load_and_validate(ParamsFixtures.path_demo()).size(), 0)
++	assert_eq(GoodCatalog.load_and_validate(GoodCatalog.GOODS_DIR).size(), 0)
++	_install_demand(DEMAND_ROOT)
++	var missing_rate: String = DEMAND_ROOT.path_join("rates/GD-001.tres")
++	assert_true(FileAccess.file_exists(missing_rate))
++	assert_eq(
++		DirAccess.remove_absolute(ProjectSettings.globalize_path(missing_rate)),
++		OK
++	)
++	var errors: Array = DemandModel.load_and_validate(DEMAND_ROOT)
++	assert_true(_errors_have_code(errors, DemandModel.ERR_SYS06_01), str(errors))
++	assert_false(DemandModel.is_loaded())
++	_handle_gut_errors()
++
++
++func test_TST_SYS23_19_zone_parameter_length_mismatch_refuses_boot() -> void:
++	_assert_zone_parameter_length_mismatch("PRM-SYS08-ZONE_POP_MIN", "sys23_tst19_zone_pop_min")
++	_assert_zone_parameter_length_mismatch(
++		"PRM-SYS08-ZONE_OPEN_COST_LI", "sys23_tst19_zone_open_cost"
++	)
++	_handle_gut_errors()
++
++
++func test_TST_SYS23_20_non_integral_json_int_aborts() -> void:
++	var scenario: Dictionary = _scenario("sys23_tst20_non_integral")
++	scenario["days_override"] = 1
++	var engine := _new_engine()
++	var invoked := [false]
++	engine.set_before_day_hook(func(combo_index: int, day: int) -> void:
++		if combo_index != 0 or day != 1:
++			return
++		invoked[0] = true
++		SimJsonInt.as_int(NON_INTEGRAL_DAY_COUNT, "test.value")
++	)
++	var result: Dictionary = engine.run_one_job(
++		scenario,
++		{"run_id": 0, "combo_index": 0, "seed": 1, "combo": {}},
++		scenario["overrides"],
++		[]
++	)
++	engine.clear_before_day_hook()
++	assert_true(bool(invoked[0]))
++	var summary: Dictionary = result.get("summary", {})
++	assert_eq(int(summary.get("aborted", 0)), 1)
++	assert_true(String(summary.get("abort_reason", "")).contains("ERR-SYS23-07"))
++	assert_true(String(summary.get("abort_reason", "")).contains("test.value"))
++	assert_true(String(summary.get("abort_reason", "")).contains(str(NON_INTEGRAL_DAY_COUNT)))
++	for error in get_errors():
++		if error.is_push_error() and error.contains_text("test.value"):
++			error.handled = true
++
++
++func _assert_zone_parameter_length_mismatch(parameter_id: String, scenario_id: String) -> void:
++	var scenario: Dictionary = _scenario(scenario_id)
++	var values: Array = (scenario["overrides"][parameter_id] as Array).duplicate(true)
++	assert_eq(values.size(), FORMAL_ZONE_PARAM_LENGTH, parameter_id)
++	values.append(values[values.size() - 1])
++	scenario["overrides"][parameter_id] = values
++	var result: Dictionary = _new_engine().run_scenario_dict(scenario)
++	assert_true(bool(result["ok"]))
++	var summaries: Array = result["summaries"]
++	assert_eq(summaries.size(), 1)
++	var summary: Dictionary = summaries[0]
++	assert_eq(int(summary["aborted"]), 1)
++	assert_true(String(summary["abort_reason"]).contains("ERR-SYS08-09"))
++
++
++func _run_garrison_warning(scenario_id: String) -> Dictionary:
++	_warning_port = ""
++	_warning_stock_at_trigger = 0
++	_warning_stock_recorded = false
++	var engine := _new_engine()
++	engine.set_before_day_hook(func(combo_index: int, day: int) -> void:
++		if combo_index != 0:
++			return
++		if day == 1:
++			_install_empty_garrison_market()
++		elif day == SECOND_SIM_DAY:
++			_remove_test_garrison()
++	)
++	var result: Dictionary = engine.run_scenario_dict(_scenario(scenario_id))
++	var warning_path: String = SimCsvOut.out_dir(scenario_id) + "day_warnings.csv"
++	assert_true(FileAccess.file_exists(warning_path), "missing day_warnings.csv")
++	return {
++		"result": result,
++		"stock_at_trigger": _warning_stock_at_trigger,
++		"stock_recorded": _warning_stock_recorded,
++		"warning_csv": FileAccess.get_file_as_string(warning_path),
++	}
++
++
++func _install_empty_garrison_market() -> void:
++	## FRM-SYS08-14: trigger one arms demand while the MARKET has no stock.
++	var ports: Array = BuildingEconomy._slots_by_port.keys()
++	ports.sort()
++	assert_gt(ports.size(), 0)
++	_warning_port = String(ports[0])
++	_remove_existing_garrisons()
++	BuildingEconomy._acc_arms.clear()
++	BuildingEconomy._acc_powder.clear()
++	## PRM-SYS08-POWDER_PER_SOLDIER_WK: suppress a second good in this isolated fixture.
++	Params._values["PRM-SYS08-POWDER_PER_SOLDIER_WK"] = 0.0
++	## PRM-SYS04-DAYS_PER_WEEK and PRM-SYS08-ACC_SCALE define the accumulation threshold.
++	var days_per_week: int = Params.get_int("PRM-SYS04-DAYS_PER_WEEK")
++	var acc_scale: int = Params.get_int("PRM-SYS08-ACC_SCALE")
++	## FRM-SYS08-14: the weekly accumulator threshold is days per week times accumulation scale.
++	var threshold: int = days_per_week * acc_scale
++	var barracks := Building.new()
++	barracks.building_id = WARNING_BUILDING_ID
++	barracks.type = &"CB-09"
++	barracks.cb_id = &"CB-09"
++	barracks.build_class = &"PUBLIC"
++	barracks.owner = CashLedger.make_city_id(_warning_port)
++	barracks.port_id = _warning_port
++	barracks.level = TEST_BARRACKS_LEVEL
++	barracks.state = Building.State.ACTIVE
++	BuildingEconomy._register_building(barracks)
++	BuildingEconomy._acc_arms[_warning_port] = threshold
++	var market: Dictionary = GoodsLedger.make_market(_warning_port)
++	var stock: int = GoodsLedger.get_qty(market, BuildingEconomy.GOOD_ARMS)
++	if stock > 0:
++		var moved: int = GoodsLedger.transfer(
++			market,
++			GoodsLedger.make_external(),
++			BuildingEconomy.GOOD_ARMS,
++			stock,
++			GoodsLedger.REASON_CONSUME,
++			BuildingEconomy.REQUESTER_SYS08
++		)
++		assert_gt(moved, 0)
++	_warning_stock_at_trigger = GoodsLedger.get_qty(market, BuildingEconomy.GOOD_ARMS)
++	_warning_stock_recorded = true
++
++
++func _remove_existing_garrisons() -> void:
++	var ids: Array = BuildingEconomy._buildings.keys()
++	ids.sort()
++	for id_v in ids:
++		var bld: Building = BuildingEconomy._buildings[String(id_v)]
++		if bld.cb_id == &"CB-09" or bld.type == &"CB-09":
++			BuildingEconomy._buildings.erase(String(id_v))
++	var ports: Array = BuildingEconomy._buildings_by_port.keys()
++	ports.sort()
++	for port_v in ports:
++		var kept: Array = []
++		for bld_v in BuildingEconomy._buildings_by_port[String(port_v)]:
++			var bld: Building = bld_v
++			if bld.cb_id != &"CB-09" and bld.type != &"CB-09":
++				kept.append(bld)
++		BuildingEconomy._buildings_by_port[String(port_v)] = kept
++
++
++func _remove_test_garrison() -> void:
++	if _warning_port.is_empty():
++		return
++	BuildingEconomy._buildings.erase(String(WARNING_BUILDING_ID))
++	var kept: Array = []
++	for bld_v in BuildingEconomy._buildings_by_port.get(_warning_port, []):
++		var bld: Building = bld_v
++		if bld.building_id != WARNING_BUILDING_ID:
++			kept.append(bld)
++	BuildingEconomy._buildings_by_port[_warning_port] = kept
++	BuildingEconomy._acc_arms.erase(_warning_port)
++	BuildingEconomy._acc_powder.erase(_warning_port)
++
++
++func _fund_city_queue(port_id: String) -> void:
++	var city: StringName = CashLedger.make_city_id(port_id)
++	CashLedger.create_account(city, Account.Kind.CITY)
++	## PRM-SYS08-BUILD_CASH_LI sets the test queue funding requirement.
++	var public_costs: Dictionary = Params.get_value("PRM-SYS08-BUILD_CASH_LI")
++	var public_cost: int = public_costs.get("PUBLIC", 0)
++	var fund: int = public_cost + 1
++	var rc: Error = CashLedger.post(
++		[
++			CashLedger.make_entry(CashLedger.ID_SOURCE, 0 - fund),
++			CashLedger.make_entry(city, fund),
++		],
++		&"TST_SYS23_15_FUND",
++		BuildingEconomy.REQUESTER_SYS08
++	)
++	assert_eq(rc, OK)
++
++
++func _first_building_port() -> String:
++	var ports: Array = BuildingEconomy._slots_by_port.keys()
++	ports.sort()
++	assert_gt(ports.size(), 0)
++	return String(ports[0])
++
++
++func _new_engine() -> SimEngine:
++	var engine := SimEngine.new()
++	engine.params_formal_path = ParamsFixtures.path_demo()
++	engine.session_reset = Callable(self, "_reset_sim_state")
++	return engine
++
++
++func _scenario(scenario_id: String) -> Dictionary:
++	var params: Dictionary = JSON.parse_string(
++		FileAccess.get_file_as_string(ParamsFixtures.path_demo())
++	)
++	return {
++		"scenario_id": scenario_id,
++		"years": 1,
++		"warmup_years": 0,
++		"seeds": [1],
++		"layers": {"RELOCATE": false},
++		"overrides": params,
++		"grid": {},
++		"daily_detail_ports": [],
++		"thresholds": {},
++	}
++
++
++func _install_demand(root: String) -> void:
++	var rates: String = root.path_join("rates/")
++	var weights: String = root.path_join("weights/")
++	var substitutions: String = root.path_join("substitutions/")
++	## PRM-SYS06-RATE_SCALE, PRM-SYS06-PPM_SCALE, and PRM-SYS06-WEIGHT_SUM scale fixture import.
++	var result: Dictionary = CsvImport.run_batch_demand(
++		DEMAND_CSV_OK,
++		rates,
++		weights,
++		substitutions,
++		Params.get_int("PRM-SYS06-RATE_SCALE"),
++		Params.get_int("PRM-SYS06-PPM_SCALE"),
++		Params.get_int("PRM-SYS06-WEIGHT_SUM")
++	)
++	assert_true(bool(result.get("ok", false)), str(result.get("errors", [])))
++
++
++func _errors_have_code(errors: Array, wanted: StringName) -> bool:
++	for err_v in errors:
++		if StringName((err_v as Dictionary).get(ErrorInfoUtil.KEY_CODE, &"")) == wanted:
++			return true
++	return false
++
++
++func _reset_sim_state() -> void:
++	SimLoop._booted = false
++	SimLoop._capacity_by_kind.clear()
++	SimLoop._capacity_reg_errors.clear()
++	SimLoop.set_consumption_provider(null)
++	BuildingEconomy._clear_state()
++	PopulationModel._loaded = false
++	PopulationModel._sat_input = null
++	DemandModel._clear_state()
++	ShipRegistry._loaded = false
++	ShipRegistry._ships.clear()
++	Params._loaded = false
++	GoodCatalog._loaded = false
++	PortRegistry._loaded = false
++	GoodsLedger._loaded = false
++	CashLedger._loaded = false
++	MarketPricer._loaded = false
++
++
++func _handle_gut_errors() -> void:
++	for error in get_errors():
++		error.handled = true
++
++
++func _wipe_dir(path: String) -> void:
++	var absolute: String = ProjectSettings.globalize_path(path)
++	if not DirAccess.dir_exists_absolute(absolute):
++		return
++	var dir := DirAccess.open(path)
++	if dir == null:
++		return
++	for file_name in dir.get_files():
++		DirAccess.remove_absolute(absolute.path_join(file_name))
++	for dir_name in dir.get_directories():
++		_wipe_dir(path.path_join(dir_name) + "/")
++	DirAccess.remove_absolute(absolute)
+diff --git a/tests/unit/test_sys23_wp28_t.gd.uid b/tests/unit/test_sys23_wp28_t.gd.uid
+new file mode 100644
+index 0000000..bdb141a
+--- /dev/null
++++ b/tests/unit/test_sys23_wp28_t.gd.uid
+@@ -0,0 +1 @@
++uid://c0cwyu62tohlt
