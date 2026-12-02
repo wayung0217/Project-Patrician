@@ -28,7 +28,6 @@ class FakeSpeedUI extends "res://ui/debug_main.gd":
 
 var _ui: FakeSpeedUI
 var _was_paused: bool
-var _previous_ui_flag: String
 
 
 func before_all() -> void:
@@ -37,8 +36,6 @@ func before_all() -> void:
 
 
 func before_each() -> void:
-	_previous_ui_flag = OS.get_environment(DebugConfig.UI_17_107_FLAG)
-	OS.set_environment(DebugConfig.UI_17_107_FLAG, "1")
 	_was_paused = Clock.is_paused
 	Clock.set_paused(false)
 	_ui = FakeSpeedUI.new()
@@ -56,7 +53,6 @@ func before_each() -> void:
 func after_each() -> void:
 	_ui.free()
 	Clock.set_paused(_was_paused)
-	OS.set_environment(DebugConfig.UI_17_107_FLAG, _previous_ui_flag)
 
 
 func test_speed_selection_updates_interval_and_display() -> void:
@@ -100,8 +96,15 @@ func test_overrun_does_not_run_multiple_days_in_one_process() -> void:
 	assert_eq(_ui.day_calls, 2)
 
 
-func test_flag_off_preserves_previous_continuous_clock() -> void:
-	_ui._ui_17_107 = false
-	_ui._on_continuous()
-	_ui._process(2.0)
-	assert_eq(_ui.day_calls, 2)
+func test_default_ui_has_speed_controls_and_ship_panel() -> void:
+	var ui := FakeSpeedUI.new()
+	ui._build_ui()
+	var labels: Array[String] = []
+	for button in ui.find_children("*", "Button", true, false):
+		labels.append(button.text)
+	for expected in ["暫停", "前進一日", "正常", "快", "最快"]:
+		assert_true(expected in labels)
+	assert_false("連續" in labels)
+	assert_false("停止連續" in labels)
+	assert_not_null(ui._ship_trade_panel)
+	ui.free()

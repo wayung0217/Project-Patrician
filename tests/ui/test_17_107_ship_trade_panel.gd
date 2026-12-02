@@ -15,19 +15,15 @@ class PanelDouble:
 
 
 var _panel: PanelDouble
-var _previous_trip_flag: String
 
 
 func before_each() -> void:
-	_previous_trip_flag = OS.get_environment(PanelScript.TRIP_ACCOUNT_FLAG)
-	OS.set_environment(PanelScript.TRIP_ACCOUNT_FLAG, "1")
 	_panel = PanelDouble.new()
 	add_child(_panel)
 
 
 func after_each() -> void:
 	_panel.free()
-	OS.set_environment(PanelScript.TRIP_ACCOUNT_FLAG, _previous_trip_flag)
 
 
 func _history_text() -> String:
@@ -139,7 +135,7 @@ func test_partial_multi_good_trip_totals_close_only_when_empty_in_other_port() -
 	assert_string_contains(text, "賣出 " + FormatTael.format_tael(320))
 	assert_string_contains(text, "差額 " + FormatTael.format_tael(120))
 	assert_string_contains(text, "經過 3 日")
-	assert_string_contains(text, "期間工資（估算）210/7 li")
+	assert_string_contains(text, "期間工資（估算）0.03兩")
 	assert_true(_record(&"SHIP-A", &"PT-01", &"GD-001", MarketPricer.SIDE_BUY,
 		1, 50, 9, {}, {"GD-001": 1}))
 	assert_string_contains(_trip_text(), "買入 " + FormatTael.format_tael(50))
@@ -184,9 +180,10 @@ func test_invalid_snapshots_and_days_collect_gaps() -> void:
 	assert_string_contains(_trip_text(&"SHIP-B"), "日數倒退")
 
 
-func test_fractional_wages_are_exact_and_missing_or_changed_wage_stays_gap() -> void:
-	assert_eq(PanelScript.format_trip_wage(1, 1), "期間工資（估算）1/7 li")
-	assert_eq(PanelScript.format_trip_wage(0, 1), "期間工資（估算）0 li")
+func test_fractional_wages_use_tael_and_missing_or_changed_wage_stays_gap() -> void:
+	assert_eq(PanelScript.format_trip_wage(1, 1), "期間工資（估算）0.00兩")
+	assert_eq(PanelScript.format_trip_wage(0, 1), "期間工資（估算）0.00兩")
+	assert_eq(PanelScript.format_trip_wage(7000, 3), "期間工資（估算）3兩")
 	assert_true(_record(&"SHIP-A", &"PT-03", &"GD-001", MarketPricer.SIDE_BUY,
 		1, 100, 1, {}, {"GD-001": 1}, null))
 	assert_string_contains(_trip_text(), "期間工資缺口")
@@ -207,11 +204,6 @@ func test_ui_callback_uses_public_container_ship_not_selection_and_rejects_dupli
 	_panel.call("configure", ACTOR)
 	_clock_to_day(1)
 	_emit_trade(ACTOR, 1)
-	OS.set_environment(PanelScript.TRIP_ACCOUNT_FLAG, "0")
-	assert_false(_panel.call("record_ui_trade", 1, &"SHIP-A", container,
-		1, {}, {"GD-001": 1}, 70))
-	assert_string_contains(_trip_text(), "日數缺口")
-	OS.set_environment(PanelScript.TRIP_ACCOUNT_FLAG, "1")
 	assert_false(_panel.call("record_ui_trade", 1, &"SHIP-B", container,
 		1, {}, {"GD-001": 1}, 70))
 	assert_string_contains(_history_text(), "船隻歸屬缺口")
@@ -274,7 +266,7 @@ func test_active_trip_days_and_estimate_follow_public_clock_without_new_trades()
 	assert_string_contains(_trip_text(), "經過 0 日")
 	_clock_to_day(8)
 	assert_string_contains(_trip_text(), "經過 3 日")
-	assert_string_contains(_trip_text(), "期間工資（估算）210/7 li")
+	assert_string_contains(_trip_text(), "期間工資（估算）0.03兩")
 	_clock_to_day(10)
 	assert_string_contains(_trip_text(), "經過 5 日")
 	_clock_to_day(9)
@@ -320,6 +312,6 @@ func test_zero_wage_parameter_is_disabled_but_zero_crew_weekly_total_is_not() ->
 	Params._values[prm] = 70
 	assert_true(_record(&"SHIP-B", &"PT-03", &"GD-001", MarketPricer.SIDE_BUY,
 		1, 100, 1, {}, {"GD-001": 1}, 0))
-	assert_string_contains(_trip_text(&"SHIP-B"), "期間工資（估算）0 li")
+	assert_string_contains(_trip_text(&"SHIP-B"), "期間工資（估算）0.00兩")
 	assert_false(_trip_text(&"SHIP-B").contains("船員工資未啟用"))
 	Params._values[prm] = previous

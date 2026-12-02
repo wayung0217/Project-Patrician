@@ -2,7 +2,6 @@ extends VBoxContainer
 ## 17-107：唯讀船員資訊及成交紀錄。
 
 const HISTORY_LIMIT := 10
-const TRIP_ACCOUNT_FLAG := "EX_17_107_UI_TRIP_ACCOUNT"
 # 17-107／最新 Owner 定義：工資估算除以七；僅供介面顯示的命名參數表。
 const TRIP_DISPLAY_PARAMS := {"days_per_week": 7}
 
@@ -140,13 +139,13 @@ func _current_clock_day() -> Variant:
 
 
 static func format_trip_wage(weekly_wage_li: int, days: int) -> String:
-	# Owner 17-107 明確公式：整船週薪 × 日數 ÷ 7；分數保持精確，未指定捨入。
+	# Owner 17-107 明確公式：整船週薪 × 日數 ÷ 7；僅顯示使用既有兩額格式。
 	var numerator: int = weekly_wage_li * days
 	# PRM：17-107 介面命名參數表，不更改模擬週期。
 	var denominator: int = TRIP_DISPLAY_PARAMS["days_per_week"]
-	if numerator == 0:
-		return "期間工資（估算）0 li"
-	return "期間工資（估算）%s/%s li" % [str(numerator), str(denominator)]
+	return "期間工資（估算）%s" % FormatTael.format_tael_from_float_li(
+		float(numerator) / float(denominator)
+	)
 
 
 func capture_ui_cargo(container_id: StringName) -> Variant:
@@ -186,9 +185,6 @@ func record_ui_trade(
 	## 船 id 必須由本次實際容器公開查詢取得，不能傳 _selected_ship。
 	## 前後快照由 capture_ui_cargo 取得（含所有貨品，不只是所選貨品）。
 	## day 須為同一時間軸的整數日；週薪須為整船 li。缺資料可傳 null，不可補值。
-	# 17-107／最新 Owner 定義：新記帳只在旗標開啟時進入；旗標關閉不改原成交或顯示。
-	if OS.get_environment(TRIP_ACCOUNT_FLAG) != "1":
-		return false
 	# 17-107／最新 Owner 定義：不接受未觀測成交或重複 callback。
 	if _pending_trade.is_empty() or _pending_trade["seq"] != seq:
 		return false

@@ -4,12 +4,9 @@ extends GutTest
 const SEA_MAP := preload("res://ui/sea_map.gd")
 
 var _map
-var _previous_ui_flag: String
 
 
 func before_each() -> void:
-	_previous_ui_flag = OS.get_environment(DebugConfig.UI_17_107_FLAG)
-	OS.set_environment(DebugConfig.UI_17_107_FLAG, "1")
 	_map = SEA_MAP.new()
 	_map.size = Vector2(DebugConfig.MAP_WIDTH, DebugConfig.MAP_HEIGHT)
 	_map._load_nodes_from_dir(SeaLanes.NODES_DIR)
@@ -18,7 +15,6 @@ func before_each() -> void:
 
 func after_each() -> void:
 	_map.free()
-	OS.set_environment(DebugConfig.UI_17_107_FLAG, _previous_ui_flag)
 
 
 func _port_position(port_id: String) -> Vector2:
@@ -50,6 +46,16 @@ func test_17_107_displayed_port_positions_are_selectable() -> void:
 		assert_eq(_map._hit_port(_port_position(port_id)), StringName(port_id))
 
 
-func test_flag_off_preserves_previous_vertical_mapping() -> void:
-	OS.set_environment(DebugConfig.UI_17_107_FLAG, "0")
-	assert_gt(_port_position("PT-03").y, _port_position("PT-01").y)
+func test_port_labels_fit_within_map_at_minimum_and_wide_sizes() -> void:
+	for width in [DebugConfig.MAP_WIDTH, 1400]:
+		_map.size.x = width
+		for node in _map._nodes:
+			if node.kind != SeaNode.KIND_PORT:
+				continue
+			var label: String = node.name_zh if not node.name_zh.is_empty() else node.node_id
+			var text_width: float = ThemeDB.fallback_font.get_string_size(
+				label, HORIZONTAL_ALIGNMENT_LEFT, -1, DebugConfig.FONT_SIZE_BODY - 2
+			).x
+			var right_edge: float = _map._world_to_local(float(node.x), float(node.y)).x \
+				+ DebugConfig.NODE_RADIUS_PORT + 2.0 + text_width
+			assert_lte(right_edge, _map.size.x, "%s label must stay inside map" % label)
