@@ -1,5 +1,22 @@
 # 專案狀態（17-106）
 
+## 17-110：開局居民比例安置
+
+### 已實作並測試
+
+- 已移除實驗旗標與舊開局抽籤路徑；富人依內環權重、市民與貧民依反向權重按剩餘床位比例入住。
+- PR CI `46828412768` on runtime head `b67eac08d043531eab94a167149eb3376a122a01`：四個 unit shard、UI、import-clean-tree 及 `gut-unit-gate` 通過；675 passing、`REMOVED_NAMES` 空。唯一失敗為預期 golden 差異（510／10,013 格，未刷新）。中間報告 head `231b3b4` 曾因 timing.csv import sidecars 使 clean-tree 檢查失敗，已以 `reports/.gdignore` 修正。
+
+### 已實作但未完全測試
+
+- G2 workflow `46822082158` 的兩局 360 日模擬均產生輸出且 `aborted=0`，但兩 job 因開局／逐環探針各為 0 行而失敗；D1_END 各 16 港，但與開局表 0／16 相符，逐環分佈未取得。
+- G3 依 G2 停止條件未執行；畫面與人口步驟時間未驗證。
+- 新測試的抽籤替身只計數舊抽籤入口及序號，未攔截任意直接 RNG 呼叫。
+
+### 僅規格或計畫
+
+- 無。完整狀態及數字見 `reports/17-110/report.md`、`gate.txt`、`cmp.txt`。
+
 ## 已實作並測試
 
 - TD-02、TD-19、TD-21 已修改並完成專用測試；TD-21 的子程序 boot failure 路徑亦有隔離 profile 整合測試。

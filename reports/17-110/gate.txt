@@ -1,0 +1,24 @@
+17-110 閘門狀態
+
+【已量測／執行】最新合併 main：`5745749cfc19458fe9d0a2ac2344c5729c7b30ef`；G2 指定基底：`b75aff21826510bf8223af21a18ed4189f605dd2`。
+【已量測／執行】分支 runtime 程式內容：`57c6dd2d3a154acf08fa970713ef30c2e133d21f`；G1 測試 head：`73ce87e9bb6c06bbe8fffb21c640ef6aeffff16c`。
+【已量測／執行】PR #117（Draft）：https://github.com/wayung0217/Project-Patrician/pull/117
+
+G1
+- 【已量測／執行】修正後 runtime head `b67eac08d043531eab94a167149eb3376a122a01` 的 CI：https://github.com/wayung0217/Project-Patrician/actions/runs/46828412768；`gut-ui`、四個 `gut-unit` shard、`gut-unit-gate` 均 success；`TOTAL_PASSING=675`、`REMOVED_NAMES:` 空。唯一 failure 為 `golden-30d-compare`，510／10013 格差異。
+- 【已量測／執行】CI：https://github.com/wayung0217/Project-Patrician/actions/runs/46822085818；head `73ce87e9bb6c06bbe8fffb21c640ef6aeffff16c`；overall failure，失敗 job 僅 `golden-30d-compare`。
+- 【已量測／執行】`gut-unit-gate` success；`TOTAL_PASSING=675`（基底 669＋新增 6）；`REMOVED_NAMES: 無`。`gut-ui` success。
+- 【已量測／執行】golden 527×19；`COMPARED_CELLS=10013`、`DIFF_CELLS=510`；`buildings_json` 日 1 差 30 格、`residences_json` 日 1 差 480 格。依 D-162 保留基準。
+- 【已量測／執行】主線／分支 golden SHA-256：`cb4288967c1ef79844c672a906b1ddfd02843d841b1710517c39e2e733167bf7`／`372a6068602d5f08950ba04933cba0b25c852c6c2199d7627460258580dc1839`。
+- 【已量測／執行】中間報告 head `231b3b41705f095d91b0a04890ce03d37e850f94` 的 CI run https://github.com/wayung0217/Project-Patrician/actions/runs/46827989934 在 import-clean-tree gate 失敗；Godot 由 `timing.csv` 生成 `.import` 與兩個 `.translation` 檔。加入 `reports/.gdignore` 後，b67 runtime head 的 import-clean-tree 及測試 job 均通過。
+
+G2
+- 【已量測／執行】workflow：https://github.com/wayung0217/Project-Patrician/actions/runs/46822082158；base job `143258023977` failure，branch job `143258023628` failure。
+- 【已量測／執行】base ref `b75aff21826510bf8223af21a18ed4189f605dd2`、branch ref `57c6dd2d3a154acf08fa970713ef30c2e133d21f`；兩者 seed=1、360 日、`aborted=0`。
+- 【已量測／執行】兩 job 均印出 `expected 16 P17_110_OPEN| rows, got 0`；`P17_110_END` 各 16 行，`P17_110_OPEN_RING` 各 0 行。模擬輸出存在，閘門因捕捉 shape 失敗。
+- 【已量測／執行】四檔 shape（base／branch 相同）：summary 1×24、season_ports 64×33、season_cells 1792×14、trader_summary 64×9。
+- 【未驗證】開局逐環富人分佈；探針未捕捉，未重跑。
+
+G3
+- 【未驗證】未執行。G2 失敗符合停止條件；不得據此量測或推定本機秒數。
+- 【未驗證】第一日 UI 秒數與耗時步驟未量測。
