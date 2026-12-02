@@ -18,6 +18,7 @@
 ## 3. 閘門
 
 - 【已量測／執行】G1 PR CI：[46822085818](https://github.com/wayung0217/Project-Patrician/actions/runs/46822085818)，head `73ce87e9bb6c06bbe8fffb21c640ef6aeffff16c`。單元／性質測試、UI 測試及 `gut-unit-gate` 通過；整體結論因 golden 工作失敗而為 failure。
+- 【已量測／執行】報告提交 head `231b3b41705f095d91b0a04890ce03d37e850f94` 的 CI run [46827989934](https://github.com/wayung0217/Project-Patrician/actions/runs/46827989934) 未進入測試：`timing.csv` 被 Godot 當作翻譯資源匯入，三個乾淨工作樹檢查因此失敗。已加入 `reports/.gdignore` 排除非遊戲報告；修正後 CI 待確認。
 - 【已量測／執行】測試閘門輸出 `TOTAL_PASSING=675`、基底 669、新增 6、`REMOVED_NAMES: 無`。新增 6 項包含五項指定測試及一項無床位 ERR-SYS07-09 測試。
 - 【已量測／執行】golden 比對 527×19＝10,013 格，510 格不同；第 1 日 `buildings_json` 30 格、`residences_json` 480 格不同。首個住宅差異為 PT-01 住宅 0001：基底 `p65:c29:r4`，分支 `p67:c24:r7`。依 D-162 未刷新基準。基底／分支 CSV SHA-256 分別為 `cb4288967c1ef79844c672a906b1ddfd02843d841b1710517c39e2e733167bf7`／`372a6068602d5f08950ba04933cba0b25c852c6c2199d7627460258580dc1839`。
 - 【已量測／執行】G2 workflow [46822082158](https://github.com/wayung0217/Project-Patrician/actions/runs/46822082158) 的基底及分支 job 均 failure；兩局各自完成模擬並產生輸出，但 shape 檢查因 `P17_110_OPEN` 皆為 0 行（預期 16 行）失敗，逐環富人數不可取得。
@@ -36,6 +37,7 @@
 - 【已查閱】`reports/17-110/r-opening.txt`：記錄基底候選住宅、舊權重與舊階層順序。
 - 【已量測／執行】`reports/17-110/gate.txt`、`cmp.txt`、`timing.csv`、`report.md`、`diff.txt`：保存閘門、可取得的模擬數字、G3 未執行狀態及差異。
 - 【已量測／執行】`STATUS.md`：更新本次已驗證與未完成狀態。
+- 【已量測／執行】`reports/.gdignore`：阻止 Godot 將報告 CSV 匯入為遊戲資源，避免測試前產生未追蹤匯入檔。
 - 【已量測／執行】暫時 G2 workflow 已刪除；最終 PR 不保留該 workflow。
 
 ## 5. 散商全知自查
@@ -46,6 +48,7 @@
 
 - 【已量測／執行】本機 headless import 與 17-109 UI script check-only 載入成功；Godot 結束時有資源洩漏警告。這不是 G3 計時。
 - 【已量測／執行】G1 golden 比對失敗是開局入住變更造成的預期差異；未刷新 golden。
+- 【已量測／執行】報告提交的 G1 run `46827989934` 在 `godot --import` 後因新增 `timing.csv.import` 及兩個 `.translation` sidecar 未追蹤而 fail；已透過 `reports/.gdignore` 修正，待最新 head CI 驗證。
 - 【已量測／執行】G2 兩個 job 均在完成模擬後因開局探針 shape gate 失敗；基底與分支 `P17_110_OPEN`／`P17_110_OPEN_RING` 均為 0 行，故 G3 依停止條件未執行。
 - 【未驗證】開局抽籤計數替身未攔截任意直接 RNG 呼叫；無床 ERR-SYS07-09 已測試。
 - 【未驗證】G3 第一日按鈕至首幀、人口步驟時間與前三大耗時步驟。

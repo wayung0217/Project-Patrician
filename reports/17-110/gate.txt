@@ -9,6 +9,7 @@ G1
 - 【已量測／執行】`gut-unit-gate` success；`TOTAL_PASSING=675`（基底 669＋新增 6）；`REMOVED_NAMES: 無`。`gut-ui` success。
 - 【已量測／執行】golden 527×19；`COMPARED_CELLS=10013`、`DIFF_CELLS=510`；`buildings_json` 日 1 差 30 格、`residences_json` 日 1 差 480 格。依 D-162 保留基準。
 - 【已量測／執行】主線／分支 golden SHA-256：`cb4288967c1ef79844c672a906b1ddfd02843d841b1710517c39e2e733167bf7`／`372a6068602d5f08950ba04933cba0b25c852c6c2199d7627460258580dc1839`。
+- 【已量測／執行】報告提交 head `231b3b41705f095d91b0a04890ce03d37e850f94` 的 CI run https://github.com/wayung0217/Project-Patrician/actions/runs/46827989934 在 import-clean-tree gate 失敗；Godot 由 `timing.csv` 生成 `.import` 與兩個 `.translation` 檔。已加入 `reports/.gdignore`，最新 head CI 待驗證。
 
 G2
 - 【已量測／執行】workflow：https://github.com/wayung0217/Project-Patrician/actions/runs/46822082158；base job `143258023977` failure，branch job `143258023628` failure。

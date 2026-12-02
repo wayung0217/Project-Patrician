@@ -5,7 +5,7 @@
 ### 已實作並測試
 
 - 已移除實驗旗標與舊開局抽籤路徑；富人依內環權重、市民與貧民依反向權重按剩餘床位比例入住。
-- PR CI `46822085818`：單元／性質測試 675＝669 基底＋6 新增，`REMOVED_NAMES` 空；UI 測試通過。30 日 golden 有預期差異，未刷新。
+- PR CI `46822085818`：單元／性質測試 675＝669 基底＋6 新增，`REMOVED_NAMES` 空；UI 測試通過。30 日 golden 有預期差異，未刷新。報告提交 CI `46827989934` 因 Godot 匯入 `timing.csv` 的 sidecars 未追蹤而在 import-clean-tree gate 失敗；已用 `reports/.gdignore` 修正，最新 head CI 待驗證。
 
 ### 已實作但未完全測試
 
