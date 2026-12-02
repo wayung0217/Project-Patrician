@@ -12,7 +12,7 @@ index 50fd5e8..ff7d607 100644
  - Keep large raw outputs (per-trip, per-day files) out of git; commit only small summary tables.
  
 diff --git a/STATUS.md b/STATUS.md
-index dd8a9e7..723ec32 100644
+index dd8a9e7..aec8afb 100644
 --- a/STATUS.md
 +++ b/STATUS.md
 @@ -1,5 +1,22 @@
@@ -23,7 +23,7 @@ index dd8a9e7..723ec32 100644
 +### 已實作並測試
 +
 +- 已移除實驗旗標與舊開局抽籤路徑；富人依內環權重、市民與貧民依反向權重按剩餘床位比例入住。
-+- PR CI `46822085818`：單元／性質測試 675＝669 基底＋6 新增，`REMOVED_NAMES` 空；UI 測試通過。30 日 golden 有預期差異，未刷新。報告提交 CI `46827989934` 因 Godot 匯入 `timing.csv` 的 sidecars 未追蹤而在 import-clean-tree gate 失敗；已用 `reports/.gdignore` 修正，最新 head CI 待驗證。
++- PR CI `46828412768` on runtime head `b67eac08d043531eab94a167149eb3376a122a01`：四個 unit shard、UI、import-clean-tree 及 `gut-unit-gate` 通過；675 passing、`REMOVED_NAMES` 空。唯一失敗為預期 golden 差異（510／10,013 格，未刷新）。中間報告 head `231b3b4` 曾因 timing.csv import sidecars 使 clean-tree 檢查失敗，已以 `reports/.gdignore` 修正。
 +
 +### 已實作但未完全測試
 +
@@ -176,10 +176,10 @@ index 0000000..55f14c8
 +【已量測／執行】第 360 日取 `season_index=3` 的 16 個港口加總；SELL 取 sim.log 中散商在目的港成交的 TradeDesk SELL 事件。兩局可取得的彙總數字相同；未比對輸出 hash。
 diff --git a/reports/17-110/gate.txt b/reports/17-110/gate.txt
 new file mode 100644
-index 0000000..abe0e8c
+index 0000000..551bfb2
 --- /dev/null
 +++ b/reports/17-110/gate.txt
-@@ -0,0 +1,23 @@
+@@ -0,0 +1,24 @@
 +17-110 閘門狀態
 +
 +【已量測／執行】最新合併 main：`5745749cfc19458fe9d0a2ac2344c5729c7b30ef`；G2 指定基底：`b75aff21826510bf8223af21a18ed4189f605dd2`。
@@ -187,11 +187,12 @@ index 0000000..abe0e8c
 +【已量測／執行】PR #117（Draft）：https://github.com/wayung0217/Project-Patrician/pull/117
 +
 +G1
++- 【已量測／執行】修正後 runtime head `b67eac08d043531eab94a167149eb3376a122a01` 的 CI：https://github.com/wayung0217/Project-Patrician/actions/runs/46828412768；`gut-ui`、四個 `gut-unit` shard、`gut-unit-gate` 均 success；`TOTAL_PASSING=675`、`REMOVED_NAMES:` 空。唯一 failure 為 `golden-30d-compare`，510／10013 格差異。
 +- 【已量測／執行】CI：https://github.com/wayung0217/Project-Patrician/actions/runs/46822085818；head `73ce87e9bb6c06bbe8fffb21c640ef6aeffff16c`；overall failure，失敗 job 僅 `golden-30d-compare`。
 +- 【已量測／執行】`gut-unit-gate` success；`TOTAL_PASSING=675`（基底 669＋新增 6）；`REMOVED_NAMES: 無`。`gut-ui` success。
 +- 【已量測／執行】golden 527×19；`COMPARED_CELLS=10013`、`DIFF_CELLS=510`；`buildings_json` 日 1 差 30 格、`residences_json` 日 1 差 480 格。依 D-162 保留基準。
 +- 【已量測／執行】主線／分支 golden SHA-256：`cb4288967c1ef79844c672a906b1ddfd02843d841b1710517c39e2e733167bf7`／`372a6068602d5f08950ba04933cba0b25c852c6c2199d7627460258580dc1839`。
-+- 【已量測／執行】報告提交 head `231b3b41705f095d91b0a04890ce03d37e850f94` 的 CI run https://github.com/wayung0217/Project-Patrician/actions/runs/46827989934 在 import-clean-tree gate 失敗；Godot 由 `timing.csv` 生成 `.import` 與兩個 `.translation` 檔。已加入 `reports/.gdignore`，最新 head CI 待驗證。
++- 【已量測／執行】中間報告 head `231b3b41705f095d91b0a04890ce03d37e850f94` 的 CI run https://github.com/wayung0217/Project-Patrician/actions/runs/46827989934 在 import-clean-tree gate 失敗；Godot 由 `timing.csv` 生成 `.import` 與兩個 `.translation` 檔。加入 `reports/.gdignore` 後，b67 runtime head 的 import-clean-tree 及測試 job 均通過。
 +
 +G2
 +- 【已量測／執行】workflow：https://github.com/wayung0217/Project-Patrician/actions/runs/46822082158；base job `143258023977` failure，branch job `143258023628` failure。
@@ -226,10 +227,10 @@ index 0000000..c02281c
 +【已量測／執行】D-162 另定開局富人以 w、其餘兩階層以 1/w 乘 RATE_SCALE 後乘剩餘床位；此為補派後實作權重，不是上述基底權重。
 diff --git a/reports/17-110/report.md b/reports/17-110/report.md
 new file mode 100644
-index 0000000..2968f49
+index 0000000..bac3402
 --- /dev/null
 +++ b/reports/17-110/report.md
-@@ -0,0 +1,56 @@
+@@ -0,0 +1,57 @@
 +# 17-110 開局居民比例安置
 +
 +## 1. 摘要
@@ -251,6 +252,7 @@ index 0000000..2968f49
 +
 +- 【已量測／執行】G1 PR CI：[46822085818](https://github.com/wayung0217/Project-Patrician/actions/runs/46822085818)，head `73ce87e9bb6c06bbe8fffb21c640ef6aeffff16c`。單元／性質測試、UI 測試及 `gut-unit-gate` 通過；整體結論因 golden 工作失敗而為 failure。
 +- 【已量測／執行】報告提交 head `231b3b41705f095d91b0a04890ce03d37e850f94` 的 CI run [46827989934](https://github.com/wayung0217/Project-Patrician/actions/runs/46827989934) 未進入測試：`timing.csv` 被 Godot 當作翻譯資源匯入，三個乾淨工作樹檢查因此失敗。已加入 `reports/.gdignore` 排除非遊戲報告；修正後 CI 待確認。
++- 【已量測／執行】修正後 final runtime head `b67eac08d043531eab94a167149eb3376a122a01` 的 CI run [46828412768](https://github.com/wayung0217/Project-Patrician/actions/runs/46828412768)：import-clean-tree、四個 GUT unit shard、UI 及 `gut-unit-gate` 均通過；`TOTAL_PASSING=675`、`REMOVED_NAMES` 空。唯一失敗為 golden 比對，仍為 10,013 格中 510 格不同，依 D-162 保留 golden。
 +- 【已量測／執行】測試閘門輸出 `TOTAL_PASSING=675`、基底 669、新增 6、`REMOVED_NAMES: 無`。新增 6 項包含五項指定測試及一項無床位 ERR-SYS07-09 測試。
 +- 【已量測／執行】golden 比對 527×19＝10,013 格，510 格不同；第 1 日 `buildings_json` 30 格、`residences_json` 480 格不同。首個住宅差異為 PT-01 住宅 0001：基底 `p65:c29:r4`，分支 `p67:c24:r7`。依 D-162 未刷新基準。基底／分支 CSV SHA-256 分別為 `cb4288967c1ef79844c672a906b1ddfd02843d841b1710517c39e2e733167bf7`／`372a6068602d5f08950ba04933cba0b25c852c6c2199d7627460258580dc1839`。
 +- 【已量測／執行】G2 workflow [46822082158](https://github.com/wayung0217/Project-Patrician/actions/runs/46822082158) 的基底及分支 job 均 failure；兩局各自完成模擬並產生輸出，但 shape 檢查因 `P17_110_OPEN` 皆為 0 行（預期 16 行）失敗，逐環富人數不可取得。
@@ -280,7 +282,7 @@ index 0000000..2968f49
 +
 +- 【已量測／執行】本機 headless import 與 17-109 UI script check-only 載入成功；Godot 結束時有資源洩漏警告。這不是 G3 計時。
 +- 【已量測／執行】G1 golden 比對失敗是開局入住變更造成的預期差異；未刷新 golden。
-+- 【已量測／執行】報告提交的 G1 run `46827989934` 在 `godot --import` 後因新增 `timing.csv.import` 及兩個 `.translation` sidecar 未追蹤而 fail；已透過 `reports/.gdignore` 修正，待最新 head CI 驗證。
++- 【已量測／執行】報告提交的 G1 run `46827989934` 在 `godot --import` 後因新增 `timing.csv.import` 及兩個 `.translation` sidecar 未追蹤而 fail；已透過 `reports/.gdignore` 修正，final runtime head 的 import-clean-tree 與所有測試 job 於 run `46828412768` 通過。
 +- 【已量測／執行】G2 兩個 job 均在完成模擬後因開局探針 shape gate 失敗；基底與分支 `P17_110_OPEN`／`P17_110_OPEN_RING` 均為 0 行，故 G3 依停止條件未執行。
 +- 【未驗證】開局抽籤計數替身未攔截任意直接 RNG 呼叫；無床 ERR-SYS07-09 已測試。
 +- 【未驗證】G3 第一日按鈕至首幀、人口步驟時間與前三大耗時步驟。

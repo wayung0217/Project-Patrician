@@ -5,7 +5,7 @@
 ### 已實作並測試
 
 - 已移除實驗旗標與舊開局抽籤路徑；富人依內環權重、市民與貧民依反向權重按剩餘床位比例入住。
-- PR CI `46822085818`：單元／性質測試 675＝669 基底＋6 新增，`REMOVED_NAMES` 空；UI 測試通過。30 日 golden 有預期差異，未刷新。報告提交 CI `46827989934` 因 Godot 匯入 `timing.csv` 的 sidecars 未追蹤而在 import-clean-tree gate 失敗；已用 `reports/.gdignore` 修正，最新 head CI 待驗證。
+- PR CI `46828412768` on runtime head `b67eac08d043531eab94a167149eb3376a122a01`：四個 unit shard、UI、import-clean-tree 及 `gut-unit-gate` 通過；675 passing、`REMOVED_NAMES` 空。唯一失敗為預期 golden 差異（510／10,013 格，未刷新）。中間報告 head `231b3b4` 曾因 timing.csv import sidecars 使 clean-tree 檢查失敗，已以 `reports/.gdignore` 修正。
 
 ### 已實作但未完全測試
 
