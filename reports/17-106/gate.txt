@@ -1,9 +1,25 @@
-17-106 閘門證據（中止時）
+17-106 閘門證據
 
 基底：341b080ac1d2881601bbc7e855aad6248f2b2d08
-G1：失敗；CI https://github.com/wayung0217/Project-Patrician/actions/runs/46677679238
-CI head：d4dbe026c1648945c973138e493ca62453ba5b5e
-原因：godot --import 產生未追蹤的五個測試 .gd.uid，clean-tree 檢查失敗。
-測試總數：基底 CI 659 unit/property；本分支未執行（預期 669），REMOVED_NAMES 未產生。
-CI golden：未執行比較。
-G2：未執行，因 G1 未通過；四檔基底與分支 SHA-256 均未產生。
+分支：wayung0217-td-1806
+
+G1：PASS
+CI：https://github.com/wayung0217/Project-Patrician/actions/runs/46784253218
+CI head：d452057aab440617f28f273a51502afe591cfc22
+測試：基底 659；本分支 669（659 + 10）；TOTAL_PASSING=669。
+名稱差異：SEEN_NAMES=669；BASELINE_NAMES=555；REMOVED_NAMES：無。
+CI golden：30d IDENTICAL=1；GOLDEN_CELLS_IDENTICAL=1。
+前次 CI 46677679238 於缺五個 .gd.uid 時失敗；後以指定五 UID 單獨提交修復。
+
+G2：PASS；Godot console 4.7.2.stable.official.ed1daf0bf；Za_G0_A0，seed 1，360 日，每邊一局，--inline，exit 0。
+基底局：2026-12-02 09:27:57–09:56:56 +08:00；輸出六檔在 scratch。
+分支局：2026-12-02 09:57:09–10:27:36 +08:00；輸出六檔在 scratch。
+
+| 輸出 | 基底 SHA-256 | 分支 SHA-256 | 結果 |
+|---|---|---|---|
+| season_ports.csv | 6e6f0b7c0858af60be7de7c30f34ae844d0e294af4bd0a1762b496694fce37d0 | 6e6f0b7c0858af60be7de7c30f34ae844d0e294af4bd0a1762b496694fce37d0 | identical |
+| season_cells.csv | 44877ad18a380ad8eaa7d27bd580e02af95748f528d8ba3a91041a0cbab90054 | 44877ad18a380ad8eaa7d27bd580e02af95748f528d8ba3a91041a0cbab90054 | identical |
+| trader_summary.csv | 57bf5b8db0cdccf703690e752ebd0570b9db874e5662f74499d8f3dca29e7d17 | 57bf5b8db0cdccf703690e752ebd0570b9db874e5662f74499d8f3dca29e7d17 | identical |
+| summary.csv (elapsed_ms omitted) | bebd1f131b50825583384b320f08c9111e419911f7be17a359a5dffb00189617 | bebd1f131b50825583384b320f08c9111e419911f7be17a359a5dffb00189617 | identical |
+
+summary.csv raw SHA-256: base `0916c9d9cec4b1ff16a91fccd4cddc488b66690a681547ccd947ef18019ba620`; branch `473a6c0fb14e15e285456825d8f1246f3c9d1234f8f1fd7115c1d606784b45c2`. Raw difference is `elapsed_ms`.
