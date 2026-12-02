@@ -1,0 +1,49 @@
+﻿name: 17-108 C arms diagnostic
+on:
+  push:
+    branches:
+      - wayung0217-diag-1808
+  workflow_dispatch:
+jobs:
+  arms:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download Godot
+        run: |
+          set -euo pipefail
+          curl -fsSL -o godot.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          unzip -q godot.zip
+          mv Godot_v4.7.2-stable_linux.x86_64 godot
+          chmod +x godot
+          ./godot --version
+      - name: Import
+        run: ./godot --headless --path . --import
+      - name: Za_G0_A0 seed 1 2610 days
+        env:
+          C_ARMS_TRACE: '1'
+          M1B_GROUP_NAME: Za_G0_A0
+          M1B_GROUP_I: '1'
+          M1B_GROUP_N: '1'
+        run: |
+          set -euo pipefail
+          mkdir -p out/c-arms
+          python3 tools/m1b_prepare_scenario.py --group Za_G0_A0 --out out/c-arms/scenario.json
+          python3 -c 'import json,pathlib; p=pathlib.Path("out/c-arms/scenario.json"); v=json.loads(p.read_text()); v["seeds"]=[1]; p.write_text(json.dumps(v,indent=2)+"\n")'
+          git rev-parse HEAD > out/c-arms/commit_sha.txt
+          set +e
+          timeout --kill-after=30s 20340s ./godot --headless --path . -s res://sim/sim_runner.gd -- --scenario "$(pwd)/out/c-arms/scenario.json" --inline --season-progress --days 2610 --out-dir "$(pwd)/out/c-arms" > out/c-arms/sim_runner.log 2>&1
+          rc=$?
+          set -e
+          echo "$rc" > out/c-arms/exit_code.txt
+          grep '^PROGRESS ' out/c-arms/sim_runner.log | tail -n 3 || true
+          exit "$rc"
+      - name: Upload diagnostic
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: c-arms-diagnostic
+          path: out/c-arms/
+          if-no-files-found: warn
+          retention-days: 14

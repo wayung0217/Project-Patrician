@@ -2500,7 +2500,25 @@ func _step_garrison_procure(_day: int, _errors: Array) -> void:
 		_acc_powder[port_id] = int(_acc_powder.get(port_id, 0)) + floori(
 			AmountQuantize.quantize_amount(add_powder)
 		)
+		# 17-108: opt-in observations only; never quote or mutate for tracing.
+		var c_trace: bool = OS.get_environment("C_ARMS_TRACE") == "1"
+		var c_market: Dictionary = {}
+		var c_city: StringName = &""
+		var c_stock_before := 0
+		var c_balance_before: Variant = null
+		if c_trace:
+			c_market = GoodsLedger.make_market(port_id)
+			c_city = CashLedger.make_city_id(port_id)
+			c_stock_before = GoodsLedger.get_qty(c_market, GOOD_ARMS)
+			if CashLedger.has_account(c_city):
+				c_balance_before = CashLedger.balance(c_city)
+			print("C_ARMS_START ", JSON.stringify({"day": _day, "port": port_id, "good": String(GOOD_ARMS), "soldiers": soldiers, "level": lv, "acc": _acc_arms[port_id], "thresh": thresh, "stock": c_stock_before, "cash": c_balance_before}))
 		_try_garrison_buy(port_id, GOOD_ARMS, _acc_arms, thresh)
+		if c_trace:
+			var c_balance_after: Variant = null
+			if CashLedger.has_account(c_city):
+				c_balance_after = CashLedger.balance(c_city)
+			print("C_ARMS_END ", JSON.stringify({"day": _day, "port": port_id, "good": String(GOOD_ARMS), "stock": GoodsLedger.get_qty(c_market, GOOD_ARMS), "cash": c_balance_after, "acc": _acc_arms[port_id]}))
 		_try_garrison_buy(port_id, GOOD_POWDER, _acc_powder, thresh)
 
 
@@ -2524,6 +2542,8 @@ func _try_garrison_buy(port_id: String, good: StringName, acc_map: Dictionary, t
 		var quote: Dictionary = MarketPricer.quote(
 			StringName(port_id), good, MarketPricer.SIDE_BUY, q
 		)
+		if OS.get_environment("C_ARMS_TRACE") == "1":
+			print("C_ARMS_QUOTE ", JSON.stringify({"day": Clock.day, "port": port_id, "good": String(good), "qty": q, "quote": quote, "cash": CashLedger.balance(city)}))
 		if quote.has(MarketPricer.KEY_ERROR):
 			q = 0
 			break
@@ -2540,6 +2560,8 @@ func _try_garrison_buy(port_id: String, good: StringName, acc_map: Dictionary, t
 			GoodsLedger.REASON_CONSUME,
 			REQUESTER_SYS08
 		):
+			if OS.get_environment("C_ARMS_TRACE") == "1":
+				print("C_ARMS_ERROR ", JSON.stringify({"day": Clock.day, "port": port_id, "good": String(good), "reason": "goods_check_failed"}))
 			q = 0
 			break
 		var cash_rc: Error = CashLedger.post(
@@ -2551,6 +2573,8 @@ func _try_garrison_buy(port_id: String, good: StringName, acc_map: Dictionary, t
 			REQUESTER_SYS08
 		)
 		if cash_rc != OK:
+			if OS.get_environment("C_ARMS_TRACE") == "1":
+				print("C_ARMS_ERROR ", JSON.stringify({"day": Clock.day, "port": port_id, "good": String(good), "reason": "cash_post_failed"}))
 			q = 0
 			break
 		var seq: int = GoodsLedger.transfer(
@@ -2564,6 +2588,8 @@ func _try_garrison_buy(port_id: String, good: StringName, acc_map: Dictionary, t
 		if seq > 0:
 			_note_city_spend(port_id, price, SPEND_CAT_GARRISON)
 		else:
+			if OS.get_environment("C_ARMS_TRACE") == "1":
+				print("C_ARMS_ERROR ", JSON.stringify({"day": Clock.day, "port": port_id, "good": String(good), "reason": "goods_transfer_failed"}))
 			## Goods failed after cash — offsetting entry; keep original post (D-97d).
 			CashLedger.post(
 				[
