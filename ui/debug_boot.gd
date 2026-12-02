@@ -49,6 +49,7 @@ static func boot_formal_l1() -> Dictionary:
 		}]
 		return out
 	var overrides: Dictionary = (scen as Dictionary).get("overrides", {})
+	var timing_merge := Timing17109.begin()
 	var merge_gds: GDScript = load("res://sim/params_merge.gd") as GDScript
 	var merge_res: Dictionary = merge_gds.call(
 		"merge_to_user",
@@ -57,12 +58,14 @@ static func boot_formal_l1() -> Dictionary:
 		{},
 		MERGED_PATH
 	)
+	Timing17109.end_boot("DebugBoot.boot_formal_l1/params_merge", timing_merge)
 	out["merge_errors"] = merge_res.get("errors", [])
 	if not bool(merge_res.get("ok")):
 		out["errors"] = out["merge_errors"]
 		return out
 	var merged_path: String = String(merge_res["path"])
 	out["merged_path"] = merged_path
+	var timing_boot := Timing17109.begin()
 	var boot_errors: Array = SimLoop.boot(
 		merged_path,
 		GoodCatalog.GOODS_DIR,
@@ -73,6 +76,7 @@ static func boot_formal_l1() -> Dictionary:
 		SeaLanes.LANES_DIR,
 		DemandModel.TABLES_PATH
 	)
+	Timing17109.end_boot("DebugBoot.boot_formal_l1/SimLoop.boot", timing_boot)
 	out["errors"] = boot_errors
 	out["ok"] = boot_errors.is_empty() and SimLoop.is_booted()
 	return out

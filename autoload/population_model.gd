@@ -342,7 +342,9 @@ func apply_opening_init(opening_pop_dir: String = OPENING_POP_DIR) -> Array:
 	## A17: sorted load; unknown port／bad resource collected (C-06), not silent.
 	assert(_loaded, "PopulationModel.apply_opening_init before load")
 	var errors: Array = []
+	var timing_step := Timing17109.begin()
 	var rows: Array = _load_opening_population(opening_pop_dir, errors)
+	Timing17109.end_boot("PopulationModel.apply_opening_init/_load_opening_population", timing_step)
 	var seen: Dictionary = {} ## port_id → true
 	var pending: Array = [] ## OpeningPopulation rows ready to apply
 	if rows.is_empty() and errors.is_empty():

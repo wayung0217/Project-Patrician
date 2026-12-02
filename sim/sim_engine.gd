@@ -125,9 +125,11 @@ func _run_one_job(
 	var t0: int = Time.get_ticks_msec()
 
 	var merged_path: String = "%srun_%d.json" % [MERGED_PARAMS_DIR, run_id]
+	var timing_merge := Timing17109.begin()
 	var merge_res: Dictionary = SimParamsMerge.merge_to_user(
 		params_formal_path, overrides, combo, merged_path
 	)
+	Timing17109.end_boot("SimEngine/params_merge", timing_merge)
 	if not bool(merge_res["ok"]):
 		return {
 			"summary": _abort_summary(
@@ -247,7 +249,9 @@ func _run_one_job(
 	var run_state := {"aborted": false, "abort_reason": ""}
 	## FRM-SYS23-06: sample after season_cutoff is emitted (SimLoop step 6).
 	var on_cutoff := func(season_index: int) -> void:
+		var timing_step := Timing17109.begin()
 		sampler.sample_season(run_id, seed, season_index)
+		Timing17109.end_day(Clock.day, "SimEngine/sample_season", timing_step)
 		if print_season_progress:
 			_emit_season_progress(season_index, total_days, days_per_season, seasons_y, sampler)
 	if not Clock.season_cutoff.is_connected(on_cutoff):
@@ -255,6 +259,7 @@ func _run_one_job(
 
 	for day_i in range(total_days):
 		var day_num: int = day_i + 1 ## first advance yields day=1
+		var timing_day := Timing17109.begin()
 		if _before_day.is_valid():
 			_before_day.call(combo_index, day_num)
 		## A31／H8／ERR-SYS23-07: collect tick_day errors; do not discard.
@@ -281,11 +286,14 @@ func _run_one_job(
 			]
 			break
 		## Daily detail after day's writes／signals／relocate.
+		var timing_sample := Timing17109.begin()
 		for pid_v in daily_ports:
 			sampler.sample_daily(run_id, seed, Clock.day, String(pid_v))
+		Timing17109.end_day(day_num, "SimEngine/sample_daily", timing_sample)
 		## 17-85 B: after day's writes／signals／relocate／sample_daily — day+total only.
 		if print_day_progress and not bool(run_state["aborted"]):
 			_emit_day_progress(int(Clock.day), total_days)
+		Timing17109.end_day(day_num, "SimEngine/day", timing_day)
 
 	if Clock.season_cutoff.is_connected(on_cutoff):
 		Clock.season_cutoff.disconnect(on_cutoff)

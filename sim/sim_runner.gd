@@ -58,6 +58,8 @@ func _main() -> void:
 		## W1: accept user:// or absolute; resolve via globalize_path when user://.
 		var resolved_job: String = _resolve_path(job_path)
 		var rc: int = _run_job_file(resolved_job, season_progress, days_raw, day_progress)
+		if not Timing17109.flush():
+			rc = 1
 		quit(rc)
 		return
 	if scenario_path.is_empty():
@@ -78,6 +80,8 @@ func _main() -> void:
 	var rc2: int = _run_scenario_orchestrator(
 		scenario_path, ports_dir, inline_mode, season_progress, days_raw, out_dir, day_progress
 	)
+	if not Timing17109.flush():
+		rc2 = 1
 	quit(rc2)
 
 

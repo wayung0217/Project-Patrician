@@ -513,6 +513,7 @@ func tick_step(tick: int) -> void:
 	## 25.1 F／D-34d: after arrival loop, on_arrivals at most once (batch atomic).
 	## A24／D-05: queue ship_arrived; do not flush here — SimLoop day-end flush_signals emits.
 	assert(_loaded, "ShipRegistry.tick_step before load")
+	var timing_step := Timing17109.begin()
 	var arriving: Array = []
 	for key in _ships.keys():
 		var s: Ship = _ships[key]
@@ -527,6 +528,8 @@ func tick_step(tick: int) -> void:
 				)
 			arriving.append(s)
 	arriving.sort_custom(func(a: Ship, b: Ship) -> bool: return String(a.ship_id) < String(b.ship_id))
+	Timing17109.end_day(Clock.day, "ShipRegistry.tick_step/find_sort_arrivals", timing_step)
+	timing_step = Timing17109.begin()
 	var arrivals: Array = []
 	for s_variant in arriving:
 		var s: Ship = s_variant
@@ -550,6 +553,7 @@ func tick_step(tick: int) -> void:
 		})
 	if not arrivals.is_empty() and _ship_observer != null:
 		_ship_observer.on_arrivals(tick, arrivals)
+	Timing17109.end_day(Clock.day, "ShipRegistry.tick_step/process_arrivals", timing_step)
 
 
 func daily_step(_day: int) -> Array:

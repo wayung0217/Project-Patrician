@@ -88,13 +88,17 @@ func last_error() -> Dictionary:
 
 func get_consumption_provider() -> ConsumptionProvider:
 	if _cons_adapter == null:
+		var timing_step := Timing17109.begin()
 		_cons_adapter = _ConsAdapter.new(self)
+		Timing17109.end_boot("DemandModel/create_consumption_adapter", timing_step)
 	return _cons_adapter
 
 
 func get_satisfaction_input_provider() -> SatisfactionInputProvider:
 	if _sat_adapter == null:
+		var timing_step := Timing17109.begin()
 		_sat_adapter = _SatAdapter.new(self)
+		Timing17109.end_boot("DemandModel/create_satisfaction_adapter", timing_step)
 	return _sat_adapter
 
 
@@ -241,9 +245,12 @@ func satisfaction_input(port_id: StringName, clazz: StringName) -> float:
 
 func consume_qty(port_id: StringName, good_id: StringName, day: int) -> int:
 	assert(_loaded, "DemandModel.consume_qty before load")
+	var timing_step := Timing17109.begin()
 	_ensure_day_plan(day)
 	var key := "%s|%s" % [String(port_id), String(good_id)]
-	return _to_int(_consume_plan.get(key, 0))
+	var result := _to_int(_consume_plan.get(key, 0))
+	Timing17109.end_lazy("DemandModel.consume_qty", day, timing_step)
+	return result
 
 
 func rate_scaled(clazz: StringName, good_id: StringName) -> int:
@@ -616,12 +623,18 @@ func _ensure_day_plan(day: int) -> void:
 		_record(ERR_SYS06_01, "day", day, "DemandModel day must advance chronologically (FRM-SYS06-10)")
 		return
 	# Advance accumulators chronologically to `day` (FRM-SYS06-10); then build consume plan.
+	var timing_plan := Timing17109.begin()
 	while _last_advanced_day < day:
 		_last_advanced_day = _last_advanced_day + 1
+		var timing_step := Timing17109.begin()
 		_advance_accumulators_one_day()
+		Timing17109.end_lazy("DemandModel._ensure_day_plan/_advance_accumulators_one_day", day, timing_step)
 	_plan_day = day
 	_has_plan = true
+	var timing_build := Timing17109.begin()
 	_build_consume_plan()
+	Timing17109.end_lazy("DemandModel._ensure_day_plan/_build_consume_plan", day, timing_build)
+	Timing17109.end_lazy("DemandModel._ensure_day_plan/rebuild", day, timing_plan)
 
 
 func _advance_accumulators_one_day() -> void:
@@ -642,7 +655,9 @@ func _advance_accumulators_one_day() -> void:
 	for port_s in ports:
 		for good_s in goods:
 			var key := "%s|%s" % [port_s, good_s]
+			var timing_step := Timing17109.begin()
 			var w_num: int = _w_num(port_s, good_s)
+			Timing17109.end_lazy("DemandModel._advance_accumulators_one_day/_w_num", _last_advanced_day, timing_step)
 			var acc: int = _to_int(_acc.get(key, 0))
 			acc = acc + w_num
 			var q: int = floori(float(acc) / float(_period_D))
@@ -668,7 +683,9 @@ func _build_consume_plan() -> void:
 		goods.append(String(g))
 	goods.sort()
 	for port_s in ports:
+		var timing_step := Timing17109.begin()
 		_plan_port_day(port_s, goods)
+		Timing17109.end_lazy("DemandModel._build_consume_plan/_plan_port_day", _plan_day, timing_step)
 
 
 func _plan_port_day(port_s: String, goods: Array) -> void:

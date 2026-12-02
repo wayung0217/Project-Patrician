@@ -333,10 +333,18 @@ func load_and_validate(
 		_emit_errors(errors)
 		return errors
 
+	var timing_step := Timing17109.begin()
 	var zones_by_port: Dictionary = _load_zones(zones_dir, errors)
+	Timing17109.end_boot("BuildingEconomy.load_and_validate/_load_zones", timing_step)
+	timing_step = Timing17109.begin()
 	var city_by_port: Dictionary = _load_city_centers(city_center_dir, errors)
+	Timing17109.end_boot("BuildingEconomy.load_and_validate/_load_city_centers", timing_step)
+	timing_step = Timing17109.begin()
 	_building_defs = _load_building_defs(buildings_dir, errors)
+	Timing17109.end_boot("BuildingEconomy.load_and_validate/_load_building_defs", timing_step)
+	timing_step = Timing17109.begin()
 	_load_build_queues(build_queue_dir, errors)
+	Timing17109.end_boot("BuildingEconomy.load_and_validate/_load_build_queues", timing_step)
 	## D-97(a)／D-102(f)／D-111(c)／FRM-SYS08-21: ERR-SYS08-13 on coherent datasets.
 	## Same validation path for all boots — tests must ship legal build_queue + opening_public
 	## (optional dirs). Never clear queues to bypass validation.
@@ -350,14 +358,19 @@ func load_and_validate(
 			break
 	if city_covers_registry:
 		var opening_load_errs: Array = []
+		timing_step = Timing17109.begin()
 		var opening_publics: Array = _load_opening_public(opening_public_dir, opening_load_errs)
+		Timing17109.end_boot("BuildingEconomy.load_and_validate/_load_opening_public", timing_step)
 		for oe in opening_load_errs:
 			errors.append(oe)
+		timing_step = Timing17109.begin()
 		_validate_build_queue_import_d97a(city_by_port, opening_publics, errors)
+		Timing17109.end_boot("BuildingEconomy.load_and_validate/_validate_build_queue_import_d97a", timing_step)
 	if not errors.is_empty():
 		_emit_errors(errors)
 		return errors
 
+	timing_step = Timing17109.begin()
 	for port_variant in PortRegistry.all_ids():
 		var port_id: String = String(port_variant)
 		_build_port_slots(port_id, zones_by_port, city_by_port)
@@ -373,6 +386,7 @@ func load_and_validate(
 		_season_vacancy_tax_acc[port_id] = 0
 		if not _city_spend_hist.has(port_id):
 			_city_spend_hist[port_id] = []
+	Timing17109.end_boot("BuildingEconomy.load_and_validate/build_port_slots", timing_step)
 
 	_loaded = true
 	return errors
@@ -1654,8 +1668,12 @@ func apply_opening_init(
 	## Order: residences → gathering (IND1) → processing (IND2／3) → public → player kontor.
 	assert(_loaded, "BuildingEconomy.apply_opening_init before load")
 	var errors: Array = []
+	var timing_step := Timing17109.begin()
 	var openings: Array = _load_opening_workshops(opening_dir, errors)
+	Timing17109.end_boot("BuildingEconomy.apply_opening_init/_load_opening_workshops", timing_step)
+	timing_step = Timing17109.begin()
 	var publics: Array = _load_opening_public(opening_public_dir, errors)
+	Timing17109.end_boot("BuildingEconomy.apply_opening_init/_load_opening_public", timing_step)
 	if openings.is_empty():
 		errors.append(
 			_err(ERR_SYS08_10, "opening_workshops", opening_dir, "opening workshops dir empty or missing")
@@ -1722,7 +1740,9 @@ func apply_opening_init(
 				continue
 			var need_h: int = ceili(float(pop_n) / float(house_cap))
 			for _h in range(need_h):
+				timing_step = Timing17109.begin()
 				var rslot: StringName = _find_open_civil_slot(port_id, occupied)
+				Timing17109.end_boot("BuildingEconomy.apply_opening_init/_find_open_civil_slot", timing_step)
 				if rslot == &"":
 					errors.append(_err(ERR_SYS08_10, "residence", port_id, "no civil slot for residence"))
 					break
@@ -1928,6 +1948,7 @@ func apply_opening_market_stock() -> Array:
 	var k: float = Params.get_float(PRM_OUTPUT_K)
 	## Σ full-staff weekly output W per (port, good) from opening workshops.
 	var out_sum: Dictionary = {}
+	var timing_step := Timing17109.begin()
 	var ports_b: Array = _buildings_by_port.keys()
 	ports_b.sort()
 	for pid_v in ports_b:
@@ -1943,6 +1964,7 @@ func apply_opening_market_stock() -> Array:
 			var w_full: float = float(def.max_workers) * float(def.base_output_per_worker) * k
 			var key: String = "%s|%s" % [port_id, def.output_good_id]
 			out_sum[key] = float(out_sum.get(key, 0.0)) + w_full
+	Timing17109.end_boot("BuildingEconomy.apply_opening_market_stock/output_sum", timing_step)
 
 	var ports: Array = []
 	for pv in PortRegistry.all_ids():
@@ -1956,13 +1978,16 @@ func apply_opening_market_stock() -> Array:
 	for port_id2 in ports:
 		var mkt: Dictionary = GoodsLedger.make_market(String(port_id2))
 		for good_id in goods:
+			timing_step = Timing17109.begin()
 			var pot: int = DemandModel.weekly_potential_demand(
 				StringName(String(port_id2)), StringName(String(good_id))
 			)
+			Timing17109.end_boot("BuildingEconomy.apply_opening_market_stock/weekly_potential_demand", timing_step)
 			var w_sum: float = float(out_sum.get("%s|%s" % [String(port_id2), String(good_id)], 0.0))
 			var q: int = demand_w * pot + floori(float(output_w) * w_sum)
 			if q <= 0:
 				continue
+			timing_step = Timing17109.begin()
 			var seq: int = GoodsLedger.transfer(
 				GoodsLedger.make_external(),
 				mkt,
@@ -1971,6 +1996,7 @@ func apply_opening_market_stock() -> Array:
 				GoodsLedger.REASON_GENESIS,
 				REQUESTER_SYS08
 			)
+			Timing17109.end_boot("BuildingEconomy.apply_opening_market_stock/transfer", timing_step)
 			if seq <= 0:
 				errors.append(
 					_err(

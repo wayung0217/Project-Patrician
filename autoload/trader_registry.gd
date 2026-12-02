@@ -292,23 +292,33 @@ func apply_boot_steps() -> Array:
 	var errors: Array = []
 	if not _enabled:
 		return errors
+	var timing_step := Timing17109.begin()
 	errors.append_array(load_and_validate())
+	Timing17109.end_boot("TraderRegistry.apply_boot_steps/load_and_validate", timing_step)
 	if not errors.is_empty() or not _loaded:
 		return errors
+	timing_step = Timing17109.begin()
 	errors.append_array(_step_create_roster())
+	Timing17109.end_boot("TraderRegistry.apply_boot_steps/_step_create_roster", timing_step)
 	if not errors.is_empty():
 		return errors
+	timing_step = Timing17109.begin()
 	var g_rc: Error = grant_genesis_cash()
+	Timing17109.end_boot("TraderRegistry.apply_boot_steps/grant_genesis_cash", timing_step)
 	if g_rc != OK:
 		var ge: Dictionary = last_error()
 		if ge.is_empty():
 			ge = _err(ERR_SYS17_02, "grant_genesis_cash", g_rc, "genesis failed")
 		errors.append(ge)
 		return errors
+	timing_step = Timing17109.begin()
 	errors.append_array(_step_assign_ships())
+	Timing17109.end_boot("TraderRegistry.apply_boot_steps/_step_assign_ships", timing_step)
 	if not errors.is_empty():
 		return errors
+	timing_step = Timing17109.begin()
 	_build_voyage_matrix()
+	Timing17109.end_boot("TraderRegistry.apply_boot_steps/_build_voyage_matrix", timing_step)
 	return errors
 
 
@@ -391,13 +401,22 @@ func daily_step(day: int) -> Array:
 	_day_errors.clear()
 	if not _enabled or not _loaded:
 		return _day_errors
+	var timing_step := Timing17109.begin()
 	_refresh_freeze_from_arrears()
+	Timing17109.end_day(day, "TraderRegistry.daily_step/_refresh_freeze_from_arrears", timing_step)
+	timing_step = Timing17109.begin()
 	_build_board_cache_day()
+	Timing17109.end_day(day, "TraderRegistry.daily_step/_build_board_cache_day", timing_step)
 	## FRM-SYS17-04（D-150）：gap(D) 於當日散商處理前快取一次。
+	timing_step = Timing17109.begin()
 	_cache_explore_gaps(day)
+	Timing17109.end_day(day, "TraderRegistry.daily_step/_cache_explore_gaps", timing_step)
 	## Explore lottery once per day (FRM-SYS17-04).
+	timing_step = Timing17109.begin()
 	var explore_set: Dictionary = _pick_explore_traders(day)
+	Timing17109.end_day(day, "TraderRegistry.daily_step/_pick_explore_traders", timing_step)
 	## Process (trader_id, ship_id) ascending (D-109 plan-per-ship).
+	timing_step = Timing17109.begin()
 	var pairs: Array = []
 	for tid in all_trader_ids():
 		var t: Dictionary = _traders[String(tid)]
@@ -417,9 +436,11 @@ func daily_step(day: int) -> Array:
 			return ta < tb
 		return String(a[1]) < String(b[1])
 	)
+	Timing17109.end_day(day, "TraderRegistry.daily_step/pairs_sort", timing_step)
 	var diag_eval := 0
 	var diag_excl_ports: Dictionary = {}
 	var diag_sails := 0
+	timing_step = Timing17109.begin()
 	for pair in pairs:
 		var tid: StringName = pair[0]
 		var sid: StringName = pair[1]
@@ -430,6 +451,7 @@ func daily_step(day: int) -> Array:
 		if typeof(excl_v) == TYPE_DICTIONARY:
 			for dk in (excl_v as Dictionary).keys():
 				diag_excl_ports[String(dk)] = true
+	Timing17109.end_day(day, "TraderRegistry.daily_step/_process_ship_day", timing_step)
 	if _diag_z != null and _diag_z.has_method("note_day_eval"):
 		_diag_z.call(
 			"note_day_eval",
@@ -724,7 +746,10 @@ func _process_ship_day(tid: StringName, sid: StringName, day: int, explore: bool
 		if StringName(plan.get("phase", &"")) == TradeEvaluator.PHASE_OUTBOUND:
 			return empty
 	## Idle docked → evaluate.
-	return _evaluate_and_maybe_sail(tid, sid, t, info, explore)
+	var timing_step := Timing17109.begin()
+	var result := _evaluate_and_maybe_sail(tid, sid, t, info, explore)
+	Timing17109.end_day(day, "TraderRegistry._process_ship_day/_evaluate_and_maybe_sail", timing_step)
+	return result
 
 
 func _try_sell(tid: StringName, sid: StringName, t: Dictionary, plan: Dictionary, info: Dictionary) -> void:
@@ -798,6 +823,7 @@ func _evaluate_and_maybe_sail(
 	## 每次評估、每種貨最多呼叫 mid_price(本港, good) 一次；區域字典，評估結束即丟棄。
 	var mid_by_good: Dictionary = {}
 	## Coarse pass then top-3 precise (D-104(c)⑤).
+	var timing_step := Timing17109.begin()
 	var coarse: Array = []
 	for dest_v in ports:
 		var dest: StringName = dest_v
@@ -885,6 +911,7 @@ func _evaluate_and_maybe_sail(
 		if dest_saw_good and not dest_had_intel and not explore:
 			excl_dests[String(dest)] = true
 	stats["excl_dests"] = excl_dests
+	Timing17109.end_day(Clock.day, "TraderRegistry._evaluate_and_maybe_sail/coarse", timing_step)
 	coarse.sort_custom(func(a, b):
 		if int(a["score"]) != int(b["score"]):
 			return int(a["score"]) > int(b["score"])
@@ -1030,7 +1057,9 @@ func _cache_explore_gaps(day: int) -> void:
 		for p in ports:
 			if p == d:
 				continue
+			var timing_step := Timing17109.begin()
 			var st: Dictionary = IntelLedger.origin_report_stats(StringName(p), StringName(d))
+			Timing17109.end_day(day, "TraderRegistry._cache_explore_gaps/origin_report_stats", timing_step)
 			var n: int = int(st.get("n", 0))
 			var age: int = int(st.get("newest_age_days", -1))
 			## Fresh iff some origin=D report with age < WINDOW (newest_age = min age).
@@ -1200,7 +1229,9 @@ func _afford_qty_cached(
 	var key := String(good)
 	if cache.has(key):
 		return int(cache[key])
+	var timing_step := Timing17109.begin()
 	var qty: int = CashLedger.max_affordable_qty(actor, port, good)
+	Timing17109.end_day(Clock.day, "TraderRegistry._evaluate_and_maybe_sail/cache_miss/max_affordable_qty", timing_step)
 	cache[key] = qty
 	return qty
 
@@ -1213,7 +1244,9 @@ func _mid_price_cached(cache: Dictionary, port: StringName, good: StringName) ->
 	var key := String(good)
 	if cache.has(key):
 		return float(cache[key])
+	var timing_step := Timing17109.begin()
 	var mid: float = MarketPricer.mid_price(port, good)
+	Timing17109.end_day(Clock.day, "TraderRegistry._evaluate_and_maybe_sail/cache_miss/mid_price", timing_step)
 	cache[key] = mid
 	return mid
 

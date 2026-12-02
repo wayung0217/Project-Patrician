@@ -1,0 +1,49 @@
+name: 17-109 H timing
+
+on:
+  push:
+    branches:
+      - wayung0217-diag-1809
+
+permissions:
+  contents: read
+
+jobs:
+  timing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download Godot
+        run: |
+          set -euo pipefail
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          chmod +x Godot_v4.7.2-stable_linux.x86_64
+          mv Godot_v4.7.2-stable_linux.x86_64 godot
+          ./godot --version
+      - name: Import project
+        run: ./godot --headless --path . --import
+      - name: One three-day run
+        env:
+          PATRICIAN_TIMING_17_109: "1"
+          PATRICIAN_TIMING_DIR: ${{ github.workspace }}/out/timing-17-109-h/Za_G0_A0
+        run: |
+          set -euo pipefail
+          mkdir -p out/timing-17-109-h/Za_G0_A0 out/timing-17-109-h/_scenarios
+          python3 tools/m1b_prepare_scenario.py --group Za_G0_A0 --out out/timing-17-109-h/_scenarios/Za_G0_A0.json
+          ./godot --headless --path . -s res://sim/sim_runner.gd -- \
+            --scenario "$GITHUB_WORKSPACE/out/timing-17-109-h/_scenarios/Za_G0_A0.json" \
+            --days 3 --inline --season-progress --day-progress \
+            --out-dir "$GITHUB_WORKSPACE/out/timing-17-109-h/Za_G0_A0"
+          cd out/timing-17-109-h/Za_G0_A0
+          python3 -c 'import csv; r=list(csv.DictReader(open("summary.csv", newline=""))); assert len(r)==1 and r[0]["seed"]=="1" and r[0]["aborted"].lower() in ("false","0"), r; d=list(csv.DictReader(open("timing_day.csv", newline=""))); assert {int(x["day"]) for x in d if x["step"]=="tick_day"}=={1,2,3}; print("GATE one job, seed 1, three completed days, not aborted: PASS")'
+          sha256sum season_ports.csv season_cells.csv trader_summary.csv summary.csv timing_boot.csv timing_day.csv timing_lazy.csv
+      - name: Upload timing and simulation outputs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: timing-17-109-h-Za_G0_A0
+          path: out/timing-17-109-h/
+          retention-days: 14
+          if-no-files-found: warn

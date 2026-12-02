@@ -101,15 +101,25 @@ func load_and_validate(
 		_emit_errors(errors)
 		return errors
 
+	var timing_step := Timing17109.begin()
 	_load_nodes(nodes_dir, errors)
+	Timing17109.end_boot("SimLoop.boot/SeaLanes.load_and_validate/_load_nodes", timing_step)
+	timing_step = Timing17109.begin()
 	_load_regions(regions_dir, errors)
+	Timing17109.end_boot("SimLoop.boot/SeaLanes.load_and_validate/_load_regions", timing_step)
+	timing_step = Timing17109.begin()
 	_load_lanes(lanes_dir, errors)
+	Timing17109.end_boot("SimLoop.boot/SeaLanes.load_and_validate/_load_lanes", timing_step)
 	if not errors.is_empty():
 		_emit_errors(errors)
 		return errors
 
+	timing_step = Timing17109.begin()
 	_build_adjacency()
+	Timing17109.end_boot("SimLoop.boot/SeaLanes.load_and_validate/_build_adjacency", timing_step)
+	timing_step = Timing17109.begin()
 	errors.append_array(_validate_loaded())
+	Timing17109.end_boot("SimLoop.boot/SeaLanes.load_and_validate/_validate_loaded", timing_step)
 	if not errors.is_empty():
 		_clear_graph_only()
 		_emit_errors(errors)
@@ -211,7 +221,9 @@ func path(from_node: Variant, to_node: Variant) -> Array:
 	if not _nodes.has(src) or not _nodes.has(dst):
 		_record_fail(ERR_SYS14_03, FIELD_PATH, "%s→%s" % [src, dst], "no path (unknown node)")
 		return []
+	var timing_step := Timing17109.begin()
 	var result: Array = _dijkstra(src, dst)
+	Timing17109.end_lazy("SeaLanes.path/_dijkstra", Clock.day, timing_step)
 	if result.is_empty():
 		_record_fail(ERR_SYS14_03, FIELD_PATH, "%s→%s" % [src, dst], "no path (ERR-SYS14-03)")
 		return []

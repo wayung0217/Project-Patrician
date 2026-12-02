@@ -208,6 +208,7 @@ func seed_opening_board() -> Array:
 	var weeks_scale: int = Params.get_int(StringName(PRM_WEEKS_SCALE))
 	## Two-pass: price every (O,g); write only if no ERR-SYS15-05 (C-06 collect-all).
 	var snaps_by_origin: Dictionary = {} ## origin:String → goods Dictionary
+	var timing_step := Timing17109.begin()
 	for o_v in ports:
 		var o: StringName = o_v
 		var goods_snap: Dictionary = {}
@@ -240,9 +241,11 @@ func seed_opening_board() -> Array:
 				KEY_WEEKS_X: weeks_x,
 			}
 		snaps_by_origin[String(o)] = goods_snap
+	Timing17109.end_boot("IntelLedger.seed_opening_board/price_snapshots", timing_step)
 	if not errors.is_empty():
 		_emit_errors(errors)
 		return errors
+	timing_step = Timing17109.begin()
 	for p_v in ports:
 		var p: StringName = p_v
 		var port_s: String = String(p)
@@ -266,6 +269,7 @@ func seed_opening_board() -> Array:
 				KEY_SNAPSHOT: snap,
 				KEY_TICK_ARRIVED: 0,
 			}
+	Timing17109.end_boot("IntelLedger.seed_opening_board/publish_snapshots", timing_step)
 	return errors
 
 

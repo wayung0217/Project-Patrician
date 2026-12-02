@@ -89,59 +89,96 @@ func boot(
 	# 任一錯誤 → 回傳完整清單且不啟動時鐘（_booted 維持 false）。
 	_booted = false
 	var errors: Array = []
+	var timing_boot := Timing17109.begin()
+	var timing_step := Timing17109.begin()
 
 	# D-08e: surface duplicate-register errors collected before boot (C-06).
 	errors.append_array(_capacity_reg_errors)
 
 	errors.append_array(Params.load_and_validate(params_path))
+	Timing17109.end_boot("SimLoop.boot/Params.load_and_validate", timing_step)
+	timing_step = Timing17109.begin()
 	errors.append_array(Clock.load_and_validate())
+	Timing17109.end_boot("SimLoop.boot/Clock.load_and_validate", timing_step)
+	timing_step = Timing17109.begin()
 	errors.append_array(GoodCatalog.load_and_validate(goods_dir))
+	Timing17109.end_boot("SimLoop.boot/GoodCatalog.load_and_validate", timing_step)
+	timing_step = Timing17109.begin()
 	errors.append_array(PortRegistry.load_and_validate(ports_dir))
+	Timing17109.end_boot("SimLoop.boot/PortRegistry.load_and_validate", timing_step)
+	timing_step = Timing17109.begin()
 	errors.append_array(SeaLanes.load_and_validate(sea_nodes_dir, sea_regions_dir, sea_lanes_dir))
+	Timing17109.end_boot("SimLoop.boot/SeaLanes.load_and_validate", timing_step)
+	timing_step = Timing17109.begin()
 	errors.append_array(GoodsLedger.load_and_validate())
+	Timing17109.end_boot("SimLoop.boot/GoodsLedger.load_and_validate", timing_step)
+	timing_step = Timing17109.begin()
 	errors.append_array(MarketPricer.load_and_validate(curve_path))
+	Timing17109.end_boot("SimLoop.boot/MarketPricer.load_and_validate", timing_step)
+	timing_step = Timing17109.begin()
 	errors.append_array(CashLedger.load_and_validate())
+	Timing17109.end_boot("SimLoop.boot/CashLedger.load_and_validate", timing_step)
+	timing_step = Timing17109.begin()
 	# 2.2-01／D-26b: TradeDesk after CashLedger (before TierRegistry／BuildingEconomy).
 	errors.append_array(TradeDesk.load_and_validate())
+	Timing17109.end_boot("SimLoop.boot/TradeDesk.load_and_validate", timing_step)
 	# D-17d／D-17c: PopulationModel after CashLedger／before BuildingEconomy.
 	# WP-34／D-30a: always wire DemandModel sat when unset (no file_exists gate).
 	if not PopulationModel.has_satisfaction_input_provider():
 		PopulationModel.set_satisfaction_input_provider(DemandModel.get_satisfaction_input_provider())
+	timing_step = Timing17109.begin()
 	errors.append_array(PopulationModel.load_and_validate())
+	Timing17109.end_boot("SimLoop.boot/PopulationModel.load_and_validate", timing_step)
 	if PopulationModel.is_loaded():
 		if not BuildingEconomy.has_population_provider():
 			BuildingEconomy.set_population_provider(PopulationModel.get_population_provider())
 		if not BuildingEconomy.has_workforce_provider():
 			BuildingEconomy.set_workforce_provider(PopulationModel.get_workforce_provider())
+	timing_step = Timing17109.begin()
 	errors.append_array(BuildingEconomy.load_and_validate())
+	Timing17109.end_boot("SimLoop.boot/BuildingEconomy.load_and_validate", timing_step)
 	# WP-24／FRM-SYS07-14／FRM-SYS08-21: opening from CSV tres (no-op if dirs empty).
 	if PopulationModel.is_loaded() and errors.is_empty():
+		timing_step = Timing17109.begin()
 		errors.append_array(PopulationModel.apply_opening_init())
+		Timing17109.end_boot("SimLoop.boot/PopulationModel.apply_opening_init", timing_step)
 	if BuildingEconomy.is_loaded() and errors.is_empty():
+		timing_step = Timing17109.begin()
 		errors.append_array(BuildingEconomy.apply_opening_init())
+		Timing17109.end_boot("SimLoop.boot/BuildingEconomy.apply_opening_init", timing_step)
 
 	# D-09a／WP-22／D-30a: DemandModel after opening init when no ConsumptionProvider pre-injected.
 	# Missing demand dir → ERR-SYS06-01 collected; refuse boot (C-06／D-25b). Injected
 	# fixture ConsumptionProvider still skips DemandModel load.
 	if _consumption == null:
+		timing_step = Timing17109.begin()
 		errors.append_array(DemandModel.load_and_validate(demand_tables_path))
+		Timing17109.end_boot("SimLoop.boot/DemandModel.load_and_validate", timing_step)
 		if DemandModel.is_loaded():
 			_consumption = DemandModel.get_consumption_provider()
 
 	## D-97(c)／WP-62b／FRM-SYS08-21: opening MARKET stock after DemandModel（last opening step）.
 	if BuildingEconomy.is_loaded() and DemandModel.is_loaded() and errors.is_empty():
+		timing_step = Timing17109.begin()
 		errors.append_array(BuildingEconomy.apply_opening_market_stock())
+		Timing17109.end_boot("SimLoop.boot/BuildingEconomy.apply_opening_market_stock", timing_step)
 
 	# D-14b／D-19f: ShipRegistry after PopulationModel／BuildingEconomy opening; inject SailorPool.
 	if not ShipRegistry.has_sailor_pool_provider() and PopulationModel.is_loaded():
 		ShipRegistry.set_sailor_pool_provider(PopulationModel.get_sailor_pool_provider())
+	timing_step = Timing17109.begin()
 	errors.append_array(ShipRegistry.load_and_validate())
+	Timing17109.end_boot("SimLoop.boot/ShipRegistry.load_and_validate", timing_step)
 	# FRM-SYS13-06／D-19f (d): opening SH-01 after WP-24 opening init.
 	if ShipRegistry.is_loaded() and errors.is_empty():
+		timing_step = Timing17109.begin()
 		errors.append_array(ShipRegistry.apply_opening_init())
+		Timing17109.end_boot("SimLoop.boot/ShipRegistry.apply_opening_init", timing_step)
 
 	# D-34d／25.1／D-60f: IntelLedger after ShipRegistry; inject ShipEventObserver＋BrokerProvider.
+	timing_step = Timing17109.begin()
 	errors.append_array(IntelLedger.load_and_validate())
+	Timing17109.end_boot("SimLoop.boot/IntelLedger.load_and_validate", timing_step)
 	if IntelLedger.is_loaded() and ShipRegistry.is_loaded():
 		ShipRegistry.set_ship_observer(IntelLedger.get_ship_event_observer())
 	# D-60f BrokerProvider injection site:
@@ -152,11 +189,15 @@ func boot(
 
 	# FRM-SYS15-11／D-123／25.1 F 開機: after opening MARKET stock + IntelLedger load, before day-1.
 	if IntelLedger.is_loaded() and errors.is_empty():
+		timing_step = Timing17109.begin()
 		errors.append_array(IntelLedger.seed_opening_board())
+		Timing17109.end_boot("SimLoop.boot/IntelLedger.seed_opening_board", timing_step)
 
 	# D-23g／WP-36: TraderRegistry after IntelLedger; load only when layers.TRADERS enabled.
 	if TraderRegistry.is_enabled():
+		timing_step = Timing17109.begin()
 		errors.append_array(TraderRegistry.load_and_validate())
+		Timing17109.end_boot("SimLoop.boot/TraderRegistry.load_and_validate", timing_step)
 
 	# 2.3-03: 未注入 provider（且 DemandModel 未載入）→ boot() 回錯誤。
 	if _consumption == null:
@@ -178,6 +219,7 @@ func boot(
 
 	if not errors.is_empty():
 		_booted = false
+		Timing17109.end_boot("SimLoop.boot", timing_boot)
 		return errors
 
 	# D-08e / WP-18: default WAREHOUSE provider from BuildingEconomy unless tests pre-register.
@@ -212,14 +254,18 @@ func boot(
 		errors.append(grant_err)
 		push_error("SimLoop: genesis_grant failed: %s" % str(grant_err))
 		_booted = false
+		Timing17109.end_boot("SimLoop.boot", timing_boot)
 		return errors
 
 	# WP-36／17.1 F boot: ① roster → ② grant_genesis_cash → ③ ships（before warmup）.
 	if TraderRegistry.is_enabled():
+		timing_step = Timing17109.begin()
 		var tr_errors: Array = TraderRegistry.apply_boot_steps()
+		Timing17109.end_boot("SimLoop.boot/TraderRegistry.apply_boot_steps", timing_step)
 		if not tr_errors.is_empty():
 			errors.append_array(tr_errors)
 			_booted = false
+			Timing17109.end_boot("SimLoop.boot", timing_boot)
 			return errors
 
 	# D-05(b)／D-07: boot day=0 (Clock._tick=0); ledgers track the same calendar day.
@@ -227,6 +273,7 @@ func boot(
 	CashLedger.set_day(Clock.day)
 
 	_booted = true
+	Timing17109.end_boot("SimLoop.boot", timing_boot)
 	return errors
 
 
@@ -241,6 +288,8 @@ func tick_day() -> Array:
 	if Clock.is_paused:
 		push_error("SimLoop.tick_day called while Clock.is_paused=true (GP-01)")
 		return day_errors
+	var timing_day := Timing17109.begin()
+	var timing_step := Timing17109.begin()
 
 	# 2.3-01 步驟 1: 逐 tick 推進一日份（D-14d／13-02）；信號於步驟 6。
 	# D-05(b)／D-07: boot day=0 → first day advance → day=1；workshop PRODUCE via BuildingEconomy.daily_step (D-86).
@@ -249,6 +298,7 @@ func tick_day() -> Array:
 	for _i in range(tpd):
 		Clock.advance_one_tick()
 		_run_tick_steps(Clock.tick)
+	Timing17109.end_day(Clock.day, "tick_day/ticks", timing_step)
 	GoodsLedger.set_day(Clock.day)
 	CashLedger.set_day(Clock.day)
 
@@ -258,29 +308,43 @@ func tick_day() -> Array:
 
 	# D-12h／D-12d／8.6 F: BuildingEconomy.daily_step = ① build + ② workshop PRODUCE + ④ wages.
 	# Role-cell PRODUCE path removed (WP-20／D-86); SYS-03 produce coverage is BuildingEconomy workshop path.
+	timing_step = Timing17109.begin()
 	day_errors.append_array(BuildingEconomy.daily_step(Clock.day))
+	Timing17109.end_day(Clock.day, "tick_day/BuildingEconomy.daily_step", timing_step)
 
 	# 14-03: PopulationModel after workshop produce (WP-21).
 	if PopulationModel.is_loaded():
+		timing_step = Timing17109.begin()
 		day_errors.append_array(PopulationModel.daily_step(Clock.day))
+		Timing17109.end_day(Clock.day, "tick_day/PopulationModel.daily_step", timing_step)
 
 	# D-19f (b)／13-07: ShipRegistry crew wage accrual after BE + PopulationModel.
 	if ShipRegistry.is_loaded():
+		timing_step = Timing17109.begin()
 		day_errors.append_array(ShipRegistry.daily_step(Clock.day))
+		Timing17109.end_day(Clock.day, "tick_day/ShipRegistry.daily_step", timing_step)
 
 	# 25.1 F／D-34d: IntelLedger.daily_step after ShipRegistry, before TraderRegistry.
 	if IntelLedger.is_loaded():
+		timing_step = Timing17109.begin()
 		day_errors.append_array(IntelLedger.daily_step(Clock.day))
+		Timing17109.end_day(Clock.day, "tick_day/IntelLedger.daily_step", timing_step)
 
 	# 17.1 F／WP-36: TraderRegistry.daily_step after IntelLedger.
 	if TraderRegistry.is_enabled() and TraderRegistry.is_loaded():
+		timing_step = Timing17109.begin()
 		day_errors.append_array(TraderRegistry.daily_step(Clock.day))
+		Timing17109.end_day(Clock.day, "tick_day/TraderRegistry.daily_step", timing_step)
 
 	# 2.3-03 步驟 3: 注入的 ConsumptionProvider 執行 CONSUME，依 (port_id, good_id) 升序
+	timing_step = Timing17109.begin()
 	day_errors.append_array(_run_daily_consume(Clock.day))
+	Timing17109.end_day(Clock.day, "tick_day/_run_daily_consume", timing_step)
 
 	# 2.3-04 步驟 4: 守恆檢查（是否每日執行依 PRM-SYS03-CONSERVATION_CHECK_EVERY_TICK）
+	timing_step = Timing17109.begin()
 	GoodsLedger.maybe_check_conservation_on_tick()
+	Timing17109.end_day(Clock.day, "tick_day/conservation", timing_step)
 
 	# 2.3-05 步驟 5（僅 day_in_season = D 當日）: 商季 cutoff
 	var at_cutoff: bool = day_in_season == days_d
@@ -299,12 +363,15 @@ func tick_day() -> Array:
 		GoodsLedger.check_conservation()
 
 	# 15-07／15.1 F: after conservation, before signals — roll offtake snapshot (C-04 explicit call).
+	timing_step = Timing17109.begin()
 	GoodsLedger.roll_offtake_snapshot(Clock.day)
+	Timing17109.end_day(Clock.day, "tick_day/roll_offtake_snapshot", timing_step)
 
 	# 2.3-06 步驟 6: 全部寫入完成後才發出信號（D-05(a)）
 	# D-12h／14-03 ⑧: flush BuildingEconomy + PopulationModel signals before clock signals.
 	# WP-22／D-05: DemandModel.flush_signals once after all same-day writes.
 	# WP-33／D-28d: TradeDesk observer day-errors + trade_executed flush (order unchanged).
+	timing_step = Timing17109.begin()
 	day_errors.append_array(TradeDesk.take_day_errors())
 	BuildingEconomy.flush_signals()
 	if DemandModel.is_loaded():
@@ -323,6 +390,8 @@ func tick_day() -> Array:
 		# D-05(c): season_index = floori((day−1)/D)；首季 0
 		Clock.season_cutoff.emit(Clock.season_index)
 
+	Timing17109.end_day(Clock.day, "tick_day/signal_flush", timing_step)
+	Timing17109.end_day(Clock.day, "tick_day", timing_day)
 	return day_errors
 
 
@@ -330,7 +399,9 @@ func _run_tick_steps(current_tick: int) -> void:
 	# 13-02／C-04: explicit tick-step list in SimLoop (no signal / call_deferred).
 	# WP-30: ShipRegistry.tick_step(tick).
 	if ShipRegistry.is_loaded():
+		var timing_step := Timing17109.begin()
 		ShipRegistry.tick_step(current_tick)
+		Timing17109.end_day(Clock.day, "tick_day/ticks/ShipRegistry.tick_step", timing_step)
 	# 15-02／FRM-SYS03-10: debug pending invariant each tick.
 	if OS.is_debug_build() and GoodsLedger.is_loaded():
 		GoodsLedger.debug_check_offtake_invariants()
@@ -359,6 +430,7 @@ func _run_daily_consume(day: int) -> Array:
 	assert(_consumption != null, "SimLoop consume without provider")
 	var day_errors: Array = []
 	var jobs: Array = []
+	var timing_step := Timing17109.begin()
 	for port_variant in PortRegistry.all_ids():
 		var port_id: String = String(port_variant)
 		for good_variant in GoodCatalog.all_ids():
@@ -369,6 +441,8 @@ func _run_daily_consume(day: int) -> Array:
 			return String(a["good"]) < String(b["good"])
 		return String(a["port"]) < String(b["port"])
 	)
+	Timing17109.end_day(day, "tick_day/_run_daily_consume/list_sort", timing_step)
+	timing_step = Timing17109.begin()
 	for job_variant in jobs:
 		var job: Dictionary = job_variant
 		var port_sn: StringName = StringName(String(job["port"]))
@@ -402,4 +476,5 @@ func _run_daily_consume(day: int) -> Array:
 				"SimLoop CONSUME transfer failed port=%s good=%s qty=%s info=%s"
 				% [String(job["port"]), String(job["good"]), qty, str(info)]
 			)
+	Timing17109.end_day(day, "tick_day/_run_daily_consume/process", timing_step)
 	return day_errors
