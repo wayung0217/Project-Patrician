@@ -205,6 +205,7 @@ func test_WP51_same_seed_same_result() -> void:
 
 func test_WP51_T2_different_seeds_differ_placement() -> void:
 	## FRM-SYS07-14／D-161: preserve the baseline test name; opening placement is seed-independent.
+	## The legacy "differ" name is intentionally retained although this assertion verifies equality.
 	var sat := TestSat.new()
 	_boot_two_ports(sat)
 	_zero_all_flow_rates()

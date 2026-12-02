@@ -89,7 +89,8 @@ func test_TST_SYS07_25_rich_population_favors_inner_rings() -> void:
 	assert_eq([inner_rich, middle_rich, outer_rich], [8, 4, 2])
 
 
-func test_TST_SYS07_22_one_person_without_bed_reports_one_error() -> void:
+# TST-SYS07-26 is the next unused identifier after the opening-allocation cases 21-25.
+func test_TST_SYS07_26_one_person_without_bed_reports_one_error() -> void:
 	# ERR-SYS07-09: 50 beds, 50 rich residents and one additional poor resident.
 	_add_port(PORT_A, [1, 1, 1, 1, 1], 1, 0, 50)
 	var errors: Array = []
