@@ -204,7 +204,7 @@ func test_WP51_same_seed_same_result() -> void:
 
 
 func test_WP51_T2_different_seeds_differ_placement() -> void:
-	## T2 residual: different master seeds → different residence occupants.
+	## FRM-SYS07-14／D-161: the experiment removes opening seed dependence.
 	var sat := TestSat.new()
 	_boot_two_ports(sat)
 	_zero_all_flow_rates()
@@ -218,7 +218,10 @@ func test_WP51_T2_different_seeds_differ_placement() -> void:
 	PopulationModel.set_master_seed(99)
 	PopulationModel.set_port_state(PORT_A, 50, 25, 12, 0, 500, 500, 500)
 	PopulationModel.daily_step(1)
-	assert_ne(_snap_occ(PORT_A), s11)
+	if OS.get_environment("PATRICIAN_POP_1810") == "1":
+		assert_eq(_snap_occ(PORT_A), s11)
+	else:
+		assert_ne(_snap_occ(PORT_A), s11)
 
 
 func test_WP51_opening_full_placement() -> void:
