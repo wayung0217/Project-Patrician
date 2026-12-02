@@ -129,6 +129,7 @@ func _run_scenario_orchestrator(
 	var exe: String = OS.get_executable_path()
 	var project_path: String = ProjectSettings.globalize_path("res://").trim_suffix("/")
 	var summaries: Array = []
+	var day_warnings: Array = []
 	var all_sampler: RefCounted = SimSampler.new()
 	all_sampler.set("acc", SimTransferAcc.new())
 	var SimJsonInt: GDScript = load(PATH_JSON_INT) as GDScript
@@ -217,6 +218,12 @@ func _run_scenario_orchestrator(
 					job, result_path, exit_code, log_abs
 				)
 				summaries.append(abort_summary)
+				if OS.get_environment("PAT_17_108") == "1" and FileAccess.file_exists(result_path):
+					var failed_result: Variant = JSON.parse_string(
+						FileAccess.get_file_as_string(result_path)
+					)
+					if typeof(failed_result) == TYPE_DICTIONARY:
+						day_warnings.append_array(failed_result.get("day_warnings", []))
 				## Stop; do not emit partial as success (A32／M18).
 				var sid_abort: String = String(scenario["scenario_id"])
 				var written_abort: Dictionary = SimCsvOut.write_all(
@@ -224,7 +231,8 @@ func _run_scenario_orchestrator(
 					all_sampler,
 					summaries,
 					SimMetrics.aggregate_combos(summaries),
-					scenario["daily_detail_ports"]
+					scenario["daily_detail_ports"],
+					day_warnings
 				)
 				## A34: report output failures without hiding the child failure.
 				if not bool(written_abort["ok"]):
@@ -247,6 +255,8 @@ func _run_scenario_orchestrator(
 			push_error("sim_runner: job run_id=%s bad result JSON" % str(job["run_id"]))
 			return 1
 		var res: Dictionary = res_v
+		if OS.get_environment("PAT_17_108") == "1":
+			day_warnings.append_array(res.get("day_warnings", []))
 		if res.has("summary"):
 			summaries.append(res["summary"])
 		if res.has("season_cells"):
@@ -267,12 +277,24 @@ func _run_scenario_orchestrator(
 				(daily[pid] as Array).append_array(dr[pid])
 			all_sampler.set("daily_rows", daily)
 		if inline_mode and exit_code != 0:
+			if OS.get_environment("PAT_17_108") == "1":
+				## FRM-SYS23-12／ERR-SYS23-07: retain warnings for an aborted inline run.
+				var sid_abort_inline: String = String(scenario["scenario_id"])
+				var inline_written: Dictionary = SimCsvOut.write_all(
+					sid_abort_inline, all_sampler, summaries,
+					SimMetrics.aggregate_combos(summaries), scenario["daily_detail_ports"],
+					day_warnings
+				)
+				if not bool(inline_written["ok"]):
+					push_error("sim_runner: write_all failed paths=%s" % str(inline_written["failed_paths"]))
+				if not out_dir.is_empty() and not _copy_outputs(sid_abort_inline, out_dir):
+					push_error("sim_runner: --out-dir copy failed dest=%s" % out_dir)
 			return exit_code if exit_code != 0 else 1
 
 	var combo_rows: Array = SimMetrics.aggregate_combos(summaries)
 	var sid: String = String(scenario["scenario_id"])
 	var written: Dictionary = SimCsvOut.write_all(
-		sid, all_sampler, summaries, combo_rows, scenario["daily_detail_ports"]
+		sid, all_sampler, summaries, combo_rows, scenario["daily_detail_ports"], day_warnings
 	)
 	## A34: CSV write failure → non-zero exit.
 	if not bool(written.get("ok", false)):
@@ -394,6 +416,8 @@ func _run_job_file(
 		"obs_ext_rows": [],
 		"trader_summary_rows": [],
 	}
+	if OS.get_environment("PAT_17_108") == "1":
+		out["day_warnings"] = one.get("day_warnings", [])
 	if one.has("sampler"):
 		var sm: RefCounted = one["sampler"]
 		out["season_cells"] = sm.get("season_cells")

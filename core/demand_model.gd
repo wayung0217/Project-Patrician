@@ -416,6 +416,30 @@ func _load_tables(demand_dir: String) -> Array:
 	errors.append_array(_parse_rates_from_tres(rate_res))
 	errors.append_array(_parse_weights_from_tres(weight_res))
 	errors.append_array(_parse_subst_from_tres(subst_res))
+	if OS.get_environment("PAT_17_108") == "1" and GoodCatalog.is_loaded():
+		errors.append_array(_validate_catalog_coverage(rate_res, weight_res))
+	return errors
+
+
+func _validate_catalog_coverage(rate_resources: Array, weight_resources: Array) -> Array:
+	## TD-03／ERR-SYS06-01／ERR-SYS06-02: each catalog good needs exactly one row.
+	var rates: Dictionary = {}
+	var weights: Dictionary = {}
+	for item in rate_resources:
+		if item is DemandRate:
+			var good_id: String = String((item as DemandRate).good_id)
+			rates[good_id] = rates.get(good_id, 0) + 1
+	for item in weight_resources:
+		if item is SatisfactionWeight:
+			var good_id: String = String((item as SatisfactionWeight).good_id)
+			weights[good_id] = weights.get(good_id, 0) + 1
+	var errors: Array = []
+	for id_v in GoodCatalog.all_ids():
+		var id: String = String(id_v)
+		if rates.get(id, 0) != 1:
+			errors.append(_err(ERR_SYS06_01, "rate_cj.good_id", id, "catalog good requires exactly one rate row"))
+		if weights.get(id, 0) != 1:
+			errors.append(_err(ERR_SYS06_02, "sat_weight_pct.good_id", id, "catalog good requires exactly one weight row"))
 	return errors
 
 

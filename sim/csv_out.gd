@@ -41,7 +41,8 @@ static func write_all(
 	sampler: SimSampler,
 	summaries: Array,
 	combo_rows: Array,
-	daily_ports: Array
+	daily_ports: Array,
+	day_warnings: Array = []
 ) -> Dictionary:
 	## Returns {ok, paths: PackedStringArray, failed_paths: PackedStringArray}.
 	var d: String = ensure_dir(scenario_id)
@@ -86,11 +87,37 @@ static func write_all(
 		paths.append(trader_path)
 	else:
 		failed.append(trader_path)
+	if OS.get_environment("PAT_17_108") == "1":
+		## FRM-SYS23-12／ERR-SYS23-07: output failure is reported with the other paths.
+		var warnings_path: String = d + "day_warnings.csv"
+		if _write_day_warnings(warnings_path, day_warnings):
+			paths.append(warnings_path)
+		else:
+			failed.append(warnings_path)
 	return {
 		"ok": failed.is_empty(),
 		"paths": paths,
 		"failed_paths": failed,
 	}
+
+
+static func _write_day_warnings(path: String, rows: Array) -> bool:
+	## FRM-SYS23-12: code ascending, then run_id ascending.
+	var sorted_rows: Array = rows.duplicate()
+	sorted_rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		var a_code: String = String(a["code"])
+		var b_code: String = String(b["code"])
+		if a_code != b_code:
+			return a_code < b_code
+		return float(a["run_id"]) < float(b["run_id"])
+	)
+	var lines := PackedStringArray(["run_id,code,count"])
+	for row_v in sorted_rows:
+		var row: Dictionary = row_v
+		lines.append("%s,%s,%s" % [
+			_fmt(row["run_id"]), _csv_escape(String(row["code"])), _fmt(row["count"])
+		])
+	return _store(path, lines)
 
 
 static func _write_season_cells(path: String, rows: Array) -> bool:

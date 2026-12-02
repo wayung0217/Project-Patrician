@@ -30,6 +30,8 @@ var session_reset: Callable = Callable()
 ## take_day_errors (SimLoop step 6); do not reintroduce private _day_errors writes
 ## when a public inject path exists.
 var _before_day: Callable = Callable()
+## Test-only FRM-SYS23-11 input: (combo_index, day) -> Array, enabled by PAT_17_108.
+var _day_errors_hook: Callable = Callable()
 ## 17-59／17-60 W5: print-only season progress (no state change; golden identical).
 var print_season_progress: bool = false
 ## 17-85 B: print-only per-day progress (default off; no Time.*／sampler／ledger).
@@ -45,6 +47,15 @@ func set_before_day_hook(hook: Callable) -> void:
 
 func clear_before_day_hook() -> void:
 	_before_day = Callable()
+
+
+func set_day_errors_hook(hook: Callable) -> void:
+	## Inject additional entries after tick_day and before the day-error gate.
+	_day_errors_hook = hook
+
+
+func clear_day_errors_hook() -> void:
+	_day_errors_hook = Callable()
 
 
 func run_scenario_dict(scenario: Dictionary) -> Dictionary:
@@ -63,6 +74,7 @@ func run_scenario_dict(scenario: Dictionary) -> Dictionary:
 	)
 
 	var summaries: Array = []
+	var day_warnings: Array = []
 	## Aggregate season samples across all runs into one sampler for CSV write.
 	var all_sampler := SimSampler.new()
 	all_sampler.acc = SimTransferAcc.new()
@@ -73,6 +85,7 @@ func run_scenario_dict(scenario: Dictionary) -> Dictionary:
 		if session_reset.is_valid():
 			session_reset.call()
 		var one: Dictionary = _run_one_job(scenario, job, overrides, daily_ports)
+		day_warnings.append_array(one.get("day_warnings", []))
 		if one.has("summary"):
 			summaries.append(one["summary"])
 		## Merge sampled rows into all_sampler for combined CSV.
@@ -91,7 +104,7 @@ func run_scenario_dict(scenario: Dictionary) -> Dictionary:
 	var combo_rows: Array = SimMetrics.aggregate_combos(summaries)
 	var sid: String = String(scenario[SimScenarioValidator.KEY_SCENARIO_ID])
 	var written: Dictionary = SimCsvOut.write_all(
-		sid, all_sampler, summaries, combo_rows, daily_ports
+		sid, all_sampler, summaries, combo_rows, daily_ports, day_warnings
 	)
 	## A34: write failure → ok false (do not claim success with incomplete CSV).
 	var write_ok: bool = bool(written.get("ok", false))
@@ -117,6 +130,25 @@ func run_one_job(
 func _run_one_job(
 	scenario: Dictionary, job: Dictionary, overrides: Dictionary, daily_ports: Array
 ) -> Dictionary:
+	if _pat_17_108_enabled():
+		## ERR-SYS23-07: reject invalid direct JSON integers before boot or conversion.
+		var bad_ints: PackedStringArray = PackedStringArray()
+		for key in ["run_id", "combo_index", "seed"]:
+			var value: Variant = job.get(key)
+			if not SimJsonInt.is_json_int(value):
+				bad_ints.append("job.%s=%s" % [key, str(value)])
+		for key in [SimScenarioValidator.KEY_YEARS, SimScenarioValidator.KEY_WARMUP, "days_override"]:
+			if scenario.has(key) and not SimJsonInt.is_json_int(scenario[key]):
+				bad_ints.append("scenario.%s=%s" % [key, str(scenario[key])])
+		if not bad_ints.is_empty():
+			var abort_result: Dictionary = build_abort_summary(
+				0, 0, 0, job.get("combo", {}), "%s: non-integral %s" % [
+					ERR_SYS23_07, "; ".join(bad_ints)
+				], 0
+			)
+			for key in ["run_id", "combo_index", "seed"]:
+				abort_result[key] = job.get(key)
+			return {"summary": abort_result}
 	## 乙：job 可能經 JSON roundtrip（CLI 子行程）→ floori 還原整數。
 	var run_id: int = _job_int(job["run_id"])
 	var combo_index: int = _job_int(job["combo_index"])
@@ -245,6 +277,7 @@ func _run_one_job(
 	## R9-65 B1／C-04／2.3-06: no Clock.day_ticked lambda for relocate.
 	## Daily step after SimLoop.tick_day (signals already flushed／emitted inside tick_day).
 	var run_state := {"aborted": false, "abort_reason": ""}
+	var warning_counts: Dictionary = {}
 	## FRM-SYS23-06: sample after season_cutoff is emitted (SimLoop step 6).
 	var on_cutoff := func(season_index: int) -> void:
 		sampler.sample_season(run_id, seed, season_index)
@@ -261,6 +294,24 @@ func _run_one_job(
 		var day_errors: Array = SimLoop.tick_day()
 		if bool(run_state["aborted"]):
 			break
+		if _pat_17_108_enabled():
+			if _day_errors_hook.is_valid():
+				var injected: Variant = _day_errors_hook.call(combo_index, day_num)
+				if typeof(injected) == TYPE_ARRAY:
+					day_errors.append_array(injected)
+				else:
+					## ERR-SYS23-07: malformed test hook output is fatal, not silently skipped.
+					day_errors.append("day_errors_hook returned non-array: %s" % str(injected))
+			## FRM-SYS23-11／12: classify and count all entries before aborting.
+			_count_day_warnings(day_errors, warning_counts)
+			var new_fatal: Array = _fatal_day_errors(day_errors)
+			if not new_fatal.is_empty():
+				## ERR-SYS23-07: non-WRN entries abort the run.
+				run_state["aborted"] = true
+				run_state["abort_reason"] = "%s: day_errors: %s" % [
+					ERR_SYS23_07, _format_day_errors(new_fatal)
+				]
+				break
 		## Explicit SimEngine daily relocate step (after tick_day; R9-65 B1).
 		if relocate_on and not bool(run_state["aborted"]):
 			var rr: Dictionary = SimRelocator.run_day(f_ppm, ppm_scale, acc)
@@ -272,7 +323,8 @@ func _run_one_job(
 			run_state["aborted"] = true
 			run_state["abort_reason"] = "%s: conservation violated" % ERR_SYS23_07
 			break
-		## G／ERR-SYS23-07: any system ERR aborts this combo (WRN does not).
+		## FRM-SYS23-11／ERR-SYS23-07: enabled mode rejects every non-WRN entry;
+		## the legacy mode retains its original ERR-or-empty gate.
 		var fatal: Array = _fatal_day_errors(day_errors)
 		if not fatal.is_empty():
 			run_state["aborted"] = true
@@ -318,7 +370,15 @@ func _run_one_job(
 		combo,
 		sid
 	)
-	return {"summary": summary, "sampler": sampler}
+	var result := {"summary": summary, "sampler": sampler}
+	if _pat_17_108_enabled():
+		var warning_rows: Array = []
+		var warning_codes: Array = warning_counts.keys()
+		warning_codes.sort()
+		for code in warning_codes:
+			warning_rows.append({"run_id": run_id, "code": code, "count": warning_counts[code]})
+		result["day_warnings"] = warning_rows
+	return result
 
 
 func _abort_summary(
@@ -376,17 +436,41 @@ static func _job_int(v: Variant) -> int:
 
 
 static func _fatal_day_errors(day_errors: Array) -> Array:
-	## Severity gate (WP-58 A31): ERR-* aborts; empty／WRN-* continue.
+	## FRM-SYS23-11／ERR-SYS23-07: only WRN-* is nonfatal when enabled.
+	## Legacy WP-58 A31 gate is preserved when the flag is off.
 	var fatal: Array = []
 	for err_v in day_errors:
 		if typeof(err_v) != TYPE_DICTIONARY:
 			fatal.append(err_v)
 			continue
 		var err: Dictionary = err_v
-		var code: String = String(err.get(ErrorInfoUtil.KEY_CODE, err.get("code", "")))
-		if code.is_empty() or code.begins_with("ERR-"):
-			fatal.append(err)
+		var code_v: Variant = err.get(ErrorInfoUtil.KEY_CODE, err.get("code", ""))
+		if _pat_17_108_enabled():
+			if (typeof(code_v) != TYPE_STRING and typeof(code_v) != TYPE_STRING_NAME) or not str(code_v).begins_with("WRN-"):
+				fatal.append(err)
+		else:
+			var code: String = String(code_v)
+			if code.is_empty() or code.begins_with("ERR-"):
+				fatal.append(err)
 	return fatal
+
+
+static func _pat_17_108_enabled() -> bool:
+	return OS.get_environment("PAT_17_108") == "1"
+
+
+static func _count_day_warnings(day_errors: Array, counts: Dictionary) -> void:
+	## FRM-SYS23-12: count each WRN entry, including on an aborted day.
+	for err_v in day_errors:
+		if typeof(err_v) != TYPE_DICTIONARY:
+			continue
+		var err: Dictionary = err_v
+		var code_v: Variant = err.get(ErrorInfoUtil.KEY_CODE, err.get("code", ""))
+		if typeof(code_v) != TYPE_STRING and typeof(code_v) != TYPE_STRING_NAME:
+			continue
+		var code: String = str(code_v)
+		if code.begins_with("WRN-"):
+			counts[code] = counts.get(code, 0) + 1
 
 
 static func _format_day_errors(fatal: Array) -> String:
@@ -397,11 +481,19 @@ static func _format_day_errors(fatal: Array) -> String:
 			parts.append(str(err_v))
 			continue
 		var err: Dictionary = err_v
-		var code: String = String(err.get(ErrorInfoUtil.KEY_CODE, err.get("code", "")))
+		var code_v: Variant = err.get(ErrorInfoUtil.KEY_CODE, err.get("code", ""))
+		if _pat_17_108_enabled() and typeof(code_v) != TYPE_STRING and typeof(code_v) != TYPE_STRING_NAME:
+			parts.append(str(err))
+			continue
+		var code: String = String(code_v)
 		var detail: Variant = err.get(ErrorInfoUtil.KEY_DETAIL, err.get("detail", {}))
 		var msg: String = ""
 		if typeof(detail) == TYPE_DICTIONARY:
-			msg = String((detail as Dictionary).get(ErrorInfoUtil.DETAIL_MESSAGE, ""))
+			var message_v: Variant = (detail as Dictionary).get(ErrorInfoUtil.DETAIL_MESSAGE, "")
+			if _pat_17_108_enabled() and typeof(message_v) != TYPE_STRING and typeof(message_v) != TYPE_STRING_NAME:
+				msg = str(message_v)
+			else:
+				msg = String(message_v)
 		if msg.is_empty():
 			parts.append(code if not code.is_empty() else str(err))
 		else:

@@ -32,6 +32,9 @@ const ERR_SYS08_11 := &"ERR-SYS08-11" ## D-113(c): 建設順序表引用未知�
 const ERR_SYS08_12 := &"ERR-SYS08-12"
 const ERR_SYS08_13 := &"ERR-SYS08-13"
 const ERR_SYS08_14 := &"ERR-SYS08-14" ## D-102(b)／FRM-SYS08-18: 工坊週毛利為負，無法報收購價
+const ERR_SYS03_02 := &"ERR-SYS03-02"
+const WRN_SYS08_01 := &"WRN-SYS08-01"
+const WRN_SYS08_02 := &"WRN-SYS08-02"
 
 const CODE_PARAMS_NOT_LOADED := &"PARAMS_NOT_LOADED"
 const CODE_PORT_REGISTRY_NOT_LOADED := &"PORT_REGISTRY_NOT_LOADED"
@@ -334,6 +337,31 @@ func load_and_validate(
 		return errors
 
 	var zones_by_port: Dictionary = _load_zones(zones_dir, errors)
+	if _pat_17_108_enabled() and not zones_by_port.is_empty():
+		## FRM-SYS08-16／A7／PRM-SYS08-ZONE_POP_MIN／PRM-SYS08-ZONE_OPEN_COST_LI:
+		## both zone tables cover zones 2..maximum zone.
+		var max_zone := 0
+		var zone_ports: Array = zones_by_port.keys()
+		zone_ports.sort()
+		for zone_port_v in zone_ports:
+			for zone_v in zones_by_port[zone_port_v]:
+				var zone_def: ZoneDef = zone_v
+				if zone_def.zone > max_zone:
+					max_zone = zone_def.zone
+		var expected_zone_values: int = max_zone - 1
+		for prm_v in [PRM_ZONE_POP_MIN, PRM_ZONE_OPEN_COST]:
+			var prm: String = String(prm_v)
+			var values: Array = Params.get_value(StringName(prm))
+			if values.size() != expected_zone_values:
+				## ERR-SYS08-09: reject a zone table whose length does not match the map.
+				errors.append(
+					_err(
+						ERR_SYS08_09,
+						prm,
+						{"actual": values.size(), "expected": expected_zone_values},
+						"zone parameter length must equal maximum map zone minus one (A7)"
+					)
+				)
 	var city_by_port: Dictionary = _load_city_centers(city_center_dir, errors)
 	_building_defs = _load_building_defs(buildings_dir, errors)
 	_load_build_queues(build_queue_dir, errors)
@@ -762,9 +790,9 @@ func season_step() -> Array:
 		_season_wages(port_id)
 		_season_rents(port_id)
 		_season_land_and_vacancy(port_id)
-		_season_city_build_queue(port_id)
+		_season_city_build_queue(port_id, errors)
 		_season_zone_open(port_id)
-		_season_city_auto_housing(port_id) ## FRM-SYS08-24 after zone open (D-101／D-115a)
+		_season_city_auto_housing(port_id, errors) ## FRM-SYS08-24 after zone open (D-101／D-115a)
 		_season_levy(port_id)
 		_persist_obs05_season(port_id)
 		_clear_season_accums(port_id)
@@ -789,7 +817,7 @@ func flush_signals() -> void:
 	_pending_shortfalls = []
 
 
-func _step_construction(_errors: Array) -> void:
+func _step_construction(errors: Array) -> void:
 	var ids: Array = _buildings.keys()
 	ids.sort()
 	for id_variant in ids:
@@ -807,7 +835,7 @@ func _step_construction(_errors: Array) -> void:
 			else:
 				need = bld.missing_materials.duplicate(true)
 			var still: Dictionary = _apply_acquire(
-				bld.owner, bld.port_id, need, bld.locked_materials
+				bld.owner, bld.port_id, need, bld.locked_materials, errors
 			)
 			bld.missing_materials = still
 			if still.is_empty():
@@ -967,7 +995,11 @@ func _produce_workshop(bld: Building, def: BuildingDef, errors: Array) -> void:
 			REQUESTER_SYS08
 		)
 		if seq_c <= 0:
-			errors.append(GoodsLedger.last_error())
+			if _pat_17_108_enabled() and GoodsLedger.last_error().is_empty():
+				## ERR-SYS03-02: preserve a failed transfer even when its ledger error is absent.
+				errors.append(_err(ERR_SYS03_02, "good_id", inp2["good"], "workshop consume transfer failed"))
+			else:
+				errors.append(GoodsLedger.last_error())
 
 	var out_good: String = def.output_good_id
 	if out_good.is_empty():
@@ -981,7 +1013,11 @@ func _produce_workshop(bld: Building, def: BuildingDef, errors: Array) -> void:
 		REQUESTER_SYS08
 	)
 	if seq_p <= 0:
-		errors.append(GoodsLedger.last_error())
+		if _pat_17_108_enabled() and GoodsLedger.last_error().is_empty():
+			## ERR-SYS03-02: preserve a failed transfer even when its ledger error is absent.
+			errors.append(_err(ERR_SYS03_02, "good_id", out_good, "workshop produce transfer failed"))
+		else:
+			errors.append(GoodsLedger.last_error())
 
 
 func _is_workshop(bld: Building) -> bool:
@@ -1302,9 +1338,15 @@ func _is_gathering_belt(slot: Slot) -> bool:
 	return slot.zone == max_open + 1
 
 
-func _apply_acquire(actor: StringName, port_id: String, need: Dictionary, locked: Dictionary) -> Dictionary:
+func _apply_acquire(
+	actor: StringName,
+	port_id: String,
+	need: Dictionary,
+	locked: Dictionary,
+	errors: Array = []
+) -> Dictionary:
 	## Call public acquire_materials (D-17b); fold acquired amounts into locked.
-	var result: Dictionary = acquire_materials(actor, StringName(port_id), need)
+	var result: Dictionary = acquire_materials(actor, StringName(port_id), need, errors)
 	var missing: Dictionary = result["missing"] as Dictionary
 	for g_variant in need.keys():
 		var g: String = String(g_variant)
@@ -1316,18 +1358,20 @@ func _apply_acquire(actor: StringName, port_id: String, need: Dictionary, locked
 	return missing
 
 
-func acquire_materials(actor: StringName, port_id: StringName, needs: Dictionary) -> Dictionary:
+func acquire_materials(
+	actor: StringName, port_id: StringName, needs: Dictionary, errors: Array = []
+) -> Dictionary:
 	## D-17b public BC-2 entry: {acquired: bool, missing: Dictionary}.
 	## Materials are CONSTRUCT_USE'd; caller tracks locked = need − missing.
 	var locked: Dictionary = {}
 	var missing: Dictionary = _acquire_materials_into(
-		actor, String(port_id), needs.duplicate(true), locked
+		actor, String(port_id), needs.duplicate(true), locked, errors
 	)
 	return {"acquired": missing.is_empty(), "missing": missing.duplicate(true)}
 
 
 func _acquire_materials_into(
-	actor: StringName, port_id: String, need: Dictionary, locked: Dictionary
+	actor: StringName, port_id: String, need: Dictionary, locked: Dictionary, errors: Array = []
 ) -> Dictionary:
 	## BC-2 + D-12e: per good ascending; warehouse then market CONSTRUCT_USE; missing → WAITING.
 	var missing: Dictionary = {}
@@ -1356,6 +1400,9 @@ func _acquire_materials_into(
 				if seq_w > 0:
 					got = got + take
 					locked[g] = int(locked.get(g, 0)) + take
+				elif _pat_17_108_enabled():
+					## ERR-SYS03-02: retain the original warehouse transfer error.
+					_append_last_error(errors, GoodsLedger.last_error())
 		var still: int = want - got
 		if still > 0:
 			var market: Dictionary = GoodsLedger.make_market(port_id)
@@ -1398,8 +1445,11 @@ func _acquire_materials_into(
 									got = got + buy_qty
 									locked[g] = int(locked.get(g, 0)) + buy_qty
 								else:
+									if _pat_17_108_enabled():
+										## ERR-SYS03-02: retain the original market transfer error.
+										_append_last_error(errors, GoodsLedger.last_error())
 									# ERR-SYS03-02: reverse cash when transfer fails after preflight, as in _try_garrison_buy.
-									CashLedger.post(
+									var reverse_rc: Error = CashLedger.post(
 										[
 											CashLedger.make_entry(CashLedger.ID_SINK, 0 - price),
 											CashLedger.make_entry(actor, price),
@@ -1407,6 +1457,15 @@ func _acquire_materials_into(
 										REASON_TRADE,
 										REQUESTER_SYS08
 									)
+									if _pat_17_108_enabled() and reverse_rc != OK:
+										## CashLedger.last_error: retain a failed compensating posting.
+										_append_last_error(errors, CashLedger.last_error())
+							elif _pat_17_108_enabled():
+								## CashLedger.last_error: retain the failed purchase posting.
+								_append_last_error(errors, CashLedger.last_error())
+						elif _pat_17_108_enabled():
+							## ERR-SYS03-02: retain the transfer preflight error.
+							_append_last_error(errors, GoodsLedger.last_error())
 		var rem: int = want - got
 		if rem > 0:
 			missing[g] = rem
@@ -2474,7 +2533,7 @@ func _weekly_income_estimate(bld: Building) -> int:
 	return 0
 
 
-func _step_garrison_procure(_day: int, _errors: Array) -> void:
+func _step_garrison_procure(_day: int, errors: Array) -> void:
 	## FRM-14／D-92a: all-int acc；daily += GARRISON×RATE×ACC_SCALE；
 	## 1 擔 = DAYS_PER_WEEK×ACC_SCALE；不得先 ÷7 再量化.
 	var acc_scale: int = Params.get_int(PRM_ACC_SCALE)
@@ -2500,11 +2559,13 @@ func _step_garrison_procure(_day: int, _errors: Array) -> void:
 		_acc_powder[port_id] = int(_acc_powder.get(port_id, 0)) + floori(
 			AmountQuantize.quantize_amount(add_powder)
 		)
-		_try_garrison_buy(port_id, GOOD_ARMS, _acc_arms, thresh)
-		_try_garrison_buy(port_id, GOOD_POWDER, _acc_powder, thresh)
+		_try_garrison_buy(port_id, GOOD_ARMS, _acc_arms, thresh, errors)
+		_try_garrison_buy(port_id, GOOD_POWDER, _acc_powder, thresh, errors)
 
 
-func _try_garrison_buy(port_id: String, good: StringName, acc_map: Dictionary, thresh: int) -> void:
+func _try_garrison_buy(
+	port_id: String, good: StringName, acc_map: Dictionary, thresh: int, errors: Array = []
+) -> void:
 	## FRM-SYS08-14／D-111(d)／D-97(d)／WP-67: q = MIN(FLOOR(acc/thresh), MARKET, CITY-affordable).
 	## Cap MARKET first (no max_affordable overstock probes → ERR-SYS04-06).
 	## Goods fail after cash → offsetting post (keep original); spend → garrison_li.
@@ -2519,16 +2580,31 @@ func _try_garrison_buy(port_id: String, good: StringName, acc_map: Dictionary, t
 	var stock: int = GoodsLedger.get_qty(market, good)
 	## Spec: stock short → buy MIN(..., MARKET) (FRM-SYS08-14); not a C-05 qty gap.
 	var q: int = mini(units, stock)
+	var cash_limited := false
+	var transaction_failed := false
+	var quote_failed := false
+	if _pat_17_108_enabled() and stock <= 0:
+		## WRN-SYS08-02: no market stock; include port and good in the detail.
+		errors.append(
+			_err(
+				WRN_SYS08_02,
+				"good_id",
+				good,
+				"port=%s good=%s reason=market has no stock" % [port_id, String(good)]
+			)
+		)
 	var price := 0
 	while q > 0:
 		var quote: Dictionary = MarketPricer.quote(
 			StringName(port_id), good, MarketPricer.SIDE_BUY, q
 		)
 		if quote.has(MarketPricer.KEY_ERROR):
+			quote_failed = true
 			q = 0
 			break
 		price = int(quote[MarketPricer.KEY_TOTAL_LI])
 		if price > CashLedger.balance(city):
+			cash_limited = true
 			q = q - 1
 			continue
 		## Pre-validate goods path (stock already gated); then write cash then goods.
@@ -2540,6 +2616,10 @@ func _try_garrison_buy(port_id: String, good: StringName, acc_map: Dictionary, t
 			GoodsLedger.REASON_CONSUME,
 			REQUESTER_SYS08
 		):
+			if _pat_17_108_enabled():
+				## ERR-SYS03-02: retain the transfer preflight error.
+				_append_last_error(errors, GoodsLedger.last_error())
+			transaction_failed = true
 			q = 0
 			break
 		var cash_rc: Error = CashLedger.post(
@@ -2551,6 +2631,10 @@ func _try_garrison_buy(port_id: String, good: StringName, acc_map: Dictionary, t
 			REQUESTER_SYS08
 		)
 		if cash_rc != OK:
+			if _pat_17_108_enabled():
+				## CashLedger.last_error: retain the failed purchase posting.
+				_append_last_error(errors, CashLedger.last_error())
+			transaction_failed = true
 			q = 0
 			break
 		var seq: int = GoodsLedger.transfer(
@@ -2563,9 +2647,15 @@ func _try_garrison_buy(port_id: String, good: StringName, acc_map: Dictionary, t
 		)
 		if seq > 0:
 			_note_city_spend(port_id, price, SPEND_CAT_GARRISON)
+			if _pat_17_108_enabled() and cash_limited:
+				_append_garrison_cash_warning(errors, port_id, good)
 		else:
+			if _pat_17_108_enabled():
+				## ERR-SYS03-02: retain the original market transfer error.
+				_append_last_error(errors, GoodsLedger.last_error())
+			transaction_failed = true
 			## Goods failed after cash — offsetting entry; keep original post (D-97d).
-			CashLedger.post(
+			var reverse_rc: Error = CashLedger.post(
 				[
 					CashLedger.make_entry(CashLedger.ID_SINK, 0 - price),
 					CashLedger.make_entry(city, price),
@@ -2573,8 +2663,20 @@ func _try_garrison_buy(port_id: String, good: StringName, acc_map: Dictionary, t
 				REASON_TRADE,
 				REQUESTER_SYS08
 			)
+			if _pat_17_108_enabled() and reverse_rc != OK:
+				## CashLedger.last_error: retain a failed compensating posting.
+				_append_last_error(errors, CashLedger.last_error())
 			q = 0
 		break
+	if (
+		_pat_17_108_enabled()
+		and cash_limited
+		and q <= 0
+		and not transaction_failed
+		and not quote_failed
+	):
+		## WRN-SYS08-02: city cash limits the affordable garrison purchase.
+		_append_garrison_cash_warning(errors, port_id, good)
 	## D-81／D-92a: discard unmet whole units; keep fractional remainder (acc % thresh).
 	if thresh > 0:
 		acc_map[port_id] = int(acc_map.get(port_id, 0)) % thresh
@@ -2787,7 +2889,7 @@ func _charge_to_city(
 		CashLedger.charge_mandatory(payer, unpaid, reason, REQUESTER_SYS08)
 
 
-func _season_city_build_queue(port_id: String) -> void:
+func _season_city_build_queue(port_id: String, errors: Array = []) -> void:
 	## FRM-15: start next queue items while CITY can afford; no skipping.
 	var steps: Array = _queue_by_port.get(port_id, [])
 	var pos: int = int(_queue_pos.get(port_id, 0))
@@ -2795,6 +2897,17 @@ func _season_city_build_queue(port_id: String) -> void:
 	CashLedger.create_account(city, Account.Kind.CITY)
 	while pos < steps.size():
 		var step: BuildStep = steps[pos] as BuildStep
+		if _pat_17_108_enabled() and not Params.has_prm(StringName(PRM_BUILD_CASH_LI)):
+			## ERR-SYS08-09: report a missing public construction cash parameter.
+			_record_fail(
+				ERR_SYS08_09,
+				PRM_BUILD_CASH_LI,
+				null,
+				"required public construction cash PRM missing (A1)"
+			)
+			_append_last_error(errors, last_error())
+			break
+		## PRM-SYS08-BUILD_CASH_LI: read the public queue cost table.
 		var cash_map: Dictionary = Params.get_value(PRM_BUILD_CASH_LI)
 		var cost: int = int(cash_map.get("PUBLIC", 0))
 		# Upgrade cost if target_level > 1
@@ -2803,11 +2916,25 @@ func _season_city_build_queue(port_id: String) -> void:
 		## D-113(b)／FRM-SYS08-15: cost＝0 → still start + advance queue_pos (skip cash post).
 		## cost<0 = PUBLIC_UPGRADE_CASH_FAIL → ERR-SYS08-09 already recorded; stop (no skip).
 		if cost < 0:
+			if _pat_17_108_enabled():
+				## ERR-SYS08-09: surface the failed public-upgrade parameter lookup.
+				_append_last_error(errors, last_error())
 			break
 		if CashLedger.balance(city) < cost:
+			if _pat_17_108_enabled():
+				## WRN-SYS08-01: city construction queue is waiting for cash.
+				errors.append(
+					_err(
+						WRN_SYS08_01,
+						"port_id",
+						port_id,
+						"port=%s reason=city cash insufficient for public construction cost=%d"
+						% [port_id, cost]
+					)
+				)
 			break
 		# Mark as started: advance pos (actual order_build needs free public slot — best-effort).
-		var started: bool = _try_start_city_public(port_id, city, step, cost)
+		var started: bool = _try_start_city_public(port_id, city, step, cost, errors)
 		if not started:
 			break
 		pos = pos + 1
@@ -2820,6 +2947,16 @@ func _public_upgrade_cash(port_id: String, to_level: int) -> int:
 	var pop: int = 0
 	if _population != null:
 		pop = _population.population(StringName(port_id))
+	if _pat_17_108_enabled() and not Params.has_prm(StringName(PRM_UPGRADE_PER_CAPITA)):
+		## ERR-SYS08-09: report a missing upgrade fee parameter.
+		_record_fail(
+			ERR_SYS08_09,
+			PRM_UPGRADE_PER_CAPITA,
+			null,
+			"required UPGRADE_PER_CAPITA PRM missing (A1)"
+		)
+		return PUBLIC_UPGRADE_CASH_FAIL
+	## PRM-SYS08-UPGRADE_PER_CAPITA: read the public upgrade fee table.
 	var arr: Array = Params.get_value(PRM_UPGRADE_PER_CAPITA)
 	var idx: int = _upgrade_level_index(to_level)
 	if idx < 0 or idx >= arr.size():
@@ -2846,7 +2983,9 @@ func _recompute_r(port_id: String) -> int:
 	return r_max
 
 
-func _try_start_city_public(port_id: String, city: StringName, step: BuildStep, cost: int) -> bool:
+func _try_start_city_public(
+	port_id: String, city: StringName, step: BuildStep, cost: int, errors: Array = []
+) -> bool:
 	## WP-65／A8／FRM-SYS08-15 D-81／D-111(b): L1 → same path as order_build；
 	## def from loaded buildings only（不得 invent BuildingDef）.
 	var type_id: String = step.cb_id
@@ -2856,19 +2995,35 @@ func _try_start_city_public(port_id: String, city: StringName, step: BuildStep, 
 			_record_fail(
 				ERR_SYS08_11, "type", type_id, "BuildingDef missing for city queue (FRM-SYS08-15)"
 			)
+			if _pat_17_108_enabled():
+				_append_last_error(errors, last_error())
 			return false
 		var cash_map: Dictionary = Params.get_value(PRM_BUILD_CASH_LI)
 		if not cash_map.has("PUBLIC"):
+			## ERR-SYS08-09: public build cash entry is required by the city queue.
 			_record_fail(
 				ERR_SYS08_09, PRM_BUILD_CASH_LI, "PUBLIC", "BUILD_CASH_LI PUBLIC missing (A11)"
 			)
+			if _pat_17_108_enabled():
+				_append_last_error(errors, last_error())
 			return false
 		var slot_id: StringName = _find_public_slot(port_id)
 		if slot_id == &"":
-			## D-113(c): no empty public slot → ERR-SYS08-01; stop; do not skip.
-			_record_fail(
-				ERR_SYS08_01, "public", type_id, "no public slot for city queue new-build (D-113c)"
-			)
+			if _pat_17_108_enabled():
+				## WRN-SYS08-01: no free public construction slot is available.
+				errors.append(
+					_err(
+						WRN_SYS08_01,
+						"port_id",
+						port_id,
+						"port=%s reason=no empty public slot for %s" % [port_id, type_id]
+					)
+				)
+			else:
+				## D-113(c): baseline behavior records ERR-SYS08-01 when no slot exists.
+				_record_fail(
+					ERR_SYS08_01, "public", type_id, "no public slot for city queue new-build (D-113c)"
+				)
 			return false
 		var bid: StringName = order_build(city, slot_id, StringName(type_id))
 		if bid == &"":
@@ -2991,16 +3146,36 @@ func _civil_slot_counts_built(slot: Slot) -> bool:
 	return true
 
 
-func _season_city_auto_housing(port_id: String) -> void:
+func _season_city_auto_housing(port_id: String, errors: Array = []) -> void:
 	## FRM-SYS08-24／WP-68：after zone open；switch off → no-op.
 	if not _city_housing_on:
 		return
-	if not Params.has_prm(PRM_CITY_HOUSING_RESERVE_MULT):
-		return
-	if not Params.has_prm(PRM_CITY_HOUSING_MAX_PER_SEASON):
-		return
-	if not Params.has_prm(PRM_HOUSE_CAPACITY):
-		return
+	if _pat_17_108_enabled():
+		## PRM-SYS08-CITY_HOUSING_RESERVE_MULT／CITY_HOUSING_MAX_PER_SEASON
+		## and PRM-SYS07-HOUSE_CAPACITY: validate all housing parameters before reads.
+		var missing_params: Array = []
+		for prm_v in [
+			PRM_CITY_HOUSING_RESERVE_MULT,
+			PRM_CITY_HOUSING_MAX_PER_SEASON,
+			PRM_HOUSE_CAPACITY,
+		]:
+			var prm: String = String(prm_v)
+			if not Params.has_prm(StringName(prm)):
+				missing_params.append(prm)
+		for missing_v in missing_params:
+			var missing_prm: String = String(missing_v)
+			## ERR-SYS08-09: report every missing city-housing parameter.
+			_record_fail(ERR_SYS08_09, missing_prm, null, "required city auto-housing PRM missing (A1)")
+			_append_last_error(errors, last_error())
+		if not missing_params.is_empty():
+			return
+	else:
+		if not Params.has_prm(PRM_CITY_HOUSING_RESERVE_MULT):
+			return
+		if not Params.has_prm(PRM_CITY_HOUSING_MAX_PER_SEASON):
+			return
+		if not Params.has_prm(PRM_HOUSE_CAPACITY):
+			return
 	var house_cap: int = Params.get_int(PRM_HOUSE_CAPACITY)
 	var max_n: int = Params.get_int(PRM_CITY_HOUSING_MAX_PER_SEASON)
 	if max_n <= 0:
@@ -3025,11 +3200,25 @@ func _season_city_auto_housing(port_id: String) -> void:
 	if free_beds > 0:
 		return
 	if not _building_defs.has(TYPE_RESIDENCE):
+		## ERR-SYS08-11: city auto-housing requires the residence definition.
 		_record_fail(ERR_SYS08_11, "type", TYPE_RESIDENCE, "RB-01 missing for city auto housing")
+		if _pat_17_108_enabled():
+			_append_last_error(errors, last_error())
 		return
+	if _pat_17_108_enabled() and not Params.has_prm(StringName(PRM_BUILD_CASH_LI)):
+		## ERR-SYS08-09: report a missing residence construction cash parameter.
+		_record_fail(
+			ERR_SYS08_09, PRM_BUILD_CASH_LI, null, "required residence construction cash PRM missing (A1)"
+		)
+		_append_last_error(errors, last_error())
+		return
+	## PRM-SYS08-BUILD_CASH_LI: read the residence construction cash table.
 	var cash_map: Dictionary = Params.get_value(PRM_BUILD_CASH_LI)
 	if not cash_map.has("RESIDENCE"):
+		## ERR-SYS08-09: report a missing residence cash entry.
 		_record_fail(ERR_SYS08_09, PRM_BUILD_CASH_LI, "RESIDENCE", "BUILD_CASH_LI RESIDENCE missing")
+		if _pat_17_108_enabled():
+			_append_last_error(errors, last_error())
 		return
 	var build_cash: int = int(cash_map["RESIDENCE"])
 	var reserve_mult: int = Params.get_int(PRM_CITY_HOUSING_RESERVE_MULT)
@@ -3040,10 +3229,31 @@ func _season_city_auto_housing(port_id: String) -> void:
 	while built_n < max_n:
 		## ③: balance ≥ reserve × build cash.
 		if CashLedger.balance(city) < need_bal:
+			if _pat_17_108_enabled():
+				## WRN-SYS08-01: city housing is waiting for its reserve cash.
+				errors.append(
+					_err(
+						WRN_SYS08_01,
+						"port_id",
+						port_id,
+						"port=%s reason=city cash below housing reserve requirement=%d"
+						% [port_id, need_bal]
+					)
+				)
 			break
 		## ⑤: outermost unowned／city empty civil slot.
 		var slot_id: StringName = _find_city_housing_slot(port_id)
 		if slot_id == &"":
+			if _pat_17_108_enabled():
+				## WRN-SYS08-01: no free open civil land is available for housing.
+				errors.append(
+					_err(
+						WRN_SYS08_01,
+						"port_id",
+						port_id,
+						"port=%s reason=no available open civil slot for city housing" % port_id
+					)
+				)
 			break
 		var slot: Slot = _slot(slot_id)
 		if slot == null:
@@ -3394,6 +3604,26 @@ func _clear_state() -> void:
 func _clear_last_error() -> void:
 	_last_error = {}
 	_last_errors = []
+
+
+func _pat_17_108_enabled() -> bool:
+	return OS.get_environment("PAT_17_108") == "1"
+
+
+func _append_last_error(errors: Array, error: Dictionary) -> void:
+	if not error.is_empty():
+		errors.append(error.duplicate(true))
+
+
+func _append_garrison_cash_warning(errors: Array, port_id: String, good: StringName) -> void:
+	errors.append(
+		_err(
+			WRN_SYS08_02,
+			"good_id",
+			good,
+			"port=%s good=%s reason=city cash insufficient" % [port_id, String(good)]
+		)
+	)
 
 
 func _fail(code: StringName, field: String, value: Variant, message: String) -> int:

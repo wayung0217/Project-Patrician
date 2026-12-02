@@ -69,8 +69,8 @@ func test_WP58_A34_write_failure_reports_ok_false() -> void:
 	print("WP58_A34 write_all=%s" % str(written))
 	assert_false(bool(written.get("ok", true)), "A34: ok must be false on write failure")
 	assert_gt((written.get("failed_paths", PackedStringArray()) as PackedStringArray).size(), 0)
-	## Six CSV writers each push_error once (season_cells/ports/summary/combos/obs_ext＋trader_summary D-110d).
-	assert_push_error_count(6)
+	## FRM-SYS23-12 adds one writer when PAT_17_108 is enabled.
+	assert_push_error_count(7 if OS.get_environment("PAT_17_108") == "1" else 6)
 	## Cleanup blocker file.
 	DirAccess.remove_absolute(abs_blocked)
 
@@ -503,23 +503,110 @@ func test_WP26_layer1_two_years_headers_and_counts() -> void:
 
 
 func test_WP26_json_int_rejects_non_integral() -> void:
-	## C-06：非整數 float 不得被 floori 靜默吞；SimJsonInt 報錯並回 0。
+	## ERR-SYS23-07: engine preflight must abort on a non-integral job field.
 	assert_true(SimJsonInt.is_json_int(3))
 	assert_true(SimJsonInt.is_json_int(3.0))
 	assert_false(SimJsonInt.is_json_int(3.7))
 	assert_eq(SimJsonInt.as_int(3.0, "ok_float"), 3)
-	assert_eq(SimJsonInt.as_int(3.7, "bad_float"), 0)
-	assert_push_error("non-integral rejected for bad_float")
+	var old_flag: String = OS.get_environment("PAT_17_108")
+	OS.set_environment("PAT_17_108", "1")
+	var one: Dictionary = SimEngine.new().run_one_job(
+		{"years": 1, "warmup_years": 0},
+		{"run_id": 1, "combo_index": 0, "seed": 3.7, "combo": {}}, {}, []
+	)
+	var summary: Dictionary = one["summary"]
+	assert_eq(summary["aborted"], 1)
+	assert_true("ERR-SYS23-07" in String(summary["abort_reason"]))
+	assert_true("job.seed=3.7" in String(summary["abort_reason"]))
+	OS.set_environment("PAT_17_108", old_flag)
 	## grid_expand skips non-integral seeds (no silent floori).
 	var jobs: Array = SimGridExpand.expand({}, [1.5])
 	assert_eq(jobs.size(), 0)
 	assert_push_error("non-integral seed rejected")
-	## transfer_acc produced／consumed 走 as_int。
-	var acc := SimTransferAcc.new()
-	acc._produced["PT-01|GD-001"] = 2.3
-	assert_eq(acc.produced("PT-01", "GD-001"), 0)
-	assert_push_error("non-integral rejected for produced")
 	print("WP26_json_int_rejects_non_integral ok")
+
+
+func test_17_108_day_error_classification_and_counts() -> void:
+	var old_flag: String = OS.get_environment("PAT_17_108")
+	OS.set_environment("PAT_17_108", "1")
+	var entries: Array = [
+		{"code": "WRN-TRADE-OBSERVER-FAIL"}, {"code": "WRN-SYS02-01"},
+		{"code": "WRN-TRADE-OBSERVER-FAIL"},
+		{"code": "ERR-TEST"}, {"code": "OTHER"}, {}, "malformed", {"code": null},
+	]
+	var fatal: Array = SimEngine._fatal_day_errors(entries)
+	assert_eq(fatal.size(), 5)
+	var counts: Dictionary = {}
+	SimEngine._count_day_warnings(entries, counts)
+	assert_eq(counts, {"WRN-SYS02-01": 1, "WRN-TRADE-OBSERVER-FAIL": 2})
+	OS.set_environment("PAT_17_108", "")
+	assert_eq(SimEngine._fatal_day_errors([{"code": "OTHER"}]).size(), 0)
+	OS.set_environment("PAT_17_108", old_flag)
+
+
+func test_17_108_day_errors_hook_aborts_on_missing_code() -> void:
+	var old_flag: String = OS.get_environment("PAT_17_108")
+	OS.set_environment("PAT_17_108", "1")
+	var scenario: Dictionary = _fast_scenario("sys23_17_108_day_hook")
+	scenario["seeds"] = [1]
+	scenario["days_override"] = 1
+	var engine := _make_engine()
+	engine.demand_tables_path = DemandModel.TABLES_PATH
+	engine.session_reset = _session_reset
+	var calls: Array = []
+	engine.set_day_errors_hook(func(combo_index: int, day: int) -> Array:
+		calls.append([combo_index, day])
+		return [{"message": "missing code"}]
+	)
+	var result: Dictionary = engine.run_scenario_dict(scenario)
+	engine.clear_day_errors_hook()
+	OS.set_environment("PAT_17_108", old_flag)
+	assert_true(result["ok"], str(result.get("errors", [])))
+	assert_eq(calls, [[0, 1]])
+	var summaries: Array = result["summaries"]
+	assert_eq(summaries.size(), 1)
+	var summary: Dictionary = summaries[0]
+	assert_eq(summary["aborted"], 1)
+	assert_true("ERR-SYS23-07" in String(summary["abort_reason"]))
+	assert_true("missing code" in String(summary["abort_reason"]))
+
+
+func test_17_108_warning_csv_order_and_empty() -> void:
+	var path := "user://test_17_108_day_warnings.csv"
+	assert_true(SimCsvOut._write_day_warnings(path, [
+		{"run_id": 2, "code": "WRN-TRADE-OBSERVER-FAIL", "count": 1},
+		{"run_id": 2, "code": "WRN-SYS02-01", "count": 2},
+		{"run_id": 1, "code": "WRN-SYS02-01", "count": 1},
+	]))
+	assert_eq(
+		FileAccess.get_file_as_string(path),
+		"run_id,code,count\n1,WRN-SYS02-01,1\n2,WRN-SYS02-01,2\n2,WRN-TRADE-OBSERVER-FAIL,1\n"
+	)
+	assert_true(SimCsvOut._write_day_warnings(path, []))
+	assert_eq(FileAccess.get_file_as_string(path), "run_id,code,count\n")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+
+
+func test_17_108_catalog_row_coverage() -> void:
+	assert_eq(Params.load_and_validate(ParamsFixtures.path_demo()).size(), 0)
+	_build_goods(GOODS_ROOT + "base/")
+	assert_eq(GoodCatalog.load_and_validate(GOODS_ROOT + "base/").size(), 0)
+	var rates: Array = []
+	var weights: Array = []
+	for id in GoodCatalog.all_ids():
+		var rate := DemandRate.new()
+		rate.good_id = id
+		rates.append(rate)
+		var weight := SatisfactionWeight.new()
+		weight.good_id = id
+		weights.append(weight)
+	assert_eq(DemandModel._validate_catalog_coverage(rates, weights).size(), 0)
+	rates.append(rates[0])
+	weights.remove_at(0)
+	var errors: Array = DemandModel._validate_catalog_coverage(rates, weights)
+	assert_eq(errors.size(), 2)
+	assert_eq(String(errors[0]["code"]), "ERR-SYS06-01")
+	assert_eq(String(errors[1]["code"]), "ERR-SYS06-02")
 
 
 func test_WP26_empty_sample_mets_blank_not_zero() -> void:

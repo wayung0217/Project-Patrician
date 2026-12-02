@@ -584,6 +584,10 @@ func cutoff_step(_season_index: int) -> Array:
 				due_w = ceili(AmountQuantize.quantize_amount(float(s.acc_wage) / float(days_pw)))
 			if due_w > 0:
 				CashLedger.charge_mandatory(s.owner, due_w, REASON_CREW_WAGE, REQUESTER)
+				if _pat_17_108_enabled():
+					var wage_error: Dictionary = CashLedger.last_error()
+					if not wage_error.is_empty():
+						errors.append(wage_error)
 			s.acc_wage = 0
 		var days_held: int = Clock.day - s.held_from_day + 1
 		if days_held < 0:
@@ -606,6 +610,10 @@ func cutoff_step(_season_index: int) -> Array:
 			)
 		if due_r > 0:
 			CashLedger.charge_mandatory(s.owner, due_r, REASON_SHIP_REPAIR, REQUESTER)
+			if _pat_17_108_enabled():
+				var repair_error: Dictionary = CashLedger.last_error()
+				if not repair_error.is_empty():
+					errors.append(repair_error)
 		s.held_from_day = Clock.day + 1
 	return errors
 
@@ -844,6 +852,10 @@ func _flush_signals() -> void:
 
 func _clear_last() -> void:
 	_last_error = {}
+
+
+func _pat_17_108_enabled() -> bool:
+	return OS.get_environment("PAT_17_108") == "1"
 
 
 func _record(code: StringName, field: String, value: Variant, message: String) -> void:
