@@ -1,0 +1,1165 @@
+D4／TD-03、TD-05(a)、TD-06：指定疑點是否仍在
+==============================================================================
+固定基底：341b080ac1d2881601bbc7e855aad6248f2b2d08
+所有路徑與行號均屬 git 物件，不是其他 A/B/C 工作線可能正在修改的工作樹。
+狀態標記：[靜態已核對／not runtime verified]；沒有執行 Godot、測試或模擬。
+讀取方式：git ls-tree 與 git show <base>:<path>；沒有 checkout／stage／commit。
+輸出：依固定基底進行只讀盤點，由整合者複製至報告目錄。
+範圍：固定基底 core/demand_model.gd、autoload/building_economy.gd、sim/json_int.gd，以及與拒絕啟動有關的驗證上下文。
+此為完整盤點與原文證據，不是修正案；不新增參數、不推定缺失規格。
+
+結論表（全部為靜態已核對，不是執行測量）
+TD-03：仍在。需求率/滿意權重公開查詢缺 class 或 good 時回 0；內部週需求累計同樣以 0 補缺。
+TD-05(a)：仍在。ZONE_POP_MIN 越界 streak 歸零後 continue；ZONE_OPEN_COST 越界直接 return，兩處都不報錯。
+TD-06：仍在。SimJsonInt.as_int 非整數 push_error 後回 0，未用可區辨失敗值或 ErrorInfo。
+
+一、TD-03 逐處原文
+
+rate_scaled：class 未載入用 {}，good 未載入用 0；_to_int(0) 回 0；此分支無 _record。
+  249 | func rate_scaled(clazz: StringName, good_id: StringName) -> int:
+  250 | 	## Loaded per-class rate (RATE_SCALE × jin／week); 0 if missing.
+  251 | 	assert(_loaded, "DemandModel.rate_scaled before load")
+  252 | 	var cls: String = String(_norm_class(clazz))
+  253 | 	var by_good: Dictionary = _rate_cj.get(cls, {})
+  254 | 	return _to_int(by_good.get(String(good_id), 0))
+
+sat_weight_pct：同上，缺權重回 0；不是合法權重值 0 與缺鍵的可辨別結果。
+  257 | func sat_weight_pct(clazz: StringName, good_id: StringName) -> int:
+  258 | 	## Loaded satisfaction weight pct points for class×good; 0 if missing.
+  259 | 	assert(_loaded, "DemandModel.sat_weight_pct before load")
+  260 | 	var cls: String = String(_norm_class(clazz))
+  261 | 	var by_good: Dictionary = _sat_pct.get(cls, {})
+  262 | 	return _to_int(by_good.get(String(good_id), 0))
+
+sat_weight_sum：class 缺失用空 {}，空迴圈後 s 仍為 0；無缺 class 錯誤。
+  265 | func sat_weight_sum(clazz: StringName) -> int:
+  266 | 	## Sum of loaded sat weights for a class (FRM-SYS06-09／TST-SYS06-04).
+  267 | 	assert(_loaded, "DemandModel.sat_weight_sum before load")
+  268 | 	var cls: String = String(_norm_class(clazz))
+  269 | 	var by_good: Dictionary = _sat_pct.get(cls, {})
+  270 | 	var s := 0
+  271 | 	for g in by_good.keys():
+  272 | 		s = s + _to_int(by_good[g])
+  273 | 	return s
+
+satisfaction_input：未知 class 有 ERR-SYS06-04，但合法 class 的權重容器若缺則 {}，acc 保持 0；缺 good 不在 keys 就不參與加總。
+  220 | func satisfaction_input(port_id: StringName, clazz: StringName) -> float:
+  221 | 	assert(_loaded, "DemandModel.satisfaction_input before load")
+  222 | 	## FRM-SYS06-09／D-36a: class sat = Σ (w/WEIGHT_SUM) × fulfil; POOR／CITIZEN／RICH only.
+  223 | 	var port_s := String(port_id)
+  224 | 	var cls := _norm_class(clazz)
+  225 | 	if cls != CLASS_POOR and cls != CLASS_CITIZEN and cls != CLASS_RICH:
+  226 | 		_record(ERR_SYS06_04, "class", clazz, "unknown class for sat input (beggar has no sat)")
+  227 | 		return 0.0
+  228 | 	var weights: Dictionary = _sat_pct.get(String(cls), {})
+  229 | 	var acc: int = 0
+  230 | 	var keys: Array = weights.keys()
+  231 | 	keys.sort()
+  232 | 	for g_variant in keys:
+  233 | 		var g: String = String(g_variant)
+  234 | 		var w_pct: int = _to_int(weights[g])
+  235 | 		if w_pct <= 0:
+  236 | 			continue
+  237 | 		var f_ppm: int = _to_int(_fulfil_ppm.get("%s|%s" % [port_s, g], _ppm_scale))
+  238 | 		acc = acc + w_pct * f_ppm
+  239 | 	return float(acc) / float(_weight_sum * _ppm_scale)
+
+_w_num：POOR/CITIZEN/RICH 的 rate 查詢各自 .get(good_s,0)；缺率按零乘人口。負人口另有報錯，不混為缺資料報錯。
+  582 | func _w_num(port_s: String, good_s: String) -> int:
+  583 | 	## FRM-SYS06-01／10／D-36a: W_num = Σ_class pop × rate_scaled; POOR／CITIZEN／RICH only.
+  584 | 	if _has_neg_pop(port_s):
+  585 | 		return 0
+  586 | 	var poor: int = PopulationModel.population(StringName(port_s), CLASS_POOR)
+  587 | 	var cit: int = PopulationModel.population(StringName(port_s), CLASS_CITIZEN)
+  588 | 	var rich: int = PopulationModel.population(StringName(port_s), CLASS_RICH)
+  589 | 	var acc: int = 0
+  590 | 	acc = acc + poor * _to_int(_rate_cj.get(String(CLASS_POOR), {}).get(good_s, 0))
+  591 | 	acc = acc + cit * _to_int(_rate_cj.get(String(CLASS_CITIZEN), {}).get(good_s, 0))
+  592 | 	acc = acc + rich * _to_int(_rate_cj.get(String(CLASS_RICH), {}).get(good_s, 0))
+  593 | 	return acc
+
+_to_int：floori(float(v))，不會為缺率/缺權重本身報錯。
+  783 | func _to_int(v: Variant) -> int:
+  784 | 	## Coerce Variant→int via floori only (no int()/round/roundi).
+  785 | 	return floori(float(v))
+
+相關驗證邊界（避免誤稱所有缺資料都可通過 boot）：
+空資源集、錯型別、空 good_id、負率/負權重會報錯；各 class 的已載權重總和須等於 _weight_sum。
+但是 rate parser 沒逐一對 GoodCatalog.all_ids 檢查完整覆蓋；權重總和驗證也不等同每個應有 good 都存在。
+是否每個商品都必須有權重，以及權重 0 是否可省略，屬 Owner 規格問題；本盤點不發明完整度政策。
+  455 | func _parse_rates_from_tres(resources: Array) -> Array:
+  456 | 	var errors: Array = []
+  457 | 	_rate_cj = {"POOR": {}, "CITIZEN": {}, "RICH": {}}
+  458 | 	if resources.is_empty():
+  459 | 		errors.append(_err(ERR_SYS06_01, "rate_cj", null, "no DemandRate resources"))
+  460 | 		return errors
+  461 | 	for res_v in resources:
+  462 | 		if not (res_v is DemandRate):
+  463 | 			errors.append(_err(ERR_SYS06_01, "rate_cj", res_v, "resource must be DemandRate"))
+  464 | 			continue
+  465 | 		var def: DemandRate = res_v
+  466 | 		var g: String = String(def.good_id)
+  467 | 		if g.is_empty():
+  468 | 			errors.append(_err(ERR_SYS06_01, "rate_cj.good_id", g, "empty good_id"))
+  469 | 			continue
+  470 | 		for pair in [
+  471 | 			["POOR", def.poor_rate_cj],
+  472 | 			["CITIZEN", def.citizen_rate_cj],
+  473 | 			["RICH", def.rich_rate_cj],
+  474 | 		]:
+  475 | 			var cls: String = String(pair[0])
+  476 | 			var n: int = _to_int(pair[1])
+  477 | 			if n < 0:
+  478 | 				errors.append(
+  479 | 					_err(ERR_SYS06_01, "rate_cj.%s.%s" % [cls, g], n, "consumption rate negative")
+  480 | 				)
+  481 | 				continue
+  482 | 			(_rate_cj[cls] as Dictionary)[g] = n
+  483 | 	return errors
+  484 | 
+  485 | 
+  486 | func _parse_weights_from_tres(resources: Array) -> Array:
+  487 | 	var errors: Array = []
+  488 | 	_sat_pct = {"POOR": {}, "CITIZEN": {}, "RICH": {}}
+  489 | 	if resources.is_empty():
+  490 | 		errors.append(_err(ERR_SYS06_02, "sat_weight_pct", null, "no SatisfactionWeight resources"))
+  491 | 		return errors
+  492 | 	for res_v in resources:
+  493 | 		if not (res_v is SatisfactionWeight):
+  494 | 			errors.append(
+  495 | 				_err(ERR_SYS06_02, "sat_weight_pct", res_v, "resource must be SatisfactionWeight")
+  496 | 			)
+  497 | 			continue
+  498 | 		var def: SatisfactionWeight = res_v
+  499 | 		var g: String = String(def.good_id)
+  500 | 		if g.is_empty():
+  501 | 			errors.append(_err(ERR_SYS06_02, "sat_weight_pct.good_id", g, "empty good_id"))
+  502 | 			continue
+  503 | 		for pair in [
+  504 | 			["POOR", def.poor_weight_pct],
+  505 | 			["CITIZEN", def.citizen_weight_pct],
+  506 | 			["RICH", def.rich_weight_pct],
+  507 | 		]:
+  508 | 			var cls: String = String(pair[0])
+  509 | 			var n: int = _to_int(pair[1])
+  510 | 			if n < 0:
+  511 | 				errors.append(
+  512 | 					_err(ERR_SYS06_02, "sat_weight_pct.%s.%s" % [cls, g], n, "weight negative")
+  513 | 				)
+  514 | 				continue
+  515 | 			(_sat_pct[cls] as Dictionary)[g] = n
+  516 | 	for cls2 in ["POOR", "CITIZEN", "RICH"]:
+  517 | 		var sum_pct: int = 0
+  518 | 		var block: Dictionary = _sat_pct[cls2]
+  519 | 		var gkeys: Array = block.keys()
+  520 | 		gkeys.sort()
+  521 | 		for g_variant in gkeys:
+  522 | 			sum_pct = sum_pct + _to_int(block[g_variant])
+  523 | 		if sum_pct != _weight_sum:
+  524 | 			errors.append(
+  525 | 				_err(
+  526 | 					ERR_SYS06_02,
+  527 | 					"sat_weight_pct.%s" % cls2,
+  528 | 					sum_pct,
+  529 | 					"class sat weights must sum to PRM-SYS06-WEIGHT_SUM"
+  530 | 				)
+  531 | 			)
+  532 | 	return errors
+
+二、TD-05(a) 逐處原文
+_step_zone_streak：idx < 0 或 idx >= pop_mins.size() 都把 streak 歸零後 continue，無錯誤。
+ 2594 | func _step_zone_streak() -> void:
+ 2595 | 	## FRM-16 daily half: streak++ if pop/sat gates pass, else 0.
+ 2596 | 	var sat_min: int = Params.get_int(PRM_ZONE_SAT_MIN)
+ 2597 | 	var pop_mins: Array = Params.get_value(PRM_ZONE_POP_MIN)
+ 2598 | 	var ports: Array = _slots_by_port.keys()
+ 2599 | 	ports.sort()
+ 2600 | 	for pid_v in ports:
+ 2601 | 		var port_id: String = String(pid_v)
+ 2602 | 		var next_zone: int = int(_max_open_zone.get(port_id, -1)) + 1
+ 2603 | 		var idx: int = _zone_table_index(next_zone) ## EX-03 [0]=zone 2
+ 2604 | 		if idx < 0 or idx >= pop_mins.size():
+ 2605 | 			_zone_streak[port_id] = 0
+ 2606 | 			continue
+ 2607 | 		var pop: int = 0
+ 2608 | 		if _population != null:
+ 2609 | 			pop = _population.population(StringName(port_id))
+ 2610 | 		var sat: int = 0
+ 2611 | 		if PopulationModel != null and PopulationModel.is_loaded():
+ 2612 | 			sat = PopulationModel.weighted_avg_sat(port_id)
+ 2613 | 		if pop >= int(pop_mins[idx]) and sat >= sat_min:
+ 2614 | 			_zone_streak[port_id] = int(_zone_streak.get(port_id, 0)) + 1
+ 2615 | 		else:
+ 2616 | 			_zone_streak[port_id] = 0
+
+_season_zone_open：idx < 0 或 idx >= costs.size() 直接 return，無錯誤。
+ 2897 | func _season_zone_open(port_id: String) -> void:
+ 2898 | 	var need_days: int = Params.get_int(PRM_ZONE_SAT_DAYS)
+ 2899 | 	if int(_zone_streak.get(port_id, 0)) < need_days:
+ 2900 | 		return
+ 2901 | 	var next_zone: int = int(_max_open_zone.get(port_id, -1)) + 1
+ 2902 | 	var costs: Array = Params.get_value(PRM_ZONE_OPEN_COST)
+ 2903 | 	var idx: int = _zone_table_index(next_zone) ## EX-03 [0]=zone 2
+ 2904 | 	if idx < 0 or idx >= costs.size():
+ 2905 | 		return
+ 2906 | 	## D-100: built-ratio gate（rules; not gated by CITY_HOUSING switch）.
+ 2907 | 	if not _zone_built_ratio_ok(port_id, next_zone):
+ 2908 | 		return
+ 2909 | 	var cost: int = int(costs[idx])
+ 2910 | 	var city: StringName = CashLedger.make_city_id(port_id)
+ 2911 | 	if CashLedger.balance(city) < cost:
+ 2912 | 		return
+
+共用索引：next_zone 對應 zone 2 起算，不能把 idx<0 自行解釋成陣列短缺。
+  642 | func _zone_table_index(next_zone: int) -> int:
+  643 | 	## EX-03: ZONE_POP_MIN／ZONE_OPEN_COST[0] = zone 2.
+  644 | 	return next_zone - (BUILDING_LEVEL_MIN + 1)
+
+兩個分支混合了『下一區域超過設計終點』與『參數陣列短缺』；目前分支本身不辨別二者，本盤點不代訂最後區域應有幾列。
+BE load_and_validate 只要求這些鍵存在，以下片段沒有檢查它們與區域資料的對齊長度：
+  310 | 		PRM_LAND_RENT_RATE,
+  311 | 		PRM_VACANCY_GRACE,
+  312 | 		PRM_VACANCY_RATE,
+  313 | 		PRM_HOUSING_SHARE,
+  314 | 		PRM_MGMT_FEE,
+  315 | 		PRM_CLASS_SPEND,
+  316 | 		PRM_GARRISON,
+  317 | 		PRM_ARMS_PER,
+  318 | 		PRM_POWDER_PER,
+  319 | 		PRM_LEVY_THRESHOLD,
+  320 | 		PRM_LEVY_RATE,
+  321 | 		PRM_ZONE_POP_MIN,
+  322 | 		PRM_ZONE_SAT_MIN,
+  323 | 		PRM_ZONE_SAT_DAYS,
+  324 | 		PRM_ZONE_OPEN_COST,
+  325 | 		PRM_TRANSFER_PREMIUM,
+  326 | 		PRM_COMPENSATION_WEEKS,
+  327 | 	]
+  328 | 	for key_v in wp23_required:
+  329 | 		var key: String = String(key_v)
+  330 | 		if not Params.has_prm(StringName(key)):
+  331 | 			errors.append(_err(ERR_SYS08_09, key, null, "required WP-23 PRM missing"))
+  332 | 	if not errors.is_empty():
+  333 | 		_emit_errors(errors)
+  334 | 		return errors
+  335 | 
+  336 | 	var zones_by_port: Dictionary = _load_zones(zones_dir, errors)
+  337 | 	var city_by_port: Dictionary = _load_city_centers(city_center_dir, errors)
+  338 | 	_building_defs = _load_building_defs(buildings_dir, errors)
+  339 | 	_load_build_queues(build_queue_dir, errors)
+  340 | 	## D-97(a)／D-102(f)／D-111(c)／FRM-SYS08-21: ERR-SYS08-13 on coherent datasets.
+
+Params schema 對這兩鍵沒有 length，只設 type=int_array 與 min=0：
+  418 |   "PRM-SYS08-ZONE_POP_MIN": {
+  419 |     "type": "int_array",
+  420 |     "min": 0
+  421 |   },
+  422 |   "PRM-SYS08-ZONE_SAT_MIN": {
+  423 |     "type": "int",
+  424 |     "min": 0
+  425 |   },
+  426 |   "PRM-SYS08-ZONE_SAT_DAYS": {
+  427 |     "type": "int",
+  428 |     "min": 1
+  429 |   },
+  430 |   "PRM-SYS08-ZONE_OPEN_COST_LI": {
+  431 |     "type": "int_array",
+  432 |     "min": 0
+  433 |   },
+
+Params._parse_int_array 只在 schema 有 length 時檢查固定長度（下列原文）；不能用通用 parser 推定已防止短 ZONE 陣列。
+
+[autoload/params.gd:265-292  _parse_int_array]
+  265 | func _parse_int_array(key: String, value: Variant, rule: Dictionary, file_path: String, errors: Array) -> Variant:
+  266 | 	if typeof(value) != TYPE_ARRAY:
+  267 | 		errors.append(_err("TYPE", file_path, key, value, "expected int array"))
+  268 | 		return null
+  269 | 	var arr: Array = value
+  270 | 	if rule.has(SCHEMA_LENGTH) and arr.size() != int(rule[SCHEMA_LENGTH]):
+  271 | 		errors.append(_err("LENGTH", file_path, key, arr.size(), "array length mismatch"))
+  272 | 		return null
+  273 | 	var out: Array = []
+  274 | 	var had_error := false
+  275 | 	for i in range(arr.size()):
+  276 | 		var elem: Variant = arr[i]
+  277 | 		var field := "%s[%d]" % [key, i]
+  278 | 		if not _is_json_int(elem):
+  279 | 			errors.append(_err("TYPE", file_path, field, elem, "expected int element"))
+  280 | 			had_error = true
+  281 | 			continue
+  282 | 		var as_int: int = floori(float(elem))
+  283 | 		if not _in_range_number(float(as_int), rule):
+  284 | 			errors.append(_err("RANGE", file_path, field, as_int, "int element out of range"))
+  285 | 			had_error = true
+  286 | 			continue
+  287 | 		out.append(as_int)
+  288 | 	if had_error:
+  289 | 		return null
+  290 | 	return out
+  291 | 
+  292 | 
+
+
+三、TD-06 全檔原文
+    1 | class_name SimJsonInt
+    2 | extends RefCounted
+    3 | ## C-06 — restore JSON／Variant integers; reject non-integral floats (no silent floori).
+    4 | 
+    5 | 
+    6 | static func is_json_int(v: Variant) -> bool:
+    7 | 	if typeof(v) == TYPE_INT:
+    8 | 		return true
+    9 | 	if typeof(v) == TYPE_FLOAT:
+   10 | 		var f: float = float(v)
+   11 | 		return f == floorf(f)
+   12 | 	return false
+   13 | 
+   14 | 
+   15 | static func as_int(v: Variant, field: String = "value") -> int:
+   16 | 	## int → as-is; integral float → floori; non-integral → push_error + 0 (C-06).
+   17 | 	if typeof(v) == TYPE_INT:
+   18 | 		return v
+   19 | 	if is_json_int(v):
+   20 | 		return floori(float(v))
+   21 | 	push_error("SimJsonInt: non-integral rejected for %s: %s" % [field, str(v)])
+   22 | 	return 0
+
+int 原樣回傳；整值 float 使用 floori(float(v))；非整數/非數值呼叫 push_error 後回合法數字 0。
+這不是 ErrorInfo，不會自行進 _fatal_day_errors；呼叫者若先 is_json_int 拒絕則可能攔住，不能把所有 as_int 呼叫都宣稱會默默過關。
+
+SimJsonInt.as_int 與 is_json_int 的全部非 addons 直接使用位置（涵蓋外包助手與部分預檢）
+sim/grid_expand.gd:31 | expand | if not SimJsonInt.is_json_int(seed_v):
+sim/grid_expand.gd:34 | expand | var seed_i: int = SimJsonInt.as_int(seed_v, "seed")
+sim/metrics.gd:207 | _json_int | return SimJsonInt.as_int(v, "metrics_json_int")
+sim/relocator.gd:94 | plan_one_good | var stock_p: int = SimJsonInt.as_int(stock_by[pid2], "stock_p")
+sim/relocator.gd:95 | plan_one_good | var w_p: int = SimJsonInt.as_int(w_by[pid2], "w_p")
+sim/relocator.gd:139 | plan_one_good | var w_q: int = SimJsonInt.as_int(w_by[pid3], "w_q")
+sim/relocator.gd:142 | plan_one_good | var stock_q: int = SimJsonInt.as_int(stock_by[pid3], "stock_q")
+sim/relocator.gd:163 | plan_one_good | var a_i: int = SimJsonInt.as_int(alloc[i], "alloc")
+sim/relocator.gd:180 | plan_one_good | var s_rem: int = SimJsonInt.as_int(s_left.get(sp, 0), "s_rem")
+sim/relocator.gd:181 | plan_one_good | var d_rem: int = SimJsonInt.as_int(d_left.get(dp, 0), "d_rem")
+sim/relocator.gd:192 | plan_one_good | if SimJsonInt.as_int(s_left[sp], "s_left") <= 0:
+sim/relocator.gd:194 | plan_one_good | if SimJsonInt.as_int(d_left[dp], "d_left") <= 0:
+sim/relocator.gd:230 | run_day | var qty: int = SimJsonInt.as_int(mv["qty"], "move_qty")
+sim/relocator.gd:267 | _as_nonneg_int | return SimJsonInt.as_int(v, "relocator")
+sim/scenario_validator.gd:364 | as_int | return SimJsonInt.as_int(value, "scenario_validator")
+sim/sim_engine.gd:228 | _run_one_job | f_ppm = SimJsonInt.as_int(conv["f_ppm"], "f_ppm")
+sim/sim_engine.gd:239 | _run_one_job | var d_ov: int = SimJsonInt.as_int(scenario["days_override"], "days_override")
+sim/sim_engine.gd:367 | _job_int | return SimJsonInt.as_int(v, "job_int")
+sim/sim_runner.gd:139 | _run_scenario_orchestrator | if not bool(SimJsonInt.is_json_int(job["run_id"])):
+sim/sim_runner.gd:142 | _run_scenario_orchestrator | var rid: int = SimJsonInt.as_int(job["run_id"], "job.run_id")
+sim/transfer_acc.gd:43 | produced | return SimJsonInt.as_int(v, "produced")
+sim/transfer_acc.gd:49 | consumed | return SimJsonInt.as_int(v, "consumed")
+sim/transfer_acc.gd:54 | relocated_in | return SimJsonInt.as_int(v, "relocated_in")
+sim/transfer_acc.gd:59 | relocated_out | return SimJsonInt.as_int(v, "relocated_out")
+sim/transfer_acc.gd:65 | excess_consumed | return SimJsonInt.as_int(v, "excess_consumed")
+sim/transfer_acc.gd:119 | _add | var prev_i: int = SimJsonInt.as_int(prev, "transfer_acc.prev")
+tests/unit/test_sys23_wp26_b.gd:507 | test_WP26_json_int_rejects_non_integral | assert_true(SimJsonInt.is_json_int(3))
+tests/unit/test_sys23_wp26_b.gd:508 | test_WP26_json_int_rejects_non_integral | assert_true(SimJsonInt.is_json_int(3.0))
+tests/unit/test_sys23_wp26_b.gd:509 | test_WP26_json_int_rejects_non_integral | assert_false(SimJsonInt.is_json_int(3.7))
+tests/unit/test_sys23_wp26_b.gd:510 | test_WP26_json_int_rejects_non_integral | assert_eq(SimJsonInt.as_int(3.0, "ok_float"), 3)
+tests/unit/test_sys23_wp26_b.gd:511 | test_WP26_json_int_rejects_non_integral | assert_eq(SimJsonInt.as_int(3.7, "bad_float"), 0)
+
+附錄：上述位置所在函式完整原文（以函式去重；原始基底行號）
+
+[sim/grid_expand.gd:6-43  expand]
+    6 | static func expand(grid: Dictionary, seeds: Array) -> Array:
+    7 | 	## Returns Array of {combo_index, combo: Dictionary, seed, seed_index, run_id}.
+    8 | 	var key_list: Array = grid.keys()
+    9 | 	key_list.sort() ## string ascending
+   10 | 	var combos: Array = [{}]
+   11 | 	for k_v in key_list:
+   12 | 		var k: String = String(k_v)
+   13 | 		var cands: Array = grid[k] as Array
+   14 | 		var next: Array = []
+   15 | 		for base_v in combos:
+   16 | 			var base: Dictionary = (base_v as Dictionary).duplicate(true)
+   17 | 			for cand in cands:
+   18 | 				var cell: Dictionary = base.duplicate(true)
+   19 | 				cell[k] = cand
+   20 | 				next.append(cell)
+   21 | 		combos = next
+   22 | 	if combos.is_empty():
+   23 | 		combos = [{}]
+   24 | 	var seed_count: int = seeds.size()
+   25 | 	var jobs: Array = []
+   26 | 	for combo_index in range(combos.size()):
+   27 | 		var combo: Dictionary = combos[combo_index]
+   28 | 		for seed_index in range(seed_count):
+   29 | 			var seed_v: Variant = seeds[seed_index]
+   30 | 			## C-06：非整數 seed 拒絕（不靜默 floori）；整數 float → as_int。
+   31 | 			if not SimJsonInt.is_json_int(seed_v):
+   32 | 				push_error("SimGridExpand: non-integral seed rejected: %s" % str(seed_v))
+   33 | 				continue
+   34 | 			var seed_i: int = SimJsonInt.as_int(seed_v, "seed")
+   35 | 			var run_id: int = combo_index * seed_count + seed_index
+   36 | 			jobs.append({
+   37 | 				"combo_index": combo_index,
+   38 | 				"combo": combo,
+   39 | 				"seed": seed_i,
+   40 | 				"seed_index": seed_index,
+   41 | 				"run_id": run_id,
+   42 | 			})
+   43 | 	return jobs
+
+
+[sim/metrics.gd:205-209  _json_int]
+  205 | static func _json_int(v: Variant) -> int:
+  206 | 	## C-06：JSON／Variant 整數還原；非整數報錯（不靜默 floori）。
+  207 | 	return SimJsonInt.as_int(v, "metrics_json_int")
+  208 | 
+  209 | 
+
+
+[sim/relocator.gd:266-269  _as_nonneg_int]
+  266 | static func _as_nonneg_int(v: Variant, _label: String) -> int:
+  267 | 	return SimJsonInt.as_int(v, "relocator")
+  268 | 
+  269 | 
+
+
+[sim/relocator.gd:44-206  plan_one_good]
+   44 | static func plan_one_good(
+   45 | 	stocks: Dictionary,
+   46 | 	potentials: Dictionary,
+   47 | 	f_ppm: int,
+   48 | 	ppm_scale: int
+   49 | ) -> Dictionary:
+   50 | 	var empty := {
+   51 | 		"ok": true,
+   52 | 		"error": "",
+   53 | 		"exports": {},
+   54 | 		"imports": {},
+   55 | 		"moves": [],
+   56 | 	}
+   57 | 	if ppm_scale <= 0 or f_ppm < 0:
+   58 | 		return {
+   59 | 			"ok": false,
+   60 | 			"error": "%s: invalid f_ppm／ppm_scale" % ERR_SYS23_03,
+   61 | 			"exports": {},
+   62 | 			"imports": {},
+   63 | 			"moves": [],
+   64 | 		}
+   65 | 	var port_ids: Array = []
+   66 | 	for p_v in stocks.keys():
+   67 | 		port_ids.append(String(p_v))
+   68 | 	port_ids.sort() ## C-08
+   69 | 
+   70 | 	var S: int = 0
+   71 | 	var W: int = 0
+   72 | 	var stock_by: Dictionary = {}
+   73 | 	var w_by: Dictionary = {}
+   74 | 	for pid_v in port_ids:
+   75 | 		var pid: String = String(pid_v)
+   76 | 		var stock_i: int = _as_nonneg_int(stocks.get(pid, 0), "stock")
+   77 | 		var w_i: int = _as_nonneg_int(potentials.get(pid, 0), "potential")
+   78 | 		stock_by[pid] = stock_i
+   79 | 		w_by[pid] = w_i
+   80 | 		if not _add_ok(S, stock_i):
+   81 | 			return _fail_overflow("S")
+   82 | 		S = S + stock_i
+   83 | 		if w_i > 0:
+   84 | 			if not _add_ok(W, w_i):
+   85 | 				return _fail_overflow("W")
+   86 | 			W = W + w_i
+   87 | 	if W == 0:
+   88 | 		return empty
+   89 | 
+   90 | 	var exports: Dictionary = {}
+   91 | 	var T: int = 0
+   92 | 	for pid_v in port_ids:
+   93 | 		var pid2: String = String(pid_v)
+   94 | 		var stock_p: int = SimJsonInt.as_int(stock_by[pid2], "stock_p")
+   95 | 		var w_p: int = SimJsonInt.as_int(w_by[pid2], "w_p")
+   96 | 		## D-93／R9-65 B2: e_p all-integer; C-10 overflow checks before multiply.
+   97 | 		## e_p = (f_ppm × (stock_p × W − S × w_p)) ÷ (W × PPM_SCALE); only e_p > 0.
+   98 | 		if not _mul_ok(stock_p, W) or not _mul_ok(S, w_p):
+   99 | 			return _fail_overflow("e_p numer")
+  100 | 		var numer_inner: int = stock_p * W - S * w_p
+  101 | 		if numer_inner <= 0:
+  102 | 			continue
+  103 | 		if not _mul_ok(f_ppm, numer_inner) or not _mul_ok(W, ppm_scale):
+  104 | 			return _fail_overflow("e_p")
+  105 | 		var denom: int = W * ppm_scale
+  106 | 		if denom <= 0:
+  107 | 			return {
+  108 | 				"ok": false,
+  109 | 				"error": "%s: e_p denom <= 0" % ERR_SYS23_03,
+  110 | 				"exports": {},
+  111 | 				"imports": {},
+  112 | 				"moves": [],
+  113 | 			}
+  114 | 		var e_p: int = (f_ppm * numer_inner) / denom
+  115 | 		if e_p > 0:
+  116 | 			## R9-65 B6／C-06: never clamp e_p to stock_p — math exceeding stock is an error.
+  117 | 			if e_p > stock_p:
+  118 | 				return {
+  119 | 					"ok": false,
+  120 | 					"error": (
+  121 | 						"%s: e_p %s exceeds stock_p %s at %s (no clamp)"
+  122 | 						% [ERR_SYS23_07, str(e_p), str(stock_p), pid2]
+  123 | 					),
+  124 | 					"exports": {},
+  125 | 					"imports": {},
+  126 | 					"moves": [],
+  127 | 				}
+  128 | 			exports[pid2] = e_p
+  129 | 			if not _add_ok(T, e_p):
+  130 | 				return _fail_overflow("T")
+  131 | 			T = T + e_p
+  132 | 	if T == 0:
+  133 | 		return empty
+  134 | 
+  135 | 	var deficit_ports: Array = []
+  136 | 	var deficit_weights: Array = []
+  137 | 	for pid_v2 in port_ids:
+  138 | 		var pid3: String = String(pid_v2)
+  139 | 		var w_q: int = SimJsonInt.as_int(w_by[pid3], "w_q")
+  140 | 		if w_q <= 0:
+  141 | 			continue
+  142 | 		var stock_q: int = SimJsonInt.as_int(stock_by[pid3], "stock_q")
+  143 | 		if not _mul_ok(S, w_q) or not _mul_ok(stock_q, W):
+  144 | 			return _fail_overflow("d_q")
+  145 | 		var d_q: int = S * w_q - stock_q * W
+  146 | 		if d_q > 0:
+  147 | 			deficit_ports.append(pid3)
+  148 | 			deficit_weights.append(d_q)
+  149 | 	if deficit_ports.is_empty():
+  150 | 		return empty
+  151 | 
+  152 | 	var alloc: Array = CashLedger.split_largest_remainder(T, deficit_weights)
+  153 | 	if alloc.is_empty() or alloc.size() != deficit_ports.size():
+  154 | 		return {
+  155 | 			"ok": false,
+  156 | 			"error": "%s: split_largest_remainder failed" % ERR_SYS23_07,
+  157 | 			"exports": exports,
+  158 | 			"imports": {},
+  159 | 			"moves": [],
+  160 | 		}
+  161 | 	var imports: Dictionary = {}
+  162 | 	for i in range(deficit_ports.size()):
+  163 | 		var a_i: int = SimJsonInt.as_int(alloc[i], "alloc")
+  164 | 		if a_i > 0:
+  165 | 			imports[String(deficit_ports[i])] = a_i
+  166 | 
+  167 | 	## ⑦ Pair: surplus／deficit each port_id ascending, dual pointer.
+  168 | 	var surplus_ports: Array = exports.keys()
+  169 | 	surplus_ports.sort()
+  170 | 	var import_ports: Array = imports.keys()
+  171 | 	import_ports.sort()
+  172 | 	var moves: Array = []
+  173 | 	var si: int = 0
+  174 | 	var di: int = 0
+  175 | 	var s_left: Dictionary = exports.duplicate()
+  176 | 	var d_left: Dictionary = imports.duplicate()
+  177 | 	while si < surplus_ports.size() and di < import_ports.size():
+  178 | 		var sp: String = String(surplus_ports[si])
+  179 | 		var dp: String = String(import_ports[di])
+  180 | 		var s_rem: int = SimJsonInt.as_int(s_left.get(sp, 0), "s_rem")
+  181 | 		var d_rem: int = SimJsonInt.as_int(d_left.get(dp, 0), "d_rem")
+  182 | 		if s_rem <= 0:
+  183 | 			si = si + 1
+  184 | 			continue
+  185 | 		if d_rem <= 0:
+  186 | 			di = di + 1
+  187 | 			continue
+  188 | 		var qty: int = s_rem if s_rem < d_rem else d_rem
+  189 | 		moves.append({"from": sp, "to": dp, "qty": qty})
+  190 | 		s_left[sp] = s_rem - qty
+  191 | 		d_left[dp] = d_rem - qty
+  192 | 		if SimJsonInt.as_int(s_left[sp], "s_left") <= 0:
+  193 | 			si = si + 1
+  194 | 		if SimJsonInt.as_int(d_left[dp], "d_left") <= 0:
+  195 | 			di = di + 1
+  196 | 
+  197 | 	return {
+  198 | 		"ok": true,
+  199 | 		"error": "",
+  200 | 		"exports": exports,
+  201 | 		"imports": imports,
+  202 | 		"moves": moves,
+  203 | 	}
+  204 | 
+  205 | 
+  206 | ## Apply FRM-SYS23-04 for all goods (good_id ascending). Returns {ok, error, move_count}.
+
+
+[sim/relocator.gd:207-255  run_day]
+  207 | static func run_day(f_ppm: int, ppm_scale: int, acc: SimTransferAcc = null) -> Dictionary:
+  208 | 	## D-97(b): caller (SimEngine) gates on layers.RELOCATE; no enable API.
+  209 | 	var goods: PackedStringArray = GoodCatalog.all_ids()
+  210 | 	var ports: PackedStringArray = PortRegistry.all_ids()
+  211 | 	var move_count: int = 0
+  212 | 	for gi in range(goods.size()):
+  213 | 		var good_s: String = String(goods[gi])
+  214 | 		var stocks: Dictionary = {}
+  215 | 		var pots: Dictionary = {}
+  216 | 		for pi in range(ports.size()):
+  217 | 			var pid: String = String(ports[pi])
+  218 | 			var mkt: Dictionary = GoodsLedger.make_market(pid)
+  219 | 			stocks[pid] = GoodsLedger.get_qty(mkt, StringName(good_s))
+  220 | 			pots[pid] = DemandModel.weekly_potential_demand(StringName(pid), StringName(good_s))
+  221 | 		var plan: Dictionary = plan_one_good(stocks, pots, f_ppm, ppm_scale)
+  222 | 		if not bool(plan.get("ok", false)):
+  223 | 			return {
+  224 | 				"ok": false,
+  225 | 				"error": String(plan.get("error", ERR_SYS23_07)),
+  226 | 				"move_count": move_count,
+  227 | 			}
+  228 | 		for mv_v in plan["moves"]:
+  229 | 			var mv: Dictionary = mv_v
+  230 | 			var qty: int = SimJsonInt.as_int(mv["qty"], "move_qty")
+  231 | 			if qty <= 0:
+  232 | 				continue
+  233 | 			var from_c: Dictionary = GoodsLedger.make_market(String(mv["from"]))
+  234 | 			var to_c: Dictionary = GoodsLedger.make_market(String(mv["to"]))
+  235 | 			var seq: int = GoodsLedger.transfer(
+  236 | 				from_c,
+  237 | 				to_c,
+  238 | 				StringName(good_s),
+  239 | 				qty,
+  240 | 				GoodsLedger.REASON_SIM_RELOCATE,
+  241 | 				REQUESTER_SYS23
+  242 | 			)
+  243 | 			if seq <= 0:
+  244 | 				var le: Dictionary = GoodsLedger.last_error()
+  245 | 				return {
+  246 | 					"ok": false,
+  247 | 					"error": "%s: transfer failed %s" % [ERR_SYS23_07, str(le)],
+  248 | 					"move_count": move_count,
+  249 | 				}
+  250 | 			move_count = move_count + 1
+  251 | 			if acc != null:
+  252 | 				acc.note_relocate(String(mv["from"]), String(mv["to"]), good_s, qty)
+  253 | 	return {"ok": true, "error": "", "move_count": move_count}
+  254 | 
+  255 | 
+
+
+[sim/scenario_validator.gd:362-366  as_int]
+  362 | static func as_int(value: Variant) -> int:
+  363 | 	## D-89b 待追認: public wrapper for scenario int coercion (was _as_int cross-module).
+  364 | 	return SimJsonInt.as_int(value, "scenario_validator")
+  365 | 
+  366 | 
+
+
+[sim/sim_engine.gd:365-369  _job_int]
+  365 | static func _job_int(v: Variant) -> int:
+  366 | 	## C-06：JSON／Variant 整數還原；非整數報錯（不靜默 floori）。
+  367 | 	return SimJsonInt.as_int(v, "job_int")
+  368 | 
+  369 | 
+
+
+[sim/sim_engine.gd:117-323  _run_one_job]
+  117 | func _run_one_job(
+  118 | 	scenario: Dictionary, job: Dictionary, overrides: Dictionary, daily_ports: Array
+  119 | ) -> Dictionary:
+  120 | 	## 乙：job 可能經 JSON roundtrip（CLI 子行程）→ floori 還原整數。
+  121 | 	var run_id: int = _job_int(job["run_id"])
+  122 | 	var combo_index: int = _job_int(job["combo_index"])
+  123 | 	var seed: int = _job_int(job["seed"])
+  124 | 	var combo: Dictionary = job["combo"]
+  125 | 	var t0: int = Time.get_ticks_msec()
+  126 | 
+  127 | 	var merged_path: String = "%srun_%d.json" % [MERGED_PARAMS_DIR, run_id]
+  128 | 	var merge_res: Dictionary = SimParamsMerge.merge_to_user(
+  129 | 		params_formal_path, overrides, combo, merged_path
+  130 | 	)
+  131 | 	if not bool(merge_res["ok"]):
+  132 | 		return {
+  133 | 			"summary": _abort_summary(
+  134 | 				run_id, combo_index, seed, combo, str(merge_res["errors"]), t0
+  135 | 			)
+  136 | 		}
+  137 | 
+  138 | 	var sampler := SimSampler.new()
+  139 | 	var acc := SimTransferAcc.new()
+  140 | 	sampler.acc = acc
+  141 | 	acc.connect_ledger()
+  142 | 	sampler.connect_unmet()
+  143 | 	if not GoodsLedger.conservation_violated.is_connected(sampler.on_conservation):
+  144 | 		GoodsLedger.conservation_violated.connect(sampler.on_conservation)
+  145 | 
+  146 | 	var layers: Dictionary = scenario.get("layers", {}) as Dictionary
+  147 | 	var relocate_on: bool = bool(layers.get("RELOCATE", false))
+  148 | 	var f_ppm: int = 0
+  149 | 	## D-97(b): layers.RELOCATE is the only switch; no GoodsLedger enable API.
+  150 | 
+  151 | 	## F1／D-120(b)①: TRADERS／QUAL_OPEN before SimLoop.boot (TraderRegistry.load gates on is_enabled).
+  152 | 	var traders_on: bool = bool(layers.get(SimScenarioValidator.KEY_TRADERS, false))
+  153 | 	var qual_open: bool = bool(layers.get(SimScenarioValidator.KEY_QUAL_OPEN, false))
+  154 | 	TraderRegistry.set_layers(traders_on, qual_open)
+  155 | 	## F3／FRM-SYS23-03／FRM-SYS17-04: explore seed = scenario seed (no module-fixed seed).
+  156 | 	TraderRegistry.set_rng_seed(seed)
+  157 | 	## 17-63 Z2: gated diagnosis (env M1B_DIAG_Z=1); no behaviour change when off.
+  158 | 	var diag_z := M1bDiagZ.new()
+  159 | 	diag_z.begin_from_env()
+  160 | 	TraderRegistry.set_diag_z(diag_z if diag_z.is_active() else null)
+  161 | 
+  162 | 	# D-60f／D-63b: sim expects successful boot → inject fixtures（not formal always-allow）.
+  163 | 	# D-120(f): QUAL_OPEN＝1 → SimQualificationOpenFixture (sim/ only); else deny-all.
+  164 | 	if not IntelLedger.has_broker_provider():
+  165 | 		IntelLedger.set_broker_provider(SimBrokerFixture.new())
+  166 | 	# Allow re-inject after a prior boot left TradeDesk._loaded true without providers.
+  167 | 	if not TradeDesk.has_qualification_provider() or not TradeDesk.has_trade_observers():
+  168 | 		TradeDesk.mark_unloaded()
+  169 | 	var qual_fixture_name := "SimQualificationFixture"
+  170 | 	if not TradeDesk.has_qualification_provider():
+  171 | 		if qual_open:
+  172 | 			TradeDesk.set_qualification_provider(SimQualificationOpenFixture.new())
+  173 | 			qual_fixture_name = "SimQualificationOpenFixture"
+  174 | 		else:
+  175 | 			TradeDesk.set_qualification_provider(SimQualificationFixture.new())
+  176 | 			qual_fixture_name = "SimQualificationFixture"
+  177 | 	elif TradeDesk.has_qualification_provider():
+  178 | 		## Already injected (tests); name best-effort from get_class if available.
+  179 | 		qual_fixture_name = "preinjected"
+  180 | 	diag_z.record_boot(traders_on, qual_open, qual_fixture_name)
+  181 | 	if not TradeDesk.has_trade_observers():
+  182 | 		TradeDesk.set_trade_observers([SimTradeObserverFixture.new()])
+  183 | 	var boot_errors: Array = SimLoop.boot(
+  184 | 		String(merge_res["path"]),
+  185 | 		goods_dir,
+  186 | 		ports_dir,
+  187 | 		curve_path,
+  188 | 		sea_nodes_dir,
+  189 | 		sea_regions_dir,
+  190 | 		sea_lanes_dir,
+  191 | 		demand_tables_path
+  192 | 	)
+  193 | 	if not boot_errors.is_empty() or not SimLoop.is_booted():
+  194 | 		diag_z.record_roster_after_boot()
+  195 | 		diag_z.finish()
+  196 | 		TraderRegistry.set_diag_z(null)
+  197 | 		acc.disconnect_ledger()
+  198 | 		sampler.disconnect_unmet()
+  199 | 		var reason: String = "%s: boot failed: %s" % [ERR_SYS23_07, str(boot_errors)]
+  200 | 		return {
+  201 | 			"summary": _abort_summary(run_id, combo_index, seed, combo, reason, t0),
+  202 | 			"sampler": sampler,
+  203 | 		}
+  204 | 	diag_z.record_roster_after_boot()
+  205 | 
+  206 | 	## D-115(a)／WP-68: layers.CITY_HOUSING → BuildingEconomy（default off）.
+  207 | 	var city_housing: bool = bool(layers.get(SimScenarioValidator.KEY_CITY_HOUSING, false))
+  208 | 	if BuildingEconomy.has_method("set_city_housing_layer"):
+  209 | 		BuildingEconomy.set_city_housing_layer(city_housing)
+  210 | 
+  211 | 	if relocate_on:
+  212 | 		var conv: Dictionary = SimRelocator.f_to_ppm(
+  213 | 			float(scenario[SimScenarioValidator.KEY_RELOCATE_F]),
+  214 | 			Params.get_int(PRM_PPM_SCALE),
+  215 | 			Params.get_float(PRM_ROUND_EPS)
+  216 | 		)
+  217 | 		if not bool(conv.get("ok", false)):
+  218 | 			diag_z.finish()
+  219 | 			TraderRegistry.set_diag_z(null)
+  220 | 			acc.disconnect_ledger()
+  221 | 			sampler.disconnect_unmet()
+  222 | 			return {
+  223 | 				"summary": _abort_summary(
+  224 | 					run_id, combo_index, seed, combo, String(conv.get("error", ERR_SYS23_03)), t0
+  225 | 				),
+  226 | 				"sampler": sampler,
+  227 | 			}
+  228 | 		f_ppm = SimJsonInt.as_int(conv["f_ppm"], "f_ppm")
+  229 | 
+  230 | 	PopulationModel.set_master_seed(seed)
+  231 | 	Clock.set_paused(false)
+  232 | 
+  233 | 	var years: int = SimScenarioValidator.as_int(scenario[SimScenarioValidator.KEY_YEARS])
+  234 | 	var days_per_season: int = Params.get_int(PRM_DAYS_PER_SEASON)
+  235 | 	var seasons_y: int = Params.get_int(PRM_SEASONS_PER_YEAR)
+  236 | 	var total_days: int = years * seasons_y * days_per_season
+  237 | 	## 17-59 SmokeDays / --days: optional absolute day cap (metrics still use years).
+  238 | 	if scenario.has("days_override"):
+  239 | 		var d_ov: int = SimJsonInt.as_int(scenario["days_override"], "days_override")
+  240 | 		if d_ov >= 1:
+  241 | 			total_days = d_ov
+  242 | 	var ppm_scale: int = Params.get_int(PRM_PPM_SCALE)
+  243 | 	_progress_t0_msec = Time.get_ticks_msec()
+  244 | 
+  245 | 	## R9-65 B1／C-04／2.3-06: no Clock.day_ticked lambda for relocate.
+  246 | 	## Daily step after SimLoop.tick_day (signals already flushed／emitted inside tick_day).
+  247 | 	var run_state := {"aborted": false, "abort_reason": ""}
+  248 | 	## FRM-SYS23-06: sample after season_cutoff is emitted (SimLoop step 6).
+  249 | 	var on_cutoff := func(season_index: int) -> void:
+  250 | 		sampler.sample_season(run_id, seed, season_index)
+  251 | 		if print_season_progress:
+  252 | 			_emit_season_progress(season_index, total_days, days_per_season, seasons_y, sampler)
+  253 | 	if not Clock.season_cutoff.is_connected(on_cutoff):
+  254 | 		Clock.season_cutoff.connect(on_cutoff)
+  255 | 
+  256 | 	for day_i in range(total_days):
+  257 | 		var day_num: int = day_i + 1 ## first advance yields day=1
+  258 | 		if _before_day.is_valid():
+  259 | 			_before_day.call(combo_index, day_num)
+  260 | 		## A31／H8／ERR-SYS23-07: collect tick_day errors; do not discard.
+  261 | 		var day_errors: Array = SimLoop.tick_day()
+  262 | 		if bool(run_state["aborted"]):
+  263 | 			break
+  264 | 		## Explicit SimEngine daily relocate step (after tick_day; R9-65 B1).
+  265 | 		if relocate_on and not bool(run_state["aborted"]):
+  266 | 			var rr: Dictionary = SimRelocator.run_day(f_ppm, ppm_scale, acc)
+  267 | 			if not bool(rr.get("ok", false)):
+  268 | 				run_state["aborted"] = true
+  269 | 				run_state["abort_reason"] = String(rr.get("error", ERR_SYS23_07))
+  270 | 				break
+  271 | 		if sampler.conservation_hits > 0:
+  272 | 			run_state["aborted"] = true
+  273 | 			run_state["abort_reason"] = "%s: conservation violated" % ERR_SYS23_07
+  274 | 			break
+  275 | 		## G／ERR-SYS23-07: any system ERR aborts this combo (WRN does not).
+  276 | 		var fatal: Array = _fatal_day_errors(day_errors)
+  277 | 		if not fatal.is_empty():
+  278 | 			run_state["aborted"] = true
+  279 | 			run_state["abort_reason"] = "%s: day_errors: %s" % [
+  280 | 				ERR_SYS23_07, _format_day_errors(fatal)
+  281 | 			]
+  282 | 			break
+  283 | 		## Daily detail after day's writes／signals／relocate.
+  284 | 		for pid_v in daily_ports:
+  285 | 			sampler.sample_daily(run_id, seed, Clock.day, String(pid_v))
+  286 | 		## 17-85 B: after day's writes／signals／relocate／sample_daily — day+total only.
+  287 | 		if print_day_progress and not bool(run_state["aborted"]):
+  288 | 			_emit_day_progress(int(Clock.day), total_days)
+  289 | 
+  290 | 	if Clock.season_cutoff.is_connected(on_cutoff):
+  291 | 		Clock.season_cutoff.disconnect(on_cutoff)
+  292 | 	## SmokeDays < one season never hits season_cutoff — still emit one ASCII PROGRESS.
+  293 | 	if print_season_progress:
+  294 | 		var si_final: int = int(Clock.season_index) if Clock != null else 0
+  295 | 		_emit_season_progress(si_final, total_days, days_per_season, seasons_y, sampler)
+  296 | 	diag_z.finish()
+  297 | 	TraderRegistry.set_diag_z(null)
+  298 | 	acc.disconnect_ledger()
+  299 | 	sampler.disconnect_unmet()
+  300 | 	if GoodsLedger.conservation_violated.is_connected(sampler.on_conservation):
+  301 | 		GoodsLedger.conservation_violated.disconnect(sampler.on_conservation)
+  302 | 
+  303 | 	var elapsed: int = Time.get_ticks_msec() - t0
+  304 | 	var sid: String = String(scenario.get(SimScenarioValidator.KEY_SCENARIO_ID, ""))
+  305 | 	var aborted: bool = bool(run_state["aborted"])
+  306 | 	var abort_reason: String = String(run_state["abort_reason"])
+  307 | 	var summary: Dictionary = SimMetrics.compute(
+  308 | 		sampler,
+  309 | 		SimScenarioValidator.as_int(scenario[SimScenarioValidator.KEY_WARMUP]),
+  310 | 		years,
+  311 | 		scenario[SimScenarioValidator.KEY_THRESHOLDS],
+  312 | 		aborted,
+  313 | 		abort_reason,
+  314 | 		elapsed,
+  315 | 		run_id,
+  316 | 		combo_index,
+  317 | 		seed,
+  318 | 		combo,
+  319 | 		sid
+  320 | 	)
+  321 | 	return {"summary": summary, "sampler": sampler}
+  322 | 
+  323 | 
+
+
+[sim/sim_runner.gd:84-282  _run_scenario_orchestrator]
+   84 | func _run_scenario_orchestrator(
+   85 | 	scenario_path: String,
+   86 | 	ports_dir: String,
+   87 | 	inline_mode: bool,
+   88 | 	season_progress: bool,
+   89 | 	days_raw: String,
+   90 | 	out_dir: String,
+   91 | 	day_progress: bool = false
+   92 | ) -> int:
+   93 | 	var SimScenarioValidator: GDScript = load(PATH_VALIDATOR) as GDScript
+   94 | 	var SimGridExpand: GDScript = load(PATH_GRID) as GDScript
+   95 | 	var SimCsvOut: GDScript = load(PATH_CSV) as GDScript
+   96 | 	var SimSampler: GDScript = load(PATH_SAMPLER) as GDScript
+   97 | 	var SimTransferAcc: GDScript = load(PATH_TRANSFER) as GDScript
+   98 | 	var SimMetrics: GDScript = load(PATH_METRICS) as GDScript
+   99 | 
+  100 | 	var validated: Dictionary = SimScenarioValidator.validate_file(scenario_path, ports_dir)
+  101 | 	if not bool(validated["ok"]):
+  102 | 		for e in validated["errors"]:
+  103 | 			push_error(String(e))
+  104 | 		print(
+  105 | 			"sim_runner: scenario validation failed (%s errors)"
+  106 | 			% str((validated["errors"] as PackedStringArray).size())
+  107 | 		)
+  108 | 		return 1
+  109 | 	var scenario: Dictionary = validated["scenario"]
+  110 | 	if not days_raw.is_empty():
+  111 | 		if not days_raw.is_valid_int() or int(days_raw) < 1:
+  112 | 			push_error(
+  113 | 				"sim_runner: argv days=%s reason=--days must be int ≥ 1" % days_raw
+  114 | 			)
+  115 | 			return 1
+  116 | 		scenario["days_override"] = int(days_raw)
+  117 | 	## WP-27: layers.RELOCATE true runs FRM-SYS23-04 via SimEngine (child process).
+  118 | 
+  119 | 	## Key strings match SimScenarioValidator.KEY_* (avoid class_name at -s parse time).
+  120 | 	var jobs: Array = SimGridExpand.expand(scenario["grid"], scenario["seeds"])
+  121 | 	print(
+  122 | 		"sim_runner: scenario_id=%s jobs=%s inline=%s"
+  123 | 		% [String(scenario["scenario_id"]), str(jobs.size()), str(inline_mode)]
+  124 | 	)
+  125 | 
+  126 | 	var out_d: String = SimCsvOut.ensure_dir(String(scenario["scenario_id"]))
+  127 | 	_wipe_dir(out_d)
+  128 | 
+  129 | 	var exe: String = OS.get_executable_path()
+  130 | 	var project_path: String = ProjectSettings.globalize_path("res://").trim_suffix("/")
+  131 | 	var summaries: Array = []
+  132 | 	var all_sampler: RefCounted = SimSampler.new()
+  133 | 	all_sampler.set("acc", SimTransferAcc.new())
+  134 | 	var SimJsonInt: GDScript = load(PATH_JSON_INT) as GDScript
+  135 | 
+  136 | 	for job_v in jobs:
+  137 | 		var job: Dictionary = job_v
+  138 | 		## C-06：run_id 須為整數；非整數報錯（不靜默 floori）。
+  139 | 		if not bool(SimJsonInt.is_json_int(job["run_id"])):
+  140 | 			push_error("sim_runner: non-integral run_id rejected: %s" % str(job["run_id"]))
+  141 | 			return 1
+  142 | 		var rid: int = SimJsonInt.as_int(job["run_id"], "job.run_id")
+  143 | 		## W1: job path stays user:// (no spaces); one argv element.
+  144 | 		var job_file: String = "user://sim_jobs/job_%d.json" % rid
+  145 | 		var log_file: String = "user://sim_jobs/job_%d.log" % rid
+  146 | 		DirAccess.make_dir_recursive_absolute(
+  147 | 			ProjectSettings.globalize_path("user://sim_jobs/")
+  148 | 		)
+  149 | 		var payload := {
+  150 | 			"scenario": scenario,
+  151 | 			"job": job,
+  152 | 			"ports_dir": ports_dir,
+  153 | 			"result_path": "user://sim_jobs/result_%d.json" % rid,
+  154 | 			"season_progress": season_progress,
+  155 | 			"day_progress": day_progress,
+  156 | 		}
+  157 | 		var jf := FileAccess.open(job_file, FileAccess.WRITE)
+  158 | 		if jf == null:
+  159 | 			push_error("sim_runner: cannot write job file %s" % job_file)
+  160 | 			return 1
+  161 | 		jf.store_string(JSON.stringify(payload))
+  162 | 		jf.close()
+  163 | 
+  164 | 		var exit_code: int = 0
+  165 | 		if inline_mode:
+  166 | 			## W4: same-process job (Owner Windows; progress visible).
+  167 | 			print("sim_runner_inline_job: %s" % job_file)
+  168 | 			exit_code = _run_job_file(
+  169 | 				ProjectSettings.globalize_path(job_file),
+  170 | 				season_progress,
+  171 | 				days_raw,
+  172 | 				day_progress
+  173 | 			)
+  174 | 		else:
+  175 | 			## W1 argv: one element per arg; --job = user:// path (no spaces).
+  176 | 			## W3: --log-file on engine side (absolute; engine flag before --).
+  177 | 			## Do not capture child stdout into an Array (read_stdout=false): with
+  178 | 			## TRADERS on, pipe fill / huge buffers crash Godot OS.execute
+  179 | 			## (cowdata p_size<0 / SIGSEGV). Diagnostics come from --log-file.
+  180 | 			var log_abs: String = ProjectSettings.globalize_path(log_file)
+  181 | 			var cmd_args: PackedStringArray = PackedStringArray([
+  182 | 				"--headless",
+  183 | 				"--path",
+  184 | 				project_path,
+  185 | 				"--log-file",
+  186 | 				log_abs,
+  187 | 				"-s",
+  188 | 				"res://sim/sim_runner.gd",
+  189 | 				"--",
+  190 | 				ARG_JOB,
+  191 | 				job_file,
+  192 | 			])
+  193 | 			if season_progress:
+  194 | 				cmd_args.append(ARG_SEASON_PROGRESS)
+  195 | 			if day_progress:
+  196 | 				cmd_args.append(ARG_DAY_PROGRESS)
+  197 | 			## Evidence (d): one actual argv line for subprocess launch.
+  198 | 			print("sim_runner_child_argv: %s %s" % [exe, " ".join(cmd_args)])
+  199 | 			## Prove --job value is a single array element (W1 tests).
+  200 | 			print("sim_runner_job_argv_elem: %s" % job_file)
+  201 | 			var child_output: Array = []
+  202 | 			exit_code = OS.execute(exe, cmd_args, child_output, false, false)
+  203 | 			if exit_code != 0:
+  204 | 				## W3: print last 40 log lines; synthesize abort in summary path below.
+  205 | 				_print_log_tail(log_abs, 40)
+  206 | 				push_error(
+  207 | 					"sim_runner: job run_id=%s exit=%s" % [str(job["run_id"]), str(exit_code)]
+  208 | 				)
+  209 | 				var abort_summary := {
+  210 | 					"run_id": rid,
+  211 | 					"combo_index": job.get("combo_index", 0),
+  212 | 					"seed": job.get("seed", 0),
+  213 | 					"combo": JSON.stringify(job.get("combo", {})),
+  214 | 					"aborted": 1,
+  215 | 					"abort_reason": "exit code %s" % str(exit_code),
+  216 | 					"elapsed_ms": 0,
+  217 | 				}
+  218 | 				summaries.append(abort_summary)
+  219 | 				## Stop; do not emit partial as success (A32／M18).
+  220 | 				var sid_abort: String = String(scenario["scenario_id"])
+  221 | 				var written_abort: Dictionary = SimCsvOut.write_all(
+  222 | 					sid_abort,
+  223 | 					all_sampler,
+  224 | 					summaries,
+  225 | 					SimMetrics.aggregate_combos(summaries),
+  226 | 					scenario["daily_detail_ports"]
+  227 | 				)
+  228 | 				if not out_dir.is_empty():
+  229 | 					_copy_outputs(sid_abort, out_dir)
+  230 | 				return exit_code if exit_code != 0 else 1
+  231 | 
+  232 | 		var result_path: String = String(payload["result_path"])
+  233 | 		if not FileAccess.file_exists(result_path):
+  234 | 			push_error(
+  235 | 				"sim_runner: job run_id=%s missing result %s" % [str(job["run_id"]), result_path]
+  236 | 			)
+  237 | 			return 1
+  238 | 		var res_raw: String = FileAccess.get_file_as_string(result_path)
+  239 | 		var res_v: Variant = JSON.parse_string(res_raw)
+  240 | 		if typeof(res_v) != TYPE_DICTIONARY:
+  241 | 			push_error("sim_runner: job run_id=%s bad result JSON" % str(job["run_id"]))
+  242 | 			return 1
+  243 | 		var res: Dictionary = res_v
+  244 | 		if res.has("summary"):
+  245 | 			summaries.append(res["summary"])
+  246 | 		if res.has("season_cells"):
+  247 | 			(all_sampler.get("season_cells") as Array).append_array(res["season_cells"])
+  248 | 		if res.has("season_ports"):
+  249 | 			(all_sampler.get("season_ports") as Array).append_array(res["season_ports"])
+  250 | 		if res.has("obs_ext_rows"):
+  251 | 			(all_sampler.get("obs_ext_rows") as Array).append_array(res["obs_ext_rows"])
+  252 | 		if res.has("trader_summary_rows"):
+  253 | 			(all_sampler.get("trader_summary_rows") as Array).append_array(res["trader_summary_rows"])
+  254 | 		if res.has("daily_rows"):
+  255 | 			var dr: Dictionary = res["daily_rows"]
+  256 | 			var daily: Dictionary = all_sampler.get("daily_rows")
+  257 | 			for pid_v in dr.keys():
+  258 | 				var pid: String = String(pid_v)
+  259 | 				if not daily.has(pid):
+  260 | 					daily[pid] = []
+  261 | 				(daily[pid] as Array).append_array(dr[pid])
+  262 | 			all_sampler.set("daily_rows", daily)
+  263 | 		if inline_mode and exit_code != 0:
+  264 | 			return exit_code if exit_code != 0 else 1
+  265 | 
+  266 | 	var combo_rows: Array = SimMetrics.aggregate_combos(summaries)
+  267 | 	var sid: String = String(scenario["scenario_id"])
+  268 | 	var written: Dictionary = SimCsvOut.write_all(
+  269 | 		sid, all_sampler, summaries, combo_rows, scenario["daily_detail_ports"]
+  270 | 	)
+  271 | 	## A34: CSV write failure → non-zero exit.
+  272 | 	if not bool(written.get("ok", false)):
+  273 | 		push_error("sim_runner: write_all failed paths=%s" % str(written.get("failed_paths", [])))
+  274 | 		return 1
+  275 | 	print("sim_runner: wrote outputs under %s" % SimCsvOut.out_dir(sid))
+  276 | 	if not out_dir.is_empty():
+  277 | 		if not _copy_outputs(sid, out_dir):
+  278 | 			push_error("sim_runner: --out-dir copy failed dest=%s" % out_dir)
+  279 | 			return 1
+  280 | 	return 0
+  281 | 
+  282 | 
+
+
+[sim/transfer_acc.gd:115-122  _add]
+  115 | func _add(map: Dictionary, port_id: String, good_id: String, qty: int) -> void:
+  116 | 	var k: String = _key(port_id, good_id)
+  117 | 	var prev: Variant = map.get(k, 0)
+  118 | 	## C-06：map 既有值非整數 → 報錯後以 0 起算（不靜默 floori）。
+  119 | 	var prev_i: int = SimJsonInt.as_int(prev, "transfer_acc.prev")
+  120 | 	map[k] = prev_i + qty
+  121 | 
+  122 | 
+
+
+[sim/transfer_acc.gd:46-51  consumed]
+   46 | func consumed(port_id: String, good_id: String) -> int:
+   47 | 	## 甲：map 值為本類寫入的 int；非整數拒絕（C-06）。
+   48 | 	var v: Variant = _consumed.get(_key(port_id, good_id), 0)
+   49 | 	return SimJsonInt.as_int(v, "consumed")
+   50 | 
+   51 | 
+
+
+[sim/transfer_acc.gd:62-67  excess_consumed]
+   62 | func excess_consumed(port_id: String, good_id: String) -> int:
+   63 | 	## D-110(d): season_cells.excess_consumed（Lane B EXCESS_CONSUME；0 until then）.
+   64 | 	var v: Variant = _excess_consumed.get(_key(port_id, good_id), 0)
+   65 | 	return SimJsonInt.as_int(v, "excess_consumed")
+   66 | 
+   67 | 
+
+
+[sim/transfer_acc.gd:40-45  produced]
+   40 | func produced(port_id: String, good_id: String) -> int:
+   41 | 	## 甲：map 值為本類寫入的 int；非整數拒絕（C-06）。
+   42 | 	var v: Variant = _produced.get(_key(port_id, good_id), 0)
+   43 | 	return SimJsonInt.as_int(v, "produced")
+   44 | 
+   45 | 
+
+
+[sim/transfer_acc.gd:52-56  relocated_in]
+   52 | func relocated_in(port_id: String, good_id: String) -> int:
+   53 | 	var v: Variant = _relocated_in.get(_key(port_id, good_id), 0)
+   54 | 	return SimJsonInt.as_int(v, "relocated_in")
+   55 | 
+   56 | 
+
+
+[sim/transfer_acc.gd:57-61  relocated_out]
+   57 | func relocated_out(port_id: String, good_id: String) -> int:
+   58 | 	var v: Variant = _relocated_out.get(_key(port_id, good_id), 0)
+   59 | 	return SimJsonInt.as_int(v, "relocated_out")
+   60 | 
+   61 | 
+
+
+[tests/unit/test_sys23_wp26_b.gd:505-524  test_WP26_json_int_rejects_non_integral]
+  505 | func test_WP26_json_int_rejects_non_integral() -> void:
+  506 | 	## C-06：非整數 float 不得被 floori 靜默吞；SimJsonInt 報錯並回 0。
+  507 | 	assert_true(SimJsonInt.is_json_int(3))
+  508 | 	assert_true(SimJsonInt.is_json_int(3.0))
+  509 | 	assert_false(SimJsonInt.is_json_int(3.7))
+  510 | 	assert_eq(SimJsonInt.as_int(3.0, "ok_float"), 3)
+  511 | 	assert_eq(SimJsonInt.as_int(3.7, "bad_float"), 0)
+  512 | 	assert_push_error("non-integral rejected for bad_float")
+  513 | 	## grid_expand skips non-integral seeds (no silent floori).
+  514 | 	var jobs: Array = SimGridExpand.expand({}, [1.5])
+  515 | 	assert_eq(jobs.size(), 0)
+  516 | 	assert_push_error("non-integral seed rejected")
+  517 | 	## transfer_acc produced／consumed 走 as_int。
+  518 | 	var acc := SimTransferAcc.new()
+  519 | 	acc._produced["PT-01|GD-001"] = 2.3
+  520 | 	assert_eq(acc.produced("PT-01", "GD-001"), 0)
+  521 | 	assert_push_error("non-integral rejected for produced")
+  522 | 	print("WP26_json_int_rejects_non_integral ok")
+  523 | 
+  524 | 
+
+
+附錄：固定基底來源指紋（SHA256 為原始 blob 位元組，含原始換行）
+檔案 | SHA256 | Git blob SHA1
+autoload/building_economy.gd | 275c04b4cf980a83171c1130b31f48b5a0bf4928fa8059a385f43dac32196b31 | fcefc53057f34362e73392a7736720b88cddae54
+autoload/params.gd | f2746cafcb7c77257b2f0c64d3387a87befe8aac64697929369c2698c9de8682 | aaedfe278eb8c75b843d21fd433ea33f5ab111d3
+core/demand_model.gd | 5604a240bfece5d2a2994d6a37684256f08ba1e932c36e4c5bf8491331c302a5 | e5124dc5c253fe30b8f8de06c463be724905ea0e
+data/params/params_schema.json | d2d9bc124077b98d717802277e3356152490be913dbaee66d7cb095cb37eb145 | d14b6550046ad921c2bf78290d42cf369a6e6e16
+sim/grid_expand.gd | 74e44c97375bbb0ddcc091c2166428a121ecf225d4893ff6b1062d4bd9c0dba9 | d8f8ec8e5588ee3068793c6ff771c27de0acb385
+sim/json_int.gd | 50e201666ded032b9f7e59591ffaeb5557ccbfab2531f399268c23e3c64522b5 | 09ff3984f007acbfb64b89a5649aa74abcdb431f
+sim/metrics.gd | a396a3fc88648b93e32cf52089c003fc0c18b9e9657d2abfa60e81a651c65782 | 3f666d8124427c9d35c26247785f5fadb79286ad
+sim/relocator.gd | 898acff014b2fcc2a6655f99cd169d185f4e71afdd086f6a695f8f01e769930b | 0f6ab59ce378e3a4c7438fa44253ced90abcca3c
+sim/scenario_validator.gd | 0d1153a586733a4954696c5332065b24d1c81371dc69fb13dfccfe7b8f6c5b4b | c7d27c5a54022501c87bf87c6ec8a3320ba301b3
+sim/sim_engine.gd | 23ae31879b9fd9e4c8fbe29b2d084d12210199f7ac434a7b848e7b9be865fc68 | 72ae877d7eca53b77ffc0e7d4523c0477bfefa2a
+sim/sim_runner.gd | 77f7f4d6272b99a4f94844ad3ecc628909ce0026f89b1ffa5a3878ca9d7cd75c | 0e6dfb1bc546ea639edb5b80da8051c32e9ff855
+sim/transfer_acc.gd | 0c8b7258543310c85de9f48088e3bce19489cdedf1cae69ee1790e428249994f | 1c4f1c5b171c887ac13e1258cbd7a0c4e48c1c55
+tests/unit/test_sys23_wp26_b.gd | 66ed9f011793dc368881434059d6e8b541d320b9ca1d7a169a5f62c64e1796ac | 84d9c2c447e45e2f205301c22525b2714081d046
+
+範圍、證據與限制
+全部現行係指指定基底；沒有引用 A/B/C 的未提交改動。未跑 Godot、未跑單元測試、未跑模擬。
+最後保留四份純文字盤點；scratch 生成器於完成後刪除。不寫 repo，不產生 reports、STATUS、diff，不 stage/commit。
+失敗嘗試：起初 UTF-8 原文在 Windows cp950 主控台列印失敗，切換 stdout UTF-8 後成功重讀。另有輸出過長分批讀取。
+一次靜態驗證用主控台傳送中文字串搜尋時出現 ValueError，改 Unicode escape 後成功；不是測試/模擬失敗。
+Open questions：最後合法 ZONE 邊界、率/權重是否必須完整逐 good 列出、零值是否合法，均不在只讀盤點自行決策。
