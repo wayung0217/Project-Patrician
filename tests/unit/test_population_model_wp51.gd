@@ -203,8 +203,8 @@ func test_WP51_same_seed_same_result() -> void:
 	assert_eq(_snap_occ(PORT_A), s1)
 
 
-func test_WP51_T2_different_seeds_differ_placement() -> void:
-	## FRM-SYS07-14／D-161: the experiment removes opening seed dependence.
+func test_WP51_T2_different_seeds_same_opening_placement() -> void:
+	## FRM-SYS07-14／D-161: opening placement is independent of the master seed.
 	var sat := TestSat.new()
 	_boot_two_ports(sat)
 	_zero_all_flow_rates()
@@ -218,10 +218,7 @@ func test_WP51_T2_different_seeds_differ_placement() -> void:
 	PopulationModel.set_master_seed(99)
 	PopulationModel.set_port_state(PORT_A, 50, 25, 12, 0, 500, 500, 500)
 	PopulationModel.daily_step(1)
-	if OS.get_environment("PATRICIAN_POP_1810") == "1":
-		assert_eq(_snap_occ(PORT_A), s11)
-	else:
-		assert_ne(_snap_occ(PORT_A), s11)
+	assert_eq(_snap_occ(PORT_A), s11)
 
 
 func test_WP51_opening_full_placement() -> void:

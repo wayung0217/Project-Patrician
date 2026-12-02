@@ -1191,30 +1191,10 @@ func _sync_port_residences(port_id: String, day: int, errors: Array) -> void:
 
 
 func _opening_place_full(port_id: String, p: PortPop, day: int, errors: Array) -> void:
-	# FRM-SYS07-14／D-161: retain the original opening when the experiment is off.
-	if OS.get_environment("PATRICIAN_POP_1810") != "1":
-		_clear_port_occupants(port_id)
-		_draw_seq_by_purpose = {}
-		for _i in range(p.poor):
-			if not _place_one_in(port_id, day, "poor"):
-				errors.append(
-					_err(ERR_SYS07_09, "residence", port_id, "opening place: no bed for poor")
-				)
-		for _j in range(p.citizen):
-			if not _place_one_in(port_id, day, "citizen"):
-				errors.append(
-					_err(ERR_SYS07_09, "residence", port_id, "opening place: no bed for citizen")
-				)
-		for _k in range(p.rich):
-			if not _place_one_in(port_id, day, "rich"):
-				errors.append(
-					_err(ERR_SYS07_09, "residence", port_id, "opening place: no bed for rich")
-				)
-		return
-	## FRM-SYS07-14／D-161: opening allocation is local, proportional and rich-first.
+	## FRM-SYS07-14／D-161／D-162: opening allocation is local, proportional and rich-first.
 	_clear_port_occupants(port_id)
 	_draw_seq_by_purpose = {}
-	# FRM-SYS07-14／D-161: PRM-SYS07-LAMBDA_RING and PRM-SYS07-RATE_SCALE.
+	# FRM-SYS07-14／D-161: PRM-SYS07-LAMBDA_RING sets ring weight; PRM-SYS07-RATE_SCALE scales it.
 	var lambda: float = Params.get_float(PRM_LAMBDA)
 	var rate_scale: int = Params.get_int(PRM_RATE_SCALE)
 	for class_entry in [["rich", p.rich], ["citizen", p.citizen], ["poor", p.poor]]:
@@ -1232,10 +1212,12 @@ func _opening_place_full(port_id: String, p: PortPop, day: int, errors: Array) -
 				if free <= 0:
 					continue
 				var w: float = _ring_weight(int(r["ring"]), lambda)
+				# FRM-SYS07-14／D-162: rich favor inner rings; citizen and poor retain inverse weights.
+				var ring_factor: float = w if clazz == "rich" else 1.0 / w
 				ids.append(rid)
 				beds.append(free)
-				# FRM-SYS07-14／D-161: scaled inverse ring weight times remaining beds.
-				weights.append(floori((1.0 / w) * float(rate_scale)) * free)
+				# FRM-SYS07-14／D-161／D-162: integer class weight times remaining beds.
+				weights.append(floori(ring_factor * float(rate_scale)) * free)
 			if ids.is_empty():
 				# ERR-SYS07-09: retain one error per resident without a bed.
 				for _i in range(remaining):

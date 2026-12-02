@@ -1,7 +1,6 @@
 extends GutTest
 
 const CounterModel := preload("res://tests/fixtures/population_opening_rng_counter_17_110.gd")
-const FLAG := "PATRICIAN_POP_1810"
 const TABLE := "res://docs/spec/opening_population.csv"
 const PRM_LAMBDA := "PRM-SYS07-LAMBDA_RING"
 const PRM_SCALE := "PRM-SYS07-RATE_SCALE"
@@ -12,20 +11,15 @@ const HOUSE_CAP := 10
 const TEST_SCALE := 100
 const DAY := 1
 
-var _had_flag := false
-var _old_flag := ""
 var _old_registry_loaded := false
 var _model: Node
 
 
 func before_each() -> void:
-	_had_flag = OS.has_environment(FLAG)
-	_old_flag = OS.get_environment(FLAG)
-	OS.set_environment(FLAG, "1")
 	_old_registry_loaded = PortRegistry._loaded
 	PortRegistry._loaded = false
 	assert_eq(Params.load_and_validate(ParamsFixtures.path_demo()).size(), 0)
-	# PRM-SYS07-LAMBDA_RING／PRM-SYS07-RATE_SCALE: exact fixture weights 1:2:4.
+	# PRM-SYS07-LAMBDA_RING／PRM-SYS07-RATE_SCALE: rings 1-3 yield rich weights 100:50:25 and other-class weights 100:200:400.
 	Params._values[PRM_LAMBDA] = log(2.0)
 	Params._values[PRM_SCALE] = TEST_SCALE
 	_model = CounterModel.new()
@@ -36,14 +30,12 @@ func after_each() -> void:
 	_model.free()
 	PortRegistry._loaded = _old_registry_loaded
 	Params.load_and_validate(ParamsFixtures.path_demo())
-	if _had_flag:
-		OS.set_environment(FLAG, _old_flag)
-	else:
-		OS.unset_environment(FLAG)
 
 
 func test_TST_SYS07_21_two_ports_exact_class_placement() -> void:
-	# FRM-SYS07-14: weights are floor(reciprocal ring weight * scale) * free beds.
+	# FRM-SYS07-14／D-162: rich uses floor(w*100) while citizen and poor use floor((1/w)*100), each times free beds.
+	# Ring 1/2/3 rich factors are 100/50/25; citizen and poor factors are 100/200/400.
+	# Repeated largest-remainder splits with cap 10 produce these hand-calculated rows.
 	# Largest-remainder ties use ascending residence IDs, rich then citizen then poor.
 	_add_port(PORT_A, [1, 2, 3, 1, 2], 12, 16, 17)
 	_add_port(PORT_B, [3, 1, 2, 3, 1], 16, 15, 13)
@@ -52,25 +44,49 @@ func test_TST_SYS07_21_two_ports_exact_class_placement() -> void:
 	_place(PORT_B, errors)
 	assert_eq(errors, [])
 	_assert_rows(PORT_A, [
-		[3, 3, 2], [3, 4, 3], [0, 3, 7], [3, 2, 2], [3, 4, 3],
+		[3, 1, 5], [3, 3, 3], [1, 8, 1], [2, 1, 5], [3, 3, 3],
 	])
 	_assert_rows(PORT_B, [
-		[1, 4, 5], [4, 2, 1], [5, 3, 2], [2, 4, 4], [4, 2, 1],
+		[3, 6, 1], [2, 1, 5], [5, 2, 2], [4, 5, 1], [2, 1, 4],
 	])
 
 
 func test_TST_SYS07_22_capacity_capped_and_redistributed() -> void:
-	# FRM-SYS07-14: rich split [10,10,9,9,2] after cap redistribution.
+	# FRM-SYS07-14／D-162: rich weight by ring is 25:25:25:25:100 before free-bed scaling.
+	# The fifth house fills first; capped surplus redistributes to houses 0-3 by res_id.
 	_add_port(PORT_A, [3, 3, 3, 3, 1], 5, 5, 40)
 	var errors: Array = []
 	_place(PORT_A, errors)
 	assert_eq(errors, [])
 	_assert_rows(PORT_A, [
-		[0, 0, 10], [0, 0, 10], [0, 1, 9], [0, 1, 9], [5, 3, 2],
+		[1, 1, 8], [1, 1, 8], [1, 2, 7], [2, 1, 7], [0, 0, 10],
 	])
 	for rid in _ids(PORT_A):
 		var occ: Dictionary = _model.residence_occupants(StringName(rid))
 		assert_eq(int(occ.poor) + int(occ.citizen) + int(occ.rich), HOUSE_CAP, rid)
+
+
+func test_TST_SYS07_25_rich_population_favors_inner_rings() -> void:
+	# FRM-SYS07-14／D-162: equal beds and ring weights 100:50:25 yield 14 rich as 8:4:2.
+	var pid := PORT_A
+	_model.set_port_state(pid, 0, 0, 14, 0)
+	_model._port_res_ids[pid] = ["%s-R2" % pid, "%s-R1" % pid, "%s-R0" % pid]
+	for ring in range(1, 4):
+		var rid := "%s-R%d" % [pid, ring - 1]
+		_model._residents[rid] = {
+			"poor": 0, "citizen": 0, "rich": 0,
+			"ring": ring, "cap": HOUSE_CAP, "port": pid,
+		}
+	var errors: Array = []
+	_place(pid, errors)
+	assert_eq(errors, [])
+	var inner_rich: int = _model.residence_occupants(StringName("%s-R0" % pid)).rich
+	var middle_rich: int = _model.residence_occupants(StringName("%s-R1" % pid)).rich
+	var outer_rich: int = _model.residence_occupants(StringName("%s-R2" % pid)).rich
+	assert_gte(inner_rich, middle_rich)
+	assert_gte(middle_rich, outer_rich)
+	assert_eq(inner_rich + middle_rich + outer_rich, 14)
+	assert_eq([inner_rich, middle_rich, outer_rich], [8, 4, 2])
 
 
 func test_TST_SYS07_22_one_person_without_bed_reports_one_error() -> void:
