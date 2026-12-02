@@ -21,7 +21,7 @@
 ## 4. Experiments and simulation runs
 - Local Godot (Windows): C:\Godot\Godot_v4.7.2-stable_win64.exe. Use it for all headless runs.
 - When a task starts from an older commit that lacks this file, first copy this file from main into the new branch (first commit), then follow it.
-- New behaviour goes behind an environment-variable flag. With all flags off, outputs must be byte-identical to the baseline commit named in the task (prove with sha256 of the named output files). Probes/logging must never change outputs.
+- - Flags are for experiments only. Only when the task explicitly says it is an experiment or trial, put the new behaviour behind an environment-variable flag; with all flags off, outputs must be byte-identical to the baseline commit named in the task (prove with sha256 of the named output files). When the task specifies a formal behaviour change (not an experiment), implement it as the default: no flag and no old code path. Byte-identity is then required only for the outputs the task names. Probes/logging must never change outputs.
 - Never tune values to make results match. If results differ from expected, explain the cause with evidence.
 - Keep large raw outputs (per-trip, per-day files) out of git; commit only small summary tables.
 
